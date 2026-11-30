@@ -20,16 +20,16 @@ No se entrega en Moodle salvo que el profesor lo indique. Se trabaja **en clase*
 
 ## Vídeo: del informe del hotel a los 500 GB
 
-Esta guía continúa la historia de la práctica de Pentaho: el histórico crece y debemos comparar cómo procesarlo dentro del plazo. Explica los límites del portátil, la lectura por bloques, el paralelismo local, la distribución y las preguntas que debéis responder para justificar vuestra propuesta. **Duración: 11 minutos y 24 segundos.**
+Esta guía continúa la historia de la práctica de Pentaho: el histórico crece y debemos comparar cómo procesarlo dentro del plazo. Explica los límites del portátil, la lectura por bloques, el paralelismo local, la distribución y las preguntas que debéis responder para justificar vuestra propuesta. **Duración: 11 minutos y 10 segundos.**
 
 <video controls playsinline preload="metadata" poster="../../assets/ut1/transicion-500gb-revisada-portada.jpg" aria-label="Transición a la UT2: cómo abordar la tarea de los 500 GB" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
-  <source src="../../assets/ut1/transicion-500gb-revisada.mp4" type="video/mp4">
+  <source src="../../assets/ut1/transicion-500gb-revisada.mp4?v=20261130" type="video/mp4">
   Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
 </video>
 
 El vídeo incluye subtítulos visibles. Complementa el enunciado: la actividad pide una propuesta razonada, sin descargar 500 GB ni instalar un clúster.
 
-[Descargar el vídeo](../assets/ut1/transicion-500gb-revisada.mp4) · [Leer la transcripción](../assets/ut1/transicion-500gb-revisada.txt) · [Descargar los subtítulos](../assets/ut1/transicion-500gb-revisada.es.srt)
+[Descargar el vídeo](../assets/ut1/transicion-500gb-revisada.mp4?v=20261130) · [Leer la transcripción](../assets/ut1/transicion-500gb-revisada.txt?v=20261130) · [Descargar los subtítulos](../assets/ut1/transicion-500gb-revisada.es.srt?v=20261130)
 
 ## El caso: 500 GB y un portátil
 
