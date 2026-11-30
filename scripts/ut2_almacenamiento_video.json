@@ -6,7 +6,7 @@
     "heading": "Seguimos con el grupo hotelero",
     "body": "Santander · Laredo · Comillas · Potes",
     "takeaway": "El cierre debe ser correcto y estar disponible a tiempo.",
-    "narration": "En la unidad anterior seguimos la reserva de Ana en Laredo. Reunimos reservas y cobros y comprobamos el informe que recibe gerencia. Ahora el hotel conserva cada vez más datos. Un día, el informe termina a las diez de la mañana y la directora lo necesitaba a las ocho. Vamos a averiguar qué debemos medir para resolver ese retraso, conservar el histórico y recuperar el servicio cuando una pieza deja de funcionar.",
+    "narration": "Vamos a volver un momento al hotel de la unidad anterior. ¿Os acordáis de Ana y de su reserva en Laredo? A partir de las reservas y los cobros, preparábamos el informe de gerencia. Pues bien, el hotel sigue trabajando y cada día guarda más información. Hasta que una mañana el informe llega a las diez, aunque la directora lo necesitaba a las ocho. ¿Por dónde empezamos? Vamos a recorrer el problema paso a paso: cuánto podemos guardar, cuánto tardamos en trabajar con esos datos y qué ocurre si algo falla.",
     "kind": "hotels"
   },
   {
@@ -16,7 +16,7 @@
     "heading": "Una noche sin cambio de hora",
     "body": "Preparar → procesar → comprobar → publicar",
     "takeaway": "Todo el recorrido tiene que caber en el tiempo disponible.",
-    "narration": "Finanzas fija el corte de negocio a las once de la noche. El informe de ese cierre debe estar disponible a las ocho del día siguiente. Tenemos nueve horas en una noche sin cambio de hora. Dentro de ese margen debemos recibir las entradas, preparar los datos, hacer los cálculos, revisar el resultado y publicarlo. Si una entrada llega tarde, parte de esas nueve horas ya se habrá consumido. Mientras tanto, recepción continúa atendiendo reservas.",
+    "narration": "Para entender el retraso, situémonos primero en el reloj del hotel. Finanzas fija el corte de negocio a las once de la noche, y gerencia necesita el informe a las ocho del día siguiente. Si esa noche no cambia la hora, disponemos de nueve horas. Parece un margen amplio, ¿verdad? Pero ahí tiene que caber todo: recibir las entradas, preparar los datos, calcular, comprobar y publicar. Por eso, si una entrada llega tarde, empezamos con menos tiempo. Y, mientras hacemos este trabajo, recepción sigue atendiendo a sus clientes.",
     "kind": "clock"
   },
   {
@@ -38,7 +38,7 @@
       ]
     ],
     "takeaway": "Empezamos por medir lo que necesita el hotel.",
-    "narration": "Pensad en el archivo de recepción. Podemos tener tres dificultades. La primera es que los documentos ya ocupen todas las estanterías. La segunda es que buscar y sumar la información lleve demasiado tiempo. La tercera es que una avería deje el archivo inaccesible. En los sistemas informáticos estudiamos esas mismas necesidades. Capacidad es cuánto podemos guardar. Rendimiento es cuánto tardamos en realizar el trabajo. Continuidad es cómo mantenemos o recuperamos el servicio ante un fallo.",
+    "narration": "Antes de buscar una solución, pensemos en algo conocido: el archivo de recepción. Puede que las estanterías estén llenas. O quizá quede espacio, pero encontrar las fichas y sumar sus importes lleve demasiado tiempo. También puede ocurrir que una avería nos impida entrar en el archivo. Son tres problemas diferentes. En informática hablamos de capacidad, para saber cuánto cabe; de rendimiento, para saber cuánto tardamos; y de continuidad, para saber cómo seguimos trabajando o nos recuperamos. Quedaos con esas tres preguntas, porque nos van a acompañar durante toda la explicación.",
     "kind": "three"
   },
   {
@@ -60,7 +60,7 @@
       ]
     ],
     "takeaway": "Almacenamiento y procesamiento colaboran.",
-    "narration": "Imaginad una caja que contiene las fichas de reservas. La caja las conserva. Una persona abre las fichas, entiende los campos y suma las noches. En el ordenador también intervienen esas funciones. El almacenamiento conserva el fichero. Un programa reconoce sus columnas y calcula el resultado. Con una fotografía ocurre algo parecido. Podemos conservarla y anotar a qué habitación pertenece. Reconocer lo que aparece en la imagen requiere un programa capaz de analizarla.",
+    "narration": "Ahora que tenemos esas preguntas, aclaremos qué hace cada pieza. Imaginad una caja con las fichas de reservas: la caja las conserva, y una persona las abre, entiende lo que pone y suma las noches. Con los datos ocurre algo parecido. El almacenamiento guarda el fichero; después, un programa interpreta sus columnas y realiza el cálculo. Pensemos también en una fotografía. Podemos guardarla y apuntar a qué habitación pertenece. Sin embargo, para reconocer lo que aparece en ella necesitamos un programa que analice la imagen. Guardar, interpretar y calcular son tareas que trabajan juntas.",
     "kind": "three"
   },
   {
@@ -82,7 +82,7 @@
       ]
     ],
     "takeaway": "Primero describimos qué queremos hacer con los datos.",
-    "narration": "La directora pide un resumen de miles de reservas. Recepción busca una reserva concreta para añadir parking. Mantenimiento necesita la fotografía de una habitación. Cada tarea accede a la información de una forma. Un sistema de almacenamiento masivo organiza y conserva grandes volúmenes y permite acceder a ellos. La elección depende de esas operaciones, del tamaño y del plazo. Una máquina puede ser suficiente mientras cumpla lo que necesita el hotel.",
+    "narration": "Con esa distinción en mente, volvamos a las personas del hotel. La directora quiere resumir miles de reservas; recepción necesita añadir parking a una reserva concreta; y mantenimiento busca la foto de una habitación. Fijaos en que cada persona pide algo distinto. Por eso, al elegir un almacén, también miramos cómo vamos a consultar los datos. Un sistema de almacenamiento masivo nos ayuda a conservar y organizar grandes volúmenes, y a acceder a ellos. La solución dependerá del tamaño, de las operaciones y del plazo. Si una máquina cumple esas necesidades, puede ser suficiente.",
     "kind": "three"
   },
   {
@@ -93,7 +93,7 @@
     "heading": "7,3 TB de datos nuevos",
     "body": "Volumen decimal, antes de compresión y copias.",
     "takeaway": "Después sumamos el histórico anterior y el espacio auxiliar.",
-    "narration": "Para practicar, suponemos que llegan veinte gigabytes nuevos cada día y que conservamos todo lo recibido durante los primeros trescientos sesenta y cinco días. Multiplicamos veinte por trescientos sesenta y cinco. Obtenemos siete mil trescientos gigabytes, equivalentes a siete coma tres terabytes decimales. Es una cifra del ejercicio. Además, debemos contar el histórico anterior que se mantenga y el espacio de trabajo que necesita el proceso. También hay que conocer cuánto espacio libre queda.",
+    "narration": "Vamos ahora con la capacidad, utilizando una cuenta sencilla. Para este ejercicio, imaginad que guardamos veinte gigabytes nuevos cada día, durante los primeros trescientos sesenta y cinco días. Podéis pausar el vídeo y hacer la multiplicación. Veinte por trescientos sesenta y cinco nos da siete mil trescientos gigabytes: siete coma tres terabytes decimales. Esa cifra corresponde solo a los datos nuevos, antes de comprimirlos o hacer copias. Además, debemos sumar el histórico anterior y el espacio de trabajo del proceso. Y para saber cuánto almacenamiento falta, necesitamos conocer también cuánto espacio libre tenemos.",
     "kind": "formula"
   },
   {
@@ -104,7 +104,7 @@
     "heading": "Original y dos copias adicionales",
     "body": "Aún faltan índices, archivos temporales y otras necesidades.",
     "takeaway": "La capacidad se planifica según la conservación y las copias.",
-    "narration": "Supongamos que queremos mantener tres copias completas de esos datos, contando la primera. Siete coma tres multiplicado por tres da veintiuno coma nueve terabytes, antes de compresión y otros gastos de espacio. Las copias de seguridad se planifican además según su tamaño y frecuencia. Hay que acordar durante cuánto tiempo conservamos cada dato. El espacio que se ocupa a lo largo de los años depende también de qué archivos se archivan o se eliminan al vencer ese plazo.",
+    "narration": "Pero todavía nos falta una parte de la cuenta: las copias también ocupan espacio. Supongamos que queremos tres copias completas en total, es decir, el original y otras dos. Multiplicamos los siete coma tres terabytes por tres y obtenemos veintiuno coma nueve. Después habrá que considerar la compresión, los índices y los archivos temporales. Las copias de seguridad se planifican aparte, según su tamaño y frecuencia. Además, conviene acordar cuánto tiempo guardamos cada dato. Si algunos archivos se eliminan al vencer ese plazo, el crecimiento de los años siguientes será diferente.",
     "kind": "formula"
   },
   {
@@ -115,7 +115,7 @@
     "heading": "Llegamos dos horas después del plazo",
     "body": "Medimos cuánto tarda cada fase del recorrido.",
     "takeaway": "Localizar la fase lenta permite proponer una mejora.",
-    "narration": "Ahora imaginad que hay espacio suficiente, pero el recorrido completo tarda once horas. Si empieza a las once de la noche, termina a las diez de la mañana. Llega dos horas tarde. Necesitamos cronometrar cada fase. Quizá la mayor parte del tiempo se consume leyendo por la red. Quizá el programa carga demasiados datos en memoria. Quizá el cálculo es costoso. Cada medida nos ayudará a elegir entre mejorar el procedimiento, ampliar recursos o repartir el trabajo.",
+    "narration": "Ya sabemos cómo empezar a calcular el espacio. Pasemos a la segunda pregunta: ¿llegamos a tiempo? Imaginad que el recorrido completo tarda once horas y empieza a las once de la noche. Terminará a las diez de la mañana, dos horas después de lo previsto. Entonces, ¿qué conviene mejorar? Para decidirlo, medimos cada fase. Puede que la lectura por la red sea lenta, que falte memoria o que el cálculo necesite mucho trabajo. Localizar esa parte nos permitirá proponer una mejora concreta: cambiar el procedimiento, ampliar recursos o repartir el trabajo.",
     "kind": "formula"
   },
   {
@@ -126,7 +126,7 @@
     "heading": "5.000 segundos ≈ 83 minutos",
     "body": "Una lectura completa, con unidades decimales.",
     "takeaway": "También necesitamos tiempo para interpretar, calcular y comprobar.",
-    "narration": "Recuperemos el histórico de quinientos gigabytes de la transición. Con unidades decimales son quinientos mil megabytes. Si conseguimos leer cien megabytes por segundo de forma sostenida, una lectura completa necesita cinco mil segundos. Son unos ochenta y tres minutos. Esta cuenta estima solo el tiempo de lectura en esas condiciones. El proceso completo incluye otras tareas. Leer por bloques permite trabajar con una parte cada vez y controlar la memoria utilizada. La información sigue viajando por la red.",
+    "narration": "Para ponerle una cifra a la lectura, recuperemos aquellos quinientos gigabytes de la transición desde la unidad anterior. Son quinientos mil megabytes decimales. Si leemos a cien megabytes por segundo de forma sostenida, dividimos quinientos mil entre cien: obtenemos cinco mil segundos, unos ochenta y tres minutos. Fijaos: ese tiempo corresponde solo a leer, y el proceso tiene más tareas. Podemos leer por bloques, trabajando con una parte cada vez, para controlar el uso de memoria. Eso ayuda, aunque los datos que leemos por la red siguen teniendo que viajar hasta nuestro equipo.",
     "kind": "formula"
   },
   {
@@ -148,7 +148,7 @@
       ]
     ],
     "takeaway": "Agrupamos por hotel y comprobamos la suma.",
-    "narration": "Imaginad que el histórico ya está repartido entre varios equipos. Podemos acercar cada tarea a los datos que necesita. Para entenderlo, tomamos dos reservas de Laredo. Una tiene tres noches y otra tiene dos. Cada tarea lee su parte y produce el nombre del hotel junto a las noches. Después reunimos los registros del mismo hotel y sumamos. Laredo aporta cinco noches. Esa es la idea que desarrollaremos con MapReduce. El sistema necesita comunicar y reunir resultados.",
+    "narration": "A partir de aquí surge otra posibilidad. Si el histórico ya está repartido entre varios equipos, podemos acercar cada tarea a los datos que necesita. Vamos a verlo con dos reservas de Laredo: una tiene tres noches y la otra, dos. Primero, cada tarea lee su parte y produce una pareja con el hotel y las noches. Después, el sistema reúne las parejas de Laredo para que podamos sumar tres más dos: cinco noches. Este recorrido nos ayudará a entender MapReduce. Aun así, los equipos necesitan comunicarse y reunir los resultados; esa coordinación también lleva tiempo.",
     "kind": "three"
   },
   {
@@ -170,7 +170,7 @@
       ]
     ],
     "takeaway": "Repartir trabajo tiene un coste de coordinación.",
-    "narration": "Para saber si repartir el cálculo ayuda, usamos la misma entrada y la misma operación. Comprobamos primero que coinciden las noches de cada hotel y después comparamos los tiempos. Con pocos datos, arrancar tareas y reunirlas puede costar más que calcularlo todo en un equipo. Con otra carga, el reparto puede aportar una mejora. Las cinco noches de nuestro ejemplo representan noches reservadas. Para calcular un porcentaje de ocupación necesitamos además las habitaciones disponibles y las ocupadas durante el periodo.",
+    "narration": "¿Cómo sabremos si ese reparto nos ha ayudado? Hagamos una comparación justa: los mismos datos de entrada y la misma operación. Primero comprobamos que coinciden las noches de cada hotel; después comparamos el tiempo. Si hay pocos datos, arrancar las tareas y reunirlas puede llevar más que hacerlo todo en un equipo. Con otra carga, el reparto puede resultar útil. Y cuidad con el significado del resultado: esas cinco noches son noches reservadas. Para obtener un porcentaje de ocupación necesitamos también la capacidad disponible y lo ocupado durante el periodo que estamos estudiando.",
     "kind": "three"
   },
   {
@@ -192,7 +192,7 @@
       ]
     ],
     "takeaway": "Recuperar los datos y llegar a las ocho requieren dos comprobaciones.",
-    "narration": "A las tres de la madrugada falla un disco. En este supuesto, restaurar los datos lleva dos horas. A las cinco podemos leerlos otra vez. Repetir el trabajo completo necesita cuatro horas más, así que el informe termina a las nueve. Hemos recuperado los datos y el informe llega una hora después del plazo. Este cálculo ayuda a decidir qué debemos mejorar. Podríamos investigar una recuperación más rápida o la posibilidad de continuar desde un punto del proceso ya comprobado.",
+    "narration": "Nos queda la tercera pregunta: ¿qué pasa si algo falla? Imaginad que un disco se avería a las tres de la madrugada. En este ejercicio, restaurar los datos lleva dos horas, así que a las cinco ya podemos leerlos. Pero repetir el trabajo completo requiere otras cuatro horas: el informe llegará a las nueve. Hemos recuperado los datos, aunque llegamos una hora tarde. Por eso también medimos la recuperación. Podríamos investigar cómo restaurar más rápido o cómo continuar desde un punto ya comprobado. Después tendríamos que probar si la mejora funciona y entrega un resultado correcto.",
     "kind": "three"
   },
   {
@@ -210,7 +210,7 @@
       ]
     ],
     "takeaway": "Probamos el fallo, la recuperación y el tiempo empleado.",
-    "narration": "Una réplica mantiene otra copia de los datos en otro nodo. Ante ciertos fallos, el sistema puede utilizar una copia sana si los servicios necesarios siguen disponibles. Pero un borrado equivocado puede propagarse también a las réplicas. La copia de seguridad conserva una versión recuperable de un momento anterior. Por eso tenemos que probar la restauración. En ambos casos anotamos qué fallo hemos provocado, qué datos se conservan y cuánto tarda el servicio en volver a funcionar.",
+    "narration": "Para preparar esa recuperación, conviene distinguir dos protecciones. Una réplica mantiene otra copia de los datos en otro nodo. Si falla una pieza, quizá podamos usar la copia que sigue accesible, siempre que funcionen los servicios necesarios. Ahora bien, imaginad que borramos una reserva por error: ese borrado también puede llegar a las réplicas. Aquí nos ayuda una copia de seguridad que permita volver a un estado anterior. Y no basta con tenerla guardada: hay que probar que podemos restaurarla. En cada prueba anotamos qué ha fallado, qué datos conservamos y cuánto tardamos en recuperar el servicio.",
     "kind": "two"
   },
   {
@@ -228,7 +228,7 @@
       ]
     ],
     "takeaway": "Cada parte también puede tener sus propias réplicas.",
-    "narration": "Volvamos a las carpetas del archivo. Replicar sería conservar una copia completa de una carpeta en otro lugar. Particionar sería distribuir el conjunto entre varias carpetas y asignarlas a diferentes equipos. Podemos combinarlo y mantener copias de cada parte. También debemos comprobar qué ocurre si falla el componente que coordina el acceso. En clase podemos detener un proceso y observar la recuperación. Para estudiar la pérdida de un ordenador completo necesitamos copias y servicios en máquinas independientes.",
+    "narration": "Aprovechemos el ejemplo del archivo para aclarar otra diferencia. Replicar sería tener una copia de una carpeta en otro lugar. Particionar sería repartir el conjunto entre varias carpetas y asignarlas a equipos distintos. Podemos hacer ambas cosas: repartir los datos y conservar copias de cada parte. Además, hay que comprobar qué ocurre si falla quien coordina el acceso. En clase, varios contenedores en un portátil nos permiten estudiar la parada de un proceso. Pero si se apaga el portátil, se detienen todos. Para probar la pérdida de un ordenador necesitamos copias y servicios en máquinas independientes.",
     "kind": "two"
   },
   {
@@ -238,7 +238,7 @@
     "heading": "Una consulta nueva sobre los mismos registros",
     "body": "¿Cuánto se cobró por las reservas web de Laredo?",
     "takeaway": "Conservamos los datos junto con su significado.",
-    "narration": "El primer informe agrupa los cobros por hotel. Una semana después, dirección pregunta cuánto se cobró por las reservas que llegaron a través de la web de Laredo. Si conservamos las reservas, los cobros y la forma de relacionarlos, podemos preparar esa consulta nueva. Los metadatos nos ayudan a interpretar lo guardado. Anotamos de dónde viene, cuándo se extrajo, qué formato tiene y qué significa cada campo. También indicamos la moneda y el periodo de la consulta.",
+    "narration": "Hasta aquí hemos hablado de espacio, tiempo y recuperación. Pensemos ahora en por qué interesa conservar el histórico. Hoy gerencia pide los cobros por hotel; dentro de una semana, quiere saber cuánto se cobró por las reservas que llegaron desde la web de Laredo. Si conservamos las reservas, los cobros y la forma de relacionarlos, podremos preparar esa nueva consulta. Para entender lo guardado, anotamos sus metadatos: de dónde procede, cuándo se extrajo, qué formato utiliza y qué significa cada campo. También necesitamos saber la moneda y el periodo al que se refiere la consulta.",
     "kind": "normal"
   },
   {
@@ -256,7 +256,7 @@
       ]
     ],
     "takeaway": "Elegimos el campo y la fecha que responden a la pregunta.",
-    "narration": "Una reserva puede indicar un precio de ciento ochenta euros y tener un cobro confirmado de sesenta. Para informar del dinero recibido usamos los sesenta del cobro. También revisamos si la fecha describe la reserva, la estancia o el pago. A veces damos estructura a un archivo cuando lo consultamos. Esto se llama esquema al leer. En todos los casos necesitamos datos comprensibles y un lector adecuado. La capacidad, los permisos y el plazo de conservación forman parte de esa planificación.",
+    "narration": "Veamos por qué importa tanto ese significado. Una reserva indica un precio de ciento ochenta euros, pero solo tiene confirmado un cobro de sesenta. Si la pregunta es cuánto dinero hemos recibido, usaremos los sesenta del cobro. Del mismo modo, debemos saber si una fecha corresponde a la reserva, a la estancia o al pago. A veces interpretamos la estructura del archivo cuando lo consultamos: eso se llama esquema al leer. También podemos reutilizar tablas o documentos ya preparados. En ambos casos necesitamos datos comprensibles, permisos adecuados y un plazo de conservación definido.",
     "kind": "two"
   },
   {
@@ -278,7 +278,7 @@
       ]
     ],
     "takeaway": "Anotad qué sabéis, qué falta medir y qué cambio comprobaríais.",
-    "narration": "Ahora podéis preparar vuestra propuesta. En el ejercicio llegan veinte gigabytes al día durante trescientos sesenta y cinco días. El cierre tarda once horas desde las once de la noche. Calculad el crecimiento y la hora de llegada. Después anotad qué información falta para elegir una mejora. Explicad cómo comprobaríais que el cambio ayuda y conserva un resultado correcto. En el siguiente apartado conoceremos las piezas de Hadoop que guardan archivos, asignan recursos y ejecutan el trabajo.",
+    "narration": "Con todo este recorrido, ya podéis preparar vuestra primera propuesta. Volved al ejercicio: veinte gigabytes diarios durante trescientos sesenta y cinco días, y un cierre que tarda once horas desde las once de la noche. Calculad el crecimiento y la hora de llegada. Después, preguntad qué información os falta para elegir una mejora y cómo comprobaríais que funciona. Podéis organizarlo en tres ideas: cuánto cabe, cuánto tarda y cómo nos recuperamos. En el siguiente apartado conoceremos las piezas de Hadoop y veremos cuáles guardan los archivos, cuáles reparten los recursos y cuáles ejecutan el trabajo.",
     "kind": "three"
   }
 ]

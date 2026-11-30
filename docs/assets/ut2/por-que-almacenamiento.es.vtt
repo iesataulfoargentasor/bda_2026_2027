@@ -1,580 +1,667 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:02.034
-En la unidad anterior seguimos la
+00:00:00.100 --> 00:00:01.600
+Vamos a volver un momento al
 
-00:00:02.047 --> 00:00:03.587
-reserva de Ana en Laredo.
+00:00:01.612 --> 00:00:03.050
+hotel de la unidad anterior.
 
-00:00:04.511 --> 00:00:07.037
-Reunimos reservas y cobros y comprobamos
+00:00:03.950 --> 00:00:05.100
+¿Os acordáis de Ana y
 
-00:00:07.050 --> 00:00:08.892
-el informe que recibe gerencia.
+00:00:05.112 --> 00:00:06.425
+de su reserva en Laredo?
 
-00:00:09.800 --> 00:00:12.418
-Ahora el hotel conserva cada vez más datos.
+00:00:07.300 --> 00:00:08.662
+A partir de las reservas y
 
-00:00:13.326 --> 00:00:15.195
-Un día, el informe termina a
+00:00:08.675 --> 00:00:11.525
+los cobros, preparábamos el informe de gerencia.
 
-00:00:15.208 --> 00:00:16.484
-las diez de la mañana y la
+00:00:12.388 --> 00:00:14.425
+Pues bien, el hotel sigue trabajando
 
-00:00:16.497 --> 00:00:18.524
-directora lo necesitaba a las ocho.
+00:00:14.438 --> 00:00:16.388
+y cada día guarda más información.
 
-00:00:19.432 --> 00:00:22.050
-Vamos a averiguar qué debemos medir para resolver
+00:00:17.250 --> 00:00:19.462
+Hasta que una mañana el informe llega a las
 
-00:00:22.063 --> 00:00:25.063
-ese retraso, conservar el histórico y recuperar
+00:00:19.475 --> 00:00:22.238
+diez, aunque la directora lo necesitaba a las ocho.
 
-00:00:25.076 --> 00:00:27.761
-el servicio cuando una pieza deja de funcionar.
+00:00:23.100 --> 00:00:24.438
+¿Por dónde empezamos?
 
-00:00:28.668 --> 00:00:30.708
-Finanzas fija el corte de negocio
+00:00:25.325 --> 00:00:27.675
+Vamos a recorrer el problema paso a paso:
 
-00:00:30.721 --> 00:00:31.984
-a las once de la noche.
+00:00:27.838 --> 00:00:30.900
+cuánto podemos guardar, cuánto tardamos en trabajar con
 
-00:00:32.918 --> 00:00:34.997
-El informe de ese cierre debe estar
+00:00:30.912 --> 00:00:33.125
+esos datos y qué ocurre si algo falla.
 
-00:00:35.011 --> 00:00:37.300
-disponible a las ocho del día siguiente.
+00:00:34.000 --> 00:00:36.512
+Para entender el retraso, situémonos primero
 
-00:00:38.234 --> 00:00:39.708
-Tenemos nueve horas en una
+00:00:36.525 --> 00:00:37.600
+en el reloj del hotel.
 
-00:00:39.721 --> 00:00:41.168
-noche sin cambio de hora.
+00:00:38.488 --> 00:00:40.675
+Finanzas fija el corte de negocio a las
 
-00:00:42.089 --> 00:00:44.261
-Dentro de ese margen debemos recibir
+00:00:40.688 --> 00:00:43.025
+once de la noche, y gerencia necesita
 
-00:00:44.274 --> 00:00:47.089
-las entradas, preparar los datos, hacer los
+00:00:43.038 --> 00:00:45.088
+el informe a las ocho del día siguiente.
 
-00:00:47.103 --> 00:00:50.168
-cálculos, revisar el resultado y publicarlo.
+00:00:45.975 --> 00:00:47.438
+Si esa noche no cambia la
 
-00:00:51.076 --> 00:00:53.340
-Si una entrada llega tarde, parte de
+00:00:47.450 --> 00:00:49.312
+hora, disponemos de nueve horas.
 
-00:00:53.353 --> 00:00:55.655
-esas nueve horas ya se habrá consumido.
+00:00:50.200 --> 00:00:52.162
+Parece un margen amplio, ¿verdad?
 
-00:00:56.589 --> 00:01:00.195
-Mientras tanto, recepción continúa atendiendo reservas.
+00:00:53.025 --> 00:00:55.325
+Pero ahí tiene que caber todo: recibir las
 
-00:01:01.116 --> 00:01:03.168
-Pensad en el archivo de recepción.
+00:00:55.338 --> 00:00:59.225
+entradas, preparar los datos, calcular, comprobar y publicar.
 
-00:01:04.089 --> 00:01:06.182
-Podemos tener tres dificultades.
+00:01:00.100 --> 00:01:01.800
+Por eso, si una entrada llega
 
-00:01:07.116 --> 00:01:08.826
-La primera es que los documentos
+00:01:01.812 --> 00:01:03.912
+tarde, empezamos con menos tiempo.
 
-00:01:08.839 --> 00:01:10.800
-ya ocupen todas las estanterías.
+00:01:04.800 --> 00:01:07.488
+Y, mientras hacemos este trabajo, recepción
 
-00:01:11.734 --> 00:01:13.155
-La segunda es que buscar y
+00:01:07.500 --> 00:01:09.288
+sigue atendiendo a sus clientes.
 
-00:01:13.168 --> 00:01:15.708
-sumar la información lleve demasiado tiempo.
+00:01:10.150 --> 00:01:12.488
+Antes de buscar una solución, pensemos
 
-00:01:16.616 --> 00:01:17.853
-La tercera es que una
+00:01:12.500 --> 00:01:14.988
+en algo conocido: el archivo de recepción.
 
-00:01:17.866 --> 00:01:20.089
-avería deje el archivo inaccesible.
+00:01:15.862 --> 00:01:18.000
+Puede que las estanterías estén llenas.
 
-00:01:21.011 --> 00:01:25.010
-En los sistemas informáticos estudiamos esas mismas necesidades.
+00:01:18.888 --> 00:01:21.738
+O quizá quede espacio, pero encontrar las fichas
 
-00:01:25.918 --> 00:01:28.024
-Capacidad es cuánto podemos guardar.
+00:01:21.750 --> 00:01:24.200
+y sumar sus importes lleve demasiado tiempo.
 
-00:01:28.932 --> 00:01:32.155
-Rendimiento es cuánto tardamos en realizar el trabajo.
+00:01:25.075 --> 00:01:26.962
+También puede ocurrir que una avería
 
-00:01:33.063 --> 00:01:35.668
-Continuidad es cómo mantenemos o recuperamos
+00:01:26.975 --> 00:01:28.700
+nos impida entrar en el archivo.
 
-00:01:35.682 --> 00:01:37.208
-el servicio ante un fallo.
+00:01:29.562 --> 00:01:31.450
+Son tres problemas diferentes.
 
-00:01:38.116 --> 00:01:41.339
-Imaginad una caja que contiene las fichas de reservas.
+00:01:32.338 --> 00:01:35.888
+En informática hablamos de capacidad, para saber cuánto cabe;
 
-00:01:42.261 --> 00:01:43.761
-La caja las conserva.
+00:01:36.012 --> 00:01:38.962
+de rendimiento, para saber cuánto tardamos; y de
 
-00:01:44.695 --> 00:01:47.129
-Una persona abre las fichas, entiende
+00:01:38.975 --> 00:01:42.888
+continuidad, para saber cómo seguimos trabajando o nos recuperamos.
 
-00:01:47.142 --> 00:01:48.958
-los campos y suma las noches.
+00:01:43.775 --> 00:01:46.188
+Quedaos con esas tres preguntas, porque nos
 
-00:01:49.879 --> 00:01:52.945
-En el ordenador también intervienen esas funciones.
+00:01:46.200 --> 00:01:48.625
+van a acompañar durante toda la explicación.
 
-00:01:53.853 --> 00:01:56.234
-El almacenamiento conserva el fichero.
+00:01:49.488 --> 00:01:51.350
+Ahora que tenemos esas preguntas,
 
-00:01:57.155 --> 00:02:00.629
-Un programa reconoce sus columnas y calcula el resultado.
+00:01:51.475 --> 00:01:53.088
+aclaremos qué hace cada pieza.
 
-00:02:01.537 --> 00:02:04.037
-Con una fotografía ocurre algo parecido.
+00:01:53.950 --> 00:01:56.525
+Imaginad una caja con las fichas de reservas:
 
-00:02:04.958 --> 00:02:08.234
-Podemos conservarla y anotar a qué habitación pertenece.
+00:01:56.688 --> 00:01:59.300
+la caja las conserva, y una persona las abre,
 
-00:02:09.142 --> 00:02:10.721
-Reconocer lo que aparece en la
+00:01:59.562 --> 00:02:01.838
+entiende lo que pone y suma las noches.
 
-00:02:10.734 --> 00:02:13.353
-imagen requiere un programa capaz de analizarla.
+00:02:02.712 --> 00:02:04.712
+Con los datos ocurre algo parecido.
 
-00:02:14.274 --> 00:02:17.208
-La directora pide un resumen de miles de reservas.
+00:02:05.588 --> 00:02:08.925
+El almacenamiento guarda el fichero; después, un programa
 
-00:02:18.116 --> 00:02:21.642
-Recepción busca una reserva concreta para añadir parking.
+00:02:08.938 --> 00:02:11.525
+interpreta sus columnas y realiza el cálculo.
 
-00:02:22.563 --> 00:02:25.958
-Mantenimiento necesita la fotografía de una habitación.
+00:02:12.400 --> 00:02:14.500
+Pensemos también en una fotografía.
 
-00:02:26.866 --> 00:02:29.695
-Cada tarea accede a la información de una forma.
+00:02:15.375 --> 00:02:18.400
+Podemos guardarla y apuntar a qué habitación pertenece.
 
-00:02:30.603 --> 00:02:33.932
-Un sistema de almacenamiento masivo organiza y conserva
+00:02:19.275 --> 00:02:21.700
+Sin embargo, para reconocer lo que aparece en
 
-00:02:33.945 --> 00:02:36.524
-grandes volúmenes y permite acceder a ellos.
+00:02:21.712 --> 00:02:24.400
+ella necesitamos un programa que analice la imagen.
 
-00:02:37.432 --> 00:02:39.879
-La elección depende de esas operaciones,
+00:02:25.288 --> 00:02:28.988
+Guardar, interpretar y calcular son tareas que trabajan juntas.
 
-00:02:39.997 --> 00:02:41.524
-del tamaño y del plazo.
+00:02:29.862 --> 00:02:32.075
+Con esa distinción en mente, volvamos
 
-00:02:42.432 --> 00:02:44.721
-Una máquina puede ser suficiente mientras
+00:02:32.088 --> 00:02:33.312
+a las personas del hotel.
 
-00:02:44.734 --> 00:02:46.445
-cumpla lo que necesita el hotel.
+00:02:34.200 --> 00:02:37.412
+La directora quiere resumir miles de reservas; recepción
 
-00:02:47.353 --> 00:02:51.037
-Para practicar, suponemos que llegan veinte gigabytes nuevos
+00:02:37.425 --> 00:02:40.050
+necesita añadir parking a una reserva concreta;
 
-00:02:51.050 --> 00:02:53.510
-cada día y que conservamos todo lo recibido
+00:02:40.312 --> 00:02:43.025
+y mantenimiento busca la foto de una habitación.
 
-00:02:53.524 --> 00:02:57.037
-durante los primeros trescientos sesenta y cinco días.
+00:02:43.875 --> 00:02:46.550
+Fijaos en que cada persona pide algo distinto.
 
-00:02:57.958 --> 00:03:01.103
-Multiplicamos veinte por trescientos sesenta y cinco.
+00:02:47.412 --> 00:02:49.825
+Por eso, al elegir un almacén, también
 
-00:03:02.011 --> 00:03:05.392
-Obtenemos siete mil trescientos gigabytes, equivalentes
+00:02:49.838 --> 00:02:52.212
+miramos cómo vamos a consultar los datos.
 
-00:03:05.405 --> 00:03:07.642
-a siete coma tres terabytes decimales.
+00:02:53.088 --> 00:02:56.325
+Un sistema de almacenamiento masivo nos ayuda a conservar
 
-00:03:08.550 --> 00:03:10.274
-Es una cifra del ejercicio.
+00:02:56.338 --> 00:02:59.375
+y organizar grandes volúmenes, y a acceder a ellos.
 
-00:03:11.195 --> 00:03:14.734
-Además, debemos contar el histórico anterior que se mantenga
+00:03:00.238 --> 00:03:02.350
+La solución dependerá del tamaño, de
 
-00:03:14.747 --> 00:03:17.458
-y el espacio de trabajo que necesita el proceso.
+00:03:02.362 --> 00:03:04.000
+las operaciones y del plazo.
 
-00:03:18.366 --> 00:03:21.116
-También hay que conocer cuánto espacio libre queda.
+00:03:04.875 --> 00:03:08.600
+Si una máquina cumple esas necesidades, puede ser suficiente.
 
-00:03:22.037 --> 00:03:24.511
-Supongamos que queremos mantener tres copias
+00:03:09.488 --> 00:03:13.050
+Vamos ahora con la capacidad, utilizando una cuenta sencilla.
 
-00:03:24.524 --> 00:03:27.432
-completas de esos datos, contando la primera.
+00:03:13.925 --> 00:03:16.475
+Para este ejercicio, imaginad que guardamos
 
-00:03:28.353 --> 00:03:30.524
-Siete coma tres multiplicado por tres
+00:03:16.488 --> 00:03:19.212
+veinte gigabytes nuevos cada día, durante los
 
-00:03:30.537 --> 00:03:33.247
-da veintiuno coma nueve terabytes, antes de
+00:03:19.225 --> 00:03:21.588
+primeros trescientos sesenta y cinco días.
 
-00:03:33.261 --> 00:03:35.471
-compresión y otros gastos de espacio.
+00:03:22.462 --> 00:03:25.238
+Podéis pausar el vídeo y hacer la multiplicación.
 
-00:03:36.392 --> 00:03:38.589
+00:03:26.100 --> 00:03:28.475
+Veinte por trescientos sesenta y cinco nos da
+
+00:03:28.488 --> 00:03:32.550
+siete mil trescientos gigabytes: siete coma tres terabytes decimales.
+
+00:03:33.412 --> 00:03:35.625
+Esa cifra corresponde solo a los datos
+
+00:03:35.638 --> 00:03:38.338
+nuevos, antes de comprimirlos o hacer copias.
+
+00:03:39.225 --> 00:03:41.775
+Además, debemos sumar el histórico anterior
+
+00:03:41.788 --> 00:03:43.725
+y el espacio de trabajo del proceso.
+
+00:03:44.588 --> 00:03:46.812
+Y para saber cuánto almacenamiento falta,
+
+00:03:47.038 --> 00:03:50.225
+necesitamos conocer también cuánto espacio libre tenemos.
+
+00:03:51.138 --> 00:03:52.975
+Pero todavía nos falta una parte de
+
+00:03:52.988 --> 00:03:55.625
+la cuenta: las copias también ocupan espacio.
+
+00:03:56.500 --> 00:03:59.425
+Supongamos que queremos tres copias completas en total,
+
+00:03:59.562 --> 00:04:01.600
+es decir, el original y otras dos.
+
+00:04:02.462 --> 00:04:04.800
+Multiplicamos los siete coma tres terabytes
+
+00:04:04.812 --> 00:04:07.150
+por tres y obtenemos veintiuno coma nueve.
+
+00:04:08.025 --> 00:04:10.300
+Después habrá que considerar la compresión,
+
+00:04:10.438 --> 00:04:12.638
+los índices y los archivos temporales.
+
+00:04:13.500 --> 00:04:15.588
 Las copias de seguridad se planifican
 
-00:03:38.603 --> 00:03:40.839
-además según su tamaño y frecuencia.
+00:04:15.600 --> 00:04:17.988
+aparte, según su tamaño y frecuencia.
 
-00:03:41.774 --> 00:03:45.168
-Hay que acordar durante cuánto tiempo conservamos cada dato.
+00:04:18.875 --> 00:04:22.438
+Además, conviene acordar cuánto tiempo guardamos cada dato.
 
-00:03:46.089 --> 00:03:47.971
-El espacio que se ocupa a lo largo
+00:04:23.300 --> 00:04:25.725
+Si algunos archivos se eliminan al vencer ese
 
-00:03:47.984 --> 00:03:50.366
-de los años depende también de qué archivos se
+00:04:25.738 --> 00:04:29.075
+plazo, el crecimiento de los años siguientes será diferente.
 
-00:03:50.379 --> 00:03:53.274
-archivan o se eliminan al vencer ese plazo.
+00:04:30.052 --> 00:04:32.690
+Ya sabemos cómo empezar a calcular el espacio.
 
-00:03:54.195 --> 00:03:56.747
-Ahora imaginad que hay espacio suficiente,
+00:04:33.577 --> 00:04:36.390
+Pasemos a la segunda pregunta: ¿llegamos a tiempo?
 
-00:03:56.997 --> 00:03:59.576
-pero el recorrido completo tarda once horas.
+00:04:37.252 --> 00:04:40.177
+Imaginad que el recorrido completo tarda once horas
 
-00:04:00.524 --> 00:04:02.458
-Si empieza a las once de la noche,
+00:04:40.190 --> 00:04:41.977
+y empieza a las once de la noche.
 
-00:04:02.629 --> 00:04:04.339
-termina a las diez de la mañana.
+00:04:42.890 --> 00:04:44.164
+Terminará a las diez de la
 
-00:04:05.247 --> 00:04:06.695
-Llega dos horas tarde.
+00:04:44.177 --> 00:04:46.514
+mañana, dos horas después de lo previsto.
 
-00:04:07.629 --> 00:04:09.932
-Necesitamos cronometrar cada fase.
+00:04:47.377 --> 00:04:49.402
+Entonces, ¿qué conviene mejorar?
 
-00:04:10.866 --> 00:04:12.589
-Quizá la mayor parte del tiempo
+00:04:50.277 --> 00:04:52.402
+Para decidirlo, medimos cada fase.
 
-00:04:12.603 --> 00:04:14.353
-se consume leyendo por la red.
+00:04:53.277 --> 00:04:54.514
+Puede que la lectura por la
 
-00:04:15.261 --> 00:04:18.287
-Quizá el programa carga demasiados datos en memoria.
+00:04:54.527 --> 00:04:56.552
+red sea lenta, que falte memoria o
 
-00:04:19.195 --> 00:04:21.050
-Quizá el cálculo es costoso.
+00:04:56.564 --> 00:04:58.664
+que el cálculo necesite mucho trabajo.
 
-00:04:21.958 --> 00:04:24.550
-Cada medida nos ayudará a elegir entre mejorar
+00:04:59.527 --> 00:05:03.064
+Localizar esa parte nos permitirá proponer una mejora concreta:
 
-00:04:24.563 --> 00:04:28.274
-el procedimiento, ampliar recursos o repartir el trabajo.
+00:05:03.240 --> 00:05:07.290
+cambiar el procedimiento, ampliar recursos o repartir el trabajo.
 
-00:04:29.182 --> 00:04:30.774
-Recuperemos el histórico de
+00:05:08.152 --> 00:05:11.602
+Para ponerle una cifra a la lectura, recuperemos aquellos
 
-00:04:30.787 --> 00:04:32.918
-quinientos gigabytes de la transición.
+00:05:11.614 --> 00:05:14.902
+quinientos gigabytes de la transición desde la unidad anterior.
 
-00:04:33.826 --> 00:04:36.866
-Con unidades decimales son quinientos mil megabytes.
+00:05:15.777 --> 00:05:18.040
+Son quinientos mil megabytes decimales.
 
-00:04:37.787 --> 00:04:40.510
-Si conseguimos leer cien megabytes por segundo de
+00:05:18.902 --> 00:05:21.114
+Si leemos a cien megabytes por segundo de
 
-00:04:40.524 --> 00:04:44.905
-forma sostenida, una lectura completa necesita cinco mil segundos.
+00:05:21.127 --> 00:05:25.002
+forma sostenida, dividimos quinientos mil entre cien: obtenemos
 
-00:04:45.826 --> 00:04:47.866
-Son unos ochenta y tres minutos.
+00:05:25.014 --> 00:05:27.827
+cinco mil segundos, unos ochenta y tres minutos.
 
-00:04:48.813 --> 00:04:50.747
-Esta cuenta estima solo el tiempo
+00:05:28.702 --> 00:05:31.052
+Fijaos: ese tiempo corresponde solo a
 
-00:04:50.761 --> 00:04:53.175
-de lectura en esas condiciones.
+00:05:31.064 --> 00:05:33.240
+leer, y el proceso tiene más tareas.
 
-00:04:54.112 --> 00:04:56.822
-El proceso completo incluye otras tareas.
+00:05:34.114 --> 00:05:36.877
+Podemos leer por bloques, trabajando con una parte
 
-00:04:57.730 --> 00:05:00.335
-Leer por bloques permite trabajar con una parte
+00:05:36.890 --> 00:05:39.352
+cada vez, para controlar el uso de memoria.
 
-00:05:00.349 --> 00:05:02.717
-cada vez y controlar la memoria utilizada.
+00:05:40.240 --> 00:05:42.590
+Eso ayuda, aunque los datos que leemos por
 
-00:05:03.664 --> 00:05:06.125
-La información sigue viajando por la red.
+00:05:42.602 --> 00:05:45.364
+la red siguen teniendo que viajar hasta nuestro equipo.
 
-00:05:06.829 --> 00:05:08.434
-Imaginad que el histórico ya
+00:05:46.227 --> 00:05:48.477
+A partir de aquí surge otra posibilidad.
 
-00:05:08.448 --> 00:05:10.632
-está repartido entre varios equipos.
+00:05:49.340 --> 00:05:52.302
+Si el histórico ya está repartido entre varios equipos,
 
-00:05:11.553 --> 00:05:14.698
-Podemos acercar cada tarea a los datos que necesita.
+00:05:52.514 --> 00:05:55.377
+podemos acercar cada tarea a los datos que necesita.
 
-00:05:15.605 --> 00:05:18.540
-Para entenderlo, tomamos dos reservas de Laredo.
+00:05:56.240 --> 00:05:58.464
+Vamos a verlo con dos reservas de Laredo:
 
-00:05:19.461 --> 00:05:21.895
-Una tiene tres noches y otra tiene dos.
+00:05:58.640 --> 00:06:00.902
+una tiene tres noches y la otra, dos.
 
-00:05:22.816 --> 00:05:25.066
-Cada tarea lee su parte y produce el
+00:06:01.777 --> 00:06:04.402
+Primero, cada tarea lee su parte y produce
 
-00:05:25.079 --> 00:05:27.105
-nombre del hotel junto a las noches.
+00:06:04.414 --> 00:06:06.464
+una pareja con el hotel y las noches.
 
-00:05:27.661 --> 00:05:31.069
-Después reunimos los registros del mismo hotel y sumamos.
+00:06:07.414 --> 00:06:10.214
+Después, el sistema reúne las parejas de Laredo
 
-00:05:32.016 --> 00:05:33.950
-Laredo aporta cinco noches.
+00:06:10.227 --> 00:06:13.064
+para que podamos sumar tres más dos: cinco noches.
 
-00:05:34.871 --> 00:05:37.806
-Esa es la idea que desarrollaremos con MapReduce.
+00:06:13.940 --> 00:06:16.814
+Este recorrido nos ayudará a entender MapReduce.
 
-00:05:38.713 --> 00:05:42.029
-El sistema necesita comunicar y reunir resultados.
+00:06:17.677 --> 00:06:20.852
+Aun así, los equipos necesitan comunicarse y reunir
 
-00:05:42.937 --> 00:05:45.819
-Para saber si repartir el cálculo ayuda, usamos
+00:06:20.864 --> 00:06:24.040
+los resultados; esa coordinación también lleva tiempo.
 
-00:05:45.832 --> 00:05:47.990
-la misma entrada y la misma operación.
+00:06:24.914 --> 00:06:27.364
+¿Cómo sabremos si ese reparto nos ha ayudado?
 
-00:05:48.911 --> 00:05:51.411
-Comprobamos primero que coinciden las noches de
+00:06:28.227 --> 00:06:30.777
+Hagamos una comparación justa: los mismos
 
-00:05:51.424 --> 00:05:53.884
-cada hotel y después comparamos los tiempos.
+00:06:30.790 --> 00:06:32.852
+datos de entrada y la misma operación.
 
-00:05:54.819 --> 00:05:57.950
-Con pocos datos, arrancar tareas y reunirlas puede
+00:06:33.727 --> 00:06:36.027
+Primero comprobamos que coinciden las noches
 
-00:05:57.963 --> 00:06:00.424
-costar más que calcularlo todo en un equipo.
+00:06:36.040 --> 00:06:38.552
+de cada hotel; después comparamos el tiempo.
 
-00:06:01.332 --> 00:06:04.463
-Con otra carga, el reparto puede aportar una mejora.
+00:06:39.414 --> 00:06:42.464
+Si hay pocos datos, arrancar las tareas y reunirlas
 
-00:06:05.384 --> 00:06:06.503
-Las cinco noches de
+00:06:42.477 --> 00:06:44.764
+puede llevar más que hacerlo todo en un equipo.
 
-00:06:06.516 --> 00:06:09.306
-nuestro ejemplo representan noches reservadas.
+00:06:45.627 --> 00:06:48.414
+Con otra carga, el reparto puede resultar útil.
 
-00:06:10.213 --> 00:06:13.608
-Para calcular un porcentaje de ocupación necesitamos además
+00:06:49.302 --> 00:06:50.952
+Y cuidad con el significado del
 
-00:06:13.621 --> 00:06:17.766
-las habitaciones disponibles y las ocupadas durante el periodo.
+00:06:50.964 --> 00:06:54.202
+resultado: esas cinco noches son noches reservadas.
 
-00:06:18.687 --> 00:06:21.069
-A las tres de la madrugada falla un disco.
+00:06:55.064 --> 00:06:57.777
+Para obtener un porcentaje de ocupación necesitamos
 
-00:06:21.977 --> 00:06:25.424
-En este supuesto, restaurar los datos lleva dos horas.
+00:06:57.790 --> 00:06:59.690
+también la capacidad disponible y lo
 
-00:06:25.956 --> 00:06:28.206
-A las cinco podemos leerlos otra vez.
+00:06:59.702 --> 00:07:02.852
+ocupado durante el periodo que estamos estudiando.
 
-00:06:29.114 --> 00:06:32.403
-Repetir el trabajo completo necesita cuatro horas más,
+00:07:03.727 --> 00:07:05.364
+Nos queda la tercera pregunta:
 
-00:06:32.627 --> 00:06:34.732
-así que el informe termina a las nueve.
+00:07:05.490 --> 00:07:06.777
+¿qué pasa si algo falla?
 
-00:06:35.653 --> 00:06:37.403
-Hemos recuperado los datos y el
+00:07:07.664 --> 00:07:09.490
+Imaginad que un disco se avería
 
-00:06:37.417 --> 00:06:39.877
-informe llega una hora después del plazo.
+00:07:09.502 --> 00:07:10.827
+a las tres de la madrugada.
 
-00:06:40.785 --> 00:06:43.732
-Este cálculo ayuda a decidir qué debemos mejorar.
+00:07:11.752 --> 00:07:14.627
+En este ejercicio, restaurar los datos lleva dos
 
-00:06:44.640 --> 00:06:48.298
-Podríamos investigar una recuperación más rápida o la posibilidad
+00:07:14.640 --> 00:07:17.440
+horas, así que a las cinco ya podemos leerlos.
 
-00:06:48.311 --> 00:06:51.390
-de continuar desde un punto del proceso ya comprobado.
+00:07:18.302 --> 00:07:21.152
+Pero repetir el trabajo completo requiere otras cuatro
 
-00:06:51.561 --> 00:06:53.561
+00:07:21.164 --> 00:07:23.340
+horas: el informe llegará a las nueve.
+
+00:07:24.214 --> 00:07:27.440
+Hemos recuperado los datos, aunque llegamos una hora tarde.
+
+00:07:28.314 --> 00:07:30.540
+Por eso también medimos la recuperación.
+
+00:07:31.390 --> 00:07:34.127
+Podríamos investigar cómo restaurar más rápido o
+
+00:07:34.140 --> 00:07:36.614
+cómo continuar desde un punto ya comprobado.
+
+00:07:37.477 --> 00:07:39.327
+Después tendríamos que probar si la
+
+00:07:39.340 --> 00:07:42.127
+mejora funciona y entrega un resultado correcto.
+
+00:07:43.002 --> 00:07:44.677
+Para preparar esa recuperación,
+
+00:07:44.852 --> 00:07:46.952
+conviene distinguir dos protecciones.
+
+00:07:47.852 --> 00:07:49.752
 Una réplica mantiene otra copia de
 
-00:06:53.574 --> 00:06:54.982
+00:07:49.764 --> 00:07:51.102
 los datos en otro nodo.
 
-00:06:55.488 --> 00:06:58.540
-Ante ciertos fallos, el sistema puede utilizar una
+00:07:51.990 --> 00:07:54.864
+Si falla una pieza, quizá podamos usar la copia
 
-00:06:58.554 --> 00:07:02.132
-copia sana si los servicios necesarios siguen disponibles.
+00:07:54.877 --> 00:07:58.664
+que sigue accesible, siempre que funcionen los servicios necesarios.
 
-00:07:03.040 --> 00:07:04.725
-Pero un borrado equivocado puede
+00:07:59.577 --> 00:08:02.314
+Ahora bien, imaginad que borramos una reserva por
 
-00:07:04.738 --> 00:07:06.659
-propagarse también a las réplicas.
+00:08:02.327 --> 00:08:05.314
+error: ese borrado también puede llegar a las réplicas.
 
-00:07:07.593 --> 00:07:09.725
-La copia de seguridad conserva una
+00:08:06.190 --> 00:08:08.327
+Aquí nos ayuda una copia de seguridad
 
-00:07:09.738 --> 00:07:12.185
-versión recuperable de un momento anterior.
+00:08:08.340 --> 00:08:10.427
+que permita volver a un estado anterior.
 
-00:07:13.106 --> 00:07:15.514
-Por eso tenemos que probar la restauración.
+00:08:11.314 --> 00:08:13.102
+Y no basta con tenerla guardada:
 
-00:07:16.422 --> 00:07:18.672
-En ambos casos anotamos qué fallo hemos
+00:08:13.252 --> 00:08:15.164
+hay que probar que podemos restaurarla.
 
-00:07:18.685 --> 00:07:21.264
-provocado, qué datos se conservan y cuánto
+00:08:16.027 --> 00:08:18.340
+En cada prueba anotamos qué ha fallado, qué
 
-00:07:21.277 --> 00:07:23.593
-tarda el servicio en volver a funcionar.
+00:08:18.352 --> 00:08:21.777
+datos conservamos y cuánto tardamos en recuperar el servicio.
 
-00:07:24.527 --> 00:07:26.738
-Volvamos a las carpetas del archivo.
+00:08:22.756 --> 00:08:26.231
+Aprovechemos el ejemplo del archivo para aclarar otra diferencia.
 
-00:07:27.659 --> 00:07:30.369
-Replicar sería conservar una copia completa
+00:08:27.106 --> 00:08:29.044
+Replicar sería tener una copia de
 
-00:07:30.382 --> 00:07:32.093
-de una carpeta en otro lugar.
+00:08:29.056 --> 00:08:30.518
+una carpeta en otro lugar.
 
-00:07:33.027 --> 00:07:35.777
-Particionar sería distribuir el conjunto entre
+00:08:31.406 --> 00:08:33.906
+Particionar sería repartir el conjunto entre
 
-00:07:35.790 --> 00:07:38.856
-varias carpetas y asignarlas a diferentes equipos.
+00:08:33.918 --> 00:08:36.831
+varias carpetas y asignarlas a equipos distintos.
 
-00:07:39.777 --> 00:07:42.777
-Podemos combinarlo y mantener copias de cada parte.
+00:08:37.694 --> 00:08:40.044
+Podemos hacer ambas cosas: repartir los
 
-00:07:43.711 --> 00:07:45.882
-También debemos comprobar qué ocurre si
+00:08:40.056 --> 00:08:42.268
+datos y conservar copias de cada parte.
 
-00:07:45.896 --> 00:07:48.356
-falla el componente que coordina el acceso.
+00:08:43.144 --> 00:08:45.094
+Además, hay que comprobar qué ocurre
 
-00:07:49.264 --> 00:07:50.817
-En clase podemos detener un
+00:08:45.106 --> 00:08:47.068
+si falla quien coordina el acceso.
 
-00:07:50.830 --> 00:07:53.014
-proceso y observar la recuperación.
+00:08:47.931 --> 00:08:50.781
+En clase, varios contenedores en un portátil nos
 
-00:07:53.922 --> 00:07:56.633
-Para estudiar la pérdida de un ordenador completo
+00:08:50.794 --> 00:08:53.018
+permiten estudiar la parada de un proceso.
 
-00:07:56.646 --> 00:08:00.172
+00:08:53.881 --> 00:08:56.706
+Pero si se apaga el portátil, se detienen todos.
+
+00:08:57.581 --> 00:08:59.531
+Para probar la pérdida de un ordenador
+
+00:08:59.544 --> 00:09:02.894
 necesitamos copias y servicios en máquinas independientes.
 
-00:08:01.093 --> 00:08:03.711
-El primer informe agrupa los cobros por hotel.
+00:09:03.768 --> 00:09:07.068
+Hasta aquí hemos hablado de espacio, tiempo y recuperación.
 
-00:08:04.619 --> 00:08:07.554
-Una semana después, dirección pregunta cuánto se
+00:09:07.931 --> 00:09:11.118
+Pensemos ahora en por qué interesa conservar el histórico.
 
-00:08:07.567 --> 00:08:09.409
-cobró por las reservas que llegaron
+00:09:11.994 --> 00:09:14.594
+Hoy gerencia pide los cobros por hotel; dentro de
 
-00:08:09.422 --> 00:08:10.909
-a través de la web de Laredo.
+00:09:14.606 --> 00:09:17.068
+una semana, quiere saber cuánto se cobró por
 
-00:08:11.843 --> 00:08:14.567
+00:09:17.081 --> 00:09:19.518
+las reservas que llegaron desde la web de Laredo.
+
+00:09:20.406 --> 00:09:22.981
 Si conservamos las reservas, los cobros y la
 
-00:08:14.580 --> 00:08:18.290
-forma de relacionarlos, podemos preparar esa consulta nueva.
+00:09:22.994 --> 00:09:26.556
+forma de relacionarlos, podremos preparar esa nueva consulta.
 
-00:08:19.185 --> 00:08:22.185
-Los metadatos nos ayudan a interpretar lo guardado.
+00:09:27.418 --> 00:09:30.306
+Para entender lo guardado, anotamos sus metadatos:
 
-00:08:22.699 --> 00:08:25.751
-Anotamos de dónde viene, cuándo se extrajo, qué
+00:09:30.431 --> 00:09:33.006
+de dónde procede, cuándo se extrajo, qué
 
-00:08:25.764 --> 00:08:28.186
-formato tiene y qué significa cada campo.
+00:09:33.018 --> 00:09:35.481
+formato utiliza y qué significa cada campo.
 
-00:08:29.093 --> 00:08:30.791
-También indicamos la moneda y
+00:09:36.356 --> 00:09:38.531
+También necesitamos saber la moneda y el
 
-00:08:30.804 --> 00:08:32.264
-el periodo de la consulta.
+00:09:38.544 --> 00:09:40.506
+periodo al que se refiere la consulta.
 
-00:08:33.199 --> 00:08:35.712
-Una reserva puede indicar un precio de ciento
+00:09:41.418 --> 00:09:44.156
+Veamos por qué importa tanto ese significado.
 
-00:08:35.725 --> 00:08:38.922
-ochenta euros y tener un cobro confirmado de sesenta.
+00:09:45.031 --> 00:09:47.568
+Una reserva indica un precio de ciento ochenta
 
-00:08:39.830 --> 00:08:41.699
-Para informar del dinero recibido
+00:09:47.581 --> 00:09:50.756
+euros, pero solo tiene confirmado un cobro de sesenta.
 
-00:08:41.712 --> 00:08:43.396
-usamos los sesenta del cobro.
+00:09:51.618 --> 00:09:53.281
+Si la pregunta es cuánto dinero
 
-00:08:44.304 --> 00:08:46.488
-También revisamos si la fecha describe
+00:09:53.294 --> 00:09:55.868
+hemos recibido, usaremos los sesenta del cobro.
 
-00:08:46.501 --> 00:08:48.778
-la reserva, la estancia o el pago.
+00:09:56.731 --> 00:09:59.894
+Del mismo modo, debemos saber si una fecha corresponde
 
-00:08:49.699 --> 00:08:51.225
-A veces damos estructura a
+00:09:59.906 --> 00:10:02.181
+a la reserva, a la estancia o al pago.
 
-00:08:51.238 --> 00:08:53.251
-un archivo cuando lo consultamos.
+00:10:03.044 --> 00:10:05.894
+A veces interpretamos la estructura del archivo cuando
 
-00:08:54.172 --> 00:08:56.067
-Esto se llama esquema al leer.
+00:10:05.906 --> 00:10:08.606
+lo consultamos: eso se llama esquema al leer.
 
-00:08:56.975 --> 00:08:59.264
-En todos los casos necesitamos datos
+00:10:09.481 --> 00:10:12.881
+También podemos reutilizar tablas o documentos ya preparados.
 
-00:08:59.278 --> 00:09:01.409
-comprensibles y un lector adecuado.
+00:10:13.731 --> 00:10:17.406
+En ambos casos necesitamos datos comprensibles, permisos
 
-00:09:02.330 --> 00:09:04.738
-La capacidad, los permisos y el plazo
+00:10:17.418 --> 00:10:19.994
+adecuados y un plazo de conservación definido.
 
-00:09:04.751 --> 00:09:07.791
-de conservación forman parte de esa planificación.
+00:10:20.868 --> 00:10:22.556
+Con todo este recorrido, ya
 
-00:09:08.503 --> 00:09:10.898
-Ahora podéis preparar vuestra propuesta.
+00:10:22.568 --> 00:10:24.756
+podéis preparar vuestra primera propuesta.
 
-00:09:11.806 --> 00:09:14.187
-En el ejercicio llegan veinte gigabytes al
+00:10:25.618 --> 00:10:29.381
+Volved al ejercicio: veinte gigabytes diarios durante trescientos
 
-00:09:14.200 --> 00:09:16.819
-día durante trescientos sesenta y cinco días.
+00:10:29.394 --> 00:10:32.031
+sesenta y cinco días, y un cierre que tarda
 
-00:09:17.727 --> 00:09:19.674
-El cierre tarda once horas desde
+00:10:32.044 --> 00:10:34.056
+once horas desde las once de la noche.
 
-00:09:19.687 --> 00:09:20.898
-las once de la noche.
-
-00:09:21.467 --> 00:09:24.112
+00:10:34.994 --> 00:10:37.506
 Calculad el crecimiento y la hora de llegada.
 
-00:09:25.046 --> 00:09:28.559
-Después anotad qué información falta para elegir una mejora.
+00:10:38.394 --> 00:10:41.444
+Después, preguntad qué información os falta para elegir
 
-00:09:29.480 --> 00:09:31.835
-Explicad cómo comprobaríais que el cambio
+00:10:41.456 --> 00:10:43.906
+una mejora y cómo comprobaríais que funciona.
 
-00:09:31.848 --> 00:09:34.256
-ayuda y conserva un resultado correcto.
+00:10:44.781 --> 00:10:47.194
+Podéis organizarlo en tres ideas: cuánto
 
-00:09:35.177 --> 00:09:38.845
-En el siguiente apartado conoceremos las piezas de Hadoop
+00:10:47.206 --> 00:10:49.681
+cabe, cuánto tarda y cómo nos recuperamos.
 
-00:09:38.858 --> 00:09:42.727
-que guardan archivos, asignan recursos y ejecutan el trabajo.
+00:10:50.556 --> 00:10:53.081
+En el siguiente apartado conoceremos las piezas de
+
+00:10:53.094 --> 00:10:56.031
+Hadoop y veremos cuáles guardan los archivos, cuáles
+
+00:10:56.044 --> 00:10:58.968
+reparten los recursos y cuáles ejecutan el trabajo.

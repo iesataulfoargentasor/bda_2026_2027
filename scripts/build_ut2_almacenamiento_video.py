@@ -1,7 +1,7 @@
 """Genera la introducción de UT2 2.1 con la voz y el diseño de la UT1.
 
 Reutiliza los recursos gráficos, subtítulos y ajuste de pausas del vídeo
-de almacenamiento de UT1. Requiere pillow, edge-tts 7.3.1 e imageio-ffmpeg.
+de almacenamiento de UT1. Requiere pillow, edge-tts 7.4.2 e imageio-ffmpeg.
 """
 import argparse
 import asyncio
@@ -17,13 +17,13 @@ import build_caso_hotel_resumen as base
 import build_almacenamiento_revisado_video as reference
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / ".venv/ut2-almacenamiento-video"
+BUILD = ROOT / ".venv/ut2-almacenamiento-natural-video"
 OUTPUT = ROOT / "docs/assets/ut2"
 NAME = "por-que-almacenamiento"
 VOICE = "es-ES-XimenaNeural"
-RATE = "-5%"
-NARRATION_SEPARATOR = " "
-PRESERVE_NATURAL_PAUSES = False
+RATE = "+0%"
+NARRATION_SEPARATOR = "\n\n"
+PRESERVE_NATURAL_PAUSES = True
 HEADER = "UT2 · 2.1  /  POR QUÉ UN ALMACÉN MASIVO"
 TRANSCRIPT_TITLE = "UT2 · 2.1 · POR QUÉ UN ALMACÉN MASIVO"
 SOURCE_URL = "https://iesataulfoargentasor.github.io/bda_2026_2027/ut2/por-que-almacenamiento/"

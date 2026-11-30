@@ -19,16 +19,16 @@ En la [transición de los 500 GB](../ut1/transicion-ut2.md) estimasteis que, a 1
 
 ## Vídeo introductorio
 
-El hotel acumula datos y el informe debe llegar a las ocho. Esta explicación retoma el caso de la UT1 y recorre, paso a paso, la capacidad, el tiempo de procesamiento y la recuperación ante un fallo. Incluye ejemplos de espacio, lectura de 500 GB, copias y consultas futuras. **Duración de 9 minutos y 44 segundos.**
+El hotel acumula datos y el informe debe llegar a las ocho. Esta explicación retoma el caso de la UT1 y recorre, paso a paso, la capacidad, el tiempo de procesamiento y la recuperación ante un fallo. Incluye ejemplos de espacio, lectura de 500 GB, copias y consultas futuras. **Duración de 11 minutos.**
 
 <video controls playsinline preload="metadata" poster="../../assets/ut2/por-que-almacenamiento-portada.jpg" aria-label="Por qué un almacén masivo. Capacidad, rendimiento y continuidad en el hotel" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
-  <source src="../../assets/ut2/por-que-almacenamiento.mp4" type="video/mp4">
+  <source src="../../assets/ut2/por-que-almacenamiento.mp4?v=20261130" type="video/mp4">
   Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
 </video>
 
 Los subtítulos están visibles en la imagen. Podéis pausar los cálculos y consultar la transcripción con las marcas de tiempo.
 
-[Descargar el vídeo](../assets/ut2/por-que-almacenamiento.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut2/por-que-almacenamiento.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut2/por-que-almacenamiento.es.srt){target="_blank" rel="noopener"}
+[Descargar el vídeo](../assets/ut2/por-que-almacenamiento.mp4?v=20261130){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut2/por-que-almacenamiento.txt?v=20261130){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut2/por-que-almacenamiento.es.srt?v=20261130){target="_blank" rel="noopener"}
 
 ## El hotel necesita seguir cumpliendo el plazo
 
