@@ -1,0 +1,1222 @@
+diff --git a/docs/assets/practicas/hotel-hadoop/medir_ut3.py b/docs/assets/practicas/hotel-hadoop/medir_ut3.py
+new file mode 100644
+index 0000000..bb3129c
+--- /dev/null
++++ b/docs/assets/practicas/hotel-hadoop/medir_ut3.py
+@@ -0,0 +1,57 @@
++"""Medición local de lectura y SHA-256. Python 3.8 o posterior."""
++import argparse
++import hashlib
++import statistics
++import tempfile
++import time
++from pathlib import Path
++
++MIB = 1024 ** 2
++
++
++def medir(ruta, con_huella):
++    inicio = time.perf_counter()
++    cpu = time.process_time()
++    h = hashlib.sha256() if con_huella else None
++    total = 0
++    with ruta.open("rb") as f:
++        for bloque in iter(lambda: f.read(MIB), b""):
++            total += len(bloque)
++            if h is not None:
++                h.update(bloque)
++    firma = h.hexdigest() if h is not None else None
++    return time.perf_counter() - inicio, time.process_time() - cpu, total, firma
++
++
++def ensayo(ruta, mib):
++    bloque = bytes(range(256)) * 4096
++    with ruta.open("wb") as f:
++        for _ in range(mib):
++            f.write(bloque)
++    referencia = medir(ruta, True)[3]
++    muestras = {False: [], True: []}
++    for i in range(5):
++        for modo in ((False, True) if i % 2 == 0 else (True, False)):
++            real, cpu, total, firma = medir(ruta, modo)
++            if total != mib * MIB or (modo and firma != referencia):
++                raise ValueError("Lectura incompleta o huella inesperada")
++            muestras[modo].append((real, cpu))
++    tiempos = []
++    for modo, pares in muestras.items():
++        real, cpu = map(statistics.median, zip(*pares))
++        tiempos.append(real)
++        print(f"{mib} MiB | {'SHA-256' if modo else 'lectura'} | "
++              f"real {real:.6f} s | CPU {cpu:.6f} s | {mib/real:.1f} MiB/s")
++        print("  Pasadas (s):", " ".join(f"{p[0]:.6f}" for p in pares))
++    print(f"Variación de tiempo real: {100*(tiempos[1]/tiempos[0]-1):+.2f} %")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("mib", nargs="*", type=int, default=[8, 64])
++    args = parser.parse_args()
++    with tempfile.TemporaryDirectory() as carpeta:
++        for cantidad in args.mib:
++            if not 1 <= cantidad <= 512:
++                parser.error("Elegid tamaños de 1 a 512 MiB.")
++            ensayo(Path(carpeta) / "datos.bin", cantidad)
+diff --git a/docs/assets/quizzes/ut3.json b/docs/assets/quizzes/ut3.json
+new file mode 100644
+index 0000000..0e91c59
+--- /dev/null
++++ b/docs/assets/quizzes/ut3.json
+@@ -0,0 +1,343 @@
++{
++  "unit": "la UT3",
++  "title": "Autoevaluación de la UT3",
++  "mode": "each",
++  "questions": [
++    {
++      "topic": "3.1 Calidad e integridad",
++      "href": "../calidad/",
++      "prompt": "Las dos versiones tienen 20 filas y el mismo tamaño. ¿Qué localiza la diferencia de noches?",
++      "code": "",
++      "options": [
++        "Comparar permisos",
++        "Comparar noches por id con el cierre",
++        "Contar bloques",
++        "Sumar solo importes"
++      ],
++      "answer": 1,
++      "explain": "La reserva 1 cambia de 3 a 9 sin variar el importe."
++    },
++    {
++      "topic": "3.1 Calidad e integridad",
++      "href": "../calidad/",
++      "prompt": "Las reservas 1 y 2 intercambian una noche en Laredo. ¿Qué control detecta el cambio?",
++      "code": "",
++      "options": [
++        "Total por canal frente al original",
++        "Total del grupo",
++        "Total de Laredo",
++        "Número de claves"
++      ],
++      "answer": 0,
++      "explain": "Las reservas pertenecen a web y OTA. Un canal gana lo que pierde el otro."
++    },
++    {
++      "topic": "3.1 Calidad e integridad",
++      "href": "../calidad/",
++      "prompt": "El CSV llega idéntico al original pero hay dos filas para la misma clave en la foto del cierre. ¿Qué falla?",
++      "code": "",
++      "options": [
++        "Replicación",
++        "Disponibilidad",
++        "Tamaño de bloque",
++        "Unicidad"
++      ],
++      "answer": 3,
++      "explain": "La regla de negocio exige una fila por clave al corte."
++    },
++    {
++      "topic": "3.1 Calidad e integridad",
++      "href": "../calidad/",
++      "prompt": "El PMS muestra nueve noches a las 7:40 y el cierre registró tres. ¿Qué consultáis primero?",
++      "code": "",
++      "options": [
++        "Número de DataNodes",
++        "CRC del último bloque",
++        "Historial de la reserva y hora de corte",
++        "Tiempo de CPU"
++      ],
++      "answer": 2,
++      "explain": "Una extensión posterior puede ser legítima sin pertenecer al cierre."
++    },
++    {
++      "topic": "3.1 Calidad e integridad",
++      "href": "../calidad/",
++      "prompt": "Laredo pasa de 12 a 18 noches. ¿Qué podéis afirmar?",
++      "code": "",
++      "options": [
++        "La ocupación es del 50 %",
++        "Los ingresos se duplican",
++        "Las noches aumentan un 50 % respecto al cierre",
++        "El grupo aumenta un 50 %"
++      ],
++      "answer": 2,
++      "explain": "Se añaden 6 sobre 12. Para calcular ocupación faltan datos."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "Con p = 0,0001 por transferencia independiente, ¿qué ocurre en 10 000 transferencias?",
++      "code": "",
++      "options": [
++        "Hay exactamente un fallo",
++        "La probabilidad de alguna incidencia ronda el 63 %",
++        "El riesgo conjunto es del 0,01 %",
++        "El riesgo conjunto es cero"
++      ],
++      "answer": 1,
++      "explain": "Se calcula el complemento de que todas salgan bien."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "¿Qué invalida la hipótesis de independencia entre hoteles?",
++      "code": "",
++      "options": [
++        "Un mismo exportador defectuoso afecta a todos",
++        "Los hoteles tienen códigos distintos",
++        "Se usan nombres de fichero distintos",
++        "Las cargas tienen el mismo tamaño"
++      ],
++      "answer": 0,
++      "explain": "Un fallo compartido puede correlacionar las incidencias."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "¿Cuántos bytes de CRC requiere un bloque con 513 bytes si el fragmento es de 512 y el CRC de 4?",
++      "code": "",
++      "options": [
++        "4",
++        "512",
++        "513",
++        "8"
++      ],
++      "answer": 3,
++      "explain": "El último byte inicia un segundo fragmento."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "Con tres réplicas completas de 130 MiB y bloques de 128 MiB, ¿cuántos MiB de datos se guardan sin CRC?",
++      "code": "",
++      "options": [
++        "768",
++        "384",
++        "130",
++        "390"
++      ],
++      "answer": 3,
++      "explain": "Cada copia incluye 128 MiB y los 2 MiB finales."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "¿Cuánto se tarda en leer 500 GB decimales a 250 MB/s sostenidos?",
++      "code": "",
++      "options": [
++        "20 s",
++        "200 s",
++        "2 000 s",
++        "1 200 s"
++      ],
++      "answer": 2,
++      "explain": "Son 500 000 MB divididos por 250 MB/s."
++    },
++    {
++      "topic": "3.2 Volumen, riesgo y sobrecarga",
++      "href": "../volumen/",
++      "prompt": "La lectura base tarda 0,20 s y con huella 0,32 s. ¿Qué sobrecarga temporal medís respecto a la base?",
++      "code": "",
++      "options": [
++        "12 %",
++        "60 %",
++        "37,5 %",
++        "160 %"
++      ],
++      "answer": 1,
++      "explain": "El incremento de 0,12 s se divide entre 0,20 s."
++    },
++    {
++      "topic": "3.3 Sumas de verificación",
++      "href": "../checksums/",
++      "prompt": "¿Qué comparáis si cambia el tamaño de bloque entre clústeres y queréis verificar los bytes del CSV?",
++      "code": "",
++      "options": [
++        "SHA-256 del contenido completo en ambos extremos",
++        "Identificadores de bloque",
++        "Número de bloques",
++        "Hora de modificación"
++      ],
++      "answer": 0,
++      "explain": "La huella externa depende de los bytes y evita depender de la distribución en bloques."
++    },
++    {
++      "topic": "3.3 Sumas de verificación",
++      "href": "../checksums/",
++      "prompt": "Un cambio de LF a CRLF altera el SHA-256. ¿Qué conclusión está justificada?",
++      "code": "",
++      "options": [
++        "Han cambiado los bytes",
++        "Se ha perdido una reserva",
++        "Falló el NameNode",
++        "Se duplicaron las noches"
++      ],
++      "answer": 0,
++      "explain": "Los saltos de línea forman parte del contenido binario."
++    },
++    {
++      "topic": "3.3 Sumas de verificación",
++      "href": "../checksums/",
++      "prompt": "¿Dónde están los CRC asociados a una réplica HDFS en el DataNode?",
++      "code": "",
++      "options": [
++        "En el directorio de YARN",
++        "En el informe de Finanzas",
++        "En el nombre del bloque",
++        "En su fichero de metadatos .meta"
++      ],
++      "answer": 3,
++      "explain": "El DataNode guarda los datos y los metadatos de verificación de la réplica."
++    },
++    {
++      "topic": "3.3 Sumas de verificación",
++      "href": "../checksums/",
++      "prompt": "¿Qué riesgo queda si la misma cuenta puede cambiar el cierre y su manifiesto?",
++      "code": "",
++      "options": [
++        "Se impide calcular SHA-256",
++        "Se desactiva la replicación",
++        "Podrían sustituirse ambos de forma coherente",
++        "HDFS cambia el tamaño de bloque"
++      ],
++      "answer": 2,
++      "explain": "La referencia necesita protección independiente."
++    },
++    {
++      "topic": "3.4 Cliente, NameNode y DataNodes",
++      "href": "../servidor/",
++      "prompt": "¿Quién comprueba la ruta y los permisos de creación en HDFS?",
++      "code": "",
++      "options": [
++        "El DataNode más próximo",
++        "El NameNode",
++        "El NodeManager",
++        "El primer mapper"
++      ],
++      "answer": 1,
++      "explain": "El NameNode gestiona el espacio de nombres."
++    },
++    {
++      "topic": "3.4 Cliente, NameNode y DataNodes",
++      "href": "../servidor/",
++      "prompt": "Lanzáis hdfs dfs -put desde el contenedor namenode. ¿Quién calcula normalmente los CRC iniciales de la escritura?",
++      "code": "",
++      "options": [
++        "El servicio NameNode",
++        "El cliente HDFS que ejecuta la orden",
++        "El ResourceManager",
++        "El servicio de recepción"
++      ],
++      "answer": 1,
++      "explain": "Compartir contenedor no fusiona los papeles de cliente y servidor."
++    },
++    {
++      "topic": "3.4 Cliente, NameNode y DataNodes",
++      "href": "../servidor/",
++      "prompt": "¿Qué recibe el cliente al solicitar la asignación de un bloque nuevo?",
++      "code": "",
++      "options": [
++        "Un identificador y destinos para escribir",
++        "El total de reservas",
++        "Un SHA-256 firmado por Finanzas",
++        "El fichero ya procesado"
++      ],
++      "answer": 0,
++      "explain": "El NameNode elige destinos aptos y gestiona la asignación."
++    },
++    {
++      "topic": "3.4 Cliente, NameNode y DataNodes",
++      "href": "../servidor/",
++      "prompt": "Con dos destinos, ¿qué recorrido siguen normalmente los datos de escritura?",
++      "code": "",
++      "options": [
++        "Cliente a NameNode y después a ambos nodos",
++        "Cliente a YARN y después a B",
++        "B al NameNode y de ahí al cliente",
++        "Cliente a A y A a B"
++      ],
++      "answer": 3,
++      "explain": "Las confirmaciones vuelven en sentido inverso por la cadena."
++    },
++    {
++      "topic": "3.5 Diagnóstico y mantenimiento de HDFS",
++      "href": "../mantenimiento/",
++      "prompt": "Pedís dos réplicas y solo hay un DataNode. ¿Qué salida es coherente?",
++      "code": "",
++      "options": [
++        "Dos ubicaciones físicas en el mismo nodo",
++        "Dos NameNodes nuevos",
++        "Una copia accesible y otra pendiente",
++        "Lectura siempre imposible"
++      ],
++      "answer": 2,
++      "explain": "El objetivo de replicación puede superar el número de destinos disponibles."
++    },
++    {
++      "topic": "3.5 Diagnóstico y mantenimiento de HDFS",
++      "href": "../mantenimiento/",
++      "prompt": "¿Qué demuestra por sí solo un resumen HEALTHY de fsck?",
++      "code": "",
++      "options": [
++        "Que el cierre es el de hoy",
++        "Que se han releído todos los bytes",
++        "Que HDFS considera sana la ruta según el estado de bloques conocido",
++        "Que el importe es correcto"
++      ],
++      "answer": 2,
++      "explain": "Completad el diagnóstico con contadores, lectura y cotejo externo."
++    },
++    {
++      "topic": "3.5 Diagnóstico y mantenimiento de HDFS",
++      "href": "../mantenimiento/",
++      "prompt": "Una réplica falla al verificar un fragmento y existe otra sana. ¿Qué permite continuar la lectura?",
++      "code": "",
++      "options": [
++        "Sumar los CRC de las dos copias",
++        "Probar la réplica alternativa",
++        "Cambiar el identificador de reserva",
++        "Aumentar el tamaño de bloque"
++      ],
++      "answer": 1,
++      "explain": "La réplica sana aporta los bytes. El CRC permite detectar la discrepancia."
++    },
++    {
++      "topic": "3.6 Migración y recuperación con DistCp",
++      "href": "../migracion/",
++      "prompt": "La restauración tarda 12 minutos y la validación 10, en serie. El objetivo es 20 minutos. ¿Qué comunicáis?",
++      "code": "",
++      "options": [
++        "Se supera el objetivo en 2 minutos",
++        "Sobran 8 minutos",
++        "Se cumple por tener copia",
++        "La validación no cuenta"
++      ],
++      "answer": 0,
++      "explain": "El servicio vuelve a estar listo al finalizar la validación."
++    },
++    {
++      "topic": "Taller de configuración en AWS EMR",
++      "href": "../emr/",
++      "prompt": "La entrada del trabajo usa una URI s3:// explícita. ¿Qué dato necesitáis para evaluar su integridad?",
++      "code": "",
++      "options": [
++        "Factor HDFS exclusivamente",
++        "Número de réplicas del CSV local",
++        "Puerto del NameNode",
++        "Conector y comprobaciones del objeto"
++      ],
++      "answer": 3,
++      "explain": "La URI dirige el acceso al almacén de objetos."
++    }
++  ]
++}
+diff --git a/docs/index.md b/docs/index.md
+index 23a38fa..1bc3d7c 100644
+--- a/docs/index.md
++++ b/docs/index.md
+@@ -18,7 +18,7 @@ Las **entregas evaluables** y los cuestionarios siguen en el aula Moodle (educan
+ 
+ El Real Decreto [279/2021](https://www.boe.es/eli/es/rd/2021/04/20/279) fija el currículo básico. **Big Data aplicado** dura **75 horas** (8 ECTS) y forma para aplicar soluciones de Big Data, gestionar el almacenamiento y apoyar la toma de decisiones de negocio.
+ 
+-El sitio cubre la **[UT1](ut1/ra1.md)** (diseñar la solución: ingesta, formato, Pentaho) y la **[UT2](ut2/ra2.md)** (gestionar el sistema: HDFS, cómputo distribuido, NoSQL/Mongo, réplicas).
++El sitio cubre la **[UT1](ut1/ra1.md)** (diseñar la solución: ingesta, formato, Pentaho), la **[UT2](ut2/ra2.md)** (gestionar el sistema: HDFS, cómputo distribuido, NoSQL/Mongo, réplicas) y la **[UT3](ut3/ra3.md)** (verificar el cierre y recuperar los datos).
+ 
+ ## Unidades de trabajo
+ 
+@@ -59,6 +59,22 @@ Hadoop/HDFS, MapReduce y YARN, familias NoSQL, MongoDB, modelado, réplicas y Py
+ - [Práctica Integradora de la UT2](ut2/practica-integradora.md)
+ - [Autoevaluación](ut2/autoevaluacion.md)
+ 
++### U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros
++
++El fichero de cierre se lee sin errores, pero el informe suma 68 noches donde Finanzas esperaba 62. ¿Publicamos el panel de las 8:00?
++
++- [La unidad](ut3/index.md)
++- [RA3 y criterios de evaluación](ut3/ra3.md)
++- [3.1 Calidad e integridad](ut3/calidad.md)
++- [3.2 Volumen, riesgo y sobrecarga](ut3/volumen.md)
++- [3.3 Sumas de verificación](ut3/checksums.md)
++- [3.4 Cliente, NameNode y DataNodes](ut3/servidor.md)
++- [3.5 Diagnóstico y mantenimiento de HDFS](ut3/mantenimiento.md)
++- [3.6 Migración y recuperación con DistCp](ut3/migracion.md)
++- [Taller de configuración en AWS EMR](ut3/emr.md)
++- [Práctica integradora de la UT3](ut3/practica-integradora.md)
++- [Autoevaluación](ut3/autoevaluacion.md)
++
+ ## Cómo navegar
+ 
+ - Usa el **menú lateral** para saltar entre apartados.
+@@ -66,7 +82,7 @@ Hadoop/HDFS, MapReduce y YARN, familias NoSQL, MongoDB, modelado, réplicas y Py
+ - La **búsqueda** del encabezado localiza un concepto (`Parquet`, `HDFS`, `Spoon`…).
+ 
+ !!! tip "Cómo estudiar"
+-    Lee el apartado, completa la [práctica integradora con Pentaho](ut1/tarea-clase.md) y la [transición a la UT2](ut1/transicion-ut2.md) (500 GB, un portátil), responde las autoevaluaciones ([UT1](ut1/autoevaluacion.md), [UT2](ut2/autoevaluacion.md)) y luego practica en Moodle. El test no sustituye a las pruebas del aula.
++    Lee el apartado, completa la [práctica integradora con Pentaho](ut1/tarea-clase.md) y la [transición a la UT2](ut1/transicion-ut2.md) (500 GB, un portátil), responde las autoevaluaciones ([UT1](ut1/autoevaluacion.md), [UT2](ut2/autoevaluacion.md), [UT3](ut3/autoevaluacion.md)) y luego practica en Moodle. El test no sustituye a las pruebas del aula.
+ 
+ !!! info "Origen del material"
+     Estos apuntes parten del temario de aula (eXeLearning UT1, PDF de Pentaho, ecosistema Hadoop/NoSQL del ciclo; licencia de partida [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) en los paquetes eXe). Se han reorganizado para el curso **2026/2027**.
+diff --git a/docs/ut1/caso-hotel.md b/docs/ut1/caso-hotel.md
+index 5912203..2eded38 100644
+--- a/docs/ut1/caso-hotel.md
++++ b/docs/ut1/caso-hotel.md
+@@ -8,7 +8,7 @@ tags:
+ 
+ # El caso: grupo hotelero de Cantabria
+ 
+-Este es el **hilo de las dos unidades**: una cadena pequeña, **inventada**, con sede en Cantabria. No es una empresa real. Reservas, cobros, sensores y el panel de gerencia salen **siempre de aquí**, para que no cambiéis de historia en cada apartado.
++Este es el **hilo de las tres unidades**: una cadena pequeña, **inventada**, con sede en Cantabria. No es una empresa real. Reservas, cobros, sensores y el panel de gerencia salen **siempre de aquí**, para que no cambiéis de historia en cada apartado.
+ 
+ Si entráis directo a [ingesta](ingesta.md){target="_blank" rel="noopener"} o a la [UT2](../ut2/index.md){target="_blank" rel="noopener"}, empezad por esta página.
+ 
+diff --git a/docs/ut2/index.md b/docs/ut2/index.md
+index eeeb223..0532eff 100644
+--- a/docs/ut2/index.md
++++ b/docs/ut2/index.md
+@@ -60,3 +60,7 @@ Los requisitos de terminal, Docker y Python se indican al empezar los talleres.
+ Cada fila usa sus propias entradas. El ejemplo de Ana os ayuda a recordar qué significa una reserva. Para comprobar el resultado de un taller, usad los registros de ese taller. Un porcentaje de ocupación requeriría además conocer las habitaciones ocupadas y las disponibles en el periodo.
+ 
+ En el entorno básico de Hadoop hay un nodo de datos y uno de ejecución. Podéis observar bloques y tareas. Para probar que una segunda copia permite recuperar un fichero hacen falta copias efectivas en nodos distintos. Si detenéis un contenedor, anotad qué proceso ha caído, qué operación habéis podido repetir y cuánto ha tardado en volver el servicio.
++
++## Siguiente unidad
++
++En la [UT3](../ut3/index.md) volveréis al CSV de 62 noches. El panel suma 68 aunque HDFS permite leer el fichero. ¿Qué comprobaríais antes de publicarlo?
+diff --git a/docs/ut3/autoevaluacion.md b/docs/ut3/autoevaluacion.md
+new file mode 100644
+index 0000000..232cb94
+--- /dev/null
++++ b/docs/ut3/autoevaluacion.md
+@@ -0,0 +1,19 @@
++---
++title: "Autoevaluación de la UT3"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# Autoevaluación de la UT3
++
++Elegid una respuesta y pulsad **Comprobar respuesta**. Tras cada pregunta tenéis una explicación y un enlace para repasar. Cuando hayáis comprobado las 24 preguntas veréis el resultado conjunto. Podéis volver a intentarlo. Este repaso no puntúa en Moodle.
++
++Antes de empezar, escribid qué prueba pediríais si dirección os dijera «HDFS está sano, publicad ya». Al terminar, comparad vuestra respuesta con el [parte de cierre](practica-integradora.md).
++
++<div class="dwec-quiz" data-dwec-quiz data-src="../../assets/quizzes/ut3.json"></div>
++
++## Volved a la incidencia
++
++Escoged un error de cada bloque que os haya costado y explicadlo con una salida de vuestro laboratorio. Si habéis acertado todas, proponed un caso en que el fichero llegue intacto y el panel siga dando una cifra equivocada.
+diff --git a/docs/ut3/calidad.md b/docs/ut3/calidad.md
+new file mode 100644
+index 0000000..53bf8fc
+--- /dev/null
++++ b/docs/ut3/calidad.md
+@@ -0,0 +1,61 @@
++---
++title: "3.1 Calidad e integridad"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.1 Calidad e integridad
++
++La primera fila del [CSV de la UT2](../assets/practicas/hotel-hadoop/reservas.csv) recuerda a las tres noches de Ana en Laredo. En el fichero solo hay un identificador. Para investigar utilizad **id_reserva = 1**. Trabajamos con el lote didáctico de Hadoop, que incluye también registros de Noja.
++
++=== "Cierre aprobado"
++
++    ```csv
++    id_reserva,hotel,canal,noches,importe
++    1,Laredo,web,3,186.50
++    ```
++
++=== "Entrada del panel"
++
++    ```csv
++    id_reserva,hotel,canal,noches,importe
++    1,Laredo,web,9,186.50
++    ```
++
++Ambas filas se pueden leer. Nueve noches son posibles y el importe podría incluir una oferta. **¿En qué os basáis para elegir tres?** En la versión aprobada a las 23:00 y en el registro de recepción de ese cierre. Si consultáis el sistema de reservas a las 7:40, una ampliación posterior podría ser legítima. Pedid la versión y la hora de corte.
++
++## Tres comprobaciones diferentes
++
++| Pregunta | Control | Ejemplo de lo que se escapa |
++| --- | --- | --- |
++| ¿Se conservan los bytes? | Comparar con una huella de confianza del mismo fichero. | El origen ya contenía nueve noches por error. |
++| ¿El lote es apto para el informe? | Validar esquema, claves, rangos, totales y corte. | Dos reservas intercambian noches y conservan la suma. |
++| ¿Sigue accesible si falla un disco? | Revisar ubicaciones y probar recuperación. | Todas las réplicas contienen la misma exportación equivocada. |
++
++Un cambio de finales de línea de LF a CRLF puede modificar la huella sin cambiar las reservas. A la inversa, una exportación con una reserva duplicada puede llegar intacta. **Guardad el original** y documentad por separado las transformaciones que hagáis con Pentaho.
++
++## Del dato al efecto en gerencia
++
++El hotel de Laredo aparece en las reservas 1, 2, 11, 15 y 20. Sumad las noches de esas filas antes de desplegar la respuesta.
++
++??? success "Conciliación por hotel"
++    En el cierre, Laredo suma 3 + 2 + 1 + 4 + 2 = **12 noches**. En el panel suma **18**. El desvío local es del 50 % y el del grupo es 6 / 62 ≈ **9,68 %**. El importe registrado no cambia. Con este CSV no podéis calcular ocupación sin conocer las habitaciones disponibles y el periodo.
++
++| Dimensión | Regla para este lote | Acción si falla |
++| --- | --- | --- |
++| Completitud | Llegan las 20 claves esperadas y los campos obligatorios están informados. | Identificar las claves ausentes y solicitar reenvío. |
++| Unicidad | Una fila por reserva en esta foto del cierre. | Revisar si se ha cargado dos veces una partición. |
++| Validez | Noches enteras positivas y canal del catálogo. | Separar filas y guardar el motivo. |
++| Exactitud | Las noches coinciden con recepción al corte. | Contrastar el historial por identificador. |
++| Actualidad | El lote pertenece al cierre solicitado. | Comprobar el manifiesto y la ruta que leyó el proceso. |
++
++## Probad a engañar al total
++
++En una copia, pasad la reserva 1 de 3 a 4 noches y la 2 de 2 a 1. ¿Qué controles siguen pasando? ¿Qué necesitaríais para detectar el intercambio?
++
++??? example "Solución razonada"
++    Se conservan las 20 filas, las claves, las 62 noches y las 12 de Laredo. Cambian los totales por canal y la asociación de cada clave con sus noches. Comparar por identificador con el cierre aprobado descubre ambos errores. Una huella diferente os avisaría del cambio de bytes sin localizar las filas.
++
++**Decisión de guardia.** Conservad ambos lotes, bloquead la publicación del dudoso y comunicad qué indicador está afectado. Si dirección necesita una referencia provisional, indicad la fecha del último cierre validado. En [3.2](volumen.md) decidiréis qué controles caben antes de las 8:00.
+diff --git a/docs/ut3/checksums.md b/docs/ut3/checksums.md
+new file mode 100644
+index 0000000..273afa1
+--- /dev/null
++++ b/docs/ut3/checksums.md
+@@ -0,0 +1,69 @@
++---
++title: "3.3 Sumas de verificación"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.3 Sumas de verificación
++
++Dos ficheros pueden ocupar lo mismo y contar historias distintas. En el cierre basta con sustituir el carácter `3` por `9`. Para detectar cambios aplicamos una función a una secuencia de bytes y guardamos su resultado como referencia. Al leer, repetimos el cálculo con el mismo algoritmo.
++
++## Un ejemplo que podéis hacer a mano
++
++Imaginad una suma de juguete que conserva solo las dos últimas cifras del total. Para los valores 10, 20 y 35 obtenéis 65. Si el último cambia a 36 obtenéis 66. ¿Qué ocurre si pasan a ser 11, 19 y 35?
++
++??? success "Colisión"
++    El resultado vuelve a ser 65. Entradas distintas pueden dar la misma suma. Esta función también ignora el orden. Un CRC utiliza operaciones binarias con un polinomio y detecta muchos patrones de error que esta suma deja pasar.
++
++## ¿Qué compara Hadoop?
++
++| Nivel | Qué se calcula | Cuándo resulta útil |
++| --- | --- | --- |
++| Fragmento de un bloque | CRC32 o CRC32C, ambos de 32 bits, con polinomios diferentes. | Durante una lectura verificada, para detectar daños accidentales. |
++| Fichero en HDFS | `hdfs dfs -checksum` solicita al sistema una suma del fichero. | Para comparar ficheros con algoritmos y parámetros compatibles. |
++| Contenido de extremo a extremo | SHA-256 de todos los bytes, calculado por vosotros. | Para comparar el original y la descarga incluso si cambia la distribución en bloques. |
++
++En HDFS podéis encontrar una etiqueta como `MD5-of-…MD5-of-512CRC32C`. El modo clásico combina resúmenes derivados de los CRC de los bloques. Cambiar las fronteras de bloque puede alterar el resultado. Algunas versiones admiten CRC compuestos. Copiad **algoritmo y valor** y evitad comparar esa salida directamente con `md5sum` o `sha256sum`.
++
++En un DataNode, una réplica tiene su fichero de datos `blk_…` y un compañero `.meta` con cabecera y sumas de fragmentos. El fichero oculto `.reservas.csv.crc` que podéis obtener con `-get -crc` pertenece al sistema local de Hadoop. El [apartado 2.3](../ut2/hdfs.md) os enseña a verlo.
++
++## Laboratorio · Dos versiones del cierre
++
++Desde la carpeta del [entorno de 2.2](../ut2/ecosistema.md) ejecutad en el **equipo anfitrión**:
++
++```bash
++docker compose up -d
++docker compose exec namenode bash
++```
++
++A partir de aquí trabajáis **dentro del contenedor**. Aunque hayáis entrado en `namenode`, las órdenes de consola actúan como cliente. Mantened la sesión para [3.5](mantenimiento.md). Si la cerráis, repetid este bloque para crear un espacio nuevo.
++
++```bash
++T=$(mktemp -d /tmp/ut3.XXXXXXXX) || exit 1
++cd "$T" || exit 1
++cp /practicas/reservas.csv aprobado.csv
++sha256sum aprobado.csv > cierre.sha256
++sed 's/^1,Laredo,web,3,/1,Laredo,web,9,/' aprobado.csv > candidato.csv
++wc -c aprobado.csv candidato.csv
++sha256sum aprobado.csv candidato.csv
++diff -u aprobado.csv candidato.csv
++```
++
++`diff` devuelve 1 cuando encuentra diferencias. Esperad una sola fila modificada, igual número de bytes y dos huellas distintas. Si la primera fila no coincide con la del [3.1](calidad.md), revisad qué CSV habéis montado.
++
++```bash
++for f in aprobado.csv candidato.csv; do
++  awk -F, 'NR>1 {n+=$4; if ($2=="Laredo") l+=$4}
++    END {print FILENAME, NR-1, "reservas", n, "noches", l, "en Laredo"}' "$f"
++done
++sha256sum -c cierre.sha256
++```
++
++El manifiesto contiene el nombre `aprobado.csv`. La última orden verifica solo ese nombre en el directorio actual. ¿Cómo comprobaríais una descarga sin sobrescribir el original? En [3.5](mantenimiento.md) lo haréis en directorios separados.
++
++!!! warning "¿Quién protege la referencia?"
++    En clase partimos de una copia de confianza. En producción, Finanzas debe custodiar la huella y la versión en un registro independiente con permisos restringidos o firmar el manifiesto. Quien pueda sustituir a la vez fichero y referencia podría hacer pasar una versión falsa. Un CRC está pensado para detectar errores accidentales.
++
++[Guía de comandos del sistema de ficheros de Hadoop](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html) · [Seguid el recorrido de una escritura](servidor.md)
+diff --git a/docs/ut3/emr.md b/docs/ut3/emr.md
+new file mode 100644
+index 0000000..0621adc
+--- /dev/null
++++ b/docs/ut3/emr.md
+@@ -0,0 +1,74 @@
++---
++title: "Taller de configuración en AWS EMR"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# Taller de configuración en AWS EMR
++
++**Encargo.** El equipo que mantiene el cierre quiere saber si puede trasladar sus comprobaciones a Amazon EMR sobre EC2. Preparad una ficha que permita a otro compañero localizar los parámetros y explicar las diferencias con Docker.
++
++Utilizad un clúster de prácticas ya autorizado por el docente. Si no está disponible, haced el inventario de Docker y dejad la columna EMR como **pendiente de comprobar**. No hace falta crear recursos para la práctica integradora.
++
++## 1. Identificad el sistema de ficheros
++
++En la terminal del nodo principal autorizada por el aula ejecutad las mismas consultas que en [3.5](mantenimiento.md). Anotad además la versión de EMR que muestra la consola y la de Hadoop.
++
++```bash
++hadoop version
++hdfs getconf -confKey fs.defaultFS
++hdfs getconf -confKey dfs.replication
++hdfs getconf -confKey dfs.blocksize
++hdfs getconf -confKey dfs.bytes-per-checksum
++hdfs getconf -confKey dfs.checksum.type
++```
++
++La URI de una ruta explícita puede seleccionar un sistema distinto del predeterminado. `hdfs://` identifica HDFS. Si el trabajo lee de `s3://` o `s3a://`, documentad el conector y los controles de objetos. El factor de HDFS no determina el número de copias de un objeto de S3. Un ETag tampoco es una garantía general de MD5 del contenido.
++
++## 2. Localizad las propiedades
++
++| Fichero | Clave | Qué os permite interpretar |
++| --- | --- | --- |
++| `core-site.xml` | `fs.defaultFS` | Destino de una ruta sin esquema. |
++| `hdfs-site.xml` | `dfs.replication` | Objetivo predeterminado para nuevas escrituras replicadas. |
++| `hdfs-site.xml` | `dfs.blocksize` | Tamaño de bloque solicitado por defecto, en bytes. |
++| `yarn-site.xml` | `yarn.resourcemanager.hostname` | Servidor de coordinación de recursos en una configuración simple. |
++| `yarn-site.xml` | `yarn.nodemanager.resource.memory-mb` | Memoria ofrecida por el NodeManager a los contenedores. |
++| `mapred-site.xml` | `mapreduce.framework.name` | Entorno de ejecución de MapReduce. |
++
++Para consultar únicamente estas claves en los XML locales, si tenéis Python 3, ejecutad lo siguiente en el nodo principal. En Docker también podéis leer las entradas del [config.env](../assets/practicas/hotel-hadoop/config.env).
++
++```bash
++python3 - <<'PY'
++import os
++from pathlib import Path
++import xml.etree.ElementTree as ET
++
++base = Path(os.environ.get("HADOOP_CONF_DIR") or "/etc/hadoop/conf")
++for nombre, claves in {
++    "core": ["fs.defaultFS"],
++    "hdfs": ["dfs.replication", "dfs.blocksize"],
++    "yarn": ["yarn.resourcemanager.hostname",
++             "yarn.nodemanager.resource.memory-mb"],
++    "mapred": ["mapreduce.framework.name"]
++}.items():
++    ruta = base / (nombre + "-site.xml")
++    if not ruta.is_file():
++        print(ruta, "no localizado")
++        continue
++    for clave in claves:
++        valores = [p.findtext("value") for p in ET.parse(ruta).iter("property")
++                   if (p.findtext("name") or "").strip() == clave]
++        print(ruta.name, clave, valores or "sin valor explícito")
++PY
++```
++
++Una propiedad ausente puede proceder de valores predeterminados, otra configuración o una sustitución. Un XML local describe ese equipo. Contrastad la configuración del cliente con la consola de EMR, la interfaz de YARN y las ubicaciones reales del fichero. Indicad siempre la fuente y el alcance.
++
++## 3. Entregad un manual gráfico breve
++
++Incluid la orden, una captura recortada, valor y unidad, interpretación y una diferencia concreta entre entornos. Ocultad credenciales, direcciones privadas e identificadores de cuenta. Explicad qué tendríais que conservar fuera del HDFS temporal antes de terminar el clúster. Seguid el procedimiento de cierre del laboratorio.
++
++[Configuración de aplicaciones en Amazon EMR](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-configure-apps.html) · [Comprobaciones de integridad en S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
+diff --git a/docs/ut3/index.md b/docs/ut3/index.md
+new file mode 100644
+index 0000000..25693fd
+--- /dev/null
++++ b/docs/ut3/index.md
+@@ -0,0 +1,42 @@
++---
++title: "U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros
++
++Son las **7:40**. En el [grupo hotelero de Cantabria](../ut1/caso-hotel.md), Finanzas dejó cerrado a las **23:00** un lote con **20 reservas y 62 noches**. El proceso de madrugada ha terminado sin errores. El panel que verá dirección a las **8:00** suma **68 noches**. El equipo de sistemas os envía un mensaje: «HDFS dice `HEALTHY`».
++
++**¿Qué pediríais antes de dar el visto bueno?** Guardad vuestra primera respuesta. Al final tendréis que justificar qué versión habéis elegido y qué prueba os ha hecho descartar la otra.
++
++## Del cierre de Pentaho a la incidencia
++
++En la [UT1](../ut1/tarea-clase.md) cruzasteis reservas y cobros. En la [UT2](../ut2/hdfs.md) aprendisteis a localizar los bloques y a recuperar el fichero. Ahora vais a seguir **la misma entrada en varios momentos**. Si descubrís cuándo cambió, sabréis a quién pedir la corrección.
++
++| Momento | Pregunta que debéis contestar | Evidencia |
++| --- | --- | --- |
++| 23:00 · Origen | ¿Qué aprobó Finanzas? | Versión cerrada, identificadores y totales |
++| 23:05 · Ingesta | ¿Entraron los mismos bytes? | Huella externa de origen y de la descarga |
++| Madrugada · Almacenamiento | ¿Podemos leer los bloques? ¿Hay otra copia? | Lectura, ubicaciones y réplicas efectivas |
++| 7:40 · Panel | ¿Procesamos el lote correcto una sola vez? | Ruta de entrada, control por hotel y registro de ejecución |
++
++## Recorrido de trabajo
++
++1. [Calidad e integridad](calidad.md). Localizad las seis noches de diferencia y construid otro error que el total oculte.
++2. [Volumen, riesgo y sobrecarga](volumen.md). Presupuestad espacio y tiempo para el histórico de 500 GB.
++3. [Sumas de verificación](checksums.md). Cambiad un solo carácter en una copia y comparad las huellas.
++4. [Cliente y servidores](servidor.md). Seguid el viaje de los datos y de los metadatos.
++5. [Diagnóstico en Docker](mantenimiento.md). Subid dos versiones y comprobad qué certifica cada herramienta.
++6. [Migración y recuperación](migracion.md). Diseñad la copia del cierre y ensayad la restauración.
++
++El [taller de AWS EMR](emr.md) permite contrastar la configuración con la del aula. Podéis completar la [práctica integradora](practica-integradora.md) y la [autoevaluación](autoevaluacion.md) con Docker, sin abrir recursos de pago.
++
++!!! tip "Preparad el cuaderno de incidencias"
++    Abrid una tabla con hora, ruta, orden ejecutada, resultado e interpretación. Dejad una última columna para **qué falta por demostrar**. Consultad el [RA3 y los criterios](ra3.md) antes de empezar.
++
++## Material de partida
++
++Se han adaptado los apuntes de aula sobre introducción a la integridad, mecanismos de verificación, papel del servidor, movimiento entre clústeres y recomendaciones prácticas, junto con el trabajo de configuración de EMR. Como lectura complementaria tenéis el [apartado 1.3 de Jaime Rabasco, IES Gran Capitán](https://jaimerabasco.github.io/CE-IABD_BigDataAplicado_IESGranCapitan/UD1%20-%20Almacenamiento%20Distribuido/1.3_mecanismos_integridad_hdfs.html).
+diff --git a/docs/ut3/mantenimiento.md b/docs/ut3/mantenimiento.md
+new file mode 100644
+index 0000000..c394e60
+--- /dev/null
++++ b/docs/ut3/mantenimiento.md
+@@ -0,0 +1,96 @@
++---
++title: "3.5 Diagnóstico y mantenimiento de HDFS"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.5 Diagnóstico y mantenimiento de HDFS
++
++Retomad la terminal del [3.3](checksums.md). Debéis tener `aprobado.csv`, `candidato.csv` y `cierre.sha256` en el directorio temporal. Vamos a contrastar una predicción: **¿pueden los dos ficheros estar sanos en HDFS y dar totales distintos?**
++
++## 1. Comprobad el entorno
++
++```bash
++pwd
++ls aprobado.csv candidato.csv cierre.sha256
++hdfs getconf -confKey fs.defaultFS
++hdfs getconf -confKey dfs.replication
++hdfs getconf -confKey dfs.blocksize
++hdfs getconf -confKey dfs.bytes-per-checksum
++hdfs getconf -confKey dfs.checksum.type
++hdfs dfsadmin -report
++```
++
++El [config.env del aula](../assets/practicas/hotel-hadoop/config.env) fija `hdfs://namenode:8020` y replicación **1**. Confirmad **un DataNode vivo** y espacio disponible. Si aparece `file:///`, falta el montaje o no hay nodos vivos, deteneos y revisad el [arranque de 2.2](../ut2/ecosistema.md). Los valores de configuración son referencias para las nuevas escrituras. Consultad cada fichero para saber qué se hizo realmente.
++
++## 2. Dejad dos versiones separadas
++
++```bash
++R="/user/$(id -un)/$(basename "$T")"
++echo "$R"
++hdfs dfs -mkdir -p "$R"
++hdfs dfs -put aprobado.csv candidato.csv "$R/"
++hdfs dfs -ls "$R"
++hdfs fsck "$R" -files -blocks -locations
++for f in aprobado.csv candidato.csv; do
++  hdfs dfs -checksum "$R/$f"
++done
++```
++
++Guardad la ruta que imprime `echo`. Cada CSV de aula cabe en un bloque. Buscad el identificador de cada bloque, el número de ubicaciones y el DataNode. Dos bloques con identificadores diferentes solo indican que son bloques distintos. Incluso dos subidas idénticas podrían recibir identificadores diferentes.
++
++!!! info "Leed la salida completa"
++    `fsck` consulta el estado de los bloques conocido por el NameNode. Revisad también los contadores de réplicas insuficientes. El resumen `HEALTHY` puede coexistir con menos copias de las solicitadas. Tampoco equivale a releer todos los bytes.
++
++## 3. Verificad de extremo a extremo
++
++```bash
++for v in aprobado candidato; do
++  mkdir "$v" || break
++  hdfs dfs -get "$R/$v.csv" "$v/aprobado.csv" || break
++  if (cd "$v" && sha256sum -c ../cierre.sha256); then
++    echo "$v coincide con Finanzas"
++  else
++    echo "$v queda en revisión"
++  fi
++done
++diff -u aprobado/aprobado.csv candidato/aprobado.csv
++```
++
++Cada descarga usa el nombre que figura en el manifiesto, dentro de una carpeta distinta. **Esperamos un fallo de comparación para el candidato**. Si falla la descarga, investigad primero la lectura. Si falla la comprobación, verificad que el manifiesto existe y leed el mensaje exacto.
++
++| Prueba | Aprobado | Candidato |
++| --- | --- | --- |
++| Lectura HDFS ordinaria | Debe terminar | También debe terminar |
++| SHA-256 frente al cierre | Coincide | Difiere |
++| Noches | 62 | 68 |
++
++Habéis escrito dos versiones válidas para HDFS. El cambio ocurrió **antes de la subida**. Sería incorrecto documentar el resultado como corrupción física de un bloque.
++
++## 4. Observad una réplica pendiente
++
++Solo en el Docker del aula y sobre el candidato recién creado, pedid temporalmente dos réplicas. Evitad la opción `-w` porque con un solo DataNode la espera podría no terminar.
++
++```bash
++hdfs dfs -setrep 2 "$R/candidato.csv"
++hdfs fsck "$R/candidato.csv" -files -blocks -locations
++hdfs dfs -cat "$R/candidato.csv" > lectura.csv
++sha256sum lectura.csv candidato.csv
++hdfs dfs -setrep 1 "$R/candidato.csv"
++hdfs fsck "$R/candidato.csv" -files -blocks -locations
++```
++
++Comparad objetivo y ubicaciones. Podéis leer con una copia aunque falte otra. Si interrumpís el ensayo, volved a ejecutar la orden que restablece el factor 1. Conservad las rutas para [el ensayo de restauración](migracion.md).
++
++## 5. Preparad el parte de mantenimiento
++
++| Señal | Primera acción | Cómo cerrar la incidencia |
++| --- | --- | --- |
++| Menos copias que las solicitadas | Revisar nodos, capacidad y distribución. | Confirmar ubicaciones suficientes y lectura. |
++| Lectura con error de checksum | Conservar el aviso y localizar el bloque y las alternativas sanas. | Verificar copia recuperada y redundancia. |
++| Lectura correcta, huella distinta | Aislar el lote y contrastar el manifiesto y la versión. | Restaurar en otra ruta, comparar y conciliar. |
++| Huella correcta, total incorrecto | Revisar el origen, los filtros y las uniones. | Recalcular y obtener conformidad de Finanzas. |
++
++No editéis los ficheros internos del DataNode ni desactivéis las comprobaciones para conseguir una lectura. [Manual de administración de HDFS](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html).
+diff --git a/docs/ut3/migracion.md b/docs/ut3/migracion.md
+new file mode 100644
+index 0000000..92b41eb
+--- /dev/null
++++ b/docs/ut3/migracion.md
+@@ -0,0 +1,67 @@
++---
++title: "3.6 Migración y recuperación con DistCp"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.6 Migración y recuperación con DistCp
++
++El grupo hotelero quiere conservar los registros de cada cierre en otro clúster. La recepción sigue trabajando mientras se copian los datos. Si una reserva cambia a mitad del proceso, podéis acabar con un fichero de reservas de las 23:00 y otro de cobros de las 23:05, ambos íntegros por separado.
++
++## Acordad qué se va a copiar
++
++Pedid un lote cerrado o una instantánea coherente. Guardad la hora de corte, versión, rutas relativas, tamaños, huellas, claves y totales. Inventariad propietario, grupo, permisos, ACL y atributos que deban mantenerse. Un CSV recuperado con los permisos equivocados podría quedar expuesto o resultar inutilizable por el proceso de cierre.
++
++| Mecanismo | Qué permite | Qué queda pendiente |
++| --- | --- | --- |
++| Réplicas HDFS | Leer aunque se pierda una copia. | Recuperar una versión borrada por el usuario. |
++| Distribución entre racks | Reducir el efecto de perder un rack completo. | Verificar que la topología está configurada y hay destinos. |
++| Codificación de borrado | Reconstruir datos a partir de fragmentos y paridad. | Reservar CPU y red para reconstruir y suficientes nodos para la política. |
++| Copia independiente versionada | Recuperar un cierre anterior si se conserva y protege. | Probar que se restaura a tiempo y con permisos correctos. |
++
++Como ejemplo, una franja completa RS(6,3) guarda seis unidades de datos y tres de paridad: un 50 % adicional frente al 200 % adicional de tres réplicas. Las lecturas de reconstrucción y los ficheros pequeños cambian el balance. [Codificación de borrado en HDFS](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html).
++
++## Cómo plantearíais DistCp entre dos clústeres
++
++DistCp reparte la copia mediante tareas de MapReduce. Los equipos que ejecutan los mapas necesitan conectividad y permisos en ambos sistemas. El Docker de aula solo tiene un clúster. Este ejemplo es para interpretar y adaptar en un entorno con dos servicios HDFS autorizados.
++
++```bash
++hadoop distcp -update -pugpt \
++  hdfs://origen:8020/cierres/lote-023/ \
++  hdfs://respaldo:8020/entrada/lote-023/
++```
++
++- Con `-update` se compara el origen con el destino y se copian entradas nuevas o diferentes según las comprobaciones disponibles. En este modo se copia el **contenido** del directorio origen. Verificad la ruta final con un lote pequeño.
++- `-pugpt` solicita conservar usuario, grupo, permisos y tiempos. Necesitáis privilegios adecuados. Las ACL y los atributos extendidos requieren opciones y soporte adicionales. Controlad también los ficheros omitidos.
++- Si se interrumpe el trabajo, revisad su informe, mantened el destino fuera del panel y repetid sobre el mismo origen cerrado. No propagáis borrados con esta orden. Una actualización sobre una única ruta mutable puede reemplazar una versión buena.
++
++Antes de publicar, comparad el inventario en ambos sentidos, verificad huellas de contenido y permisos, abrid el lote como el usuario de explotación y repetid la conciliación. Conservad una versión anterior recuperable. [Guía de DistCp](https://hadoop.apache.org/docs/current/hadoop-distcp/DistCp.html).
++
++## Restauración que sí podéis ensayar en clase
++
++Continuad en la sesión de [3.5](mantenimiento.md). Suponed que el proceso solo conoce la ruta candidata. Usad como fuente independiente el CSV local de Finanzas. Es un ensayo funcional en el mismo equipo, sin aislamiento frente a la pérdida del portátil.
++
++```bash
++sha256sum -c cierre.sha256 &&
++hdfs dfs -mkdir "$R/recuperado" &&
++hdfs dfs -put aprobado.csv "$R/recuperado/" &&
++mkdir vuelta &&
++hdfs dfs -get "$R/recuperado/aprobado.csv" vuelta/ &&
++(cd vuelta && sha256sum -c ../cierre.sha256) &&
++awk -F, 'NR>1 {s+=$4; ids[$1]++; if ($2=="Laredo") l+=$4}
++  END {for(i=1;i<=20;i++) if(ids[i]!=1) fallo=1
++       print NR-1, s, l
++       exit (fallo || NR!=21 || s!=62 || l!=12)}' vuelta/aprobado.csv &&
++echo "Controles del lote superados"
++```
++
++Si falla un paso, la cadena se detiene. Revisad qué se creó antes de repetir. La salida esperada es **20 62 12**. Contrastad también la ruta que lee el panel y el resultado tras relanzarlo. Conservad el candidato como evidencia.
++
++## ¿Cada cuánto y con cuánto margen?
++
++Si solo guardáis el cierre diario, un fallo justo antes del siguiente puede hacer perder casi 24 horas de cambios (**RPO**, pérdida temporal tolerable si el negocio acepta ese límite). Si dirección admite 20 minutos para volver a operar (**RTO**), una restauración de 12 minutos más 10 de validación incumple el objetivo. Medid desde el aviso hasta la disponibilidad verificada.
++
++??? question "Plan de guardia"
++    Proponed controles por lote al cerrar, revisión de alertas y réplicas durante la operación, y ensayos periódicos de restauración fuera del pico de recepción. Para cada uno indicad quién actúa, qué umbral dispara el aviso y qué evidencia permite cerrarlo. Ajustad la frecuencia al tiempo medido y a la pérdida que acepte Finanzas.
+diff --git a/docs/ut3/practica-integradora.md b/docs/ut3/practica-integradora.md
+new file mode 100644
+index 0000000..4d32c12
+--- /dev/null
++++ b/docs/ut3/practica-integradora.md
+@@ -0,0 +1,65 @@
++---
++title: "Práctica integradora de la UT3"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# Práctica integradora de la UT3
++
++## ¿Abrimos el panel de las 8:00?
++
++Sois el equipo de guardia del [grupo hotelero](../ut1/caso-hotel.md). Finanzas confirma que cerró a las 23:00 con 20 reservas y 62 noches. El proceso de madrugada ha leído un candidato con 68. Tenéis que entregar **una ruta recuperada, un procedimiento repetible y una decisión para dirección**. Conservad las dos versiones para que otro equipo pueda auditar lo sucedido.
++
++### Material
++
++- El [mini-clúster de la UT2](../ut2/ecosistema.md) y su [CSV](../assets/practicas/hotel-hadoop/reservas.csv).
++- Una terminal Bash en el servicio `namenode` y Python 3.8 o posterior en el ordenador para [medir_ut3.py](../assets/practicas/hotel-hadoop/medir_ut3.py).
++- Una carpeta de evidencias con el manifiesto original, las salidas relevantes y vuestro informe. Usad solo los datos ficticios de aula.
++
++## Fase 1 · Reconstruid el cierre (a)
++
++Partid del [laboratorio de dos versiones](checksums.md). Registrad el total de filas de datos, claves distintas, noches del grupo y noches por hotel. Verificad que no falta ninguna clave del 1 al 20. Localizad el primer cambio por identificador y cuantificad su efecto en Laredo. Guardad la hora de corte y la huella antes de continuar.
++
++**Prueba adicional.** Construid en otra copia el intercambio de [3.1](calidad.md) o inventad uno equivalente. Mostrad un control que siga pasando y otro que detecte el problema. Explicad por qué tener una huella correcta de la copia modificada no basta para aprobarla.
++
++## Fase 2 · Identificad quién interviene (d)
++
++Antes de subir los ficheros, dibujad por separado las peticiones de metadatos y el recorrido de los bytes. Anotad el servicio al que se dirige el cliente, quién admite la creación, quién elige destinos y dónde aparece el CRC. Comparad vuestro dibujo con [3.4](servidor.md).
++
++Recoged el sistema predeterminado, el tamaño de bloque y el factor de replicación. Predecid qué ocurrirá si pedís dos copias y solo hay un DataNode. Justificadlo antes de ejecutar la prueba.
++
++## Fase 3 · Demostrad qué versión se puede usar (c)
++
++Ejecutad [3.5](mantenimiento.md) y guardad las rutas reales. Registrad las salidas antes, durante y después de solicitar dos réplicas. Incluid una lectura completa de cada versión, el algoritmo que devuelve Hadoop y la comparación independiente. Explicad en qué punto se introdujo el cambio.
++
++| Versión | Ruta HDFS | Bloques y ubicaciones | Resultado de lectura | SHA-256 frente al cierre | Decisión |
++| --- | --- | --- | --- | --- | --- |
++| Aprobada | | | | | |
++| Candidata | | | | | |
++| Recuperada | | | | | |
++
++Restaurad en una ruta nueva siguiendo [3.6](migracion.md). Cronometrad hasta que finalice la conciliación. Verificad que otro compañero pueda reproducirla sin reutilizar vuestras carpetas temporales.
++
++## Fase 4 · Presupuestad la comprobación (b)
++
++Usad el [ensayo de 3.2](volumen.md) con dos tamaños. Registrad todas las pasadas y comparad las medianas de tiempo real y CPU. Separad el coste local de SHA-256 del espacio de CRC y réplicas.
++
++Ahora Finanzas propone procesar **dos lotes de 250 GB**. El primero quedó validado e inmutable a medianoche. El segundo termina a las 7:40. Disponéis de 250 MB/s agregados y el panel tarda 4 minutos en recalcularse. Calculad el tiempo de releer uno y ambos. ¿Qué cambio de planificación proponéis? Justificad cómo cambia la exposición a errores si aumenta el número de transferencias.
++
++## Parte de cierre
++
++Redactad cinco líneas para dirección: indicador afectado, alcance, evidencia de la causa, ruta o versión autorizada y hora prevista. Si no podéis confirmar una versión antes de las 8:00, proponed una alternativa identificada como provisional. No presentéis tiempos estimados como resultados medidos.
++
++!!! tip "Antes de cerrar la terminal"
++    Copiad las evidencias al equipo anfitrión. Anotad la ruta que muestra `pwd` dentro del contenedor. Desde otra terminal, en la carpeta de Compose, utilizad `docker compose cp namenode:/tmp/ut3.XXXXXXXX ./evidencias-ut3` sustituyendo la ruta por la real y escogiendo una carpeta nueva. Guardad aparte las salidas de consola y la medición local. Comprobad que el candidato vuelve a tener factor 1.
++
++## Defensa en el aula
++
++- Si las dos descargas coinciden con sus propios CRC, ¿por qué habéis rechazado una?
++- ¿Qué conclusión cambiaría con tres DataNodes y cuál seguiría igual?
++- ¿Cómo distinguiríais un error previo a la carga de uno introducido durante la elaboración del informe?
++- ¿Qué parte del tiempo habéis medido y cuál habéis estimado?
++
++Revisad la [tabla de evidencias del RA3](ra3.md) y las instrucciones de Moodle antes de entregar. Podéis practicar con la [autoevaluación](autoevaluacion.md).
+diff --git a/docs/ut3/ra3.md b/docs/ut3/ra3.md
+new file mode 100644
+index 0000000..eb54038
+--- /dev/null
++++ b/docs/ut3/ra3.md
+@@ -0,0 +1,33 @@
++---
++title: "RA3 y criterios de evaluación"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# RA3 y criterios de evaluación
++
++## Resultado de aprendizaje 3
++
++**RA3.** Genera mecanismos de integridad de los datos, comprobando su mantenimiento en los sistemas de ficheros distribuidos y valorando la sobrecarga que conlleva en el tratamiento de los datos.
++
++## Criterios de evaluación
++
++| CE | Criterio | Dónde lo trabajáis |
++| --- | --- | --- |
++| **a)** | Se ha valorado la importancia de la calidad de los datos en los sistemas de ficheros distribuidos. | [3.1](calidad.md) y [recuperación](migracion.md) |
++| **b)** | Se ha valorado que a mayor volumen de tratamiento de datos corresponde un mayor peligro relacionado con la integridad de los datos. | [3.2](volumen.md) y [migración](migracion.md) |
++| **c)** | Se ha reconocido que los sistemas de ficheros distribuidos implementan una suma de verificación para la comprobación de los contenidos de los archivos. | [3.3](checksums.md) y [laboratorio](mantenimiento.md) |
++| **d)** | Se ha reconocido el papel del servidor en los procesos previos a la suma de verificación. | [3.4](servidor.md) y [configuración](emr.md) |
++
++## Cómo demostrarlo en el cierre
++
++| CE | Evidencia suficiente para defender vuestra decisión | Si solo aportáis esto, falta trabajo |
++| --- | --- | --- |
++| a | Identificáis la reserva afectada, contrastáis con origen y explicáis el efecto en el panel. | El número de filas. |
++| b | Comparáis dos volúmenes, explicáis los supuestos y medís el coste de una comprobación. | «Más datos implican más riesgo». |
++| c | Generáis una referencia, detectáis una diferencia y verificáis una restauración con lectura completa. | Una captura de `HEALTHY`. |
++| d | Dibujáis las dos rutas, situáis el primer CRC y explicáis qué ocurre si falta un destino. | Una lista de servicios. |
++
++La [práctica integradora](practica-integradora.md) reúne las cuatro evidencias. La [autoevaluación](autoevaluacion.md) sirve para repasar. Consultad en Moodle las condiciones de entrega.
+diff --git a/docs/ut3/servidor.md b/docs/ut3/servidor.md
+new file mode 100644
+index 0000000..cc9a460
+--- /dev/null
++++ b/docs/ut3/servidor.md
+@@ -0,0 +1,61 @@
++---
++title: "3.4 Cliente, NameNode y DataNodes"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.4 Cliente, NameNode y DataNodes
++
++Al ejecutar `hdfs dfs -put` dentro de `namenode` coinciden en la misma máquina dos papeles. El programa que lanzáis es un **cliente**. El servicio que mantiene el árbol de directorios es el **NameNode**. Para distinguirlos, pensad qué cambiaría al lanzar la misma orden desde otro equipo configurado para acceder al clúster.
++
++## Antes de guardar el primer bloque
++
++1. **El cliente** resuelve el destino con la URI y la configuración, solicita crear el fichero e indica parámetros como replicación y tamaño de bloque. La aplicación ya debe haber decidido qué bytes va a enviar.
++2. **El NameNode** comprueba la ruta, permisos y condiciones de creación. Registra la escritura en curso. Cuando se solicita un bloque, asigna su identificador y propone DataNodes según disponibilidad, espacio y topología.
++3. **El cliente** prepara fragmentos y calcula sus CRC mientras recibe bytes de la aplicación. Puede acumular datos en memoria antes de obtener el primer destino. La asignación del bloque es necesaria para enviarlo, no para calcular matemáticamente un CRC.
++4. **Los DataNodes** reciben paquetes de datos y sumas. En una cadena de escritura reenvían los paquetes al siguiente destino y almacenan la réplica con sus metadatos. Las confirmaciones vuelven por la cadena. El cliente coordina el cierre con el NameNode.
++
++```mermaid
++sequenceDiagram
++    participant C as Cliente HDFS
++    participant N as NameNode
++    participant A as DataNode A
++    participant B as DataNode B
++    C->>N: Crear la ruta del cierre
++    N-->>C: Escritura admitida
++    C->>C: Agrupar bytes y calcular CRC
++    C->>N: Solicitar bloque
++    N-->>C: Bloque y destinos A y B
++    C->>A: Paquete con datos y CRC
++    A->>B: Reenviar paquete
++    B-->>A: Confirmar
++    A-->>C: Confirmar cadena
++    C->>N: Completar fichero
++    N-->>C: Cierre confirmado
++```
++
++El dibujo simplifica una escritura con dos destinos. En vuestro Docker básico **solo existe A**. El flujo de bytes va del cliente al DataNode. El NameNode administra el espacio de nombres y el mapa de bloques. Los DataNodes comunican que siguen vivos mediante latidos e informan de sus bloques mediante inventarios.
++
++## Al volver a leer
++
++El cliente solicita ubicaciones al NameNode y lee de una réplica próxima. En una lectura normal con verificación activa calcula los CRC de los fragmentos recibidos y los compara con los almacenados. Si detecta una discrepancia puede probar otra réplica y comunicar la sospecha al NameNode. La recuperación de la redundancia requiere una fuente válida y destinos disponibles.
++
++| Situación | Qué observaríais | Qué comprobar después |
++| --- | --- | --- |
++| Sin permiso de creación | Falla la solicitud inicial. | Usuario y permisos del directorio padre. |
++| Sin destinos aptos | Puede admitirse la ruta y fallar la asignación del bloque. | DataNodes vivos, espacio y política de colocación. |
++| Fallo al leer A, B disponible | La lectura podría terminar gracias a B. | Informe de bloques y recuperación del número de copias. |
++| Única réplica dañada | El CRC permite detectar el problema. | Disponibilidad de una copia independiente validada. |
++
++## ¿Dónde se ha producido el cambio?
++
++Una tarea de Pentaho transforma el CSV antes de subirlo. Otra lo descarga al día siguiente. ¿Podéis atribuir a Hadoop una diferencia entre la huella previa a Pentaho y la descarga?
++
++??? success "Situad los puntos de control"
++    Guardad una huella del original y otra del resultado de Pentaho justo antes de `-put`. La segunda es la referencia para la descarga. Para comprobar la transformación necesitáis además reglas sobre las filas. El NameNode desconoce qué significa «tres noches».
++
++**Para defender el criterio d)**, dibujad qué flechas desaparecerían al pasar de dos DataNodes a uno. Después explicad por qué ejecutar `sha256sum` en la consola de `namenode` no convierte al servicio NameNode en autor de esa huella.
++
++[Arquitectura de HDFS](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html) · [Comprobadlo en Docker](mantenimiento.md)
+diff --git a/docs/ut3/volumen.md b/docs/ut3/volumen.md
+new file mode 100644
+index 0000000..cb19ec9
+--- /dev/null
++++ b/docs/ut3/volumen.md
+@@ -0,0 +1,67 @@
++---
++title: "3.2 Volumen, riesgo y sobrecarga"
++tags:
++  - Big Data
++  - BDA
++  - RA3
++---
++
++# 3.2 Volumen, riesgo y sobrecarga
++
++En la [transición a la UT2](../ut1/transicion-ut2.md) manejabais **500 GB**. Ahora os quedan veinte minutos. ¿Hay tiempo para volver a leerlos? Para decidirlo separad tres costes: cuánto se guarda, cuánto se mueve y cuánto tarda la comprobación.
++
++## Más oportunidades de fallo
++
++Imaginad que cada transferencia de un lote tiene una probabilidad de incidencia de **0,0001**. Es una hipótesis para practicar. Si las transferencias son independientes y el riesgo es constante, la probabilidad de que todas salgan bien es `(1 − p)ⁿ`. El complemento es la probabilidad de **al menos una incidencia**.
++
++| Transferencias | Incidencias esperadas (n × p) | Probabilidad de al menos una |
++| ---: | ---: | ---: |
++| 100 | 0,01 | 1,00 % |
++| 1 000 | 0,1 | 9,52 % |
++| 10 000 | 1 | 63,21 % |
++
++Una incidencia esperada por cada diez mil operaciones permite que una noche no haya ninguna y otra haya varias. Un fallo común del exportador podría afectar a todos los hoteles a la vez. En ese caso falla la hipótesis de independencia.
++
++!!! question "¿Duplicar los GB duplica la probabilidad?"
++    Indicad primero qué estáis contando. Si cada fichero tiene el doble de bytes y el riesgo considerado es equivocarse de ruta una vez por fichero, el número de selecciones es el mismo. En cambio, se leen más bytes y una repetición tarda más.
++
++## El coste de guardar las comprobaciones
++
++Para el ejemplo usaremos bloques de **128 MiB**, fragmentos de **512 bytes** y un CRC de **4 bytes** por fragmento. Confirmad los parámetros en [3.5](mantenimiento.md). Un MiB equivale a 1 048 576 bytes.
++
++1. Un bloque lleno contiene 134 217 728 / 512 = **262 144 fragmentos**.
++2. Sus CRC ocupan 262 144 × 4 = **1 MiB** por réplica, aproximadamente un **0,78125 %** adicional sobre los datos.
++3. Con tres réplicas completas se guardan **384 MiB de datos y 3 MiB de CRC**. Aparte quedan cabeceras, metadatos y costes del sistema local.
++
++| Fichero | Bloques lógicos | Réplicas por bloque | Datos físicos | CRC aproximados |
++| --- | ---: | ---: | ---: | ---: |
++| 128 MiB | 1 | 1 | 128 MiB | 1 MiB |
++| 130 MiB | 2 | 3 | 390 MiB | 3,046875 MiB |
++| 1 GiB | 8 | 3 | 3 GiB | 24 MiB |
++
++El último bloque de 130 MiB solo aporta 2 MiB de contenido. Para un fichero pequeño de 513 bytes hacen falta dos fragmentos y **8 bytes de CRC**. El redondeo importa con muchos ficheros pequeños. Además, cada ruta y cada bloque necesitan metadatos en el NameNode.
++
++## ¿Llegamos a las ocho?
++
++En esta tabla usamos unidades decimales (1 GB = 1 000 MB) y un rendimiento agregado sostenido de **250 MB/s**. Calculad `tiempo = bytes / rendimiento`.
++
++| Lectura | Tiempo ideal | Si empezáis a las 7:40 |
++| --- | ---: | --- |
++| 5 GB | 20 s | 7:40:20 |
++| 50 GB | 200 s | 7:43:20 |
++| 500 GB | 2 000 s | 8:13:20 |
++
++Para completar 500 GB en 1 200 s hacen falta **416,7 MB/s** como mínimo, sin margen para relanzar el panel. Si los cierres anteriores son inmutables y están verificados, podéis validar cada partición al llegar y revisar ahora la afectada. Programad aparte las revisiones completas. Una muestra deja bytes sin verificar.
++
++## Medid antes de decidir
++
++Descargad [medir_ut3.py](../assets/practicas/hotel-hadoop/medir_ut3.py) y ejecutadlo en vuestro equipo con Python 3. Usa datos sintéticos en un directorio temporal y la biblioteca estándar.
++
++```bash
++python medir_ut3.py 8 64
++```
++
++El programa alterna cinco pasadas de lectura simple y lectura con SHA-256 por tamaño. Anotad medianas de tiempo real y CPU. Calculad `100 × (tiempo con huella / tiempo base − 1)`. Si sale negativo, repetid y examinad caché, carga y dispersión. Este ensayo mide el coste local de añadir una huella externa. La red, los CRC de HDFS y la replicación requieren medidas distintas.
++
++??? tip "Cómo leer un resultado hipotético"
++    Si la lectura sola tarda 0,20 s y con huella tarda 0,32 s, se añaden 0,12 s, un 60 % sobre la base. No suméis ese 60 % al 0,78 % de almacenamiento. Son magnitudes distintas.
+diff --git a/mkdocs.yml b/mkdocs.yml
+index bd52cf8..b20932f 100644
+--- a/mkdocs.yml
++++ b/mkdocs.yml
+@@ -119,3 +119,15 @@ nav:
+     - 2.9 MongoDB y Python: ut2/pymongo.md
+     - Práctica Integradora de la UT2: ut2/practica-integradora.md
+     - Autoevaluación: ut2/autoevaluacion.md
++  - U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros:
++    - La unidad: ut3/index.md
++    - RA3 y criterios de evaluación: ut3/ra3.md
++    - 3.1 Calidad e integridad: ut3/calidad.md
++    - 3.2 Volumen, riesgo y sobrecarga: ut3/volumen.md
++    - 3.3 Sumas de verificación: ut3/checksums.md
++    - 3.4 Cliente, NameNode y DataNodes: ut3/servidor.md
++    - 3.5 Diagnóstico y mantenimiento de HDFS: ut3/mantenimiento.md
++    - 3.6 Migración y recuperación con DistCp: ut3/migracion.md
++    - Taller de configuración en AWS EMR: ut3/emr.md
++    - Práctica integradora de la UT3: ut3/practica-integradora.md
++    - Autoevaluación: ut3/autoevaluacion.md
