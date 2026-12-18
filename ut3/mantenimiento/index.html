@@ -1582,7 +1582,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#2-dejad-dos-versiones-separadas" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1593,7 +1592,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#3-verificad-de-extremo-a-extremo" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1604,7 +1602,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#4-observad-una-replica-pendiente" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1615,7 +1612,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#5-preparad-el-parte-de-mantenimiento" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1791,7 +1787,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#2-dejad-dos-versiones-separadas" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1802,7 +1797,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#3-verificad-de-extremo-a-extremo" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1813,7 +1807,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#4-observad-una-replica-pendiente" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1824,7 +1817,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#5-preparad-el-parte-de-mantenimiento" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1929,135 +1921,411 @@
   
 
 
-<h1 id="35-diagnostico-y-mantenimiento-de-hdfs">3.5 Diagnóstico y mantenimiento de HDFS<a class="headerlink" href="#35-diagnostico-y-mantenimiento-de-hdfs" title="Permanent link">&para;</a></h1>
-<p>Retomad la terminal del <a href="../checksums/">3.3</a>. Debéis tener <code>aprobado.csv</code>, <code>candidato.csv</code> y <code>cierre.sha256</code> en el directorio temporal. Vamos a contrastar una predicción: <strong>¿pueden los dos ficheros estar sanos en HDFS y dar totales distintos?</strong></p>
-<h2 id="1-comprobad-el-entorno">1. Comprobad el entorno<a class="headerlink" href="#1-comprobad-el-entorno" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">pwd</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ls<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span>cierre.sha256
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>fs.defaultFS
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.replication
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.blocksize
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.bytes-per-checksum
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.checksum.type
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>hdfs<span class="w"> </span>dfsadmin<span class="w"> </span>-report
-</span></code></pre></div>
-<p>El <a href="../../assets/practicas/hotel-hadoop/config.env">config.env del aula</a> fija <code>hdfs://namenode:8020</code> y replicación <strong>1</strong>. Confirmad <strong>un DataNode vivo</strong> y espacio disponible. Si aparece <code>file:///</code>, falta el montaje o no hay nodos vivos, deteneos y revisad el <a href="../../ut2/ecosistema/">arranque de 2.2</a>. Los valores de configuración son referencias para las nuevas escrituras. Consultad cada fichero para saber qué se hizo realmente.</p>
-<h2 id="2-dejad-dos-versiones-separadas">2. Dejad dos versiones separadas<a class="headerlink" href="#2-dejad-dos-versiones-separadas" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">R</span><span class="o">=</span><span class="s2">"/user/</span><span class="k">$(</span>id<span class="w"> </span>-un<span class="k">)</span><span class="s2">/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$T</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/"</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-checksum<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/</span><span class="nv">$f</span><span class="s2">"</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">done</span>
-</span></code></pre></div>
-<p>Guardad la ruta que imprime <code>echo</code>. Cada CSV de aula cabe en un bloque. Buscad el identificador de cada bloque, el número de ubicaciones y el DataNode. Dos bloques con identificadores diferentes solo indican que son bloques distintos. Incluso dos subidas idénticas podrían recibir identificadores diferentes.</p>
-<div class="admonition info">
-<p class="admonition-title">Leed la salida completa</p>
-<p><code>fsck</code> consulta el estado de los bloques conocido por el NameNode. Revisad también los contadores de réplicas insuficientes. El resumen <code>HEALTHY</code> puede coexistir con menos copias de las solicitadas. Tampoco equivale a releer todos los bytes.</p>
-</div>
-<h2 id="3-verificad-de-extremo-a-extremo">3. Verificad de extremo a extremo<a class="headerlink" href="#3-verificad-de-extremo-a-extremo" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span><span class="w"> </span>v<span class="w"> </span><span class="k">in</span><span class="w"> </span>aprobado<span class="w"> </span>candidato<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$v</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/</span><span class="nv">$v</span><span class="s2">.csv"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v</span><span class="s2">/aprobado.csv"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v</span><span class="s2"> coincide con Finanzas"</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="k">else</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v</span><span class="s2"> queda en revisión"</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="k">fi</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">done</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>diff<span class="w"> </span>-u<span class="w"> </span>aprobado/aprobado.csv<span class="w"> </span>candidato/aprobado.csv
-</span></code></pre></div>
-<p>Cada descarga usa el nombre que figura en el manifiesto, dentro de una carpeta distinta. <strong>Esperamos un fallo de comparación para el candidato</strong>. Si falla la descarga, investigad primero la lectura. Si falla la comprobación, verificad que el manifiesto existe y leed el mensaje exacto.</p>
+<h1 id="35-diagnostico-y-mantenimiento-de-hdfs">3.5 Diagnóstico y mantenimiento de HDFS<a class="headerlink" href="#35-diagnostico-y-mantenimiento-de-hdfs" title="Permanent link">¶</a></h1>
+<p><strong>Falta poco para abrir el panel de las 8:00.</strong> Finanzas cerró a las 23:00 con 20 reservas y 62 noches. El proceso de madrugada ha contado las mismas 20 reservas, pero suma 68 noches. En el <a href="../checksums/">3.3</a> localizasteis la diferencia en la reserva 1 de Laredo. Ahora el responsable de sistemas os dice que HDFS informa de que el directorio está sano.</p>
+<blockquote>
+<p>«Si Hadoop dice que todo está bien, ¿por qué seguimos sin abrir el panel?»</p>
+</blockquote>
+<p>Sois el equipo de guardia. Para contestar vais a reconstruir la incidencia en el Docker del aula. Primero subiréis las dos versiones sin modificar ninguna. Después pediréis una segunda copia del candidato. <strong>El orden importa</strong>. Si las seis noches de diferencia ya existían antes de pedir la réplica, ¿qué podría arreglar esa réplica?</p>
+<p>Recuperad las predicciones del <a href="../servidor/">3.4</a>. Dejad una columna libre junto a cada una para anotar el resultado que observéis.</p>
 <table>
 <thead>
 <tr>
-<th>Prueba</th>
+<th>Pregunta de guardia</th>
+<th>Evidencia que vais a recoger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Podemos leer los dos CSV completos?</td>
+<td>Resultado de descargar cada uno desde HDFS.</td>
+</tr>
+<tr>
+<td>¿Ha vuelto lo mismo que enviamos?</td>
+<td>Comparación de cada descarga con su propio original local.</td>
+</tr>
+<tr>
+<td>¿Qué versión corresponde al cierre?</td>
+<td>Manifiesto de Finanzas y recuento por hotel.</td>
+</tr>
+<tr>
+<td>¿Podemos perder un DataNode y seguir leyendo?</td>
+<td>Número de ubicaciones reales de cada bloque.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Cómo trabajar en esta página</p>
+<p>Ejecutad los bloques Bash por orden, uno a uno, en la misma terminal. Leed la salida antes de abrir cada explicación. Guardad la orden, la ruta y las líneas que justifican vuestra conclusión para la <a href="../practica-integradora/">fase 3 de la práctica integradora</a>. Los ejemplos de salida están abreviados. Utilizad en vuestro informe los valores de vuestro ensayo.</p>
+</div>
+<h2 id="1-comprobad-el-entorno">1. Comprobad el entorno<a class="headerlink" href="#1-comprobad-el-entorno" title="Permanent link">¶</a></h2>
+<h3 id="desde-donde-estamos-trabajando">¿Desde dónde estamos trabajando?<a class="headerlink" href="#desde-donde-estamos-trabajando" title="Permanent link">¶</a></h3>
+<p>Seguís en la consola Bash del contenedor <code>namenode</code>. Recordad que allí se ejecuta vuestro cliente HDFS. Antes de hablar con el NameNode, comprobad qué va a enviar el cliente.</p>
+<div class="language-bash highlight"><pre><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'Directorio del ensayo: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">T</span><span class="k">:-</span><span class="nv">sin</span><span class="p"> definir</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">pwd</span>
+ls<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span>cierre.sha256
+sha256sum<span class="w"> </span>-c<span class="w"> </span>cierre.sha256
+sha256sum<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv
+</code></pre></div>
+<p><code>pwd</code> debe mostrar el directorio temporal que figura en <code>T</code>. El manifiesto debe validar <code>aprobado.csv</code>. Anotad las dos huellas completas junto al nombre de cada fichero <strong>antes de la subida</strong>. En este ensayo tienen que ser distintas. Conservad el manifiesto original fuera de HDFS.</p>
+<div class="admonition warning">
+<p class="admonition-title">Si falta la variable T o alguna comprobación inicial falla</p>
+<p>Deteneos. Si habéis cerrado la consola, volved al <a href="../checksums/">laboratorio del 3.3</a> y preparad un ensayo nuevo. Si falla la huella del aprobado, investigad el origen. Regenerar el manifiesto con el fichero que tenéis delante eliminaría la referencia que necesitáis para comprobarlo.</p>
+</div>
+<h3 id="a-que-sistema-va-a-llegar-el-csv">¿A qué sistema va a llegar el CSV?<a class="headerlink" href="#a-que-sistema-va-a-llegar-el-csv" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>fs.defaultFS
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.replication
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.blocksize
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.bytes-per-checksum
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.checksum.type
+hdfs<span class="w"> </span>dfsadmin<span class="w"> </span>-report
+</code></pre></div>
+<p>Las cinco consultas con <code>getconf</code> leen la configuración que utiliza el cliente. La última orden pregunta al clúster por su estado. Buscad en el informe la capacidad restante y los DataNodes vivos.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Referencia del aula</th>
+<th>Interpretación para el cierre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema predeterminado</td>
+<td><code>hdfs://namenode:8020</code></td>
+<td>El cliente utilizará este servicio para resolver las rutas HDFS.</td>
+</tr>
+<tr>
+<td>Replicación</td>
+<td><code>1</code></td>
+<td>Al crear un fichero se solicitará una copia por bloque.</td>
+</tr>
+<tr>
+<td>Tamaño de bloque</td>
+<td><code>134217728</code> bytes</td>
+<td>Cada CSV de 522 bytes cabe en un bloque de hasta 128 MiB.</td>
+</tr>
+<tr>
+<td>Bytes por suma</td>
+<td><code>512</code></td>
+<td>El primer fragmento tiene 512 bytes y el último, 10.</td>
+</tr>
+<tr>
+<td>Tipo de suma</td>
+<td><code>CRC32C</code></td>
+<td>Se calcula un CRC por fragmento.</td>
+</tr>
+<tr>
+<td>Informe del clúster</td>
+<td><code>Live datanodes (1)</code></td>
+<td>Solo hay un DataNode vivo para guardar réplicas.</td>
+</tr>
+</tbody>
+</table>
+<p>Si aparece <code>file:///</code>, si el cliente no conecta o si no hay DataNodes vivos con espacio, revisad el <a href="../../ut2/ecosistema/">arranque de la UT2</a> y el <a href="../../assets/practicas/hotel-hadoop/config.env">config.env del aula</a>. No sigáis hasta identificar el clúster de prácticas.</p>
+<details class="question">
+<summary>¿Podemos afirmar ya que el candidato tiene una réplica?</summary>
+<p>Todavía no lo habéis subido. Sabéis qué se pedirá por defecto y cuántos nodos hay disponibles. Para saber cuántas copias existen tendréis que consultar el bloque después de escribirlo.</p>
+</details>
+<h2 id="2-dejad-dos-versiones-separadas">2. Dejad dos versiones separadas<a class="headerlink" href="#2-dejad-dos-versiones-separadas" title="Permanent link">¶</a></h2>
+<h3 id="dos-rutas-para-un-mismo-ensayo">Dos rutas para un mismo ensayo<a class="headerlink" href="#dos-rutas-para-un-mismo-ensayo" title="Permanent link">¶</a></h3>
+<p><code>T</code> identifica la carpeta local del contenedor. Vamos a construir otra ruta, <code>R</code>, dentro de HDFS. Al reutilizar el último componente de <code>T</code> podréis emparejar las evidencias locales y las remotas aunque varios equipos trabajen a la vez.</p>
+<div class="language-bash highlight"><pre><code><span class="nv">R</span><span class="o">=</span><span class="s2">"/user/</span><span class="k">$(</span>id<span class="w"> </span>-un<span class="k">)</span><span class="s2">/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$T</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
+</code></pre></div>
+<p>Guardad el valor de <code>R</code>. Por ejemplo, si trabajáis como <code>root</code> y la carpeta temporal es <code>/tmp/ut3.aB12cD34</code>, la ruta HDFS será <code>/user/root/ut3.aB12cD34</code>. La vuestra tendrá otro sufijo. Usad siempre la variable.</p>
+<p>El cliente solicita la creación de cada fichero al NameNode y envía los datos al DataNode. El listado final debe mostrar dos rutas terminadas en <code>aprobado.csv</code> y <code>candidato.csv</code>, ambas de 522 bytes. Si una subida falla, comprobad qué se llegó a crear. Evitad sobrescribir una prueba anterior.</p>
+<details class="question">
+<summary>Los dos ficheros ocupan lo mismo. ¿Cómo pueden sumar seis noches de diferencia?</summary>
+<p>En el CSV, tanto el carácter 3 como el 9 ocupan un byte. La sustitución conserva la longitud de la fila y del fichero. El número de noches cambia aunque el listado muestre el mismo tamaño.</p>
+</details>
+<h3 id="aprended-a-leer-el-informe-de-bloques">Aprended a leer el informe de bloques<a class="headerlink" href="#aprended-a-leer-el-informe-de-bloques" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+</code></pre></div>
+<p>Leed el informe <strong>desde la ruta hasta el bloque</strong>. <code>-files</code> separa los ficheros, <code>-blocks</code> muestra sus bloques y <code>-locations</code> indica dónde está cada réplica. En esta consulta, <code>fsck</code> recoge el estado que conoce el NameNode. La descarga completa llegará en el paso 3.</p>
+<table>
+<thead>
+<tr>
+<th>Buscad en la salida</th>
+<th>Qué debéis anotar</th>
+<th>Qué significa en este caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruta y longitud</td>
+<td>Nombre y bytes</td>
+<td>Se está inspeccionando la versión esperada.</td>
+</tr>
+<tr>
+<td><code>blk_…</code> y <code>len=…</code></td>
+<td>Identificador y tamaño de cada bloque</td>
+<td>Un bloque de 522 bytes por fichero.</td>
+</tr>
+<tr>
+<td><code>Live_repl</code> y ubicaciones</td>
+<td>Réplicas vivas y DataNode de cada bloque</td>
+<td>Ambos bloques pueden residir en la misma máquina.</td>
+</tr>
+<tr>
+<td>Bloques ausentes o corruptos</td>
+<td>Contadores y rutas afectadas</td>
+<td>Si hay avisos, guardadlos e investigadlos antes de continuar.</td>
+</tr>
+<tr>
+<td><code>Under-replicated blocks</code></td>
+<td>Bloques con menos copias de las solicitadas</td>
+<td>Debería valer cero en esta ruta antes de cambiar el factor.</td>
+</tr>
+</tbody>
+</table>
+<p>Dibujad los dos bloques dentro del único DataNode. Escribid en cada uno su identificador real. Guardad este primer informe como <strong>antes</strong>. Más adelante consultaréis solo el candidato, así que comparad siempre el mismo bloque.</p>
+<details class="question">
+<summary>¿Hay dos réplicas del cierre porque aparecen dos bloques en el mismo DataNode?</summary>
+<p>Cada fichero tiene su propio bloque. Una segunda réplica del bloque del aprobado tendría el mismo identificador de bloque y estaría en otro DataNode. Incluso dos subidas de contenido idéntico pueden tener identificadores distintos. El identificador sirve para localizar el bloque, no para comparar su contenido.</p>
+</details>
+<h3 id="que-suma-devuelve-hadoop">¿Qué suma devuelve Hadoop?<a class="headerlink" href="#que-suma-devuelve-hadoop" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-checksum<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>Copiad de cada línea la ruta, el algoritmo y el valor. En el aula apareció <code>MD5-of-0MD5-of-512CRC32C</code>. Como visteis en el <a href="../checksums/">3.3</a>, Hadoop combina información derivada de los CRC. Aquí las dos versiones se escribieron con los mismos ajustes y se esperan resultados distintos.</p>
+<details class="question">
+<summary>¿Con qué columna del manifiesto se compara el resultado de Hadoop?</summary>
+<p>Con ninguna. El manifiesto contiene un SHA-256 calculado sobre los bytes del CSV. Para comprobarlo hay que obtener esos bytes y aplicar el mismo algoritmo. Dos cadenas distintas obtenidas con algoritmos diferentes no demuestran una alteración.</p>
+</details>
+<h2 id="3-verificad-de-extremo-a-extremo">3. Verificad de extremo a extremo<a class="headerlink" href="#3-verificad-de-extremo-a-extremo" title="Permanent link">¶</a></h2>
+<h3 id="haced-dos-viajes-de-vuelta">Haced dos viajes de vuelta<a class="headerlink" href="#haced-dos-viajes-de-vuelta" title="Permanent link">¶</a></h3>
+<p>En la sala de guardia hay dos preguntas distintas. Sistemas quiere saber si se ha perdido o alterado algo durante el recorrido. Finanzas quiere saber si el fichero que alimenta el panel corresponde al cierre de las 23:00. Vais a utilizar las mismas descargas para responder a ambas.</p>
+<div class="language-bash highlight"><pre><code>mkdir<span class="w"> </span>aprobado<span class="w"> </span>candidato<span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/aprobado.csv"</span><span class="w"> </span>aprobado/aprobado.csv<span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>candidato/aprobado.csv<span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Dos descargas completas"</span>
+</code></pre></div>
+<p>Si no aparece el mensaje final, deteneos y conservad el error. La cadena con <code>&amp;&amp;</code> se interrumpe en la primera orden que falla. Si ya existían las carpetas, comprobad de qué ensayo son. Si aparece un error de lectura, no saquéis conclusiones a partir de una descarga parcial.</p>
+<p>¿Por qué las dos descargas se llaman <code>aprobado.csv</code>? Leed <code>cat cierre.sha256</code>. El manifiesto incluye ese nombre y <code>sha256sum -c</code> lo busca en la carpeta desde la que se ejecuta. Las carpetas separadas permiten usar el mismo manifiesto sin editarlo y conservan la procedencia de cada copia.</p>
+<h3 id="primera-comparacion-ha-vuelto-lo-que-salio">Primera comparación · ¿Ha vuelto lo que salió?<a class="headerlink" href="#primera-comparacion-ha-vuelto-lo-que-salio" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>sha256sum<span class="w"> </span>aprobado.csv<span class="w"> </span>aprobado/aprobado.csv
+sha256sum<span class="w"> </span>candidato.csv<span class="w"> </span>candidato/aprobado.csv
+</code></pre></div>
+<p>Comparad las dos líneas de cada pareja con la huella anotada <strong>antes</strong> de la subida. La primera pareja debe conservar la huella del aprobado y la segunda, la del candidato. Si alguna no coincide, revisad nombres, rutas y versiones antes de atribuir el cambio a un componente del clúster.</p>
+<details class="question">
+<summary>Si el candidato regresa con la misma huella que tenía al salir, ¿podemos publicarlo?</summary>
+<p>Habéis comprobado el viaje de ida y vuelta del candidato. Falta averiguar si ese era el fichero autorizado. Una copia exacta de una versión equivocada conserva también el error.</p>
+</details>
+<h3 id="segunda-comparacion-ha-vuelto-el-cierre-de-finanzas">Segunda comparación · ¿Ha vuelto el cierre de Finanzas?<a class="headerlink" href="#segunda-comparacion-ha-vuelto-el-cierre-de-finanzas" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>aprobado<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>candidato<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span>
+</code></pre></div>
+<p>Los paréntesis crean un subshell para cada comprobación. Al terminar seguís en <code>T</code>. Esperamos un resultado correcto en la primera y un <strong>fallo de coincidencia</strong> en la segunda. Leed el mensaje exacto. Si indica que falta el manifiesto o que no se pudo abrir el fichero, la comparación está pendiente.</p>
+<h3 id="localizad-las-seis-noches">Localizad las seis noches<a class="headerlink" href="#localizad-las-seis-noches" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>diff<span class="w"> </span>-u<span class="w"> </span>aprobado/aprobado.csv<span class="w"> </span>candidato/aprobado.csv
+</code></pre></div>
+<p>En la salida, los signos de las filas indican qué línea sale de la primera versión y cuál entra en la segunda. El código de salida 1 de <code>diff</code> indica que encontró diferencias. Un valor mayor indica un error de ejecución.</p>
+<div class="language-text highlight"><pre><code>-1,Laredo,web,3,186.50
++1,Laredo,web,9,186.50
+</code></pre></div>
+<p>La clave sigue siendo 1. El hotel, el canal y el importe se mantienen. El cuarto campo pasa de 3 a 9. Comprobad ahora el efecto sobre los dos indicadores del panel utilizando <strong>las descargas</strong>.</p>
+<div class="language-bash highlight"><pre><code><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>aprobado/aprobado.csv<span class="w"> </span>candidato/aprobado.csv<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {n+=$4; if ($2=="Laredo") l+=$4}</span>
+<span class="s1">    END {print FILENAME, NR-1, "reservas", n, "noches", l, "en Laredo"}'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Evidencia</th>
 <th>Aprobado</th>
 <th>Candidato</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lectura HDFS ordinaria</td>
-<td>Debe terminar</td>
-<td>También debe terminar</td>
+<td>Lectura HDFS completa</td>
+<td>Correcta</td>
+<td>Correcta</td>
 </tr>
 <tr>
-<td>SHA-256 frente al cierre</td>
+<td>Huella frente a su propio origen</td>
+<td>Coincide</td>
+<td>Coincide</td>
+</tr>
+<tr>
+<td>Huella frente al manifiesto de Finanzas</td>
 <td>Coincide</td>
 <td>Difiere</td>
 </tr>
 <tr>
-<td>Noches</td>
+<td>Reservas</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Noches en Laredo</td>
+<td>12</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Noches del grupo</td>
 <td>62</td>
 <td>68</td>
 </tr>
+<tr>
+<td>Noches del resto del grupo</td>
+<td>62 − 12 = 50</td>
+<td>68 − 18 = 50</td>
+</tr>
 </tbody>
 </table>
-<p>Habéis escrito dos versiones válidas para HDFS. El cambio ocurrió <strong>antes de la subida</strong>. Sería incorrecto documentar el resultado como corrupción física de un bloque.</p>
-<h2 id="4-observad-una-replica-pendiente">4. Observad una réplica pendiente<a class="headerlink" href="#4-observad-una-replica-pendiente" title="Permanent link">&para;</a></h2>
-<p>Solo en el Docker del aula y sobre el candidato recién creado, pedid temporalmente dos réplicas. Evitad la opción <code>-w</code> porque con un solo DataNode la espera podría no terminar.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-setrep<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>&gt;<span class="w"> </span>lectura.csv
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sha256sum<span class="w"> </span>lectura.csv<span class="w"> </span>candidato.csv
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-setrep<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
-</span></code></pre></div>
-<p>Comparad objetivo y ubicaciones. Podéis leer con una copia aunque falte otra. Si interrumpís el ensayo, volved a ejecutar la orden que restablece el factor 1. Conservad las rutas para <a href="../migracion/">el ensayo de restauración</a>.</p>
-<h2 id="5-preparad-el-parte-de-mantenimiento">5. Preparad el parte de mantenimiento<a class="headerlink" href="#5-preparad-el-parte-de-mantenimiento" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>¿Qué evidencia sitúa el cambio antes de la escritura en HDFS?</summary>
+<p>Ya habíais observado el cambio de la reserva 1 en los originales locales del 3.3. Las huellas registradas antes de la subida eran distintas y cada descarga conserva la de su propio origen. En este ensayo el candidato llegó al cliente con nueve noches. Si solo tuvierais el resultado final de fsck, no podríais fechar el cambio.</p>
+</details>
+<details class="question">
+<summary>¿Por qué interesa calcular las noches del resto de hoteles?</summary>
+<p>Las seis noches adicionales de Laredo explican toda la diferencia neta del grupo. El total de 50 podría ocultar cambios que se compensasen en otros hoteles. En este caso, la comparación línea a línea permite comprobar que solo cambia una fila.</p>
+</details>
+<h2 id="4-observad-una-replica-pendiente">4. Observad una réplica pendiente<a class="headerlink" href="#4-observad-una-replica-pendiente" title="Permanent link">¶</a></h2>
+<h3 id="antes-de-intervenir">Antes de intervenir<a class="headerlink" href="#antes-de-intervenir" title="Permanent link">¶</a></h3>
+<p>Dirección plantea guardar dos copias del candidato para evitar otro incidente. Separad las dos cuestiones. Una segunda réplica en otro nodo mejoraría la disponibilidad ante una avería. ¿Qué valor de la reserva 1 copiaría?</p>
+<div class="admonition warning">
+<p class="admonition-title">Solo en la ruta temporal del Docker del aula</p>
+<p>Confirmad que hay un único DataNode vivo, que el objetivo inicial es 1 y que la ruta termina en vuestro <code>candidato.csv</code>. Aplicad el cambio únicamente a ese fichero. Si indicáis un directorio, <code>-setrep</code> puede modificar todos sus ficheros. Evitad <code>-w</code>, que esperaría a que se alcanzase el objetivo.</p>
+</div>
+<div class="language-bash highlight"><pre><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+</code></pre></div>
+<p>En el listado de un fichero replicado, el número que sigue a los permisos indica el factor solicitado. Contrastadlo con las ubicaciones de <code>fsck</code>. Antes de intervenir deben coincidir.</p>
+<h3 id="durante-el-cambio">Durante el cambio<a class="headerlink" href="#durante-el-cambio" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-setrep<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+</code></pre></div>
+<p>Guardad el informe <strong>durante</strong> el cambio. Estas líneas abreviadas del <a href="https://github.com/iesataulfoargentasor/bda_2026_2027/actions/runs/50390760671">ensayo del aula</a> pueden aparecer juntas.</p>
+<div class="language-text highlight"><pre><code>Target Replicas is 2 but found 1 live replica(s)
+Status: HEALTHY
+</code></pre></div>
+<p>El NameNode ha aceptado el objetivo 2. El único DataNode ya tiene una réplica de ese bloque. Guardar otro ejemplar en el mismo nodo dejaría las dos copias expuestas a la misma avería. HDFS necesita otro DataNode apto para completar la petición.</p>
+<details class="question">
+<summary>¿Cómo pueden aparecer HEALTHY y una réplica pendiente a la vez?</summary>
+<p>En este caso el NameNode conoce una réplica viva y el bloque no figura como perdido. Queda pendiente una copia para alcanzar el objetivo. La última línea del informe no garantiza por sí sola el nivel de redundancia ni que se hayan leído todos los bytes.</p>
+</details>
+<p>Ahora intentad leer el fichero mientras falta esa copia. La redirección guarda el contenido en una ruta local. Solo calculamos las huellas si la lectura termina correctamente.</p>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>&gt;<span class="w"> </span>lectura.csv<span class="w"> </span><span class="o">&amp;&amp;</span>
+sha256sum<span class="w"> </span>lectura.csv<span class="w"> </span>candidato.csv
+</code></pre></div>
+<p>Las dos huellas deberían coincidir. Habéis vuelto a obtener el candidato de 68 noches. Si aparece un error, conservadlo y restableced igualmente la configuración del ensayo.</p>
+<h3 id="despues-del-cambio">Después del cambio<a class="headerlink" href="#despues-del-cambio" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-setrep<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/candidato.csv"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+</code></pre></div>
+<p>Guardad el informe <strong>después</strong>. Si interrumpisteis el ensayo, recuperad la ruta anotada, comprobad que es la vuestra y ejecutad este último bloque. Comparad los tres momentos.</p>
 <table>
 <thead>
 <tr>
-<th>Señal</th>
-<th>Primera acción</th>
-<th>Cómo cerrar la incidencia</th>
+<th>Momento</th>
+<th>Objetivo</th>
+<th>Réplicas vivas</th>
+<th>Copias pendientes</th>
+<th>¿Qué cambió?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Menos copias que las solicitadas</td>
-<td>Revisar nodos, capacidad y distribución.</td>
-<td>Confirmar ubicaciones suficientes y lectura.</td>
+<td>Antes</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>Estado inicial del aula.</td>
 </tr>
 <tr>
-<td>Lectura con error de checksum</td>
-<td>Conservar el aviso y localizar el bloque y las alternativas sanas.</td>
-<td>Verificar copia recuperada y redundancia.</td>
+<td>Durante</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>El NameNode registró un objetivo mayor.</td>
 </tr>
 <tr>
-<td>Lectura correcta, huella distinta</td>
-<td>Aislar el lote y contrastar el manifiesto y la versión.</td>
-<td>Restaurar en otra ruta, comparar y conciliar.</td>
-</tr>
-<tr>
-<td>Huella correcta, total incorrecto</td>
-<td>Revisar el origen, los filtros y las uniones.</td>
-<td>Recalcular y obtener conformidad de Finanzas.</td>
+<td>Después</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>Se recuperó el objetivo inicial.</td>
 </tr>
 </tbody>
 </table>
-<p>No editéis los ficheros internos del DataNode ni desactivéis las comprobaciones para conseguir una lectura. <a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html">Manual de administración de HDFS</a>.</p>
-
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-                
-              </article>
+<details class="question">
+<summary>¿Hemos reparado una réplica al desaparecer el aviso?</summary>
+<p>No se ha creado ninguna copia. El número de ubicaciones ha permanecido en uno. En el laboratorio hemos deshecho un cambio temporal. Si la política del hotel exigiese dos copias, habría que recuperar o añadir capacidad en otro DataNode apto y confirmar las dos ubicaciones.</p>
+</details>
+<details class="question">
+<summary>¿Qué pasaría si ahora se averiase el único DataNode?</summary>
+<p>El NameNode podría seguir conociendo las rutas, pero el cliente carecería de una réplica accesible para leer esos bloques. Si la pérdida fuese definitiva, necesitaríais una copia independiente. Por eso habéis conservado el cierre de Finanzas.</p>
+</details>
+<h2 id="5-preparad-el-parte-de-mantenimiento">5. Preparad el parte de mantenimiento<a class="headerlink" href="#5-preparad-el-parte-de-mantenimiento" title="Permanent link">¶</a></h2>
+<h3 id="decidid-que-incidencia-estais-tratando">Decidid qué incidencia estáis tratando<a class="headerlink" href="#decidid-que-incidencia-estais-tratando" title="Permanent link">¶</a></h3>
+<p>En una guardia real recibiréis señales incompletas. Empezad por la observación concreta. Para cada caso de la tabla, tapad la última columna e indicad qué evidencia pediríais antes de cerrar el aviso.</p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Primera actuación</th>
+<th>Evidencia necesaria para cerrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menos réplicas que las previstas</td>
+<td>Revisar nodos vivos, capacidad y destinos posibles con el equipo de sistemas.</td>
+<td>Ubicaciones suficientes según la política y lectura correcta.</td>
+</tr>
+<tr>
+<td>Fallo de checksum al leer</td>
+<td>Guardar el error, identificar bloque y réplicas, comprobar si el cliente ha podido leer otra copia sana.</td>
+<td>Lectura verificada, huella esperada y redundancia recuperada.</td>
+</tr>
+<tr>
+<td>Bloque sin copia accesible</td>
+<td>Revisar conectividad y estado de los nodos. Localizar una copia independiente si se confirma la pérdida.</td>
+<td>Datos recuperados en otra ruta, verificados y accesibles para el proceso.</td>
+</tr>
+<tr>
+<td>Lectura correcta y SHA-256 distinto al del cierre</td>
+<td>Apartar la versión candidata del panel y revisar el origen del lote.</td>
+<td>Versión autorizada verificada y cifras conciliadas.</td>
+</tr>
+<tr>
+<td>Huella correcta y panel con 68 noches</td>
+<td>Revisar la ruta que consume el proceso, los filtros, las uniones y la actualización del panel.</td>
+<td>Ejecución repetida con la entrada correcta y totales validados por Finanzas.</td>
+</tr>
+</tbody>
+</table>
+<p>No editéis los ficheros internos del DataNode, no desactivéis las comprobaciones y no borréis el candidato. El diagnóstico debe poder repetirse a partir de las evidencias conservadas.</p>
+<h3 id="que-le-diriais-a-direccion-a-las-800">¿Qué le diríais a dirección a las 8:00?<a class="headerlink" href="#que-le-diriais-a-direccion-a-las-800" title="Permanent link">¶</a></h3>
+<p>Redactad tres frases. Indicad si abriríais el panel actual, qué dato justifica la decisión y qué falta para levantar el bloqueo. Evitad enviar a dirección una captura de la terminal sin explicar su efecto sobre el cierre.</p>
+<details class="success">
+<summary>Comparad vuestro mensaje con una propuesta de guardia</summary>
+<p>Mantenemos en pausa el panel de 68 noches porque supera en seis el cierre aprobado, todas ellas en la reserva 1 de Laredo. Hemos comprobado que el fichero candidato ya contenía esa diferencia antes de almacenarlo y que el cierre de Finanzas conserva las 62 noches. Abriremos el panel cuando el proceso lea la versión recuperada y confirmemos 20 reservas, 62 noches en el grupo y 12 en Laredo.</p>
+</details>
+<h3 id="que-dejariais-preparado-para-manana">¿Qué dejaríais preparado para mañana?<a class="headerlink" href="#que-dejariais-preparado-para-manana" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Al cerrar a las 23:00</strong>, Finanzas conserva el manifiesto, la hora de corte y los totales por hotel junto con una copia protegida del lote.</li>
+<li><strong>Antes de alimentar el panel</strong>, el equipo de datos comprueba la versión de entrada y concilia los indicadores. Si hay diferencias, aparta el lote y registra la ruta afectada.</li>
+<li><strong>Durante la operación</strong>, sistemas vigila los nodos y los bloques con réplicas insuficientes. Tras intervenir, compara el estado anterior y posterior con la política acordada.</li>
+<li><strong>En los ensayos de recuperación</strong>, el equipo de guardia mide cuánto tarda en restaurar, validar y volver a servir el cierre.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Continuad en la misma sesión</p>
+<p>Conservad <code>T</code>, <code>R</code>, los dos CSV originales, <code>cierre.sha256</code> y las descargas. Dejad el candidato en su ruta con factor 1. En el <a href="../migracion/">3.6 · Migración y recuperación con DistCp</a> restauraréis el aprobado en una ruta nueva y comprobaréis si el proceso puede volver a trabajar con él.</p>
+</div>
+<p><a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html">Guía de administración de HDFS</a> · <a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html">Comandos del sistema de ficheros</a></p>
+</article>
             </div>
           
           
