@@ -1638,7 +1638,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#2-localizad-las-propiedades" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1649,12 +1648,31 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
-  <a href="#3-entregad-un-manual-grafico-breve" class="md-nav__link">
+  <a href="#3-verificad-el-cierre-que-leera-el-panel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Entregad un manual gráfico breve
+        3. Verificad el cierre que leerá el panel
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#4-resolved-la-incidencia-de-las-740" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Resolved la incidencia de las 7:40
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#5-entregad-un-manual-grafico-breve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Entregad un manual gráfico breve
       
     </span>
   </a>
@@ -1769,7 +1787,6 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
   <a href="#2-localizad-las-propiedades" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1780,12 +1797,31 @@
   </a>
   
 </li>
-      
         <li class="md-nav__item">
-  <a href="#3-entregad-un-manual-grafico-breve" class="md-nav__link">
+  <a href="#3-verificad-el-cierre-que-leera-el-panel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Entregad un manual gráfico breve
+        3. Verificad el cierre que leerá el panel
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#4-resolved-la-incidencia-de-las-740" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Resolved la incidencia de las 7:40
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#5-entregad-un-manual-grafico-breve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Entregad un manual gráfico breve
       
     </span>
   </a>
@@ -1885,106 +1921,565 @@
   
 
 
-<h1 id="taller-de-configuracion-en-aws-emr">Taller de configuración en AWS EMR<a class="headerlink" href="#taller-de-configuracion-en-aws-emr" title="Permanent link">&para;</a></h1>
-<p><strong>Encargo.</strong> El equipo que mantiene el cierre quiere saber si puede trasladar sus comprobaciones a Amazon EMR sobre EC2. Preparad una ficha que permita a otro compañero localizar los parámetros y explicar las diferencias con Docker.</p>
-<p>Utilizad un clúster de prácticas ya autorizado por el docente. Si no está disponible, haced el inventario de Docker y dejad la columna EMR como <strong>pendiente de comprobar</strong>. No hace falta crear recursos para la práctica integradora.</p>
-<h2 id="1-identificad-el-sistema-de-ficheros">1. Identificad el sistema de ficheros<a class="headerlink" href="#1-identificad-el-sistema-de-ficheros" title="Permanent link">&para;</a></h2>
-<p>En la terminal del nodo principal autorizada por el aula ejecutad las mismas consultas que en <a href="../mantenimiento/">3.5</a>. Anotad además la versión de EMR que muestra la consola y la de Hadoop.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hadoop<span class="w"> </span>version
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>fs.defaultFS
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.replication
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.blocksize
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.bytes-per-checksum
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.checksum.type
-</span></code></pre></div>
-<p>La URI de una ruta explícita puede seleccionar un sistema distinto del predeterminado. <code>hdfs://</code> identifica HDFS. Si el trabajo lee de <code>s3://</code> o <code>s3a://</code>, documentad el conector y los controles de objetos. El factor de HDFS no determina el número de copias de un objeto de S3. Un ETag tampoco es una garantía general de MD5 del contenido.</p>
-<h2 id="2-localizad-las-propiedades">2. Localizad las propiedades<a class="headerlink" href="#2-localizad-las-propiedades" title="Permanent link">&para;</a></h2>
+<h1 id="taller-de-configuracion-en-aws-emr">Taller de configuración en AWS EMR<a class="headerlink" href="#taller-de-configuracion-en-aws-emr" title="Permanent link">¶</a></h1>
+<p><strong>Son las 7:40 del día siguiente.</strong> En el <a href="../migracion/">3.6</a> recuperasteis el cierre de Finanzas. Ya sabéis qué debe mostrar el panel de las 8:00 para el lote de las 23:00. Hay 20 reservas y 62 noches, 12 de ellas en Laredo. El candidato de 68 noches sigue apartado como evidencia.</p>
+<p>El grupo hotelero quiere repetir ese control en <strong>Amazon EMR sobre EC2</strong>. La idea es poner en marcha un clúster para procesar los cierres de todos los hoteles y terminarlo al acabar. Antes de aprobar la propuesta, dirección os hace dos preguntas.</p>
+<blockquote>
+<p>Si mañana arrancamos otro clúster, ¿dónde encontraremos el cierre de hoy? ¿Cómo demostraremos que hemos vuelto a leer las tres noches de la reserva 1 y no las nueve del candidato?</p>
+</blockquote>
+<p>Vuestra tarea es preparar un <strong>manual gráfico de guardia</strong> que permita a otro equipo repetir las comprobaciones. Tendréis que localizar una ruta, explicar qué servicios intervienen, verificar el contenido y decidir qué debe conservarse cuando termine el clúster.</p>
+<div class="admonition info">
+<p class="admonition-title">Dos formas de hacer el taller</p>
+<p><strong>Con EMR disponible</strong>, utilizad únicamente el clúster sobre EC2 y las rutas de prácticas autorizadas por el docente. Trabajad en la terminal del nodo principal por el método de acceso del aula.</p>
+<p><strong>Sin acceso a AWS</strong>, haced las comprobaciones en Docker y resolved el caso simulado del apartado 4. En la columna de observaciones reales de EMR escribid «pendiente de comprobar». Podéis completar la práctica integradora sin crear recursos de AWS.</p>
+<p>Este taller es de consulta. No tenéis que crear ni terminar clústeres, cambiar permisos, editar los XML o subir el CSV a una cuenta personal.</p>
+</div>
+<h2 id="1-identificad-el-sistema-de-ficheros">1. Identificad el sistema de ficheros<a class="headerlink" href="#1-identificad-el-sistema-de-ficheros" title="Permanent link">¶</a></h2>
+<h3 id="del-portatil-del-aula-a-los-nodos-de-emr">Del portátil del aula a los nodos de EMR<a class="headerlink" href="#del-portatil-del-aula-a-los-nodos-de-emr" title="Permanent link">¶</a></h3>
+<p>Amazon EMR permite ejecutar aplicaciones de procesamiento de datos, entre ellas Hadoop, en un clúster administrado por AWS. En este taller trabajamos con la modalidad en la que los nodos son máquinas virtuales de Amazon EC2. Volved al dibujo del <a href="../servidor/">3.4</a> y situad los servicios antes de abrir la terminal.</p>
+<table>
+<thead>
+<tr>
+<th>En el Docker del aula</th>
+<th>En un clúster EMR sobre EC2 con Hadoop</th>
+<th>Papel en el cierre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servicios <code>namenode</code> y <code>resourcemanager</code></td>
+<td>Nodo principal (<em>primary</em>) en una configuración sencilla</td>
+<td>El NameNode gestiona rutas y ubicaciones HDFS. El ResourceManager coordina recursos de YARN.</td>
+</tr>
+<tr>
+<td>Servicios <code>datanode</code> y <code>nodemanager</code></td>
+<td>Nodos de datos (<em>core</em>)</td>
+<td>Guardan bloques HDFS y pueden ejecutar tareas de cálculo.</td>
+</tr>
+<tr>
+<td>No hay trabajadores adicionales dedicados solo al cálculo</td>
+<td>Nodos de tareas (<em>task</em>), si existen</td>
+<td>Ejecutan tareas sin almacenar réplicas HDFS como DataNodes.</td>
+</tr>
+<tr>
+<td>Carpeta local del contenedor</td>
+<td>Disco local de una instancia</td>
+<td>Sirve para trabajo temporal en esa máquina.</td>
+</tr>
+<tr>
+<td>Fuente de Finanzas que en clase representaba el respaldo</td>
+<td>Por ejemplo, una versión protegida en Amazon S3</td>
+<td>Permite volver a obtener el lote desde otro clúster si se conserva y se mantiene el acceso.</td>
+</tr>
+</tbody>
+</table>
+<p>La correspondencia es funcional. En Docker habéis visto servicios en contenedores separados. En EMR una máquina puede ejecutar varios servicios. Haber entrado en la terminal del nodo principal tampoco os dice dónde está el CSV.</p>
+<details class="question">
+<summary>Tenemos un nodo principal, dos core y cuatro task. ¿Podemos contar seis destinos para las réplicas HDFS?</summary>
+<p>Los cuatro nodos de tareas aportan capacidad de cálculo. En esta distribución solo los dos core alojan DataNodes. Para conocer las copias de un bloque concreto aún tendréis que consultar sus ubicaciones. Contar máquinas encendidas no basta.</p>
+</details>
+<h3 id="leed-la-orden-que-alimenta-el-panel">Leed la orden que alimenta el panel<a class="headerlink" href="#leed-la-orden-que-alimenta-el-panel" title="Permanent link">¶</a></h3>
+<p>Supongamos que en la ficha del trabajo figura <code>aprobado.csv</code>. El nombre por sí solo resulta ambiguo. En el 3.5 incluso descargasteis el candidato bajo ese nombre para comprobarlo con el mismo manifiesto. Pedid la <strong>ruta completa de entrada</strong> y anotad también dónde se escribe el resultado.</p>
+<p>Las siguientes rutas son ejemplos de lectura. Los nombres de servidores y depósitos son ficticios.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta que recibe el cliente Hadoop</th>
+<th>Cómo la interpreta</th>
+<th>Pregunta que debéis hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cierres/lote-023/aprobado.csv</code></td>
+<td>Utiliza el sistema predeterminado del cliente.</td>
+<td>¿Qué valor tiene <code>fs.defaultFS</code> en ese trabajo?</td>
+</tr>
+<tr>
+<td><code>hdfs://hotel:8020/cierres/lote-023/aprobado.csv</code></td>
+<td>Utiliza el servicio HDFS indicado.</td>
+<td>¿Qué bloque contiene el CSV y en qué DataNodes está?</td>
+</tr>
+<tr>
+<td><code>s3://hotel-ejemplo/cierres/lote-023/aprobado.csv</code></td>
+<td>Accede a un objeto de Amazon S3 mediante un conector.</td>
+<td>¿Qué depósito, clave y versión se han leído?</td>
+</tr>
+<tr>
+<td><code>file:///tmp/aprobado.csv</code></td>
+<td>Lee el disco local de la máquina que ejecuta la operación.</td>
+<td>¿Estará ese fichero en las demás máquinas o en el siguiente clúster?</td>
+</tr>
+</tbody>
+</table>
+<p>En S3, <code>hotel-ejemplo</code> es el depósito (<em>bucket</em>) y <code>cierres/lote-023/aprobado.csv</code> es la clave del objeto. Si se utiliza versionado, registrad además el identificador de la versión realmente leída. Una misma clave puede apuntar a contenido distinto mañana.</p>
+<details class="question">
+<summary>¿Por qué puede funcionar ls /tmp/aprobado.csv y fallar hadoop fs -ls /tmp/aprobado.csv?</summary>
+<p>La primera orden utiliza el sistema local de la terminal. La segunda entrega una ruta sin esquema al cliente de Hadoop. Si el sistema predeterminado es HDFS, estará buscando en el directorio /tmp de HDFS. Son dos ubicaciones diferentes.</p>
+</details>
+<h3 id="recoged-la-primera-evidencia">Recoged la primera evidencia<a class="headerlink" href="#recoged-la-primera-evidencia" title="Permanent link">¶</a></h3>
+<p>En Docker, si seguís en la terminal del <a href="../migracion/">3.6</a>, mantenedla abierta para conservar vuestras variables. Si solo vais a consultar la configuración, podéis entrar desde la carpeta de Compose con <code>docker compose exec namenode bash</code>. En EMR utilizad la terminal autorizada del nodo principal.</p>
+<div class="language-bash highlight"><pre><code>hadoop<span class="w"> </span>version
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>fs.defaultFS
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.replication
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.blocksize
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.bytes-per-checksum
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.checksum.type
+</code></pre></div>
+<p>Anotad la primera línea de <code>hadoop version</code>. En la consola de Amazon EMR, dentro de los detalles del clúster asignado, localizad por separado la etiqueta de versión de EMR (<em>release label</em>), las aplicaciones instaladas y los tipos de nodos. La versión de Hadoop identifica un componente de la distribución. La etiqueta de EMR identifica la distribución completa.</p>
+<table>
+<thead>
+<tr>
+<th>Consulta</th>
+<th>Referencia del Docker del curso</th>
+<th>En vuestro EMR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fs.defaultFS</code></td>
+<td><code>hdfs://namenode:8020</code></td>
+<td>Anotad esquema y servicio, ocultando el nombre privado.</td>
+</tr>
+<tr>
+<td><code>dfs.replication</code></td>
+<td>1</td>
+<td>Objetivo para nuevas escrituras HDFS replicadas.</td>
+</tr>
+<tr>
+<td><code>dfs.blocksize</code></td>
+<td>134217728 bytes, equivalentes a 128 MiB</td>
+<td>Convertid a MiB dividiendo dos veces entre 1024.</td>
+</tr>
+<tr>
+<td><code>dfs.bytes-per-checksum</code></td>
+<td>512 bytes</td>
+<td>Calculad cuántos fragmentos tendría el CSV de 522 bytes.</td>
+</tr>
+<tr>
+<td><code>dfs.checksum.type</code></td>
+<td><code>CRC32C</code></td>
+<td>Anotad el algoritmo configurado para HDFS.</td>
+</tr>
+</tbody>
+</table>
+<p>Los valores de Docker proceden del ensayo de la unidad. Contrastadlos con los de vuestra terminal y anotad cualquier diferencia. Si una consulta devuelve un error, conservad el mensaje y dejad el valor pendiente.</p>
+<details class="question">
+<summary>El bloque admite 128 MiB. ¿Se reservan 128 MiB completos para las 20 reservas?</summary>
+<p>El CSV ocupa 522 bytes de contenido y cabe en un bloque. Con 512 bytes por suma se comprueban dos fragmentos, uno de 512 bytes y otro de 10. El tamaño máximo del bloque y el tamaño del fragmento protegido por cada CRC responden a preguntas distintas.</p>
+</details>
+<h2 id="2-localizad-las-propiedades">2. Localizad las propiedades<a class="headerlink" href="#2-localizad-las-propiedades" title="Permanent link">¶</a></h2>
+<h3 id="quien-utiliza-cada-ajuste">¿Quién utiliza cada ajuste?<a class="headerlink" href="#quien-utiliza-cada-ajuste" title="Permanent link">¶</a></h3>
+<p>En el <a href="../../assets/practicas/hotel-hadoop/config.env">config.env del aula</a> aparece <code>HDFS-SITE.XML_dfs.replication=1</code>. La imagen de Docker utiliza esa entrada para preparar la configuración. En Amazon EMR podéis encontrar ajustes de la aplicación agrupados por <strong>clasificación</strong>. Por ejemplo, <code>hdfs-site</code> agrupa propiedades de <code>hdfs-site.xml</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Fichero</th>
 <th>Clave</th>
-<th>Qué os permite interpretar</th>
+<th>Qué os ayuda a explicar</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>core-site.xml</code></td>
 <td><code>fs.defaultFS</code></td>
-<td>Destino de una ruta sin esquema.</td>
+<td>Dónde busca el cliente si no se ha escrito el esquema.</td>
+</tr>
+<tr>
+<td><code>core-site.xml</code></td>
+<td><code>fs.s3.impl</code>, <code>fs.s3a.impl</code></td>
+<td>Qué implementación puede gestionar cada esquema en ese cliente.</td>
 </tr>
 <tr>
 <td><code>hdfs-site.xml</code></td>
 <td><code>dfs.replication</code></td>
-<td>Objetivo predeterminado para nuevas escrituras replicadas.</td>
+<td>Cuántas copias se pedirán por defecto al escribir un fichero replicado.</td>
 </tr>
 <tr>
 <td><code>hdfs-site.xml</code></td>
 <td><code>dfs.blocksize</code></td>
-<td>Tamaño de bloque solicitado por defecto, en bytes.</td>
+<td>Cómo se dividiría un lote grande en bloques.</td>
+</tr>
+<tr>
+<td><code>hdfs-site.xml</code></td>
+<td><code>dfs.bytes-per-checksum</code>, <code>dfs.checksum.type</code></td>
+<td>Qué longitud se comprueba por fragmento y con qué algoritmo.</td>
 </tr>
 <tr>
 <td><code>yarn-site.xml</code></td>
 <td><code>yarn.resourcemanager.hostname</code></td>
-<td>Servidor de coordinación de recursos en una configuración simple.</td>
+<td>Dónde se coordina la asignación de recursos en una configuración sencilla.</td>
 </tr>
 <tr>
 <td><code>yarn-site.xml</code></td>
 <td><code>yarn.nodemanager.resource.memory-mb</code></td>
-<td>Memoria ofrecida por el NodeManager a los contenedores.</td>
+<td>Cuánta memoria ofrece un NodeManager a los contenedores de YARN.</td>
 </tr>
 <tr>
 <td><code>mapred-site.xml</code></td>
 <td><code>mapreduce.framework.name</code></td>
-<td>Entorno de ejecución de MapReduce.</td>
+<td>En qué entorno se ejecuta MapReduce, por ejemplo, el trabajo de DistCp del 3.6.</td>
 </tr>
 </tbody>
 </table>
-<p>Para consultar únicamente estas claves en los XML locales, si tenéis Python 3, ejecutad lo siguiente en el nodo principal. En Docker también podéis leer las entradas del <a href="../../assets/practicas/hotel-hadoop/config.env">config.env</a>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s">import os</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s">from pathlib import Path</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="s">import xml.etree.ElementTree as ET</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s">base = Path(os.environ.get("HADOOP_CONF_DIR") or "/etc/hadoop/conf")</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="s">for nombre, claves in {</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="s">    "core": ["fs.defaultFS"],</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="s">    "hdfs": ["dfs.replication", "dfs.blocksize"],</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="s">    "yarn": ["yarn.resourcemanager.hostname",</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="s">             "yarn.nodemanager.resource.memory-mb"],</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="s">    "mapred": ["mapreduce.framework.name"]</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="s">}.items():</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="s">    ruta = base / (nombre + "-site.xml")</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="s">    if not ruta.is_file():</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="s">        print(ruta, "no localizado")</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="s">        continue</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="s">    for clave in claves:</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="s">        valores = [p.findtext("value") for p in ET.parse(ruta).iter("property")</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="s">                   if (p.findtext("name") or "").strip() == clave]</span>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="s">        print(ruta.name, clave, valores or "sin valor explícito")</span>
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="s">PY</span>
-</span></code></pre></div>
-<p>Una propiedad ausente puede proceder de valores predeterminados, otra configuración o una sustitución. Un XML local describe ese equipo. Contrastad la configuración del cliente con la consola de EMR, la interfaz de YARN y las ubicaciones reales del fichero. Indicad siempre la fuente y el alcance.</p>
-<h2 id="3-entregad-un-manual-grafico-breve">3. Entregad un manual gráfico breve<a class="headerlink" href="#3-entregad-un-manual-grafico-breve" title="Permanent link">&para;</a></h2>
-<p>Incluid la orden, una captura recortada, valor y unidad, interpretación y una diferencia concreta entre entornos. Ocultad credenciales, direcciones privadas e identificadores de cuenta. Explicad qué tendríais que conservar fuera del HDFS temporal antes de terminar el clúster. Seguid el procedimiento de cierre del laboratorio.</p>
-<p><a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-configure-apps.html">Configuración de aplicaciones en Amazon EMR</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Comprobaciones de integridad en S3</a></p>
+<p>Leed este <strong>ejemplo ficticio</strong> de configuración de EMR. Es una propuesta para interpretar sobre el papel. No la apliquéis al clúster.</p>
+<div class="language-json highlight"><pre><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Classification"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hdfs-site"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"dfs.replication"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"dfs.blocksize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"134217728"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>El equipo ha pedido dos réplicas por defecto y bloques de hasta 128 MiB. Para saber si el cierre tiene dos copias, hay que comprobar además qué sistema contiene el fichero, cuándo se escribió y cuántas ubicaciones tiene ahora.</p>
+<details class="question">
+<summary>El cierre de ayer se escribió con factor 1. Si hoy cambiase el valor predeterminado a 2, ¿habríamos duplicado el cierre de ayer?</summary>
+<p>El nuevo valor orienta las nuevas escrituras que usan ese ajuste. El fichero existente conserva su propio objetivo hasta que se modifique. Y aunque se soliciten dos copias, el 3.5 mostró que hace falta otro DataNode apto para materializarlas.</p>
+</details>
+<h3 id="consultad-solo-las-claves-del-taller">Consultad solo las claves del taller<a class="headerlink" href="#consultad-solo-las-claves-del-taller" title="Permanent link">¶</a></h3>
+<p>Si disponéis de Python 3, pegad este bloque en la terminal Bash del equipo que estáis examinando. Busca los XML en <code>HADOOP_CONF_DIR</code> y, si esa variable no está definida, prueba <code>/etc/hadoop/conf</code>. El programa solo lee los ficheros y muestra las claves seleccionadas.</p>
+<div class="language-bash highlight"><pre><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import os</span>
+<span class="s">from pathlib import Path</span>
+<span class="s">import xml.etree.ElementTree as ET</span>
 
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-                
-              </article>
+<span class="s">base = Path(os.environ.get("HADOOP_CONF_DIR") or "/etc/hadoop/conf")</span>
+<span class="s">claves = {</span>
+<span class="s">    "core": ["fs.defaultFS", "fs.s3.impl", "fs.s3a.impl"],</span>
+<span class="s">    "hdfs": ["dfs.replication", "dfs.blocksize",</span>
+<span class="s">             "dfs.bytes-per-checksum", "dfs.checksum.type"],</span>
+<span class="s">    "yarn": ["yarn.resourcemanager.hostname",</span>
+<span class="s">             "yarn.nodemanager.resource.memory-mb"],</span>
+<span class="s">    "mapred": ["mapreduce.framework.name"]</span>
+<span class="s">}</span>
+<span class="s">for nombre, lista in claves.items():</span>
+<span class="s">    ruta = base / (nombre + "-site.xml")</span>
+<span class="s">    try:</span>
+<span class="s">        raiz = ET.parse(ruta)</span>
+<span class="s">    except (OSError, ET.ParseError) as error:</span>
+<span class="s">        print(ruta.name, type(error).__name__)</span>
+<span class="s">        continue</span>
+<span class="s">    for clave in lista:</span>
+<span class="s">        valores = [(p.findtext("value") or "").strip()</span>
+<span class="s">                   for p in raiz.iter("property")</span>
+<span class="s">                   if (p.findtext("name") or "").strip() == clave]</span>
+<span class="s">        print(ruta.name, clave, valores or "sin valor explícito")</span>
+<span class="s">PY</span>
+</code></pre></div>
+<p>Si no disponéis de Python, utilizad las consultas del apartado 1 y las propiedades visibles en el material de Docker o en los detalles de configuración de EMR. Indicad cuáles no habéis podido consultar.</p>
+<table>
+<thead>
+<tr>
+<th>Lo que aparece</th>
+<th>Qué significa</th>
+<th>Siguiente comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>No se encontró ese fichero en la ruta examinada.</td>
+<td>Comprobad el directorio de configuración del cliente.</td>
+</tr>
+<tr>
+<td><code>PermissionError</code></td>
+<td>Vuestra identidad no puede leer ese XML.</td>
+<td>Anotad la limitación y utilizad la información autorizada.</td>
+</tr>
+<tr>
+<td><code>sin valor explícito</code></td>
+<td>El XML examinado no declara la clave.</td>
+<td>Consultad el valor que utiliza el cliente. Puede proceder de un valor predeterminado u otra fuente.</td>
+</tr>
+<tr>
+<td>Dos valores o una expresión como <code>${…}</code></td>
+<td>El texto necesita interpretación.</td>
+<td>Contrastadlo con la configuración que utiliza la aplicación al ejecutarse.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contrastad-las-fuentes">Contrastad las fuentes<a class="headerlink" href="#contrastad-las-fuentes" title="Permanent link">¶</a></h3>
+<p>Imaginad que el programa imprime <code>hdfs-site.xml dfs.blocksize sin valor explícito</code> y que <code>hdfs getconf -confKey dfs.blocksize</code> devuelve <code>134217728</code>. Ambas observaciones pueden ser correctas. El programa ha examinado un XML. El cliente ha resuelto la propiedad al cargar su configuración.</p>
+<p>En el manual separad <strong>lo declarado</strong> en la configuración, <strong>lo que consulta el cliente</strong> y <strong>lo que observáis en el fichero</strong>. Una aplicación puede aportar ajustes propios. Para las tareas de cálculo, si el aula lo permite, ejecutad también la siguiente consulta.</p>
+<div class="language-bash highlight"><pre><code>yarn<span class="w"> </span>node<span class="w"> </span>-list
+</code></pre></div>
+<p>Buscad los NodeManagers registrados en estado <code>RUNNING</code>. Contrastad la memoria con la interfaz de YARN disponible en el laboratorio. Tened en cuenta que el XML del nodo principal puede diferir del de los trabajadores. Una cifra de memoria en ese XML no informa de la memoria libre en este instante.</p>
+<details class="question">
+<summary>El trabajo de DistCp está en ACCEPTED y todavía no copia datos. ¿Cambiaríais el tamaño de los bloques?</summary>
+<p>Primero comprobaríais si YARN tiene trabajadores disponibles y recursos suficientes para iniciar la aplicación, así como el estado de su cola. El tamaño de bloque no os indica por qué el trabajo sigue esperando.</p>
+</details>
+<h2 id="3-verificad-el-cierre-que-leera-el-panel">3. Verificad el cierre que leerá el panel<a class="headerlink" href="#3-verificad-el-cierre-que-leera-el-panel" title="Permanent link">¶</a></h2>
+<h3 id="si-la-entrada-esta-en-hdfs">Si la entrada está en HDFS<a class="headerlink" href="#si-la-entrada-esta-en-hdfs" title="Permanent link">¶</a></h3>
+<p>En Docker recuperad el valor de <code>ENTRADA</code> del <a href="../migracion/">3.6</a>. Si acabáis de abrir la terminal, buscad la ruta real en el parte de recuperación. En EMR el docente os indicará si existe una copia HDFS del lote de prácticas. <strong>Las variables de Docker no se trasladan a EMR</strong>.</p>
+<p>Si necesitáis introducir la ruta en Bash, ejecutad esta orden y pegad la ruta cuando la terminal la solicite. Utilizad una ruta de fichero concreta, sin comodines. Nunca incluyáis credenciales ni enlaces firmados.</p>
+<div class="language-bash highlight"><pre><code><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Ruta autorizada del CSV de cierre: "</span><span class="w"> </span>ENTRADA
+</code></pre></div>
+<p>Solo para el HDFS del clúster que estáis examinando, con el servicio predeterminado HDFS confirmado y permisos de consulta, ejecutad las siguientes órdenes. Si la entrada está en S3, pasad al siguiente apartado.</p>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ENTRADA</span><span class="p">:?Falta la ruta del cierre</span><span class="si">}</span><span class="s2">"</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ENTRADA</span><span class="p">:?Falta la ruta del cierre</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-checksum<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ENTRADA</span><span class="p">:?Falta la ruta del cierre</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>En el listado buscad longitud y factor solicitado. En <code>fsck</code> anotad el identificador de bloque y las ubicaciones reales. En la última salida registrad el algoritmo de Hadoop. Comparad los resultados con las predicciones del apartado 2.</p>
+<details class="question">
+<summary>El cliente devuelve dfs.replication igual a 2 y fsck muestra una ubicación. ¿Qué dato falta para diagnosticar el problema?</summary>
+<p>Consultad el objetivo del propio fichero. Si se creó con factor 1, una ubicación puede ser suficiente para ese objetivo. Si el fichero pide 2 y solo existe una réplica viva, investigad la copia pendiente. En ambos casos queda por comprobar el contenido frente a Finanzas.</p>
+</details>
+<h3 id="si-la-entrada-esta-en-amazon-s3">Si la entrada está en Amazon S3<a class="headerlink" href="#si-la-entrada-esta-en-amazon-s3" title="Permanent link">¶</a></h3>
+<p>En S3 el lote se almacena como un objeto. Para trabajar desde Hadoop se utiliza un conector. Según la <a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-s3a-migrate.html">guía de migración de AWS</a>, desde EMR 7.10.0 el conector predeterminado para <code>s3://</code>, <code>s3a://</code> y <code>s3n://</code> es S3A. Puede haber ajustes que cambien ese comportamiento. Anotad la versión de EMR y contrastad el esquema utilizado con su implementación.</p>
+<p>Si os han facilitado una URI de S3 para el CSV de aula, introducidla con <code>read</code> como en el paso anterior. Consultad el objeto concreto con el cliente de Hadoop.</p>
+<div class="language-bash highlight"><pre><code>hadoop<span class="w"> </span>fs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ENTRADA</span><span class="p">:?Falta la URI autorizada</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>Si tenéis acceso a sus propiedades en la consola de S3, localizad tamaño, versión si existe y suma de comprobación si está disponible. Si no tenéis acceso, indicadlo en la ficha. Para este objeto, dejad los campos «bloques HDFS» y «réplicas HDFS» como <strong>no aplicables</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Evidencia</th>
+<th>Pregunta que responde</th>
+<th>Precaución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud de 522 bytes</td>
+<td>¿Tiene el tamaño del CSV del aula?</td>
+<td>Las dos versiones tienen esa longitud.</td>
+</tr>
+<tr>
+<td>Versión de objeto</td>
+<td>¿Qué versión estamos examinando?</td>
+<td>Aseguraos de que el trabajo leyó esa misma versión.</td>
+</tr>
+<tr>
+<td><code>ETag</code></td>
+<td>¿Qué etiqueta devuelve S3 para el objeto?</td>
+<td>Una carga en varias partes puede producir un ETag que no es el MD5 del contenido.</td>
+</tr>
+<tr>
+<td>Suma de S3</td>
+<td>¿Qué comprobación de integridad está registrada?</td>
+<td>Revisad algoritmo, formato y si corresponde al objeto completo o combina partes.</td>
+</tr>
+<tr>
+<td>SHA-256 de los bytes leídos</td>
+<td>¿Coincide el contenido con la referencia de Finanzas?</td>
+<td>Comparad la huella completa con el manifiesto protegido del mismo corte.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>¿Podemos aumentar dfs.replication para proteger el CSV que ya está en S3?</summary>
+<p>Esa propiedad se aplica a escrituras replicadas en HDFS. Para el objeto revisad la conservación de versiones, los permisos, la política de retención y la posibilidad de recuperar el cierre desde otro entorno. El informe de bloques de HDFS no describe ese objeto.</p>
+</details>
+<h3 id="una-prueba-comun-para-ambas-rutas">Una prueba común para ambas rutas<a class="headerlink" href="#una-prueba-comun-para-ambas-rutas" title="Permanent link">¶</a></h3>
+<p>Para el <strong>CSV ficticio de la unidad</strong>, usad una sola lectura de la ruta elegida. Guardad la descarga en un directorio temporal local y haced todas las comprobaciones sobre ella. Así evitáis que una sustitución entre dos lecturas os haga calcular la huella de una versión y las noches de otra.</p>
+<p>El siguiente bloque se ejecuta en Bash. Utiliza la huella del CSV original de 522 bytes del <a href="../checksums/">3.3</a>. Si trabajáis con otro lote, necesitáis el manifiesto y los totales aprobados para ese lote.</p>
+<div class="language-bash highlight"><pre><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
+<span class="w">  </span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ENTRADA</span><span class="p">:?Indicad la ruta del CSV de aula</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">  </span><span class="nv">revision</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Directorio local de la prueba: </span><span class="nv">$revision</span><span class="s2">"</span>
+<span class="w">  </span>hadoop<span class="w"> </span>fs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$revision</span><span class="s2">/aprobado.csv"</span>
+<span class="w">  </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$revision</span><span class="s2">"</span>
+<span class="w">  </span><span class="nv">esperado</span><span class="o">=</span>064a43be25f2fb375b0a9e448f5e5ba7a65cf52540a585c9b28fe6ed33c32621
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s  aprobado.csv\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$esperado</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>-
+<span class="w">  </span>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {</span>
+<span class="s1">      ids[$1]++</span>
+<span class="s1">      total+=$4</span>
+<span class="s1">      if ($2=="Laredo") laredo+=$4</span>
+<span class="s1">      if ($1==1 &amp;&amp; $2=="Laredo") reserva=$4</span>
+<span class="s1">    }</span>
+<span class="s1">    END {</span>
+<span class="s1">      for (i=1;i&lt;=20;i++) if (ids[i]!=1) fallo=1</span>
+<span class="s1">      print NR-1, total, laredo, reserva</span>
+<span class="s1">      exit (fallo || NR!=21 || total!=62 || laredo!=12 || reserva!=3)</span>
+<span class="s1">    }'</span><span class="w"> </span>aprobado.csv
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Cierre de aula verificado"</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>La sesión secundaria se detiene si falla la descarga, la huella o la conciliación. La ruta de origen permanece intacta. El nombre local <code>aprobado.csv</code> permite verificar la descarga aunque la entrada se llamase de otra manera.</p>
+<table>
+<thead>
+<tr>
+<th>Salida esperada</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aprobado.csv: OK</code> o equivalente</td>
+<td>Los bytes descargados coinciden con la referencia del aula.</td>
+</tr>
+<tr>
+<td><code>20 62 12 3</code></td>
+<td>Hay 20 reservas, 62 noches en el grupo, 12 en Laredo y 3 en la reserva 1.</td>
+</tr>
+<tr>
+<td><code>Cierre de aula verificado</code></td>
+<td>Se superaron además los controles de claves y todos los pasos anteriores.</td>
+</tr>
+</tbody>
+</table>
+<p>Si podéis hacerlo en Docker, repetid la prueba con la ruta de <code>candidato.csv</code> del 3.5. Anotad el primer control que interrumpe la secuencia y volved a seleccionar la ruta recuperada antes de preparar el parte.</p>
+<details class="question">
+<summary>Al leer el candidato no ha aparecido 20 68 18 9. ¿Se ha estropeado el programa?</summary>
+<p>Si la descarga terminó y la huella falló, la secuencia se detuvo antes de ejecutar awk. Esa es la respuesta prevista. En el 3.5 ya medisteis las cifras del candidato para investigar el problema. En este control de admisión solo pasan a la conciliación las entradas que coinciden con la referencia.</p>
+</details>
+<h3 id="medid-el-coste-de-comprobar">Medid el coste de comprobar<a class="headerlink" href="#medid-el-coste-de-comprobar" title="Permanent link">¶</a></h3>
+<p>Hemos hecho una descarga y dos lecturas locales, una para la huella y otra para los recuentos. Para 522 bytes esa decisión resulta cómoda. Imaginad ahora un lote de 250 GB y un nodo principal con 80 GB libres. El procedimiento dejaría de ser viable por espacio incluso antes de calcular el tiempo.</p>
+<details class="question">
+<summary>¿Cómo adaptaríais la prueba para todos los hoteles?</summary>
+<p>Dividid el lote por ficheros cerrados, conservad una huella por fichero y repartid las comprobaciones entre trabajadores. Contrastad también el inventario completo y las claves entre particiones. Medid lecturas, red y tiempo de cálculo como en el 3.2. Una colección de huellas parciales no equivale por sí sola al SHA-256 del fichero completo.</p>
+</details>
+<h2 id="4-resolved-la-incidencia-de-las-740">4. Resolved la incidencia de las 7:40<a class="headerlink" href="#4-resolved-la-incidencia-de-las-740" title="Permanent link">¶</a></h2>
+<p><strong>Caso simulado para toda la clase.</strong> El equipo de noche ha dejado estas anotaciones. Los nombres de equipos y rutas son ficticios. Quienes dispongáis de EMR mantened esta tabla separada de vuestras mediciones.</p>
+<table>
+<thead>
+<tr>
+<th>Evidencia del turno de noche</th>
+<th>Valor simulado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clúster</td>
+<td>Un nodo principal, dos core y dos task.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td><code>fs.defaultFS = hdfs://hotel:8020</code> y <code>dfs.replication = 2</code>.</td>
+</tr>
+<tr>
+<td>Ruta recuperada en HDFS</td>
+<td><code>/recuperado/aprobado.csv</code>, dos ubicaciones, huella de Finanzas y 62 noches.</td>
+</tr>
+<tr>
+<td>Entrada configurada en el proceso</td>
+<td><code>s3://hotel-ejemplo/entrada/candidato.csv</code>, 522 bytes y 68 noches.</td>
+</tr>
+<tr>
+<td>Versión protegida en S3</td>
+<td><code>s3://hotel-ejemplo/cierres/lote-023/aprobado.csv</code>, pendiente de verificar desde el proceso.</td>
+</tr>
+<tr>
+<td>Fin previsto del clúster</td>
+<td>8:15.</td>
+</tr>
+</tbody>
+</table>
+<p>Un compañero propone añadir otro nodo de tareas para que el panel muestre las 62 noches. Otra compañera sugiere que basta con enseñar a dirección las dos ubicaciones del fichero recuperado. Antes de leer las soluciones, escribid qué consultaríais primero.</p>
+<details class="question">
+<summary>¿Qué fichero lee realmente el panel y por qué sigue mostrando 68 noches?</summary>
+<p>El proceso tiene configurada una URI explícita de S3 que apunta al candidato. Esa entrada prevalece sobre el sistema predeterminado. Las dos réplicas sanas pertenecen a un fichero de HDFS que el proceso no está leyendo. Añadir capacidad de cálculo tampoco corrige la selección de la versión.</p>
+</details>
+<details class="question">
+<summary>¿Qué haríais antes de autorizar la reapertura?</summary>
+<p>Comprobad la versión protegida de S3 con la identidad del proceso, el manifiesto y los recuentos. Proponed esa ruta como entrada del trabajo. Tras el cambio autorizado, repetid el cálculo y verificad en el panel el corte de las 23:00, las 62 noches del grupo y las 12 de Laredo. Si falta esa prueba, mantened la reapertura pendiente.</p>
+</details>
+<details class="question">
+<summary>¿Qué quedaría a las 8:15 si la única versión correcta siguiera en HDFS?</summary>
+<p>Al terminar el clúster se pierde su HDFS temporal. Tampoco podéis depender de una descarga en el disco del nodo principal. Antes del cierre necesitáis una versión verificada fuera del clúster, el manifiesto, el inventario y los resultados que deba consultar el panel. Probad que otro entorno autorizado puede leerlos.</p>
+</details>
+<p>Volved a la propuesta inicial. Si se va a terminar el clúster cada mañana, el cierre y el resultado que seguirá consultando recepción deben permanecer accesibles después. Acordad quién conserva las versiones, quién puede leerlas y cómo comprobaréis la restauración al día siguiente. Seguid el procedimiento de cierre del laboratorio asignado.</p>
+<p><a id="3-entregad-un-manual-grafico-breve"></a></p>
+<h2 id="5-entregad-un-manual-grafico-breve">5. Entregad un manual gráfico breve<a class="headerlink" href="#5-entregad-un-manual-grafico-breve" title="Permanent link">¶</a></h2>
+<p>Preparad una guía que pueda utilizar el siguiente turno sin preguntaros qué terminal abristeis. La podéis organizar en cuatro capturas recortadas o fichas. Para cada prueba incluid la orden o pantalla, el valor con su unidad, una interpretación y una decisión.</p>
+<table>
+<thead>
+<tr>
+<th>Ficha</th>
+<th>Qué enseñaréis</th>
+<th>Qué debe poder explicar el siguiente equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Entorno</td>
+<td>Versión de Hadoop, etiqueta de EMR si se conoce y tipos de nodos.</td>
+<td>Quién gestiona los metadatos, quién almacena bloques y quién ejecuta las tareas.</td>
+</tr>
+<tr>
+<td>2. Configuración</td>
+<td>Una propiedad del XML o de <code>config.env</code> y su consulta en el cliente.</td>
+<td>De dónde sale el valor y hasta dónde se aplica.</td>
+</tr>
+<tr>
+<td>3. Entrada</td>
+<td>Ruta anonimizada, sistema real y prueba de lectura.</td>
+<td>Qué versión alimentaría el panel y qué controles ha superado.</td>
+</tr>
+<tr>
+<td>4. Continuidad</td>
+<td>Ubicación del respaldo, manifiesto, resultado y prueba pendiente.</td>
+<td>Cómo recuperar el cierre aunque ya no exista el clúster.</td>
+</tr>
+</tbody>
+</table>
+<p>Usad esta plantilla para reunir las evidencias. Sustituid los huecos por datos observados o por el motivo que impidió obtenerlos.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Docker</th>
+<th>EMR real</th>
+<th>Fuente y conclusión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versión de Hadoop y sistema predeterminado</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Objetivo de réplicas y ubicaciones del CSV, si es HDFS</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Tamaño de bloque, bytes por suma y algoritmo</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>NodeManagers y entorno de MapReduce</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Ruta de entrada, huella y totales</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Datos que seguirán disponibles al terminar el clúster</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Distinguid «pendiente de comprobar» de «no aplicable».</strong> Si no habéis entrado en EMR, desconocéis su configuración real. Si la entrada verificada pertenece a S3, no tiene sentido asignarle el número de réplicas de HDFS. Ocultad credenciales, identificadores de cuenta, rutas privadas, nombres de depósitos reales y direcciones internas en las capturas.</p>
+<details class="success">
+<summary>Ejemplo de parte para dirección con las evidencias simuladas disponibles a las 7:40</summary>
+<p>El panel sigue leyendo el candidato de 68 noches. La copia de HDFS conserva las 62 aprobadas, pero dejará de estar disponible al terminar el clúster. Mantenemos el panel en pausa hasta verificar la versión protegida de Finanzas desde el proceso y comprobar el resultado actualizado. Mientras tanto, recepción puede consultar el informe provisional identificado con el corte de las 23:00.</p>
+</details>
+<p>Revisad la <a href="../ra3/">tabla de evidencias del RA3</a> y completad la <a href="../practica-integradora/">práctica integradora</a>. Para defender el taller, explicad qué dato os permitió identificar la entrada real y qué prueba os faltaría para asegurar que mañana se podrá recuperar.</p>
+<h3 id="documentacion-de-consulta">Documentación de consulta<a class="headerlink" href="#documentacion-de-consulta" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html">Tipos de nodo en Amazon EMR</a></li>
+<li><a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-file-systems.html">Almacenamiento y sistemas de ficheros en EMR</a></li>
+<li><a href="https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-configure-apps.html">Configuración de aplicaciones en Amazon EMR</a></li>
+<li><a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html">Comandos de HDFS</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html">Comprobaciones de integridad de objetos en S3</a></li>
+</ul>
+</article>
             </div>
           
           
