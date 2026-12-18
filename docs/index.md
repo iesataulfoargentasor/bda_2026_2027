@@ -18,7 +18,7 @@ Las **entregas evaluables** y los cuestionarios siguen en el aula Moodle (educan
 
 El Real Decreto [279/2021](https://www.boe.es/eli/es/rd/2021/04/20/279) fija el currículo básico. **Big Data aplicado** dura **75 horas** (8 ECTS) y forma para aplicar soluciones de Big Data, gestionar el almacenamiento y apoyar la toma de decisiones de negocio.
 
-El sitio cubre la **[UT1](ut1/ra1.md)** (diseñar la solución: ingesta, formato, Pentaho) y la **[UT2](ut2/ra2.md)** (gestionar el sistema: HDFS, cómputo distribuido, NoSQL/Mongo, réplicas).
+El sitio cubre la **[UT1](ut1/ra1.md)** (diseñar la solución: ingesta, formato, Pentaho), la **[UT2](ut2/ra2.md)** (gestionar el sistema: HDFS, cómputo distribuido, NoSQL/Mongo, réplicas) y la **[UT3](ut3/ra3.md)** (verificar el cierre y recuperar los datos).
 
 ## Unidades de trabajo
 
@@ -59,6 +59,22 @@ Hadoop/HDFS, MapReduce y YARN, familias NoSQL, MongoDB, modelado, réplicas y Py
 - [Práctica Integradora de la UT2](ut2/practica-integradora.md)
 - [Autoevaluación](ut2/autoevaluacion.md)
 
+### U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros
+
+El fichero de cierre se lee sin errores, pero el informe suma 68 noches donde Finanzas esperaba 62. ¿Publicamos el panel de las 8:00?
+
+- [La unidad](ut3/index.md)
+- [RA3 y criterios de evaluación](ut3/ra3.md)
+- [3.1 Calidad e integridad](ut3/calidad.md)
+- [3.2 Volumen, riesgo y sobrecarga](ut3/volumen.md)
+- [3.3 Sumas de verificación](ut3/checksums.md)
+- [3.4 Cliente, NameNode y DataNodes](ut3/servidor.md)
+- [3.5 Diagnóstico y mantenimiento de HDFS](ut3/mantenimiento.md)
+- [3.6 Migración y recuperación con DistCp](ut3/migracion.md)
+- [Taller de configuración en AWS EMR](ut3/emr.md)
+- [Práctica integradora de la UT3](ut3/practica-integradora.md)
+- [Autoevaluación](ut3/autoevaluacion.md)
+
 ## Cómo navegar
 
 - Usa el **menú lateral** para saltar entre apartados.
@@ -66,7 +82,7 @@ Hadoop/HDFS, MapReduce y YARN, familias NoSQL, MongoDB, modelado, réplicas y Py
 - La **búsqueda** del encabezado localiza un concepto (`Parquet`, `HDFS`, `Spoon`…).
 
 !!! tip "Cómo estudiar"
-    Lee el apartado, completa la [práctica integradora con Pentaho](ut1/tarea-clase.md) y la [transición a la UT2](ut1/transicion-ut2.md) (500 GB, un portátil), responde las autoevaluaciones ([UT1](ut1/autoevaluacion.md), [UT2](ut2/autoevaluacion.md)) y luego practica en Moodle. El test no sustituye a las pruebas del aula.
+    Lee el apartado, completa la [práctica integradora con Pentaho](ut1/tarea-clase.md) y la [transición a la UT2](ut1/transicion-ut2.md) (500 GB, un portátil), responde las autoevaluaciones ([UT1](ut1/autoevaluacion.md), [UT2](ut2/autoevaluacion.md), [UT3](ut3/autoevaluacion.md)) y luego practica en Moodle. El test no sustituye a las pruebas del aula.
 
 !!! info "Origen del material"
     Estos apuntes parten del temario de aula (eXeLearning UT1, PDF de Pentaho, ecosistema Hadoop/NoSQL del ciclo; licencia de partida [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) en los paquetes eXe). Se han reorganizado para el curso **2026/2027**.
