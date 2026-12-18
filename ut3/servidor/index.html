@@ -1545,6 +1545,26 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#una-terminal-tres-operaciones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una terminal, tres operaciones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#que-sabe-cada-uno-del-cierre-de-laredo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué sabe cada uno del cierre de Laredo?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
   <a href="#antes-de-guardar-el-primer-bloque" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1554,7 +1574,26 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#seguid-los-522-bytes-por-el-cluster-del-aula" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        Seguid los 522 bytes por el clúster del aula
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#dos-versiones-del-cierre-o-dos-replicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos versiones del cierre o dos réplicas
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#al-volver-a-leer" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1565,12 +1604,31 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#como-sabe-el-namenode-que-falta-una-copia" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Cómo sabe el NameNode que falta una copia?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#donde-se-ha-producido-el-cambio" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Dónde se ha producido el cambio?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#preparad-la-prueba-del-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparad la prueba del 3.5
       
     </span>
   </a>
@@ -1760,6 +1818,26 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#una-terminal-tres-operaciones-distintas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una terminal, tres operaciones distintas
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#que-sabe-cada-uno-del-cierre-de-laredo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué sabe cada uno del cierre de Laredo?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
   <a href="#antes-de-guardar-el-primer-bloque" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1769,7 +1847,26 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#seguid-los-522-bytes-por-el-cluster-del-aula" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        Seguid los 522 bytes por el clúster del aula
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#dos-versiones-del-cierre-o-dos-replicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos versiones del cierre o dos réplicas
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#al-volver-a-leer" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1780,12 +1877,31 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#como-sabe-el-namenode-que-falta-una-copia" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Cómo sabe el NameNode que falta una copia?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#donde-se-ha-producido-el-cambio" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Dónde se ha producido el cambio?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#preparad-la-prueba-del-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparad la prueba del 3.5
       
     </span>
   </a>
@@ -1885,90 +2001,400 @@
   
 
 
-<h1 id="34-cliente-namenode-y-datanodes">3.4 Cliente, NameNode y DataNodes<a class="headerlink" href="#34-cliente-namenode-y-datanodes" title="Permanent link">&para;</a></h1>
-<p>Al ejecutar <code>hdfs dfs -put</code> dentro de <code>namenode</code> coinciden en la misma máquina dos papeles. El programa que lanzáis es un <strong>cliente</strong>. El servicio que mantiene el árbol de directorios es el <strong>NameNode</strong>. Para distinguirlos, pensad qué cambiaría al lanzar la misma orden desde otro equipo configurado para acceder al clúster.</p>
-<h2 id="antes-de-guardar-el-primer-bloque">Antes de guardar el primer bloque<a class="headerlink" href="#antes-de-guardar-el-primer-bloque" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>El cliente</strong> resuelve el destino con la URI y la configuración, solicita crear el fichero e indica parámetros como replicación y tamaño de bloque. La aplicación ya debe haber decidido qué bytes va a enviar.</li>
-<li><strong>El NameNode</strong> comprueba la ruta, permisos y condiciones de creación. Registra la escritura en curso. Cuando se solicita un bloque, asigna su identificador y propone DataNodes según disponibilidad, espacio y topología.</li>
-<li><strong>El cliente</strong> prepara fragmentos y calcula sus CRC mientras recibe bytes de la aplicación. Puede acumular datos en memoria antes de obtener el primer destino. La asignación del bloque es necesaria para enviarlo, no para calcular matemáticamente un CRC.</li>
-<li><strong>Los DataNodes</strong> reciben paquetes de datos y sumas. En una cadena de escritura reenvían los paquetes al siguiente destino y almacenan la réplica con sus metadatos. Las confirmaciones vuelven por la cadena. El cliente coordina el cierre con el NameNode.</li>
-</ol>
+<h1 id="34-cliente-namenode-y-datanodes">3.4 Cliente, NameNode y DataNodes<a class="headerlink" href="#34-cliente-namenode-y-datanodes" title="Permanent link">¶</a></h1>
+<p><strong>Seguís en la terminal del <a href="../checksums/">3.3</a>.</strong> En la carpeta temporal tenéis el cierre de Finanzas, la versión que leyó el panel y el manifiesto con la huella de referencia. Sabéis que en la reserva 1 de Laredo el carácter <code>3</code> pasó a ser un <code>9</code>. También sabéis que esa diferencia explica las seis noches de más.</p>
+<p>Un compañero mira la terminal y comenta:</p>
+<blockquote>
+<p>«Hemos entrado en el contenedor <code>namenode</code> y allí hemos calculado la huella. Supongo que el NameNode recibe el CSV, comprueba si es el bueno y después lo reparte entre los DataNodes. Entonces, ¿por qué dejaría subir el fichero de 68 noches?».</p>
+</blockquote>
+<p>Antes de seguir, dibujad el recorrido que propone vuestro compañero. <strong>¿Por dónde pasarían los 522 bytes del CSV? ¿Quién tendría que conocer la cifra de 62 noches para rechazar el candidato?</strong> Guardad el dibujo. Al final vais a corregirlo con las pruebas del cierre.</p>
+<p>En este apartado aprenderéis a distinguir <strong>quién autoriza la escritura, quién calcula las sumas y quién conserva los datos</strong>. Es lo que tendréis que justificar en el <a href="../ra3/">criterio d) del RA3</a>.</p>
+<h2 id="una-terminal-tres-operaciones-distintas">Una terminal, tres operaciones distintas<a class="headerlink" href="#una-terminal-tres-operaciones-distintas" title="Permanent link">¶</a></h2>
+<p>En el <a href="../../ut2/ecosistema/">laboratorio de la UT2</a> entrasteis en el contenedor <code>namenode</code> con <code>docker compose exec namenode bash</code>. Esa orden abrió una consola en una máquina donde ya estaba funcionando el servicio NameNode. Desde esa consola podéis ejecutar muchos programas. El nombre del contenedor indica <strong>dónde</strong> los ejecutáis. Para saber <strong>quién hace el trabajo</strong>, tenéis que mirar qué programa habéis lanzado.</p>
+<p>Comparad estas tres órdenes. Son ejemplos para interpretar. La subida la haréis en el <a href="../mantenimiento/">3.5</a>, cuando hayáis preparado la ruta de destino.</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>¿Quién trabaja?</th>
+<th>¿Qué contenido lee?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sha256sum aprobado.csv</code></td>
+<td>La herramienta local <code>sha256sum</code>.</td>
+<td>Los bytes del fichero de la carpeta actual.</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -ls /</code></td>
+<td>El cliente HDFS pide al NameNode el listado de la raíz.</td>
+<td>Recibe nombres, permisos y otros metadatos. No necesita descargar los CSV.</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -put aprobado.csv /cierres/</code></td>
+<td>El cliente HDFS solicita la creación y envía los datos a los DataNodes elegidos.</td>
+<td>Lee el CSV local y lo escribe en el sistema distribuido si el destino está preparado y tiene permiso.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>Si ejecutáis sha256sum con el clúster parado, ¿podéis obtener la huella?</summary>
+<p>Sí, siempre que el programa y el fichero local sigan accesibles en el equipo desde el que trabajáis. Por ejemplo, podéis calcularla sobre una copia de vuestro portátil. Si habéis detenido el contenedor que contiene la única copia en <code>/tmp</code>, primero necesitaréis volver a acceder a ella. Para calcular SHA-256 no hace falta consultar el catálogo de HDFS.</p>
+</details>
+<p>Imaginad ahora que el grupo hotelero instala el cliente Hadoop en un equipo de Finanzas con configuración, conectividad y permisos adecuados. Al lanzar <code>-put</code> desde allí, <strong>el cliente estará en Finanzas</strong>. El servicio NameNode y los DataNodes seguirán en sus equipos. El reparto de responsabilidades se mantiene.</p>
+<h2 id="que-sabe-cada-uno-del-cierre-de-laredo">¿Qué sabe cada uno del cierre de Laredo?<a class="headerlink" href="#que-sabe-cada-uno-del-cierre-de-laredo" title="Permanent link">¶</a></h2>
+<p>Para guardar un fichero distribuido hay que resolver dos problemas. Alguien debe recordar <strong>qué bloques forman el fichero y dónde encontrarlos</strong>. Otros procesos deben conservar <strong>los bytes de esos bloques</strong>. La aplicación que escribe o lee coordina las peticiones que necesita.</p>
+<table>
+<thead>
+<tr>
+<th>Participante</th>
+<th>Qué hace con el cierre</th>
+<th>Qué desconoce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cliente HDFS</strong></td>
+<td>Lee los bytes locales, solicita la creación, calcula los CRC al escribir y envía paquetes. Al leer, puede comprobar los CRC recibidos.</td>
+<td>El significado de las columnas, salvo que la aplicación incorpore reglas de negocio.</td>
+</tr>
+<tr>
+<td><strong>NameNode</strong></td>
+<td>Gestiona rutas, permisos y bloques. Elige destinos para nuevas réplicas y mantiene información sobre su ubicación.</td>
+<td>Si las tres noches de la reserva 1 son las que aprobó Finanzas.</td>
+</tr>
+<tr>
+<td><strong>DataNode</strong></td>
+<td>Guarda réplicas de bloques y sus metadatos de verificación. Atiende peticiones de lectura y escritura.</td>
+<td>Qué informe de dirección utiliza esos bytes.</td>
+</tr>
+<tr>
+<td><strong>Equipo de datos y Finanzas</strong></td>
+<td>Custodian la referencia, contrastan las reservas con el cierre y deciden si se publica el panel.</td>
+<td>Qué réplicas están disponibles en este momento, hasta consultar el clúster.</td>
+</tr>
+</tbody>
+</table>
+<p>Fijaos en que la palabra <strong>metadatos</strong> aparece en dos sitios. En el NameNode interesa la relación entre la ruta y los bloques. En un DataNode, el fichero <code>.meta</code> que acompaña a cada réplica contiene información necesaria para verificar sus fragmentos. En el hotel, el manifiesto <code>cierre.sha256</code> es una tercera referencia que habéis preparado vosotros.</p>
+<details class="example">
+<summary>¿Dónde buscaríais cada respuesta?</summary>
+<p>Si os preguntan en qué nodo está el bloque, consultad las ubicaciones conocidas por el NameNode. Para comprobar un fragmento durante la lectura, el cliente utiliza los CRC asociados a la réplica. Para decidir si la descarga coincide con el cierre de las 23:00, utilizad el manifiesto de Finanzas. Cada referencia responde a una pregunta diferente.</p>
+</details>
+<h2 id="antes-de-guardar-el-primer-bloque">Antes de guardar el primer bloque<a class="headerlink" href="#antes-de-guardar-el-primer-bloque" title="Permanent link">¶</a></h2>
+<p>Vamos a seguir <code>aprobado.csv</code> desde la carpeta temporal. En <a href="../mantenimiento/">3.5</a> utilizaréis una ruta propia para cada ensayo. Para leer el ejemplo, imaginad que el directorio de destino ya existe y se llama <code>/user/hadoop/ut3.ejemplo/</code>.</p>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>aprobado.csv<span class="w"> </span>/user/hadoop/ut3.ejemplo/
+</code></pre></div>
+<p><strong>1. El cliente distingue el origen del destino.</strong> Con <code>-put</code>, el primer argumento identifica el fichero local. El segundo es la ruta de destino. Al no llevar un esquema explícito, el cliente consulta <code>fs.defaultFS</code>. En el aula vale <code>hdfs://namenode:8020</code>. Por eso dirige la solicitud de creación al servicio NameNode.</p>
+<p><strong>2. El NameNode comprueba si la escritura puede empezar.</strong> Examina la ruta, los permisos del usuario y las condiciones de creación. Si la operación se admite, registra la escritura en curso. En una escritura ordinaria, el cliente mantiene el derecho a seguir escribiendo ese fichero mientras la operación permanece activa. Esa concesión temporal se conoce como <em>lease</em>.</p>
+<p><strong>3. El cliente prepara los datos.</strong> A medida que recibe los bytes de la aplicación, los agrupa en fragmentos y calcula sus CRC. Reúne datos y sumas en paquetes que enviará por la red. Puede empezar a preparar información en memoria antes de conocer el destino del primer bloque.</p>
+<p><strong>4. El cliente pide un bloque al NameNode.</strong> El NameNode asigna un identificador y propone destinos según la replicación solicitada, los nodos disponibles, su capacidad y la política de colocación. Ahora el cliente sabe con qué DataNode debe abrir la conexión de datos.</p>
+<div class="admonition info">
+<p class="admonition-title">La pregunta clave del criterio d)</p>
+<p>¿Necesita el cliente conocer la dirección del DataNode para calcular el CRC de los primeros 512 bytes? Puede calcularlo en memoria con esos bytes y el algoritmo elegido. Para enviar el bloque sí necesita los destinos que proporciona el NameNode. La autorización de escritura, el cálculo de las sumas y la elección de destino son operaciones distintas.</p>
+</div>
+<details class="question">
+<summary>Si el NameNode admite la creación, ¿está ya a salvo el CSV?</summary>
+<p>Todavía no. Podría no haber un DataNode apto para el primer bloque, fallar la conexión o interrumpirse el envío. El cliente debe completar la escritura y cerrar el fichero. Después comprobaréis que se puede descargar y que coincide con la referencia.</p>
+</details>
+<h2 id="seguid-los-522-bytes-por-el-cluster-del-aula">Seguid los 522 bytes por el clúster del aula<a class="headerlink" href="#seguid-los-522-bytes-por-el-cluster-del-aula" title="Permanent link">¶</a></h2>
+<p>Recuperad los números del <a href="../volumen/#el-coste-de-guardar-las-comprobaciones">3.2</a>. El tamaño de bloque configurado es de 128 MiB. El CSV original tiene 522 bytes y el tamaño de fragmento es de 512 bytes. La replicación del aula es 1.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Resultado para <code>aprobado.csv</code></th>
+<th>Cómo se obtiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bloques lógicos</td>
+<td>1</td>
+<td>Los 522 bytes caben en un bloque.</td>
+</tr>
+<tr>
+<td>Fragmentos de verificación</td>
+<td>2</td>
+<td>El primero contiene 512 bytes y el segundo los 10 restantes.</td>
+</tr>
+<tr>
+<td>CRC32C</td>
+<td>2 valores, 8 bytes en total</td>
+<td>Cada fragmento tiene un CRC de 4 bytes. Se excluye la cabecera de metadatos.</td>
+</tr>
+<tr>
+<td>Réplicas del bloque</td>
+<td>1</td>
+<td>El entorno básico tiene un DataNode y solicita una copia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bloque, fragmento y paquete</strong> describen aspectos distintos. El bloque es la unidad que HDFS distribuye y replica. El fragmento delimita los bytes que cubre un CRC. El paquete agrupa información para transportarla por la red. Contar dos CRC no permite concluir que se hayan enviado dos paquetes o que existan dos copias.</p>
+<p>Leed el diagrama de arriba abajo. Seguid primero las flechas que llegan al NameNode. Después localizad la única flecha que transporta el contenido del CSV hacia el DataNode. Se omiten los detalles de conexión y los mensajes repetidos.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Cliente HDFS
+    participant N as NameNode
+    participant A as DataNode A
+    C-&gt;&gt;N: Solicitar creación
+    N--&gt;&gt;C: Admitir escritura
+    C-&gt;&gt;C: Preparar fragmentos y CRC
+    C-&gt;&gt;N: Solicitar bloque
+    N--&gt;&gt;C: Identificador y destino A
+    C-&gt;&gt;A: Enviar datos y CRC
+    A-&gt;&gt;A: Guardar réplica y metadatos
+    A--&gt;&gt;C: Confirmar paquetes
+    C-&gt;&gt;N: Solicitar cierre
+    N--&gt;&gt;C: Confirmar finalización
+</code></pre>
+<p>El cliente envía los bytes al <strong>DataNode A</strong>. El NameNode interviene al crear, asignar y completar el fichero. En una escritura ordinaria de HDFS, los bytes del CSV no pasan a través del NameNode.</p>
+<details class="question">
+<summary>¿Qué cambia al repetir el recorrido con candidato.csv?</summary>
+<p>El cliente recibe nueve noches en la reserva 1. Calcula el primer CRC con esos bytes. El segundo fragmento sigue igual. HDFS asigna al candidato su propio bloque y lo puede almacenar en el mismo DataNode. Las dos escrituras pueden terminar correctamente aunque solo una versión coincida con Finanzas.</p>
+</details>
+<h2 id="dos-versiones-del-cierre-o-dos-replicas">Dos versiones del cierre o dos réplicas<a class="headerlink" href="#dos-versiones-del-cierre-o-dos-replicas" title="Permanent link">¶</a></h2>
+<p>Un compañero os dice que ya tenemos una copia de seguridad porque en HDFS aparecen <code>aprobado.csv</code> y <code>candidato.csv</code>. Antes de contestarle, fijad la atención en lo que identifica cada nombre.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th style="text-align: right;">Ficheros visibles</th>
+<th style="text-align: right;">Bloques lógicos</th>
+<th style="text-align: right;">Réplicas físicas de bloques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo el aprobado, con factor 1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Aprobado y candidato, cada uno con factor 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 en total, una de cada bloque</td>
+</tr>
+<tr>
+<td>Solo el aprobado, con factor 2 alcanzado</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2 del mismo bloque, en dos DataNodes</td>
+</tr>
+<tr>
+<td>Solo el aprobado, con factor 2 solicitado y un único DataNode</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1 disponible y otra pendiente</td>
+</tr>
+</tbody>
+</table>
+<p>En el segundo caso, si se pierde el único DataNode, podríais perder <strong>las dos versiones</strong>. En el tercero, si falla un nodo, el cliente puede intentar leer la réplica del otro. Pero si alguien cargó el fichero equivocado desde el principio, la replicación conservará ese contenido equivocado.</p>
+<p>Para estudiar el tercer caso, imaginad que el grupo hotelero dispone de dos DataNodes aptos y solicita dos réplicas. El NameNode asigna el bloque y devuelve la lista de destinos. El cliente abre una <strong>cadena de escritura</strong>, también llamada <em>pipeline</em>.</p>
 <pre class="mermaid"><code>sequenceDiagram
     participant C as Cliente HDFS
     participant N as NameNode
     participant A as DataNode A
     participant B as DataNode B
-    C-&gt;&gt;N: Crear la ruta del cierre
-    N--&gt;&gt;C: Escritura admitida
-    C-&gt;&gt;C: Agrupar bytes y calcular CRC
-    C-&gt;&gt;N: Solicitar bloque
+    C-&gt;&gt;N: Solicitar bloque con dos copias
     N--&gt;&gt;C: Bloque y destinos A y B
-    C-&gt;&gt;A: Paquete con datos y CRC
+    C-&gt;&gt;A: Enviar paquete con datos y CRC
     A-&gt;&gt;B: Reenviar paquete
-    B--&gt;&gt;A: Confirmar
-    A--&gt;&gt;C: Confirmar cadena
-    C-&gt;&gt;N: Completar fichero
-    N--&gt;&gt;C: Cierre confirmado</code></pre>
-<p>El dibujo simplifica una escritura con dos destinos. En vuestro Docker básico <strong>solo existe A</strong>. El flujo de bytes va del cliente al DataNode. El NameNode administra el espacio de nombres y el mapa de bloques. Los DataNodes comunican que siguen vivos mediante latidos e informan de sus bloques mediante inventarios.</p>
-<h2 id="al-volver-a-leer">Al volver a leer<a class="headerlink" href="#al-volver-a-leer" title="Permanent link">&para;</a></h2>
-<p>El cliente solicita ubicaciones al NameNode y lee de una réplica próxima. En una lectura normal con verificación activa calcula los CRC de los fragmentos recibidos y los compara con los almacenados. Si detecta una discrepancia puede probar otra réplica y comunicar la sospecha al NameNode. La recuperación de la redundancia requiere una fuente válida y destinos disponibles.</p>
+    B--&gt;&gt;A: Confirmar recepción
+    A--&gt;&gt;C: Confirmar la cadena
+    C-&gt;&gt;N: Solicitar cierre del fichero
+    N--&gt;&gt;C: Confirmar finalización
+</code></pre>
+<p>El cliente se conecta al primer destino. A recibe y reenvía hacia B mientras se procesa la escritura. Las confirmaciones de los paquetes, llamadas <strong>ACK</strong>, vuelven en sentido inverso. En el recorrido normal, el cliente no tiene que enviar el fichero completo dos veces desde el portátil.</p>
+<details class="question">
+<summary>¿Qué flechas borraríais para representar vuestro Docker?</summary>
+<p>Eliminad B, el reenvío de A a B y la confirmación de B a A. El NameNode devuelve un único destino y A confirma al cliente. La preparación de CRC sigue siendo necesaria con una sola réplica.</p>
+</details>
+<details class="question">
+<summary>Si el cliente recibe la confirmación de la cadena, ¿puede autorizar el panel de las 8:00?</summary>
+<p>El ACK informa sobre el procesamiento de un paquete en la cadena. Aún hay que completar y cerrar la escritura del fichero. Para autorizar el panel también debéis contrastar el contenido con la referencia de las 23:00 y revisar los totales. Ninguna confirmación de red certifica las noches de Laredo.</p>
+</details>
+<h2 id="al-volver-a-leer">Al volver a leer<a class="headerlink" href="#al-volver-a-leer" title="Permanent link">¶</a></h2>
+<p>A las 7:40 queréis recuperar el cierre que está en HDFS. En la terminal del cliente se ejecutaría una orden como esta, suponiendo que la ruta de ejemplo existiera y la descarga local no existiera todavía.</p>
+<div class="language-bash highlight"><pre><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span>/user/hadoop/ut3.ejemplo/aprobado.csv<span class="w"> </span>descarga.csv
+</code></pre></div>
+<ol>
+<li><strong>Localizar.</strong> El cliente solicita al NameNode las ubicaciones de los bloques. Para este fichero basta un bloque. Si hay varias réplicas, normalmente se intenta utilizar una próxima.</li>
+<li><strong>Leer.</strong> El cliente se conecta al DataNode seleccionado y recibe los datos y la información de verificación necesaria.</li>
+<li><strong>Comprobar.</strong> En una lectura normal con verificación activa, el cliente vuelve a calcular los CRC y los compara con los de la réplica. Si detecta una discrepancia, puede intentar otra ubicación y comunicar la sospecha al NameNode.</li>
+<li><strong>Contrastar con Finanzas.</strong> Una vez descargado el CSV, calculáis su SHA-256 y lo comparáis con la referencia externa. La lectura de HDFS y la aprobación del cierre responden a preguntas distintas.</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>Situación</th>
-<th>Qué observaríais</th>
-<th>Qué comprobar después</th>
+<th>Qué os ha ocurrido</th>
+<th>Qué podéis afirmar</th>
+<th>Qué debéis investigar</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Sin permiso de creación</td>
-<td>Falla la solicitud inicial.</td>
-<td>Usuario y permisos del directorio padre.</td>
+<td>La descarga termina y el SHA-256 coincide con el aprobado.</td>
+<td>La descarga coincide con la referencia de Finanzas.</td>
+<td>Si el panel utilizó esa misma versión y sumó bien.</td>
 </tr>
 <tr>
-<td>Sin destinos aptos</td>
-<td>Puede admitirse la ruta y fallar la asignación del bloque.</td>
-<td>DataNodes vivos, espacio y política de colocación.</td>
+<td>La descarga termina, pero el SHA-256 corresponde al candidato.</td>
+<td>Habéis recuperado bytes distintos de los aprobados.</td>
+<td>Qué versión se cargó, qué ruta se leyó y cuándo cambió el contenido.</td>
 </tr>
 <tr>
-<td>Fallo al leer A, B disponible</td>
-<td>La lectura podría terminar gracias a B.</td>
-<td>Informe de bloques y recuperación del número de copias.</td>
+<td>Falla el CRC al leer A y la lectura termina desde B.</td>
+<td>Otra réplica permitió recuperar los datos.</td>
+<td>Qué réplica falló y si se ha restablecido la redundancia.</td>
 </tr>
 <tr>
-<td>Única réplica dañada</td>
-<td>El CRC permite detectar el problema.</td>
-<td>Disponibilidad de una copia independiente validada.</td>
+<td>Falla la lectura de la única réplica y no hay otra disponible.</td>
+<td>En ese momento no podéis recuperar el bloque desde otra réplica de HDFS.</td>
+<td>Si el problema es de acceso o de datos y qué copia independiente podéis restaurar.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="donde-se-ha-producido-el-cambio">¿Dónde se ha producido el cambio?<a class="headerlink" href="#donde-se-ha-producido-el-cambio" title="Permanent link">&para;</a></h2>
-<p>Una tarea de Pentaho transforma el CSV antes de subirlo. Otra lo descarga al día siguiente. ¿Podéis atribuir a Hadoop una diferencia entre la huella previa a Pentaho y la descarga?</p>
-<details class="success">
-<summary>Situad los puntos de control</summary>
-<p>Guardad una huella del original y otra del resultado de Pentaho justo antes de <code>-put</code>. La segunda es la referencia para la descarga. Para comprobar la transformación necesitáis además reglas sobre las filas. El NameNode desconoce qué significa «tres noches».</p>
+<details class="question">
+<summary>¿Puede el NameNode reconstruir las noches perdidas a partir del CRC?</summary>
+<p>El CRC sirve para detectar discrepancias. Su valor no contiene información suficiente para recuperar todo el fragmento original. En el esquema de replicación de aula, la recuperación necesita una copia sana o una fuente independiente, como el cierre guardado por Finanzas.</p>
 </details>
-<p><strong>Para defender el criterio d)</strong>, dibujad qué flechas desaparecerían al pasar de dos DataNodes a uno. Después explicad por qué ejecutar <code>sha256sum</code> en la consola de <code>namenode</code> no convierte al servicio NameNode en autor de esa huella.</p>
-<p><a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html">Arquitectura de HDFS</a> · <a href="../mantenimiento/">Comprobadlo en Docker</a></p>
-
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-                
-              </article>
+<h2 id="como-sabe-el-namenode-que-falta-una-copia">¿Cómo sabe el NameNode que falta una copia?<a class="headerlink" href="#como-sabe-el-namenode-que-falta-una-copia" title="Permanent link">¶</a></h2>
+<p>Los DataNodes se comunican con el NameNode incluso cuando nadie está leyendo el panel. Para interpretar las alertas del hotel, distinguid dos tipos de mensaje.</p>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué comunica</th>
+<th>Qué límite tiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Latido</strong> (<em>heartbeat</em>)</td>
+<td>El DataNode sigue comunicándose y aporta información sobre su estado y capacidad.</td>
+<td>Un nodo activo puede tener un bloque dañado.</td>
+</tr>
+<tr>
+<td><strong>Informe de bloques</strong> (<em>block report</em>)</td>
+<td>Informa de los bloques que conserva el DataNode. También se notifican cambios de forma incremental.</td>
+<td>El inventario no demuestra que las reservas coincidan con el cierre aprobado.</td>
+</tr>
+</tbody>
+</table>
+<p>Si un DataNode deja de enviar latidos durante el intervalo establecido, el NameNode puede considerarlo fuera de servicio. Si faltan copias, puede ordenar la creación de nuevas réplicas a partir de otras sanas, siempre que existan destinos aptos. Los datos se transfieren entre los DataNodes.</p>
+<p>En el <a href="https://github.com/iesataulfoargentasor/bda_2026_2027/actions/runs/50390760671">ensayo del aula</a> se solicitó una segunda réplica del candidato. Estas tres líneas, abreviadas, resumen lo que comunicó HDFS.</p>
+<div class="language-text highlight"><pre><code>Live datanodes (1)
+Target Replicas is 2 but found 1 live replica(s)
+Status: HEALTHY
+</code></pre></div>
+<details class="question">
+<summary>¿Cómo pueden aparecer HEALTHY y una réplica pendiente a la vez?</summary>
+<p>El bloque conserva una copia accesible y no aparece como perdido. El objetivo es tener dos, pero solo existe un DataNode. Podéis leer el fichero mientras ese nodo funcione, aunque falte la protección que esperabais. En el 3.5 revisad tanto el estado general como el contador de bloques con réplicas insuficientes.</p>
+</details>
+<h2 id="donde-se-ha-producido-el-cambio">¿Dónde se ha producido el cambio?<a class="headerlink" href="#donde-se-ha-producido-el-cambio" title="Permanent link">¶</a></h2>
+<p>Volved a la incidencia del hotel. Para acotar el problema, marcad tres puntos de control. Usaremos <strong>A</strong> para la huella de la versión de tres noches y <strong>B</strong> para la de nueve. Son etiquetas abreviadas de las huellas del <a href="../checksums/">3.3</a>, independientes de los nombres de los DataNodes.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Cierre de Finanzas</th>
+<th>Copia justo antes de <code>-put</code></th>
+<th>Descarga de HDFS</th>
+<th style="text-align: right;">Panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>B</td>
+<td>B</td>
+<td style="text-align: right;">68 noches</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>A</td>
+<td>B</td>
+<td style="text-align: right;">68 noches</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+<td style="text-align: right;">68 noches</td>
+</tr>
+</tbody>
+</table>
+<p>Intentad explicar cada fila sin consultar la solución. Suponed que el cierre debía copiarse sin transformaciones y que solo hay dos versiones conocidas.</p>
+<details class="success">
+<summary>Caso 1 · El candidato ya tenía nueve noches</summary>
+<p>La primera diferencia aparece antes de la escritura. Revisad la exportación, las transformaciones y la selección del fichero local. Es lo que provocasteis con <code>sed</code> en el 3.3. Si HDFS conserva B y devuelve B, ha conservado lo que se le entregó.</p>
+</details>
+<details class="success">
+<summary>Caso 2 · La huella cambia entre la subida y la descarga</summary>
+<p>Comprobad que las evidencias pertenecen al mismo envío, ruta y versión. Puede haberse leído el candidato por error, haberse sustituido el fichero o haberse registrado otra ejecución. Consultad los registros y las incidencias de lectura antes de atribuir la diferencia a un daño físico.</p>
+</details>
+<details class="success">
+<summary>Caso 3 · El fichero recuperado contiene las 62 noches</summary>
+<p>Confirmad qué ruta leyó realmente el panel. Si leyó A, revisad las uniones con cobros, las filas duplicadas, las agrupaciones y si el panel muestra un resultado anterior. La descarga de A no demuestra por sí sola que el panel leyera A.</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">¿Y si Pentaho debe transformar las reservas?</p>
+<p>Guardad una referencia del original y otra del resultado de la transformación. Para comprobar la transferencia utilizad la huella del fichero que realmente subisteis. Para verificar la transformación, aplicad las reglas de calidad del <a href="../calidad/">3.1</a>. Un cambio de formato autorizado puede cambiar la huella sin alterar las noches.</p>
+</div>
+<h2 id="preparad-la-prueba-del-35">Preparad la prueba del 3.5<a class="headerlink" href="#preparad-la-prueba-del-35" title="Permanent link">¶</a></h2>
+<p>Recuperad ahora el dibujo inicial. Para la <a href="../practica-integradora/">fase 2 de la práctica integradora</a>, trazad con un color las peticiones de metadatos y con otro el recorrido de los bytes. Indicad dónde se calcula el primer CRC, dónde queda guardado y quién lo contrasta en la lectura. Añadid a un lado el manifiesto que conserva Finanzas.</p>
+<p>En la <strong>misma terminal del contenedor</strong> que utilizasteis en el 3.3, podéis recoger estas evidencias de solo lectura. Si habéis perdido la sesión, seguid las indicaciones del <a href="../checksums/#el-parte-de-guardia-que-podeis-afirmar">final del 3.3</a>. No ejecutéis todavía los ejemplos de subida y descarga de esta página.</p>
+<div class="language-bash highlight"><pre><code><span class="nb">pwd</span>
+ls<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span>cierre.sha256
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>fs.defaultFS
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.blocksize
+hdfs<span class="w"> </span>getconf<span class="w"> </span>-confKey<span class="w"> </span>dfs.replication
+hdfs<span class="w"> </span>dfsadmin<span class="w"> </span>-report
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Pregunta para el cuaderno</th>
+<th>Dónde mirar</th>
+<th>Resultado de referencia en el aula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué servicio recibe las peticiones de metadatos?</td>
+<td><code>fs.defaultFS</code></td>
+<td><code>hdfs://namenode:8020</code></td>
+</tr>
+<tr>
+<td>¿Cuántos bloques necesita cada CSV de 522 bytes?</td>
+<td><code>dfs.blocksize</code></td>
+<td>134 217 728 bytes por bloque. Basta uno por fichero.</td>
+</tr>
+<tr>
+<td>¿Cuántas copias se solicitan por defecto?</td>
+<td><code>dfs.replication</code></td>
+<td>1 por bloque.</td>
+</tr>
+<tr>
+<td>¿Cuántos destinos de datos están activos?</td>
+<td><code>Live datanodes</code> en el informe</td>
+<td>1 en el entorno básico.</td>
+</tr>
+</tbody>
+</table>
+<p>Los ajustes del cliente indican valores predeterminados. En el <a href="../mantenimiento/">3.5</a> consultaréis los bloques y las ubicaciones <strong>reales</strong> de cada fichero. Si el sistema predeterminado aparece como <code>file:///</code> o no hay DataNodes vivos, revisad el entorno antes de subir nada.</p>
+<details class="question">
+<summary>¿Cómo responderíais ahora al compañero del principio?</summary>
+<p>Al ejecutar <code>sha256sum</code> usamos una herramienta local. Durante <code>-put</code> el cliente HDFS calcula los CRC, el NameNode autoriza la escritura y elige los destinos, y los DataNodes almacenan los bytes y sus sumas. El candidato puede guardarse correctamente con nueve noches porque eso es lo que entregamos. Para saber si sirve para el cierre hay que compararlo con la referencia de Finanzas.</p>
+</details>
+<p><strong>Dejad por escrito una predicción.</strong> Cuando subáis los dos CSV, ¿qué esperáis que ocurra con la lectura de cada uno, con su huella frente al cierre y con el número de ubicaciones si pedís dos copias? Contrastad las tres respuestas en <a href="../mantenimiento/">3.5 · Diagnóstico y mantenimiento de HDFS</a>.</p>
+<p><a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html">Arquitectura de HDFS</a> · <a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html">Comandos de administración de HDFS</a></p>
+</article>
             </div>
           
           
