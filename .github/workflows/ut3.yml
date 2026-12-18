@@ -20,13 +20,51 @@ jobs:
           test "$(git rev-parse --short=7 HEAD)" = 98e882d
           git apply --check /tmp/UT3.patch
           git apply --index /tmp/UT3.patch
+          cd docs/assets/practicas/hotel-hadoop
+          cat > preparar_ut3.sh <<'SCRIPT'
+          #!/usr/bin/env bash
+          # Arranque de UT3 en la carpeta hotel-hadoop. Solo ajusta volúmenes vacíos.
+          set -euo pipefail
+          cd "$(dirname "$0")"
+          for par in namenode:name datanode:data; do
+            servicio=${par%:*}
+            ruta=/tmp/hadoop-root/dfs/${par#*:}
+            ejecutar() { docker compose run --rm --no-deps -T --entrypoint bash "$servicio" -c "$1" bash "$ruta"; }
+            if ! ejecutar 'id; ls -ld "$1"; test -w "$1"'; then
+              propietario=$(ejecutar 'printf "%s:%s" "$(id -u)" "$(id -g)"')
+              [[ $propietario =~ ^[0-9]+:[0-9]+$ ]]
+              docker compose run --rm --no-deps -T --user 0 --entrypoint bash "$servicio" -c '
+                set -eu
+                test -d "$1"
+                contenido=$(ls -A "$1")
+                if [ -n "$contenido" ]; then echo "Volumen con datos: revisar permisos sin reformatear" >&2; exit 1; fi
+                chown "$2" "$1"
+              ' bash "$ruta" "$propietario"
+              ejecutar 'test -w "$1"'
+            fi
+          done
+          docker compose up -d
+          SCRIPT
+          git add preparar_ut3.sh
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('../../../ut3/checksums.md')
+          s=p.read_text().replace('docker compose up -d','bash preparar_ut3.sh')
+          nota='Descargad [preparar_ut3.sh](../assets/practicas/hotel-hadoop/preparar_ut3.sh) junto a '+chr(96)+'compose.yaml'+chr(96)+'. Ejecutadlo con Bash desde esa carpeta (en Windows podéis usar Git Bash o WSL con Docker). El script comprueba si el usuario de Hadoop puede escribir en los volúmenes de datos. Solo ajusta el propietario de un volumen vacío si hace falta y arranca los servicios. Si encuentra datos sin permiso de escritura, se detiene. Conservad el volumen y revisad los permisos con el docente. Evitad formatearlo. Una vez iniciado, verificad con '+chr(96)+'docker compose ps'+chr(96)+' que los cuatro servicios siguen activos.'
+          s=s.replace('Desde la carpeta del',nota+'\n\nDesde la carpeta del')
+          p.write_text(s)
+          PY
+          git add ../../../ut3/checksums.md
           git diff --cached --stat
       - name: Arrancar el clúster de aula
         working-directory: docs/assets/practicas/hotel-hadoop
-        run: docker compose up -d
+        run: |
+          bash preparar_ut3.sh
+          docker compose exec -T namenode bash -c 'id; for t in awk sed sha256sum diff cmp; do command -v "$t" || true; done'
       - name: Compilar y comprobar navegación y preguntas
         run: |
           python -m pip install -q -r requirements.txt
+          set -o pipefail
           python -m mkdocs build 2>&1 | tee /tmp/build.log
           test -f site/ut3/index.html
           python - <<'PY'
@@ -49,6 +87,7 @@ jobs:
       - name: Ejecutar los bloques Bash de la unidad y verificar la restauración
         working-directory: docs/assets/practicas/hotel-hadoop
         run: |
+          set -o pipefail
           docker compose ps
           timeout 150 docker compose exec -T namenode hdfs dfsadmin -safemode wait
           python - <<'PY'
@@ -81,7 +120,7 @@ jobs:
       - name: Diagnóstico del clúster
         if: failure()
         working-directory: docs/assets/practicas/hotel-hadoop
-        run: docker compose logs --tail 25
+        run: docker compose logs --tail 100
       - name: Detener el clúster de prueba
         if: always()
         working-directory: docs/assets/practicas/hotel-hadoop
