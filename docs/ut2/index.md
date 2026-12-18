@@ -60,3 +60,7 @@ Los requisitos de terminal, Docker y Python se indican al empezar los talleres. 
 Cada fila usa sus propias entradas. El ejemplo de Ana os ayuda a recordar qué significa una reserva. Para comprobar el resultado de un taller, usad los registros de ese taller. Un porcentaje de ocupación requeriría además conocer las habitaciones ocupadas y las disponibles en el periodo.
 
 En el entorno básico de Hadoop hay un nodo de datos y uno de ejecución. Podéis observar bloques y tareas. Para probar que una segunda copia permite recuperar un fichero hacen falta copias efectivas en nodos distintos. Si detenéis un contenedor, anotad qué proceso ha caído, qué operación habéis podido repetir y cuánto ha tardado en volver el servicio.
+
+## Siguiente unidad
+
+En la [UT3](../ut3/index.md) volveréis al CSV de 62 noches. El panel suma 68 aunque HDFS permite leer el fichero. ¿Qué comprobaríais antes de publicarlo?

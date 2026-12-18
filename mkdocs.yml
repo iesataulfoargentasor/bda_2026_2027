@@ -119,3 +119,15 @@ nav:
     - 2.9 MongoDB y Python: ut2/pymongo.md
     - Práctica Integradora de la UT2: ut2/practica-integradora.md
     - Autoevaluación: ut2/autoevaluacion.md
+  - U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros:
+    - La unidad: ut3/index.md
+    - RA3 y criterios de evaluación: ut3/ra3.md
+    - 3.1 Calidad e integridad: ut3/calidad.md
+    - 3.2 Volumen, riesgo y sobrecarga: ut3/volumen.md
+    - 3.3 Sumas de verificación: ut3/checksums.md
+    - 3.4 Cliente, NameNode y DataNodes: ut3/servidor.md
+    - 3.5 Diagnóstico y mantenimiento de HDFS: ut3/mantenimiento.md
+    - 3.6 Migración y recuperación con DistCp: ut3/migracion.md
+    - Taller de configuración en AWS EMR: ut3/emr.md
+    - Práctica integradora de la UT3: ut3/practica-integradora.md
+    - Autoevaluación: ut3/autoevaluacion.md
