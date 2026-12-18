@@ -1,0 +1,88 @@
+name: Validar UT3 en Docker y MkDocs
+on:
+  push:
+    branches: [comprobar-ut3-ra3]
+permissions:
+  contents: write
+jobs:
+  laboratorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Preparar la unidad sobre la revisión original
+        run: |
+          cp UT3.patch /tmp/UT3.patch
+          git fetch --depth=1 origin main
+          git switch --detach FETCH_HEAD
+          test "$(git rev-parse --short=7 HEAD)" = 98e882d
+          git apply --check /tmp/UT3.patch
+          git apply --index /tmp/UT3.patch
+          git diff --cached --stat
+      - name: Arrancar el clúster de aula
+        working-directory: docs/assets/practicas/hotel-hadoop
+        run: docker compose up -d
+      - name: Compilar y comprobar navegación y preguntas
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m mkdocs build 2>&1 | tee /tmp/build.log
+          test -f site/ut3/index.html
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          base=Path('site/ut3')
+          for src in Path('docs/ut3').glob('*.md'):
+              page=base if src.stem=='index' else base/src.stem
+              html=(page/'index.html').read_text()
+              assert 'RA3' in html and '<h1' in html, src
+              print(page,'OK')
+          q=json.loads(Path('site/assets/quizzes/ut3.json').read_text())['questions']
+          assert len(q)==24
+          for item in q:
+              assert len(set(item['options']))==4 and item['answer'] in range(4)
+              assert (base/'autoevaluacion'/item['href']/'index.html').exists()
+          print('24 preguntas correctas')
+          PY
+          python docs/assets/practicas/hotel-hadoop/medir_ut3.py 8 64
+      - name: Ejecutar los bloques Bash de la unidad y verificar la restauración
+        working-directory: docs/assets/practicas/hotel-hadoop
+        run: |
+          docker compose ps
+          timeout 150 docker compose exec -T namenode hdfs dfsadmin -safemode wait
+          python - <<'PY'
+          import re,pathlib
+          with open('/tmp/prueba.sh','w') as f:
+              print('set -exo pipefail',file=f)
+              for name in ['checksums','mantenimiento','migracion']:
+                  text=pathlib.Path('../../../ut3/'+name+'.md').read_text()
+                  for block in re.findall(r'```bash\n(.*?)```',text,re.S):
+                      if block.startswith(('docker compose','hadoop distcp')): continue
+                      for line in block.splitlines():
+                          if line.startswith('diff -u '): line+=' || test $? -eq 1'
+                          print(line,file=f)
+              print('cmp aprobado.csv aprobado/aprobado.csv',file=f)
+              print('cmp candidato.csv candidato/aprobado.csv',file=f)
+              print('! cmp -s aprobado.csv candidato.csv',file=f)
+              print('cmp aprobado.csv vuelta/aprobado.csv',file=f)
+              print('cmp candidato.csv lectura.csv',file=f)
+          PY
+          bash -n /tmp/prueba.sh
+          docker compose exec -T namenode bash < /tmp/prueba.sh 2>&1 | tee /tmp/ensayo.log
+          grep -Fx '20 62 12' /tmp/ensayo.log
+          grep -Fx 'candidato queda en revisión' /tmp/ensayo.log
+          grep -F '68 noches 18 en Laredo' /tmp/ensayo.log
+          grep -Fx 'Controles del lote superados' /tmp/ensayo.log
+      - name: Crear rama solo con los materiales verificados
+        run: |
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Añade la UT3 de integridad de datos y mantenimiento de sistemas de ficheros (RA3)'
+          git push origin HEAD:refs/heads/ut3-ra3-verificada
+      - name: Diagnóstico del clúster
+        if: failure()
+        working-directory: docs/assets/practicas/hotel-hadoop
+        run: docker compose logs --tail 25
+      - name: Detener el clúster de prueba
+        if: always()
+        working-directory: docs/assets/practicas/hotel-hadoop
+        run: docker compose down
