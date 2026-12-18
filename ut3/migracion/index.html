@@ -1610,7 +1610,16 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#que-protege-cada-copia" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Qué protege cada copia?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#como-planteariais-distcp-entre-dos-clusteres" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1621,7 +1630,16 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#cuando-se-puede-aceptar-la-migracion" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Cuándo se puede aceptar la migración?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#restauracion-que-si-podeis-ensayar-en-clase" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1632,12 +1650,31 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#ensayo-opcional-de-distcp-en-docker" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        Ensayo opcional de DistCp en Docker
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#cada-cuanto-y-con-cuanto-margen" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Cada cuánto y con cuánto margen?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#el-parte-de-las-800" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El parte de las 8:00
       
     </span>
   </a>
@@ -1780,7 +1817,16 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#que-protege-cada-copia" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Qué protege cada copia?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#como-planteariais-distcp-entre-dos-clusteres" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1791,7 +1837,16 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#cuando-se-puede-aceptar-la-migracion" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        ¿Cuándo se puede aceptar la migración?
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#restauracion-que-si-podeis-ensayar-en-clase" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1802,12 +1857,31 @@
   </a>
   
 </li>
+        <li class="md-nav__item">
+  <a href="#ensayo-opcional-de-distcp-en-docker" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        Ensayo opcional de DistCp en Docker
+      
+    </span>
+  </a>
+  
+</li>
         <li class="md-nav__item">
   <a href="#cada-cuanto-y-con-cuanto-margen" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Cada cuánto y con cuánto margen?
+      
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#el-parte-de-las-800" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El parte de las 8:00
       
     </span>
   </a>
@@ -1907,92 +1981,502 @@
   
 
 
-<h1 id="36-migracion-y-recuperacion-con-distcp">3.6 Migración y recuperación con DistCp<a class="headerlink" href="#36-migracion-y-recuperacion-con-distcp" title="Permanent link">&para;</a></h1>
-<p>El grupo hotelero quiere conservar los registros de cada cierre en otro clúster. La recepción sigue trabajando mientras se copian los datos. Si una reserva cambia a mitad del proceso, podéis acabar con un fichero de reservas de las 23:00 y otro de cobros de las 23:05, ambos íntegros por separado.</p>
-<h2 id="acordad-que-se-va-a-copiar">Acordad qué se va a copiar<a class="headerlink" href="#acordad-que-se-va-a-copiar" title="Permanent link">&para;</a></h2>
-<p>Pedid un lote cerrado o una instantánea coherente. Guardad la hora de corte, versión, rutas relativas, tamaños, huellas, claves y totales. Inventariad propietario, grupo, permisos, ACL y atributos que deban mantenerse. Un CSV recuperado con los permisos equivocados podría quedar expuesto o resultar inutilizable por el proceso de cierre.</p>
+<h1 id="36-migracion-y-recuperacion-con-distcp">3.6 Migración y recuperación con DistCp<a class="headerlink" href="#36-migracion-y-recuperacion-con-distcp" title="Permanent link">¶</a></h1>
+<p><strong>El panel de las 8:00 sigue en pausa.</strong> En el <a href="../mantenimiento/">3.5</a> demostrasteis que HDFS devolvió exactamente lo que recibió. El candidato conserva 20 reservas y 68 noches. En la reserva 1 de Laredo aparecen nueve noches donde Finanzas había aprobado tres. Volver a copiar ese candidato conservaría también las seis noches de más.</p>
+<p>La responsable de recepción os pregunta si ya puede consultar el cierre. Mientras tanto, dirección quiere que, a partir de mañana, cada cierre quede guardado en un segundo clúster. Tenéis dos trabajos con plazos distintos.</p>
 <table>
 <thead>
 <tr>
-<th>Mecanismo</th>
-<th>Qué permite</th>
-<th>Qué queda pendiente</th>
+<th>Encargo</th>
+<th>Pregunta que debéis contestar</th>
+<th>Evidencia que entregaréis</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Réplicas HDFS</td>
-<td>Leer aunque se pierda una copia.</td>
-<td>Recuperar una versión borrada por el usuario.</td>
+<td>Recuperar el servicio de hoy</td>
+<td>¿Qué ruta puede leer el proceso para obtener las 62 noches aprobadas?</td>
+<td>Ruta nueva, lectura completa, huella, recuentos y tiempo medido.</td>
 </tr>
 <tr>
-<td>Distribución entre racks</td>
-<td>Reducir el efecto de perder un rack completo.</td>
-<td>Verificar que la topología está configurada y hay destinos.</td>
-</tr>
-<tr>
-<td>Codificación de borrado</td>
-<td>Reconstruir datos a partir de fragmentos y paridad.</td>
-<td>Reservar CPU y red para reconstruir y suficientes nodos para la política.</td>
-</tr>
-<tr>
-<td>Copia independiente versionada</td>
-<td>Recuperar un cierre anterior si se conserva y protege.</td>
-<td>Probar que se restaura a tiempo y con permisos correctos.</td>
+<td>Preparar la migración de mañana</td>
+<td>Si perdemos el clúster principal, ¿qué versión podremos recuperar?</td>
+<td>Inventario del lote, destino independiente, criterios de aceptación y procedimiento de vuelta.</td>
 </tr>
 </tbody>
 </table>
-<p>Como ejemplo, una franja completa RS(6,3) guarda seis unidades de datos y tres de paridad: un 50 % adicional frente al 200 % adicional de tres réplicas. Las lecturas de reconstrucción y los ficheros pequeños cambian el balance. <a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html">Codificación de borrado en HDFS</a>.</p>
-<h2 id="como-planteariais-distcp-entre-dos-clusteres">Cómo plantearíais DistCp entre dos clústeres<a class="headerlink" href="#como-planteariais-distcp-entre-dos-clusteres" title="Permanent link">&para;</a></h2>
-<p>DistCp reparte la copia mediante tareas de MapReduce. Los equipos que ejecutan los mapas necesitan conectividad y permisos en ambos sistemas. El Docker de aula solo tiene un clúster. Este ejemplo es para interpretar y adaptar en un entorno con dos servicios HDFS autorizados.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hadoop<span class="w"> </span>distcp<span class="w"> </span>-update<span class="w"> </span>-pugpt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>hdfs://origen:8020/cierres/lote-023/<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>hdfs://respaldo:8020/entrada/lote-023/
-</span></code></pre></div>
-<ul>
-<li>Con <code>-update</code> se compara el origen con el destino y se copian entradas nuevas o diferentes según las comprobaciones disponibles. En este modo se copia el <strong>contenido</strong> del directorio origen. Verificad la ruta final con un lote pequeño.</li>
-<li><code>-pugpt</code> solicita conservar usuario, grupo, permisos y tiempos. Necesitáis privilegios adecuados. Las ACL y los atributos extendidos requieren opciones y soporte adicionales. Controlad también los ficheros omitidos.</li>
-<li>Si se interrumpe el trabajo, revisad su informe, mantened el destino fuera del panel y repetid sobre el mismo origen cerrado. No propagáis borrados con esta orden. Una actualización sobre una única ruta mutable puede reemplazar una versión buena.</li>
-</ul>
-<p>Antes de publicar, comparad el inventario en ambos sentidos, verificad huellas de contenido y permisos, abrid el lote como el usuario de explotación y repetid la conciliación. Conservad una versión anterior recuperable. <a href="https://hadoop.apache.org/docs/current/hadoop-distcp/DistCp.html">Guía de DistCp</a>.</p>
-<h2 id="restauracion-que-si-podeis-ensayar-en-clase">Restauración que sí podéis ensayar en clase<a class="headerlink" href="#restauracion-que-si-podeis-ensayar-en-clase" title="Permanent link">&para;</a></h2>
-<p>Continuad en la sesión de <a href="../mantenimiento/">3.5</a>. Suponed que el proceso solo conoce la ruta candidata. Usad como fuente independiente el CSV local de Finanzas. Es un ensayo funcional en el mismo equipo, sin aislamiento frente a la pérdida del portátil.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>cierre.sha256<span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>aprobado.csv<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>mkdir<span class="w"> </span>vuelta<span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/aprobado.csv"</span><span class="w"> </span>vuelta/<span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>vuelta<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {s+=$4; ids[$1]++; if ($2=="Laredo") l+=$4}</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="s1">  END {for(i=1;i&lt;=20;i++) if(ids[i]!=1) fallo=1</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="s1">       print NR-1, s, l</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="s1">       exit (fallo || NR!=21 || s!=62 || l!=12)}'</span><span class="w"> </span>vuelta/aprobado.csv<span class="w"> </span><span class="o">&amp;&amp;</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Controles del lote superados"</span>
-</span></code></pre></div>
-<p>Si falla un paso, la cadena se detiene. Revisad qué se creó antes de repetir. La salida esperada es <strong>20 62 12</strong>. Contrastad también la ruta que lee el panel y el resultado tras relanzarlo. Conservad el candidato como evidencia.</p>
-<h2 id="cada-cuanto-y-con-cuanto-margen">¿Cada cuánto y con cuánto margen?<a class="headerlink" href="#cada-cuanto-y-con-cuanto-margen" title="Permanent link">&para;</a></h2>
-<p>Si solo guardáis el cierre diario, un fallo justo antes del siguiente puede hacer perder casi 24 horas de cambios (<strong>RPO</strong>, pérdida temporal tolerable si el negocio acepta ese límite). Si dirección admite 20 minutos para volver a operar (<strong>RTO</strong>), una restauración de 12 minutos más 10 de validación incumple el objetivo. Medid desde el aviso hasta la disponibilidad verificada.</p>
+<div class="admonition tip">
+<p class="admonition-title">Cómo seguir el apartado</p>
+<p>Empezad por diseñar la copia entre dos clústeres sobre el papel. Después, en la <a href="#restauracion-que-si-podeis-ensayar-en-clase">restauración del aula</a>, recuperaréis el CSV local de Finanzas en el HDFS de Docker. Al final podréis practicar DistCp dentro del mismo clúster. Solo la restauración forma parte de la fase 3 de la <a href="../practica-integradora/">práctica integradora</a>.</p>
+</div>
+<h2 id="acordad-que-se-va-a-copiar">Acordad qué se va a copiar<a class="headerlink" href="#acordad-que-se-va-a-copiar" title="Permanent link">¶</a></h2>
+<h3 id="elegid-una-version-y-una-hora-de-corte">Elegid una versión y una hora de corte<a class="headerlink" href="#elegid-una-version-y-una-hora-de-corte" title="Permanent link">¶</a></h3>
+<p>Llamaremos <code>lote-023</code> al cierre de las 23:00. En el aula contamos con un CSV. Imaginad ahora que en producción también hay un fichero de cobros. Mientras se ejecuta la copia, recepción sigue aceptando reservas.</p>
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Qué sucede en el hotel</th>
+<th>Qué puede llegar al destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23:00</td>
+<td>Finanzas cierra el día con 20 reservas.</td>
+<td>El proceso copia el fichero de reservas con 20 filas de datos.</td>
+</tr>
+<tr>
+<td>23:03</td>
+<td>Recepción registra una nueva reserva y cobra una señal.</td>
+<td>La nueva operación pertenece al siguiente corte.</td>
+</tr>
+<tr>
+<td>23:05</td>
+<td>El proceso copia los cobros desde el directorio que sigue activo.</td>
+<td>Llega una señal asociada a una reserva que falta en el cierre.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada fichero podría coincidir byte a byte con lo que se leyó en su momento. Al cruzarlos por identificador, faltaría la reserva de la señal. Para evitarlo, pedid a la aplicación que termine las escrituras del cierre y publique juntos los ficheros de esa versión en una carpeta que ya no modifique. También podéis utilizar una instantánea tomada después de coordinar ese cierre.</p>
 <details class="question">
-<summary>Plan de guardia</summary>
-<p>Proponed controles por lote al cerrar, revisión de alertas y réplicas durante la operación, y ensayos periódicos de restauración fuera del pico de recepción. Para cada uno indicad quién actúa, qué umbral dispara el aviso y qué evidencia permite cerrarlo. Ajustad la frecuencia al tiempo medido y a la pérdida que acepte Finanzas.</p>
+<summary>¿Bastaría con arrancar las dos copias a las 23:00?</summary>
+<p>El inicio simultáneo no garantiza que las lecturas terminen antes del siguiente cambio. Lo decisivo es que ambas lean el mismo corte acordado. Si la aplicación todavía está registrando un cobro, una instantánea puede conservar esa operación a medias.</p>
 </details>
-
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-                
-              </article>
+<h3 id="preparad-el-inventario-de-salida">Preparad el inventario de salida<a class="headerlink" href="#preparad-el-inventario-de-salida" title="Permanent link">¶</a></h3>
+<p>El inventario es la lista contra la que aceptaréis o rechazaréis el destino. Registrad una fila por fichero y conservad una copia protegida de la referencia fuera del directorio que vais a sustituir. Para el fichero del aula podéis completar esta ficha con lo obtenido en <a href="../checksums/">3.3</a> y <a href="../mantenimiento/">3.5</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor del ejemplo</th>
+<th>Para qué lo necesitaréis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corte y versión</td>
+<td>23:00, <code>lote-023</code></td>
+<td>Evitar mezclar cierres de días distintos. En producción, añadid fecha y zona horaria.</td>
+</tr>
+<tr>
+<td>Ruta relativa</td>
+<td><code>aprobado.csv</code></td>
+<td>Localizar el mismo fichero aunque cambie la raíz del almacén.</td>
+</tr>
+<tr>
+<td>Longitud</td>
+<td>522 bytes</td>
+<td>Detectar una copia truncada. El candidato también mide 522 bytes.</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>Empieza por <code>064a43be25f2</code></td>
+<td>Comparar los 64 caracteres del manifiesto original. El prefijo solo ayuda a reconocerlo.</td>
+</tr>
+<tr>
+<td>Claves</td>
+<td>Una aparición de cada identificador del 1 al 20</td>
+<td>Detectar ausencias o duplicados aunque se conserven 20 filas.</td>
+</tr>
+<tr>
+<td>Indicadores</td>
+<td>62 noches, 12 de ellas en Laredo</td>
+<td>Conciliar el fichero con el cierre del negocio.</td>
+</tr>
+<tr>
+<td>Acceso</td>
+<td>Propietario, grupo, permisos y, si procede, ACL y atributos extendidos</td>
+<td>Comprobar que el proceso autorizado puede leerlo y que la copia mantiene las restricciones.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>¿Por qué no crear el manifiesto después de copiar, directamente en el destino?</summary>
+<p>Esa huella describe lo que ha llegado. Si se eligió el candidato de 68 noches, su propia huella volverá a validarlo. Necesitáis una referencia anterior a la transferencia, asociada al cierre que autorizó Finanzas.</p>
+</details>
+<h2 id="que-protege-cada-copia">¿Qué protege cada copia?<a class="headerlink" href="#que-protege-cada-copia" title="Permanent link">¶</a></h2>
+<p>En el laboratorio anterior pedisteis dos réplicas y solo había un DataNode. Imaginad que el grupo amplía el clúster y consigue tres réplicas del candidato. Si perdéis un nodo, todavía podréis leer las nueve noches de la reserva 1. Para recuperar las tres originales necesitáis conservar otra <strong>versión</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Incidencia que ayuda a resolver</th>
+<th>Límite que queda en el hotel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Réplicas HDFS en nodos distintos</td>
+<td>Se avería un DataNode y el cliente puede leer otra réplica sana.</td>
+<td>Todas las réplicas representan la misma versión.</td>
+</tr>
+<tr>
+<td>Distribución entre racks</td>
+<td>Un armario pierde alimentación y hay copias accesibles en otro.</td>
+<td>Deben existir destinos adecuados y una topología bien configurada.</td>
+</tr>
+<tr>
+<td>Codificación de borrado</td>
+<td>Se reconstruyen unidades perdidas mediante datos y paridad dentro del límite de la política.</td>
+<td>Reconstruir consume CPU y red. Tampoco recupera por sí sola el cierre de ayer.</td>
+</tr>
+<tr>
+<td>Instantánea HDFS</td>
+<td>Se necesita volver a un estado anterior conservado del directorio.</td>
+<td>Depende del clúster que almacena la instantánea.</td>
+</tr>
+<tr>
+<td>Respaldo independiente y versionado</td>
+<td>Se pierde el clúster principal o se sustituye el lote por una versión errónea.</td>
+<td>Hay que proteger las versiones anteriores y ensayar la recuperación.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>¿Cuánto espacio supone?</strong> Retomad el volumen del <a href="../volumen/">3.2</a>. Para 600 GB de datos en franjas completas, tres réplicas consumen 1.800 GB. Con una política RS(6,3), cada seis unidades de datos llevan tres de paridad. Serían 600 GB de datos más 300 GB de paridad, 900 GB en total. El espacio adicional pasa del 200 % al 50 % en este cálculo ideal.</p>
+<p>Quedan fuera los metadatos y el efecto de las franjas incompletas. No apliquéis esos porcentajes directamente a nuestro CSV de 522 bytes. El Docker de un solo DataNode tampoco permite ensayar esa distribución. Podéis ampliar el ejemplo en la <a href="https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html">guía de codificación de borrado de HDFS</a>.</p>
+<details class="question">
+<summary>Si guardamos cada noche el cierre en un segundo clúster bajo el mismo nombre, ¿qué puede salir mal?</summary>
+<p>Una actualización puede reemplazar el último cierre bueno por el candidato erróneo. Reservad una ruta por versión, limitad quién puede modificarla y conservad el lote anterior hasta verificar la recuperación del nuevo.</p>
+</details>
+<h2 id="como-planteariais-distcp-entre-dos-clusteres">Cómo plantearíais DistCp entre dos clústeres<a class="headerlink" href="#como-planteariais-distcp-entre-dos-clusteres" title="Permanent link">¶</a></h2>
+<h3 id="seguid-el-viaje-de-un-fichero">Seguid el viaje de un fichero<a class="headerlink" href="#seguid-el-viaje-de-un-fichero" title="Permanent link">¶</a></h3>
+<p><strong>DistCp</strong> significa <em>Distributed Copy</em>. Cuando el grupo tiene miles de ficheros de distintos hoteles, un único programa que los copia en serie puede tardar demasiado. DistCp prepara una lista de rutas y utiliza MapReduce para repartir el trabajo entre tareas de copia llamadas <em>mapas</em>.</p>
+<ol>
+<li>El equipo de guardia identifica la versión cerrada y reserva una ruta de entrada fuera del panel.</li>
+<li>El cliente de DistCp enumera los ficheros de origen y prepara el trabajo. En un entorno con YARN, este asigna recursos para ejecutar las tareas.</li>
+<li>Cada mapa actúa como cliente de los dos sistemas. Consulta los metadatos, lee de los DataNodes de origen y escribe en los de destino, siguiendo el recorrido del <a href="../servidor/">3.4</a>.</li>
+<li>El equipo revisa el resultado del trabajo y contrasta el destino con el inventario de Finanzas antes de autorizar su uso.</li>
+</ol>
+<p>Por eso hay que verificar que <strong>los equipos que ejecutan los mapas</strong> resuelven los nombres de ambos clústeres, alcanzan sus servicios y disponen de las credenciales y permisos necesarios. Poder listar el origen desde vuestro portátil solo comprueba una parte del recorrido.</p>
+<details class="question">
+<summary>¿Cuatro mapas terminarán siempre en la cuarta parte de tiempo?</summary>
+<p>Si el lote contiene un único CSV pequeño, apenas hay trabajo que repartir y arrancar MapReduce puede costar más que copiar el fichero. Con muchos ficheros, varios mapas pueden aprovechar recursos disponibles hasta que la red, los discos o el clúster limiten la transferencia.</p>
+</details>
+<h3 id="interpretad-la-orden-antes-de-utilizarla">Interpretad la orden antes de utilizarla<a class="headerlink" href="#interpretad-la-orden-antes-de-utilizarla" title="Permanent link">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Ejemplo de diseño para dos clústeres</p>
+<p><code>origen</code> y <code>respaldo</code> son nombres ficticios. No ejecutéis esta orden en el Docker del aula. Para el ejemplo suponemos que el directorio de destino está reservado para este lote y que el panel todavía no lo consulta.</p>
+</div>
+<div class="language-bash highlight"><pre><code>hadoop<span class="w"> </span>distcp<span class="w"> </span>-update<span class="w"> </span>-pugpt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hdfs://origen:8020/cierres/lote-023/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hdfs://respaldo:8020/entrada/lote-023/
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parte de la orden</th>
+<th>Cómo se interpreta</th>
+<th>Qué comprobaréis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hadoop distcp</code></td>
+<td>Lanza el trabajo de copia distribuida.</td>
+<td>Identificador del trabajo, estado final e informe de ficheros.</td>
+</tr>
+<tr>
+<td><code>-update</code></td>
+<td>Copia entradas nuevas o que detecta como diferentes según las comprobaciones disponibles.</td>
+<td>Qué se copió y qué se omitió. Pueden quedar ficheros adicionales en destino.</td>
+</tr>
+<tr>
+<td><code>-pugpt</code></td>
+<td>Tras <code>-p</code> se piden usuario (<code>u</code>), grupo (<code>g</code>), permisos (<code>p</code>) y tiempos (<code>t</code>).</td>
+<td>Que las identidades sean válidas y el usuario pueda conservar esos atributos.</td>
+</tr>
+<tr>
+<td>Primera URI</td>
+<td>Clúster y directorio de origen.</td>
+<td>Se lee el lote cerrado, fuera de la carpeta activa de recepción.</td>
+</tr>
+<tr>
+<td>Segunda URI</td>
+<td>Clúster y directorio de entrada.</td>
+<td>La ruta pertenece al ensayo previsto y conserva separadas las versiones.</td>
+</tr>
+</tbody>
+</table>
+<p>Con <code>-update</code> se copia el <strong>contenido</strong> del directorio de origen. Para este ejemplo, seguid la ruta relativa <code>aprobado.csv</code>.</p>
+<div class="language-text highlight"><pre><code>Origen    hdfs://origen:8020/cierres/lote-023/aprobado.csv
+Destino   hdfs://respaldo:8020/entrada/lote-023/aprobado.csv
+</code></pre></div>
+<p>No añadáis otro <code>lote-023</code> al final. Antes de mover todo el histórico, comprobad la estructura con un lote pequeño. Si necesitáis conservar listas de control de acceso (ACL) o atributos extendidos, revisad las opciones <code>a</code> y <code>x</code> de preservación y el soporte en ambos sistemas. Si DistCp omite un fichero que ya existe, verificad sus permisos igualmente. Un cambio exclusivo de metadatos puede quedar pendiente con <code>-update</code>.</p>
+<details class="question">
+<summary>¿Usaríais como origen la carpeta completa del ensayo del 3.5?</summary>
+<p>Incluiríais también el candidato. Un proceso que lea todos los CSV de esa carpeta podría sumar 62 y 68, es decir, 130 noches. Construid la entrada con los ficheros autorizados y conservad las evidencias rechazadas en una ubicación separada del consumo.</p>
+</details>
+<h2 id="cuando-se-puede-aceptar-la-migracion">¿Cuándo se puede aceptar la migración?<a class="headerlink" href="#cuando-se-puede-aceptar-la-migracion" title="Permanent link">¶</a></h2>
+<h3 id="un-trabajo-terminado-y-un-lote-incompleto">Un trabajo terminado y un lote incompleto<a class="headerlink" href="#un-trabajo-terminado-y-un-lote-incompleto" title="Permanent link">¶</a></h3>
+<p>Imaginad que se corta la red a mitad de la copia. Conservad el identificador del trabajo, el informe y la ruta de entrada. Mientras investigáis, el panel debe seguir separado de esa carpeta. Verificad que el origen continúa cerrado, corregid el fallo y repetid la copia sobre la entrada de ese mismo lote. Revisad tanto las entradas copiadas como las omitidas y fallidas.</p>
+<p>Tras el reintento, un compañero os entrega este inventario de ejemplo. Usamos letras para abreviar las huellas completas. Intentad identificar <strong>tres problemas</strong> antes de desplegar la respuesta.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta relativa</th>
+<th>Inventario de origen</th>
+<th>Inventario de destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aprobado.csv</code></td>
+<td>522 bytes, huella A</td>
+<td>522 bytes, huella B</td>
+</tr>
+<tr>
+<td><code>cobros.csv</code></td>
+<td>Huella C</td>
+<td>Ausente</td>
+</tr>
+<tr>
+<td><code>hoteles.csv</code></td>
+<td>Huella D</td>
+<td>Huella D</td>
+</tr>
+<tr>
+<td><code>candidato.csv</code></td>
+<td>Ausente</td>
+<td>Huella B</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>¿Qué le responderíais al compañero que propone dar el lote por bueno?</summary>
+<p>Falta cobros.csv, sobra candidato.csv y aprobado.csv contiene otros bytes. Revisad si se seleccionó la versión correcta y si alguien reutilizó el destino. Conservad las evidencias y preparad una entrada limpia si no podéis asegurar su procedencia. No autoricéis el lote.</p>
+</details>
+<p>Habéis comparado en los dos sentidos. <strong>Del origen al destino</strong> se detectan las ausencias y se contrastan las huellas. <strong>Del destino al origen</strong> se descubren las entradas inesperadas. El segundo recorrido evita que un fichero de otro día acabe sumándose al cierre. La orden anterior no propaga automáticamente los borrados.</p>
+<h3 id="probad-tambien-el-camino-de-vuelta">Probad también el camino de vuelta<a class="headerlink" href="#probad-tambien-el-camino-de-vuelta" title="Permanent link">¶</a></h3>
+<p>Una vez validada la entrada, proteged la versión aceptada en el respaldo. Para ensayar una pérdida del principal, elegid ese respaldo como <strong>origen</strong> y un directorio nuevo del sistema de recuperación como <strong>destino</strong>. Nunca ensayéis escribiendo encima de la última versión utilizable. Repetid inventario, permisos, lectura completa y conciliación sobre lo que ha vuelto.</p>
+<details class="question">
+<summary>El administrador abre el CSV y la huella coincide, pero el panel recibe Permission denied. ¿Ha terminado la recuperación?</summary>
+<p>Falta la prueba con la identidad que ejecuta el panel. Revisad su grupo, los permisos de recorrido de los directorios y los de lectura del fichero. Corregid el acceso necesario y repetid la prueba con esa identidad antes de dar el servicio por recuperado.</p>
+</details>
+<p>Consultad la <a href="https://hadoop.apache.org/docs/current/hadoop-distcp/DistCp.html">guía de DistCp de Apache Hadoop</a> para interpretar las opciones de la versión instalada.</p>
+<h2 id="restauracion-que-si-podeis-ensayar-en-clase">Restauración que sí podéis ensayar en clase<a class="headerlink" href="#restauracion-que-si-podeis-ensayar-en-clase" title="Permanent link">¶</a></h2>
+<p>Volved a la misma terminal Bash del contenedor <code>namenode</code> que utilizasteis en el <a href="../mantenimiento/">3.5</a>. Suponed que el proceso solo conoce la ruta candidata. El CSV local de Finanzas representa la copia que habéis rescatado. Como está en el mismo equipo, este ensayo permite comprobar los pasos de recuperación, pero no protege frente a la pérdida del portátil.</p>
+<h3 id="paso-1-reconoced-las-rutas">Paso 1 · Reconoced las rutas<a class="headerlink" href="#paso-1-reconoced-las-rutas" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code><span class="nb">pwd</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'Carpeta local: %s\nRuta HDFS: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$T</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
+ls<span class="w"> </span>aprobado.csv<span class="w"> </span>candidato.csv<span class="w"> </span>cierre.sha256
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span>
+</code></pre></div>
+<p>Comprobad que <code>pwd</code> coincide con <code>T</code>, que <code>R</code> es la ruta de vuestro ensayo y que el candidato ha vuelto al factor 1. Si faltan las variables, recuperad las rutas que anotasteis en el 3.5 antes de continuar. Si habéis perdido los ficheros locales, repetid la preparación del <a href="../checksums/">3.3</a> y el laboratorio del <a href="../mantenimiento/">3.5</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Función durante la prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$T/aprobado.csv</code> y <code>$T/cierre.sha256</code></td>
+<td>Fuente local y referencia original de Finanzas.</td>
+</tr>
+<tr>
+<td><code>$R/candidato.csv</code></td>
+<td>Evidencia HDFS de las 68 noches. Se conserva intacta.</td>
+</tr>
+<tr>
+<td><code>$R/recuperado/aprobado.csv</code></td>
+<td>Nueva entrada HDFS que proponéis al proceso.</td>
+</tr>
+<tr>
+<td><code>$T/vuelta/aprobado.csv</code></td>
+<td>Descarga desde la ruta recuperada. Se utilizará para validar el resultado.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="paso-2-preparad-la-conciliacion">Paso 2 · Preparad la conciliación<a class="headerlink" href="#paso-2-preparad-la-conciliacion" title="Permanent link">¶</a></h3>
+<p>Definid esta función en la terminal. Todavía no ejecuta la recuperación. Recibe una ruta local, interpreta el CSV sencillo del aula y comprueba las condiciones acordadas.</p>
+<div class="language-bash highlight"><pre><code>conciliar<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {s+=$4; ids[$1]++; if ($2=="Laredo") l+=$4}</span>
+<span class="s1">    END {for(i=1;i&lt;=20;i++) if(ids[i]!=1) fallo=1</span>
+<span class="s1">         print NR-1, s, l</span>
+<span class="s1">         exit (fallo || NR!=21 || s!=62 || l!=12)}'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="o">}</span>
+</code></pre></div>
+<p><code>NR&gt;1</code> salta la cabecera. La primera columna identifica la reserva, la segunda contiene el hotel y la cuarta indica las noches. <code>ids[$1]++</code> cuenta cuántas veces aparece cada clave. El bucle final exige una aparición de cada identificador del 1 al 20. Contamos 21 líneas porque hay una cabecera y 20 filas de datos.</p>
+<p>Probad primero el control con las dos versiones conocidas. Si el control aceptase ambas, no serviría para decidir qué publicar.</p>
+<div class="language-bash highlight"><pre><code>conciliar<span class="w"> </span>aprobado.csv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Cierre aceptado"</span>
+conciliar<span class="w"> </span>candidato.csv<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Revisad el candidato y los mensajes de error"</span>
+</code></pre></div>
+<p>Esperad <code>20 62 12</code> para el aprobado y <code>20 68 18</code> para el candidato. Si veis un error de apertura, resolvedlo antes de interpretar el rechazo.</p>
+<details class="question">
+<summary>¿Por qué comprobar las claves si ya tenemos el número de reservas y el total de noches?</summary>
+<p>En el CSV, las reservas 2 y 20 son de Laredo y tienen dos noches cada una. Sustituir la fila 20 por una segunda copia de la fila 2 mantendría los tres totales. El control de claves detectaría la repetición del 2 y la ausencia del 20.</p>
+</details>
+<h3 id="paso-3-restaurad-y-medid-en-una-sola-ejecucion">Paso 3 · Restaurad y medid en una sola ejecución<a class="headerlink" href="#paso-3-restaurad-y-medid-en-una-sola-ejecucion" title="Permanent link">¶</a></h3>
+<p>Leed primero la secuencia completa. Al pegarla en Bash como un bloque, el cronómetro incluye la comprobación inicial, la creación de la ruta, la subida, la descarga y la conciliación. Así evitáis medir el tiempo que tardáis en leer los apuntes entre órdenes.</p>
+<div class="language-bash highlight"><pre><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$T</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$T</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Revisad T, R y el directorio actual"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">  </span><span class="o">}</span>
+<span class="w">  </span><span class="nv">inicio</span><span class="o">=</span><span class="nv">$SECONDS</span>
+<span class="w">  </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>cierre.sha256
+<span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado"</span>
+<span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>aprobado.csv<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/"</span>
+<span class="w">  </span>mkdir<span class="w"> </span>vuelta
+<span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/aprobado.csv"</span><span class="w"> </span>vuelta/
+<span class="w">  </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>vuelta<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span>
+<span class="w">  </span>conciliar<span class="w"> </span>vuelta/aprobado.csv
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Controles del lote superados en %s segundos\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">SECONDS</span><span class="o">-</span><span class="nv">inicio</span><span class="k">))</span><span class="s2">"</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>El bloque entre paréntesis se ejecuta en una sesión secundaria. <code>set -e</code> interrumpe esa secuencia si falla una de las órdenes de recuperación. La terminal principal conserva <code>T</code>, <code>R</code> y la función. <code>SECONDS</code> mide segundos enteros en Bash. Anotad vuestro valor real.</p>
+<table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>Qué demuestra el resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primer <code>sha256sum -c</code></td>
+<td>La fuente local coincide con el manifiesto original.</td>
+</tr>
+<tr>
+<td><code>-mkdir</code> y <code>-put</code></td>
+<td>Se ha creado una ruta nueva y se ha escrito el fichero.</td>
+</tr>
+<tr>
+<td><code>-get</code> y segundo <code>sha256sum -c</code></td>
+<td>Se puede leer la copia de HDFS completa y sus bytes coinciden con la referencia.</td>
+</tr>
+<tr>
+<td><code>conciliar vuelta/aprobado.csv</code></td>
+<td>La descarga conserva las claves y devuelve <code>20 62 12</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Si falta el mensaje final</p>
+<p>Localizad la primera orden que falló y guardad el error. Si ya existe <code>vuelta</code> o <code>recuperado</code>, averiguad de qué ensayo procede. No borréis las evidencias ni forcéis una sobrescritura. Para repetir desde cero podéis preparar otro ensayo del 3.3 y 3.5 con rutas nuevas. Si falla la huella inicial, solicitad otra fuente verificada.</p>
+</div>
+<details class="question">
+<summary>¿Qué fallo pasaría inadvertido si al final ejecutásemos conciliar aprobado.csv?</summary>
+<p>Volveríais a comprobar el original local. Aunque el proceso hubiese descargado otro fichero, seguiríais obteniendo 62 noches. La evidencia de recuperación debe salir de vuelta/aprobado.csv.</p>
+</details>
+<h3 id="paso-4-indicad-que-debe-leer-el-panel">Paso 4 · Indicad qué debe leer el panel<a class="headerlink" href="#paso-4-indicad-que-debe-leer-el-panel" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code><span class="nv">ENTRADA</span><span class="o">=</span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/aprobado.csv"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span><span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-checksum<span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span>
+</code></pre></div>
+<p>Completad la fila <strong>Recuperada</strong> de la práctica con la ruta real, el bloque, las ubicaciones, el algoritmo de Hadoop, la lectura y la comparación SHA-256. Conservad también la hora del ensayo y la duración medida.</p>
+<p>Ahora simulad la lectura del proceso desde esa ruta exacta. La opción <code>pipefail</code> permite detectar un fallo de HDFS aunque el último programa de la tubería termine correctamente.</p>
+<div class="language-bash highlight"><pre><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>pipefail
+<span class="w">  </span>hdfs<span class="w"> </span>dfs<span class="w"> </span>-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ENTRADA</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>conciliar<span class="w"> </span>-<span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Lectura de prueba conciliada"</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>El guion indica a <code>awk</code> que lea los datos de la tubería. Esta vez los bytes llegan desde la ruta que habéis seleccionado para el proceso. La salida esperada vuelve a ser <code>20 62 12</code>.</p>
+<details class="question">
+<summary>¿Asignar ENTRADA cambia la configuración del panel del hotel?</summary>
+<p>Solo habéis elegido una ruta en vuestra terminal y simulado la lectura. En producción hay que configurar el proceso con esa ruta, ejecutarlo con su usuario, refrescar el panel y comprobar las cifras y la hora de corte visibles. Conservad la configuración anterior y una versión validada a la que volver si falla el cambio.</p>
+</details>
+<h2 id="ensayo-opcional-de-distcp-en-docker">Ensayo opcional de DistCp en Docker<a class="headerlink" href="#ensayo-opcional-de-distcp-en-docker" title="Permanent link">¶</a></h2>
+<p>El <a href="../../ut2/ecosistema/">entorno de la UT2</a> incluye YARN. Podéis practicar la mecánica de DistCp copiando <strong>solo el directorio recuperado</strong> a otra carpeta del mismo HDFS. El destino será hermano de <code>recuperado</code>, de modo que quede fuera del directorio que vais a copiar.</p>
+<h3 id="comprobad-que-hay-recursos">Comprobad que hay recursos<a class="headerlink" href="#comprobad-que-hay-recursos" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><code>yarn<span class="w"> </span>node<span class="w"> </span>-list
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado"</span>
+</code></pre></div>
+<p>Buscad un NodeManager en estado <code>RUNNING</code> y comprobad que solo aparece el CSV aprobado en el listado HDFS. El NodeManager ofrece recursos para las tareas de cálculo. El DataNode que consultasteis en el 3.5 guarda bloques. Tener uno disponible no demuestra que el otro lo esté.</p>
+<p>Si YARN no tiene recursos disponibles, dejad esta ampliación pendiente. La restauración anterior sigue siendo válida. Para un ensayo nuevo, elegid una ruta de destino que todavía no exista.</p>
+<div class="language-bash highlight"><pre><code><span class="nv">DESTINO</span><span class="o">=</span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/ensayo-distcp"</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+hadoop<span class="w"> </span>distcp<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>-update<span class="w"> </span><span class="s2">"</span><span class="nv">$R</span><span class="s2">/recuperado/"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">/"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span>
+</code></pre></div>
+<p>Aquí <code>-m 1</code> limita el trabajo a un mapa de copia porque solo hay un fichero pequeño. Ambas rutas usan el HDFS predeterminado. Anotad el identificador de la aplicación y revisad el estado en la consola de YARN del aula, en el puerto 8088. Si el trabajo queda en <code>ACCEPTED</code>, comprobad los recursos disponibles antes de enviar otro.</p>
+<p>Cuando el trabajo termine correctamente, buscad <code>aprobado.csv</code> directamente en <code>DESTINO</code>. Volved a leerlo y utilizad la referencia de Finanzas.</p>
+<div class="language-bash highlight"><pre><code>mkdir<span class="w"> </span>vuelta-distcp<span class="w"> </span><span class="o">&amp;&amp;</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">/aprobado.csv"</span><span class="w"> </span>vuelta-distcp/<span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>vuelta-distcp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>../cierre.sha256<span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+conciliar<span class="w"> </span>vuelta-distcp/aprobado.csv<span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Copia de DistCp verificada"</span>
+</code></pre></div>
+<details class="question">
+<summary>¿Qué habéis probado si la copia de DistCp se valida?</summary>
+<p>Habéis lanzado un trabajo, comprobado la ubicación final y leído el contenido. Las dos rutas dependen del mismo DataNode. Si ese nodo se pierde de forma definitiva, ambas pueden quedar inaccesibles. Sigue pendiente demostrar la recuperación desde otro clúster.</p>
+</details>
+<h2 id="cada-cuanto-y-con-cuanto-margen">¿Cada cuánto y con cuánto margen?<a class="headerlink" href="#cada-cuanto-y-con-cuanto-margen" title="Permanent link">¶</a></h2>
+<p>Dirección os plantea ahora dos preguntas. La primera se refiere a los datos que puede permitirse perder. La segunda, al tiempo que puede esperar hasta volver a trabajar.</p>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Pregunta del hotel</th>
+<th>Cómo se comprueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RPO</strong>, punto de recuperación objetivo</td>
+<td>¿Cuánto trabajo reciente podemos perder como máximo?</td>
+<td>Comparad la hora del incidente con el último estado coherente recuperable.</td>
+</tr>
+<tr>
+<td><strong>RTO</strong>, tiempo de recuperación objetivo</td>
+<td>¿Cuánto tiempo puede estar interrumpido el servicio?</td>
+<td>Medid desde el inicio de la interrupción hasta que el servicio vuelve a estar disponible y validado.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="el-cierre-de-ayer-y-las-reservas-de-hoy">El cierre de ayer y las reservas de hoy<a class="headerlink" href="#el-cierre-de-ayer-y-las-reservas-de-hoy" title="Permanent link">¶</a></h3>
+<p>Para el panel histórico, Finanzas quiere ver exactamente el corte de las 23:00. Incorporar una reserva de las 23:03 alteraría el informe. Para recepción, en cambio, perder esa reserva impediría atender correctamente al cliente. Cada servicio necesita su propio objetivo.</p>
+<p>Si solo se conserva un respaldo diario a las 23:00, una avería a las 22:55 del día siguiente deja <strong>23 horas y 55 minutos</strong> de cambios posteriores al último respaldo. Ese es el intervalo expuesto en el ejemplo. El RPO lo acuerda el negocio. Si recepción tolera perder como máximo 15 minutos, la copia diaria por sí sola resulta insuficiente.</p>
+<details class="question">
+<summary>¿Basta con programar una copia cada 15 minutos para garantizar ese RPO?</summary>
+<p>Comprobad cuándo termina y queda utilizable cada copia, qué ocurre si una falla y hasta qué operación se puede restaurar. Si el proceso tarda demasiado, valorad conservar también los cambios entre copias y ensayad su aplicación en orden.</p>
+</details>
+<h3 id="llegamos-a-las-800">¿Llegamos a las 8:00?<a class="headerlink" href="#llegamos-a-las-800" title="Permanent link">¶</a></h3>
+<p>Suponed que el servicio se interrumpe a las 7:40 y dirección fija un RTO de 20 minutos. Los tiempos de esta tabla son un supuesto para calcular, independiente de vuestra medición en Docker.</p>
+<table>
+<thead>
+<tr>
+<th>Trabajo consecutivo</th>
+<th>Duración</th>
+<th>Hora de fin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restaurar la versión aprobada</td>
+<td>12 min</td>
+<td>7:52</td>
+</tr>
+<tr>
+<td>Verificar huellas, claves y totales</td>
+<td>10 min</td>
+<td>8:02</td>
+</tr>
+<tr>
+<td>Recalcular y comprobar el panel</td>
+<td>4 min</td>
+<td>8:06</td>
+</tr>
+</tbody>
+</table>
+<p>La restauración y la validación ya suman 22 minutos. El servicio completo tarda 26. Faltan seis minutos de margen para cumplir el objetivo. Comparad este ejemplo con vuestro cronómetro. ¿Qué tareas incluye vuestra cifra y cuáles tendríais que medir todavía?</p>
+<details class="question">
+<summary>¿Cómo ganaríais tiempo sin eliminar la comprobación de integridad?</summary>
+<p>Podéis preparar y verificar una copia del lote cerrado antes del turno de mañana, reservar recursos para la recuperación y automatizar la conciliación. Medid de nuevo el proceso completo. Si el volumen aumenta, revisad la tasa de lectura y la carga simultánea antes de prometer una hora.</p>
+</details>
+<h2 id="el-parte-de-las-800">El parte de las 8:00<a class="headerlink" href="#el-parte-de-las-800" title="Permanent link">¶</a></h2>
+<p>Volved a la pregunta de recepción. Redactad cinco líneas para dirección con el indicador afectado, el alcance, la evidencia, la ruta autorizada y la hora prevista. Distinguid lo que habéis medido de lo que habéis calculado. Si el panel aún no se ha actualizado, dejadlo indicado.</p>
+<details class="success">
+<summary>Ejemplo de comunicación para el supuesto de las 7:40</summary>
+<p>El panel de las 8:00 sigue en pausa. El candidato añade seis noches a la reserva 1 de Laredo y eleva el total del grupo de 62 a 68. Las huellas de origen permiten situar el cambio antes de la subida a HDFS. Usaremos la versión aprobada del lote 023, en la ruta recuperada, cuando confirme 20 reservas, 62 noches y 12 en Laredo. Estimamos la reapertura a las 8:06 y, hasta entonces, ofrecemos el cierre validado de Finanzas de las 23:00 como informe provisional identificado con su hora de corte.</p>
+</details>
+<p>Antes de cerrar la terminal, guardad el manifiesto, las rutas, las salidas y la medición según la <a href="../practica-integradora/">práctica integradora</a>. Pedid a otro equipo que repita el procedimiento con su propia carpeta temporal. En el <a href="../emr/">taller de AWS EMR</a> investigaréis qué ajustes tendríais que volver a comprobar al cambiar de entorno.</p>
+</article>
             </div>
           
           
