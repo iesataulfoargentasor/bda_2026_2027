@@ -43,6 +43,17 @@ jobs:
               ejecutar 'test -w "$1"'
             fi
           done
+          if ! docker compose run --rm --no-deps -T --entrypoint bash namenode -c 'test -s /tmp/hadoop-root/dfs/name/current/VERSION'; then
+            for par in namenode:name datanode:data; do
+              ruta=/tmp/hadoop-root/dfs/${par#*:}
+              docker compose run --rm --no-deps -T --entrypoint bash "${par%:*}" -c '
+                set -eu
+                contenido=$(ls -A "$1")
+                if [ -n "$contenido" ]; then echo "Hay datos sin metadatos completos. No se formatea." >&2; exit 1; fi
+              ' bash "$ruta"
+            done
+            docker compose run --rm --no-deps -T namenode hdfs namenode -format -nonInteractive
+          fi
           docker compose up -d
           SCRIPT
           git add preparar_ut3.sh
@@ -50,7 +61,7 @@ jobs:
           from pathlib import Path
           p=Path('../../../ut3/checksums.md')
           s=p.read_text().replace('docker compose up -d','bash preparar_ut3.sh')
-          nota='Descargad [preparar_ut3.sh](../assets/practicas/hotel-hadoop/preparar_ut3.sh) junto a '+chr(96)+'compose.yaml'+chr(96)+'. Ejecutadlo con Bash desde esa carpeta (en Windows podéis usar Git Bash o WSL con Docker). El script comprueba si el usuario de Hadoop puede escribir en los volúmenes de datos. Solo ajusta el propietario de un volumen vacío si hace falta y arranca los servicios. Si encuentra datos sin permiso de escritura, se detiene. Conservad el volumen y revisad los permisos con el docente. Evitad formatearlo. Una vez iniciado, verificad con '+chr(96)+'docker compose ps'+chr(96)+' que los cuatro servicios siguen activos.'
+          nota='Descargad [preparar_ut3.sh](../assets/practicas/hotel-hadoop/preparar_ut3.sh) junto a '+chr(96)+'compose.yaml'+chr(96)+'. Ejecutadlo con Bash desde esa carpeta (en Windows podéis usar Git Bash o WSL con Docker). El script comprueba si el usuario de Hadoop puede escribir en los volúmenes de datos. Al iniciar por primera vez, inicializa el NameNode únicamente si ambos volúmenes están vacíos. Conserva los metadatos en los siguientes arranques. Solo ajusta el propietario de un volumen vacío si hace falta y arranca los servicios. Si encuentra datos sin permiso de escritura, se detiene. Conservad el volumen y revisad los permisos con el docente. Evitad formatearlo. Una vez iniciado, verificad con '+chr(96)+'docker compose ps'+chr(96)+' que los cuatro servicios siguen activos.'
           s=s.replace('Desde la carpeta del',nota+'\n\nDesde la carpeta del')
           p.write_text(s)
           PY
@@ -89,6 +100,7 @@ jobs:
         run: |
           set -o pipefail
           docker compose ps
+          sleep 8
           timeout 150 docker compose exec -T namenode hdfs dfsadmin -safemode wait
           python - <<'PY'
           import re,pathlib
@@ -97,7 +109,7 @@ jobs:
               for name in ['checksums','mantenimiento','migracion']:
                   text=pathlib.Path('../../../ut3/'+name+'.md').read_text()
                   for block in re.findall(r'```bash\n(.*?)```',text,re.S):
-                      if block.startswith(('docker compose','hadoop distcp')): continue
+                      if block.startswith(('docker compose','bash preparar_ut3.sh','hadoop distcp')): continue
                       for line in block.splitlines():
                           if line.startswith('diff -u '): line+=' || test $? -eq 1'
                           print(line,file=f)
@@ -113,10 +125,30 @@ jobs:
           grep -Fx 'candidato queda en revisión' /tmp/ensayo.log
           grep -F '68 noches 18 en Laredo' /tmp/ensayo.log
           grep -Fx 'Controles del lote superados' /tmp/ensayo.log
+          ruta=$(sed -n 's/^+ R=//p' /tmp/ensayo.log | head -1)
+          test -n "$ruta"
+          docker compose down
+          bash preparar_ut3.sh
+          sleep 12
+          timeout 160 docker compose exec -T namenode hdfs dfsadmin -safemode wait
+          docker compose exec -T namenode hdfs dfs -cat "$ruta/recuperado/aprobado.csv" > /tmp/recuperado.csv
+          cmp reservas.csv /tmp/recuperado.csv
+          echo 'Persistencia confirmada tras el reinicio'
       - name: Crear rama solo con los materiales verificados
         run: |
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Añade la UT3 de integridad de datos y mantenimiento de sistemas de ficheros (RA3)'
           git push origin HEAD:refs/heads/ut3-ra3-verificada
+      - name: Preparar publicación de MkDocs en una rama para revisión
+        run: |
+          git fetch --depth=1 origin gh-pages
+          test "$(git rev-parse --short=7 FETCH_HEAD)" = ff6b841
+          git worktree add --detach /tmp/publicacion FETCH_HEAD
+          cp -a site/. /tmp/publicacion/
+          cd /tmp/publicacion
+          git add -A
+          git diff --cached --stat | tail -15
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publica la UT3 de BDA compilada con MkDocs'
+          git push origin HEAD:refs/heads/publicacion-ut3-ra3
       - name: Diagnóstico del clúster
         if: failure()
         working-directory: docs/assets/practicas/hotel-hadoop
