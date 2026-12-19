@@ -1,0 +1,1095 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.138
+¿Os acordáis de la llamada a recepción?
+
+2
+00:00:03.025 --> 00:00:05.375
+Al final encontramos las seis noches que nos
+
+3
+00:00:05.388 --> 00:00:07.712
+sobraban en la reserva número uno de Laredo.
+
+4
+00:00:08.638 --> 00:00:11.000
+Pues bien, imaginad que llamáis a Finanzas
+
+5
+00:00:11.012 --> 00:00:13.200
+para contárselo y os dicen lo siguiente.
+
+6
+00:00:14.088 --> 00:00:16.075
+Oye, y ya que habéis encontrado un
+
+7
+00:00:16.087 --> 00:00:18.075
+error, ¿cómo sabemos que no hay más?
+
+8
+00:00:18.962 --> 00:00:20.338
+¿Os da tiempo a revisarlo
+
+9
+00:00:20.350 --> 00:00:21.588
+todo antes de las ocho?
+
+10
+00:00:22.450 --> 00:00:23.600
+Miráis el reloj.
+
+11
+00:00:24.462 --> 00:00:25.988
+Son las siete y cuarenta.
+
+12
+00:00:26.850 --> 00:00:28.188
+¿Qué les contestaríais?
+
+13
+00:00:29.075 --> 00:00:31.800
+Yo, de momento, les devolvería la pregunta.
+
+14
+00:00:32.650 --> 00:00:35.662
+Cuando decís todo, ¿qué queréis comprobar
+exactamente?
+
+15
+00:00:36.538 --> 00:00:39.388
+Porque, si os preocupan las noches,
+tendremos que
+
+16
+00:00:39.400 --> 00:00:42.262
+contrastar cada reserva con el historial de
+recepción.
+
+17
+00:00:43.138 --> 00:00:45.225
+En cambio, si queréis saber si alguien
+
+18
+00:00:45.238 --> 00:00:47.638
+ha modificado un fichero, compararemos su
+
+19
+00:00:47.650 --> 00:00:49.688
+huella con la que guardamos al aprobarlo.
+
+20
+00:00:50.562 --> 00:00:51.912
+Y si lo que os preocupa es
+
+21
+00:00:51.925 --> 00:00:54.488
+perder el cierre, entonces habrá que
+intentar
+
+22
+00:00:54.500 --> 00:00:56.700
+recuperarlo y volver a hacer las cuentas.
+
+23
+00:00:57.600 --> 00:00:59.688
+Fijaos en lo que pasaría si el programa
+
+24
+00:00:59.700 --> 00:01:02.475
+de exportación hubiese escrito nueve noches
+en vez de
+
+25
+00:01:02.488 --> 00:01:05.525
+tres justo antes de calcular la primera
+huella.
+
+26
+00:01:06.400 --> 00:01:08.500
+Podríamos pasarnos la mañana leyendo
+
+27
+00:01:08.512 --> 00:01:10.388
+los quinientos gigas del histórico.
+
+28
+00:01:11.250 --> 00:01:13.550
+Todas las huellas podrían coincidir y, aun
+
+29
+00:01:13.562 --> 00:01:16.338
+así, seguiríamos teniendo seis noches de
+más.
+
+30
+00:01:17.288 --> 00:01:20.350
+Por eso, antes de ponernos a leer ficheros,
+vamos
+
+31
+00:01:20.362 --> 00:01:22.888
+a preguntar qué versión del programa preparó
+el cierre
+
+32
+00:01:22.900 --> 00:01:25.238
+de Laredo y en qué otros hoteles se utilizó.
+
+33
+00:01:26.112 --> 00:01:29.425
+Supongamos que los cinco hoteles utilizan el
+mismo programa.
+
+34
+00:01:30.288 --> 00:01:33.188
+Si una actualización introduce un error, una
+sola
+
+35
+00:01:33.200 --> 00:01:35.600
+ejecución puede afectar a miles de reservas.
+
+36
+00:01:36.475 --> 00:01:38.762
+Ahora pensad en otro problema distinto.
+
+37
+00:01:39.625 --> 00:01:41.862
+Cada vez que mandamos un fichero, alguien
+
+38
+00:01:41.875 --> 00:01:43.812
+tiene que elegir la carpeta de destino.
+
+39
+00:01:44.688 --> 00:01:47.150
+Cuantos más envíos hagamos, más ocasiones
+
+40
+00:01:47.162 --> 00:01:49.188
+tendremos de equivocarnos de carpeta.
+
+41
+00:01:50.050 --> 00:01:52.288
+Y, si además el fichero es muy grande,
+
+42
+00:01:52.462 --> 00:01:54.662
+¿cuánto nos va a costar repetir el envío?
+
+43
+00:01:55.525 --> 00:01:57.638
+Ahí tenéis las dos caras del riesgo.
+
+44
+00:01:58.500 --> 00:02:00.125
+Qué probabilidad hay de que ocurra
+
+45
+00:02:00.138 --> 00:02:02.000
+algo y qué consecuencias tendría.
+
+46
+00:02:02.862 --> 00:02:04.438
+Vamos a ponerle números.
+
+47
+00:02:05.412 --> 00:02:08.088
+Podemos repartir el histórico en cinco
+ficheros de
+
+48
+00:02:08.100 --> 00:02:10.525
+cien gigas o en mil ficheros de medio giga.
+
+49
+00:02:11.400 --> 00:02:13.962
+Al final movemos la misma cantidad de datos.
+
+50
+00:02:14.825 --> 00:02:17.425
+Ahora bien, imaginad que se corta la
+conexión
+
+51
+00:02:17.438 --> 00:02:19.662
+y hay que repetir entero el último fichero.
+
+52
+00:02:20.538 --> 00:02:22.312
+¿Qué preferiríais volver a enviar?
+
+53
+00:02:23.188 --> 00:02:24.938
+Seguramente, medio giga.
+
+54
+00:02:25.812 --> 00:02:28.000
+A cambio, tendremos que gestionar mil
+
+55
+00:02:28.012 --> 00:02:29.425
+rutas en lugar de cinco.
+
+56
+00:02:30.288 --> 00:02:32.725
+Y si pudiéramos reanudar la copia justo
+donde
+
+57
+00:02:32.738 --> 00:02:35.438
+se cortó, ¿seguiríamos haciendo la misma
+cuenta?
+
+58
+00:02:36.300 --> 00:02:38.750
+Vamos a quedarnos de momento con dos envíos,
+
+59
+00:02:38.888 --> 00:02:40.638
+uno de Laredo y otro de Potes.
+
+60
+00:02:41.525 --> 00:02:44.462
+Para practicar, suponed que cada uno tiene
+un diez
+
+61
+00:02:44.475 --> 00:02:46.538
+por ciento de probabilidad de fallar y que
+lo
+
+62
+00:02:46.550 --> 00:02:48.650
+que ocurre en un hotel no afecta al otro.
+
+63
+00:02:48.825 --> 00:02:51.175
+¿Qué probabilidad hay de que falle al menos
+uno?
+
+64
+00:02:52.050 --> 00:02:53.812
+Si habéis pensado en sumar diez
+
+65
+00:02:53.825 --> 00:02:55.588
+más diez, esperad un momento.
+
+66
+00:02:56.450 --> 00:02:57.688
+¿Qué hacemos con el caso
+
+67
+00:02:57.700 --> 00:02:58.812
+en que fallan los dos?
+
+68
+00:02:59.688 --> 00:03:01.112
+Vamos a darle la vuelta.
+
+69
+00:03:01.988 --> 00:03:04.188
+¿Qué probabilidad hay de que todo salga
+bien?
+
+70
+00:03:05.062 --> 00:03:07.138
+Para Laredo, el noventa por ciento.
+
+71
+00:03:08.000 --> 00:03:10.238
+Para Potes, otro noventa por ciento.
+
+72
+00:03:11.100 --> 00:03:13.975
+Como son independientes, multiplicamos cero
+coma
+
+73
+00:03:13.988 --> 00:03:15.425
+nueve por cero coma nueve.
+
+74
+00:03:16.300 --> 00:03:18.175
+Nos da cero coma ochenta y uno.
+
+75
+00:03:19.050 --> 00:03:21.438
+Es decir, de cada cien parejas de envíos,
+
+76
+00:03:21.562 --> 00:03:24.350
+en promedio, ochenta y una terminan sin
+problemas.
+
+77
+00:03:25.238 --> 00:03:26.025
+¿Y el resto?
+
+78
+00:03:26.888 --> 00:03:29.300
+En las otras diecinueve falla al menos uno.
+
+79
+00:03:30.188 --> 00:03:32.600
+Al sumar directamente habríamos contado dos
+
+80
+00:03:32.612 --> 00:03:34.538
+veces el caso en que fallan ambos.
+
+81
+00:03:35.412 --> 00:03:37.388
+Ahora imaginad que la probabilidad de
+
+82
+00:03:37.400 --> 00:03:39.712
+incidencia por envío es muchísimo menor.
+
+83
+00:03:40.612 --> 00:03:41.838
+Una entre diez mil.
+
+84
+00:03:42.712 --> 00:03:45.725
+Seguimos suponiendo que los envíos son
+independientes.
+
+85
+00:03:46.612 --> 00:03:48.600
+Mirad la última fila de la tabla.
+
+86
+00:03:49.475 --> 00:03:52.950
+Para diez mil envíos esperamos, de media,
+una incidencia.
+
+87
+00:03:53.825 --> 00:03:56.275
+Y, sin embargo, la probabilidad de que haya
+
+88
+00:03:56.288 --> 00:03:58.525
+alguna ronda el sesenta y tres por ciento.
+
+89
+00:03:59.388 --> 00:04:01.238
+¿Cómo encajan esas dos cifras?
+
+90
+00:04:02.100 --> 00:04:03.350
+Pues habrá noches en las que
+
+91
+00:04:03.362 --> 00:04:04.775
+no falle nada y otras en las
+
+92
+00:04:04.788 --> 00:04:06.362
+que fallen dos o más envíos.
+
+93
+00:04:07.212 --> 00:04:08.912
+Una media de uno no significa
+
+94
+00:04:08.925 --> 00:04:10.675
+que vaya a fallar uno cada noche.
+
+95
+00:04:11.668 --> 00:04:13.743
+Por cierto, si el problema está en el
+
+96
+00:04:13.756 --> 00:04:16.493
+programa que comparten los cinco hoteles, ya
+no
+
+97
+00:04:16.505 --> 00:04:19.606
+podemos tratar esos fallos como si fueran
+independientes.
+
+98
+00:04:20.480 --> 00:04:22.768
+En ese caso nos interesa localizar todos
+
+99
+00:04:22.780 --> 00:04:25.156
+los lotes que preparó la versión sospechosa.
+
+100
+00:04:26.030 --> 00:04:28.093
+Y ahora sí, volvamos al reloj.
+
+101
+00:04:28.968 --> 00:04:31.743
+Sistemas nos dice que, entre todos los
+equipos,
+
+102
+00:04:31.956 --> 00:04:35.030
+podemos leer doscientos cincuenta megabytes
+por segundo.
+
+103
+00:04:35.893 --> 00:04:37.406
+Fijaos en ese detalle.
+
+104
+00:04:38.306 --> 00:04:39.293
+Entre todos.
+
+105
+00:04:40.168 --> 00:04:41.780
+Si lanzamos tres tareas a la
+
+106
+00:04:41.793 --> 00:04:44.168
+vez, tendrán que repartirse ese caudal.
+
+107
+00:04:45.068 --> 00:04:46.406
+Coged papel y lápiz.
+
+108
+00:04:47.280 --> 00:04:49.606
+Tenemos quinientos gigabytes y la velocidad
+
+109
+00:04:49.618 --> 00:04:51.218
+está en megabytes por segundo.
+
+110
+00:04:52.106 --> 00:04:53.880
+Así que, para trabajar con las
+
+111
+00:04:53.893 --> 00:04:56.256
+mismas unidades, multiplicamos por mil.
+
+112
+00:04:57.118 --> 00:04:59.130
+Ya tenemos quinientos mil megabytes.
+
+113
+00:04:59.993 --> 00:05:02.043
+Dividimos entre doscientos cincuenta
+
+114
+00:05:02.056 --> 00:05:03.743
+y obtenemos dos mil segundos.
+
+115
+00:05:04.606 --> 00:05:07.680
+Es decir, treinta y tres minutos y veinte
+segundos.
+
+116
+00:05:08.543 --> 00:05:10.006
+Si empezamos a las siete y
+
+117
+00:05:10.018 --> 00:05:11.880
+cuarenta, ¿a qué hora acabamos?
+
+118
+00:05:12.743 --> 00:05:15.456
+A las ocho, trece minutos y veinte segundos.
+
+119
+00:05:16.318 --> 00:05:18.330
+Y todavía nos queda preparar el panel.
+
+120
+00:05:19.206 --> 00:05:20.468
+Esta vez os propongo que
+
+121
+00:05:20.480 --> 00:05:21.968
+hagáis la cuenta hacia atrás.
+
+122
+00:05:22.843 --> 00:05:24.506
+La reunión empieza a las ocho
+
+123
+00:05:24.518 --> 00:05:26.630
+y, una vez comprobados los datos, el
+
+124
+00:05:26.643 --> 00:05:29.143
+panel tarda cuatro minutos en recalcularse.
+
+125
+00:05:30.006 --> 00:05:32.168
+De manera que tenemos que acabar la lectura
+
+126
+00:05:32.180 --> 00:05:33.806
+a las siete y cincuenta y seis.
+
+127
+00:05:34.668 --> 00:05:37.218
+¿Cuánto tiempo nos queda desde las siete y
+cuarenta?
+
+128
+00:05:38.080 --> 00:05:39.356
+Dieciséis minutos.
+
+129
+00:05:40.218 --> 00:05:42.606
+Parad aquí el vídeo, pasad esos minutos a
+
+130
+00:05:42.618 --> 00:05:46.293
+segundos y calculad cuántos gigas podríamos
+leer como máximo.
+
+131
+00:05:47.168 --> 00:05:49.206
+Son novecientos sesenta segundos.
+
+132
+00:05:50.068 --> 00:05:53.180
+Si en cada segundo leemos doscientos
+cincuenta megabytes,
+
+133
+00:05:53.330 --> 00:05:55.880
+nos da un máximo de doscientos cuarenta
+gigas.
+
+134
+00:05:56.743 --> 00:05:59.606
+Ahora bien, si apuramos hasta el último
+segundo,
+
+135
+00:05:59.818 --> 00:06:01.743
+¿qué pasa si hay que repetir una lectura?
+
+136
+00:06:02.606 --> 00:06:04.806
+Vamos a probar con doscientos gigas.
+
+137
+00:06:05.680 --> 00:06:07.506
+Acabaríamos de leer a las siete,
+
+138
+00:06:07.630 --> 00:06:10.068
+cincuenta y tres minutos y veinte segundos.
+
+139
+00:06:10.943 --> 00:06:13.193
+Añadimos los cuatro minutos del panel y nos
+
+140
+00:06:13.206 --> 00:06:15.880
+quedan dos minutos y cuarenta segundos de
+margen.
+
+141
+00:06:16.756 --> 00:06:18.956
+Eso sí, siempre que esos doscientos
+
+142
+00:06:18.968 --> 00:06:21.606
+gigas incluyan todo lo que necesitamos
+revisar.
+
+143
+00:06:22.480 --> 00:06:24.343
+Hasta aquí hemos hablado de tiempo.
+
+144
+00:06:25.206 --> 00:06:28.256
+Pero Finanzas propone guardar varias copias,
+así que
+
+145
+00:06:28.268 --> 00:06:30.968
+vamos a mirar también cuánto espacio
+necesitamos.
+
+146
+00:06:31.880 --> 00:06:34.793
+¿Recordáis el pequeño fichero de las veinte
+reservas?
+
+147
+00:06:35.668 --> 00:06:37.630
+Ocupa quinientos veintidós bytes.
+
+148
+00:06:38.506 --> 00:06:41.368
+En nuestro ejemplo, el sistema calcula una
+suma de
+
+149
+00:06:41.380 --> 00:06:44.706
+verificación por cada fragmento de hasta
+quinientos doce bytes.
+
+150
+00:06:45.580 --> 00:06:47.993
+El primero se llena y nos quedan diez bytes.
+
+151
+00:06:48.856 --> 00:06:50.468
+¿Cuántas sumas necesitamos?
+
+152
+00:06:51.356 --> 00:06:51.930
+Dos.
+
+153
+00:06:52.806 --> 00:06:54.856
+Cada una ocupa cuatro bytes, aunque
+
+154
+00:06:54.868 --> 00:06:56.993
+el último fragmento esté casi vacío.
+
+155
+00:06:57.856 --> 00:06:59.493
+Y ahora mirad qué curioso.
+
+156
+00:07:00.368 --> 00:07:02.080
+Si el fichero tuviera quinientos
+
+157
+00:07:02.093 --> 00:07:04.043
+doce bytes, bastaría una suma.
+
+158
+00:07:04.906 --> 00:07:07.456
+Con un solo byte más, ya necesitamos dos.
+
+159
+00:07:08.330 --> 00:07:10.430
+En cambio, en un bloque lleno de ciento
+
+160
+00:07:10.443 --> 00:07:14.506
+veintiocho mebibytes, todos los fragmentos
+se aprovechan por completo.
+
+161
+00:07:15.368 --> 00:07:17.018
+Por cada quinientos doce bytes de
+
+162
+00:07:17.030 --> 00:07:19.156
+datos añadimos cuatro de comprobación.
+
+163
+00:07:20.030 --> 00:07:22.843
+En total, un mebibyte adicional por bloque
+lleno.
+
+164
+00:07:23.718 --> 00:07:26.130
+Eso supone algo menos del uno por ciento.
+
+165
+00:07:26.993 --> 00:07:28.993
+En el fichero pequeño, en cambio,
+
+166
+00:07:29.118 --> 00:07:31.118
+superamos el uno y medio por ciento.
+
+167
+00:07:31.980 --> 00:07:33.943
+¿Qué ocurre si pedimos tres réplicas?
+
+168
+00:07:34.818 --> 00:07:36.818
+Ojo, son tres copias en total.
+
+169
+00:07:37.693 --> 00:07:39.618
+Cada una lleva sus propias sumas.
+
+170
+00:07:40.530 --> 00:07:42.656
+Por tanto, para los quinientos gigas del
+
+171
+00:07:42.668 --> 00:07:45.818
+histórico, necesitamos mil quinientos gigas
+de datos.
+
+172
+00:07:46.680 --> 00:07:49.268
+Y, si casi todos los fragmentos están
+llenos,
+
+173
+00:07:49.518 --> 00:07:52.593
+añadiremos unos doce gigas más para las
+comprobaciones.
+
+174
+00:07:53.468 --> 00:07:55.293
+Todavía faltan los metadatos y el
+
+175
+00:07:55.306 --> 00:07:57.818
+espacio que conviene dejar libre para
+trabajar.
+
+176
+00:07:58.718 --> 00:08:00.380
+Por cierto, en el entorno de
+
+177
+00:08:00.393 --> 00:08:02.506
+clase solo tenemos un nodo de datos.
+
+178
+00:08:03.368 --> 00:08:04.880
+Pedirle tres copias no hace
+
+179
+00:08:04.893 --> 00:08:06.618
+que aparezcan otros dos equipos.
+
+180
+00:08:07.506 --> 00:08:09.068
+Vamos a medir ahora algo que
+
+181
+00:08:09.080 --> 00:08:11.130
+sí podéis comprobar en vuestro ordenador.
+
+182
+00:08:12.018 --> 00:08:14.568
+Descargad el programa que tenéis en los
+apuntes
+
+183
+00:08:14.580 --> 00:08:16.568
+y abrid una terminal en esa carpeta.
+
+184
+00:08:17.443 --> 00:08:20.180
+Elegid la orden que corresponda a vuestro
+equipo.
+
+185
+00:08:21.043 --> 00:08:23.106
+El ocho y el sesenta y cuatro indican
+
+186
+00:08:23.118 --> 00:08:25.856
+el tamaño de los ficheros de prueba, en
+mebibytes.
+
+187
+00:08:26.718 --> 00:08:28.606
+El programa primero hace una lectura
+
+188
+00:08:28.618 --> 00:08:31.180
+de referencia y después alterna dos tareas.
+
+189
+00:08:32.056 --> 00:08:33.756
+En una, simplemente lee.
+
+190
+00:08:34.643 --> 00:08:36.368
+En la otra, además de leer,
+
+191
+00:08:36.618 --> 00:08:38.181
+calcula la huella del fichero.
+
+192
+00:08:39.043 --> 00:08:40.868
+¿Cuánto tiempo añade ese cálculo?
+
+193
+00:08:41.836 --> 00:08:44.748
+Aquí tenéis los resultados de una de
+nuestras pruebas.
+
+194
+00:08:45.624 --> 00:08:48.198
+Para ocho mebibytes, hemos ordenado los
+cinco
+
+195
+00:08:48.211 --> 00:08:49.986
+tiempos de lectura de menor a mayor.
+
+196
+00:08:50.861 --> 00:08:53.236
+Quedaos con el del centro, el tercero.
+
+197
+00:08:54.098 --> 00:08:55.361
+Eso es la mediana.
+
+198
+00:08:56.236 --> 00:08:59.048
+En este caso, cinco coma nueve milisegundos.
+
+199
+00:08:59.898 --> 00:09:02.486
+Repetimos la operación con los tiempos de
+lectura
+
+200
+00:09:02.498 --> 00:09:05.461
+con huella y obtenemos unos treinta y dos
+milisegundos.
+
+201
+00:09:06.324 --> 00:09:08.161
+Restamos y vemos que calcular la
+
+202
+00:09:08.174 --> 00:09:10.774
+huella ha añadido unos veintiséis
+milisegundos.
+
+203
+00:09:11.636 --> 00:09:14.248
+Comparadlo con lo que os haya salido a
+vosotros.
+
+204
+00:09:15.111 --> 00:09:15.936
+A lo mejor os ha
+
+205
+00:09:15.948 --> 00:09:17.824
+llamado la atención el porcentaje.
+
+206
+00:09:18.686 --> 00:09:21.611
+¿Cómo es posible que veintiséis milisegundos
+supongan
+
+207
+00:09:21.624 --> 00:09:23.911
+más de un cuatrocientos por ciento
+adicional?
+
+208
+00:09:24.774 --> 00:09:26.824
+Pues porque los estamos comparando con una
+
+209
+00:09:26.836 --> 00:09:29.261
+lectura que duró menos de seis milisegundos.
+
+210
+00:09:30.124 --> 00:09:32.324
+De ahí que convenga dar las dos cifras.
+
+211
+00:09:33.186 --> 00:09:34.836
+Y tened en cuenta otra cosa.
+
+212
+00:09:35.698 --> 00:09:37.824
+Después de la primera lectura, parte de
+
+213
+00:09:37.836 --> 00:09:39.761
+los datos puede estar ya en memoria.
+
+214
+00:09:40.648 --> 00:09:42.536
+Estamos midiendo nuestro equipo.
+
+215
+00:09:43.398 --> 00:09:45.186
+Para saber lo que tardaría el hotel,
+
+216
+00:09:45.374 --> 00:09:47.561
+habría que tener en cuenta también los
+discos,
+
+217
+00:09:47.686 --> 00:09:49.386
+la red y el resto del proceso.
+
+218
+00:09:50.261 --> 00:09:52.274
+Volvamos al encargo de Finanzas.
+
+219
+00:09:53.148 --> 00:09:54.811
+Alguien propone elegir al azar
+
+220
+00:09:54.824 --> 00:09:56.436
+cinco de las veinte reservas.
+
+221
+00:09:57.298 --> 00:09:59.524
+Imaginad que solo hay una equivocada.
+
+222
+00:10:00.386 --> 00:10:03.236
+Si elegimos cinco distintas, todas con la
+misma
+
+223
+00:10:03.248 --> 00:10:06.548
+posibilidad de salir, ¿qué probabilidad
+tenemos de encontrarla?
+
+224
+00:10:07.411 --> 00:10:08.686
+Cinco entre veinte.
+
+225
+00:10:09.574 --> 00:10:11.111
+Una de cada cuatro veces.
+
+226
+00:10:11.986 --> 00:10:14.124
+Dicho de otra manera, en tres de cada
+
+227
+00:10:14.136 --> 00:10:16.336
+cuatro muestras se nos escaparía el error.
+
+228
+00:10:17.224 --> 00:10:19.874
+Por tanto, si esas cinco reservas están
+bien,
+
+229
+00:10:20.036 --> 00:10:22.374
+¿os atreveríais a dar por bueno todo el
+cierre?
+
+230
+00:10:23.248 --> 00:10:24.974
+Yo empezaría por Laredo y por
+
+231
+00:10:24.986 --> 00:10:27.624
+los lotes que compartieron el proceso
+sospechoso.
+
+232
+00:10:28.498 --> 00:10:31.311
+Si los cierres anteriores ya se comprobaron,
+están
+
+233
+00:10:31.324 --> 00:10:34.348
+protegidos y sabemos qué versión se validó,
+podemos
+
+234
+00:10:34.361 --> 00:10:36.986
+concentrarnos en los nuevos y en los
+afectados.
+
+235
+00:10:37.848 --> 00:10:40.586
+En cambio, si no conseguimos acotar el
+problema,
+
+236
+00:10:40.811 --> 00:10:43.524
+dejaremos el panel en pausa y diremos a
+dirección
+
+237
+00:10:43.536 --> 00:10:45.948
+cuál es el último cierre que podemos
+respaldar.
+
+238
+00:10:46.836 --> 00:10:48.586
+Y para mañana, ¿por qué esperar
+
+239
+00:10:48.598 --> 00:10:49.824
+a las siete y cuarenta?
+
+240
+00:10:50.686 --> 00:10:52.686
+Podemos comprobar cada lote en cuanto
+
+241
+00:10:52.698 --> 00:10:54.336
+llegue y guardar el resultado.
+
+242
+00:10:55.211 --> 00:10:56.936
+Os dejo el reto de la práctica.
+
+243
+00:10:57.811 --> 00:11:00.624
+Tenemos dos lotes de doscientos cincuenta
+gigas.
+
+244
+00:11:01.498 --> 00:11:03.486
+El primero quedó validado a medianoche
+
+245
+00:11:03.498 --> 00:11:05.236
+y desde entonces no ha cambiado.
+
+246
+00:11:06.111 --> 00:11:08.361
+El segundo llega a las siete y cuarenta.
+
+247
+00:11:09.224 --> 00:11:10.736
+Recordad que hay que reservar
+
+248
+00:11:10.748 --> 00:11:12.311
+cuatro minutos para el panel.
+
+249
+00:11:13.174 --> 00:11:14.774
+Aunque leamos solo el segundo
+
+250
+00:11:14.786 --> 00:11:16.448
+lote, ¿llegaremos a las ocho?
+
+251
+00:11:17.311 --> 00:11:18.936
+Dibujad la línea de tiempo y
+
+252
+00:11:18.948 --> 00:11:21.048
+proponed un cambio que os deje margen.
+
+253
+00:11:21.924 --> 00:11:23.374
+Y, ya que vamos a guardar
+
+254
+00:11:23.386 --> 00:11:25.111
+la huella de cada cierre, ¿cómo la
+
+255
+00:11:25.124 --> 00:11:26.824
+comparamos con la de la descarga?
+
+256
+00:11:27.698 --> 00:11:29.911
+Eso lo veremos en el siguiente apartado.
