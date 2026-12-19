@@ -1,0 +1,899 @@
+1
+00:00:00,100 --> 00:00:03,275
+Imaginad que cogéis el teléfono y llamáis a
+recepción.
+
+2
+00:00:04,138 --> 00:00:07,088
+Buenos días, nos sobran seis noches en el
+informe.
+
+3
+00:00:07,962 --> 00:00:09,875
+Y al otro lado os contestan, de
+
+4
+00:00:09,888 --> 00:00:12,200
+acuerdo, ¿pero qué reserva queréis que mire?
+
+5
+00:00:13,075 --> 00:00:14,525
+Pues ahí nos hemos quedado en
+
+6
+00:00:14,538 --> 00:00:16,050
+la presentación de la unidad.
+
+7
+00:00:16,938 --> 00:00:19,738
+Sabemos que Finanzas contó sesenta y dos
+noches
+
+8
+00:00:19,750 --> 00:00:21,625
+y que el panel muestra sesenta y ocho.
+
+9
+00:00:22,488 --> 00:00:24,788
+Ahora vamos a averiguar a qué hotel tenemos
+que
+
+10
+00:00:24,800 --> 00:00:27,412
+llamar y, sobre todo, qué le vamos a
+preguntar.
+
+11
+00:00:28,300 --> 00:00:30,112
+Para empezar, abrid el fichero de
+
+12
+00:00:30,125 --> 00:00:32,650
+reservas que utilizamos en la unidad
+anterior.
+
+13
+00:00:33,525 --> 00:00:35,700
+Con una hoja de cálculo es suficiente.
+
+14
+00:00:36,575 --> 00:00:39,050
+Fijaos en las tres primeras filas de datos.
+
+15
+00:00:39,912 --> 00:00:41,688
+En Laredo tenemos una reserva de
+
+16
+00:00:41,700 --> 00:00:43,288
+tres noches y otra de dos.
+
+17
+00:00:44,162 --> 00:00:46,162
+En Potes, en cambio, solo hay
+
+18
+00:00:46,175 --> 00:00:47,912
+una, pero es de cinco noches.
+
+19
+00:00:48,775 --> 00:00:51,500
+Si estas fueran las únicas reservas, ¿en
+cuál de
+
+20
+00:00:51,512 --> 00:00:54,100
+los dos hoteles diríais que se ha reservado
+más?
+
+21
+00:00:54,962 --> 00:00:57,450
+Depende de lo que estemos contando, ¿verdad?
+
+22
+00:00:58,312 --> 00:01:01,688
+Si contamos reservas, gana Laredo, dos
+frente a una.
+
+23
+00:01:02,588 --> 00:01:05,975
+Sin embargo, si sumamos las noches, empatan
+a cinco.
+
+24
+00:01:06,838 --> 00:01:09,575
+De manera que, antes de comparar dos
+informes,
+
+25
+00:01:09,762 --> 00:01:13,138
+nos interesa aclarar qué representa cada
+fila, qué columna
+
+26
+00:01:13,150 --> 00:01:15,062
+se suma y a qué momento se refiere.
+
+27
+00:01:15,938 --> 00:01:18,425
+En nuestro caso, nos han pedido reconstruir
+el
+
+28
+00:01:18,438 --> 00:01:20,325
+cierre de ayer a las once de la noche.
+
+29
+00:01:21,188 --> 00:01:23,888
+Pues bien, mientras hacéis las cuentas, os
+dicen
+
+30
+00:01:23,900 --> 00:01:26,100
+desde sistemas que el fichero se puede
+abrir.
+
+31
+00:01:27,075 --> 00:01:30,025
+Estupendo, ya hemos comprobado que está
+disponible.
+
+32
+00:01:30,900 --> 00:01:34,562
+Ahora imaginad que, además, lo descargamos y
+comprobamos que
+
+33
+00:01:34,575 --> 00:01:37,975
+conserva, uno por uno, los mismos bytes que
+enviamos.
+
+34
+00:01:38,838 --> 00:01:41,075
+Eso nos habla de la integridad del fichero.
+
+35
+00:01:41,950 --> 00:01:44,350
+Pero todavía nos queda una tercera pregunta.
+
+36
+00:01:45,212 --> 00:01:47,075
+¿Lo que enviamos representa de verdad
+
+37
+00:01:47,088 --> 00:01:48,825
+las reservas de ayer a las once?
+
+38
+00:01:49,688 --> 00:01:51,662
+Ahí entra la calidad de los datos.
+
+39
+00:01:52,538 --> 00:01:54,788
+Vamos a ponernos en dos situaciones.
+
+40
+00:01:55,675 --> 00:01:57,375
+En la primera, al exportar las
+
+41
+00:01:57,388 --> 00:01:59,700
+reservas, una se nos cuela dos veces.
+
+42
+00:02:00,575 --> 00:02:02,250
+Si guardamos ese fichero y lo
+
+43
+00:02:02,262 --> 00:02:04,588
+recuperamos tal cual, la huella coincide.
+
+44
+00:02:05,462 --> 00:02:07,650
+Y, sin embargo, contamos de más.
+
+45
+00:02:08,512 --> 00:02:11,075
+En la segunda, una herramienta cambia la
+forma
+
+46
+00:02:11,088 --> 00:02:12,800
+de marcar el final de cada línea.
+
+47
+00:02:13,700 --> 00:02:15,788
+En ese caso pueden cambiar los bytes y,
+
+48
+00:02:15,900 --> 00:02:18,225
+por tanto, la huella, aunque al abrir
+
+49
+00:02:18,238 --> 00:02:21,338
+la hoja sigamos viendo exactamente las
+mismas reservas.
+
+50
+00:02:22,212 --> 00:02:24,938
+¿Veis por qué necesitamos las dos
+comprobaciones?
+
+51
+00:02:25,800 --> 00:02:27,450
+Vamos con la primera pista.
+
+52
+00:02:28,325 --> 00:02:30,650
+Tenemos veinte filas en los dos ficheros.
+
+53
+00:02:31,550 --> 00:02:33,112
+Aun así, probad a hacer lo
+
+54
+00:02:33,125 --> 00:02:35,225
+siguiente, siempre sobre una copia.
+
+55
+00:02:36,112 --> 00:02:38,400
+Quitad la reserva dos, que aportaba dos
+
+56
+00:02:38,412 --> 00:02:40,038
+noches, y poned en su lugar
+
+57
+00:02:40,050 --> 00:02:42,188
+otra vez la primera, que aportaba tres.
+
+58
+00:02:43,062 --> 00:02:44,950
+Seguimos teniendo veinte filas.
+
+59
+00:02:45,812 --> 00:02:48,500
+Ahora bien, ¿cuántas reservas distintas
+quedan?
+
+60
+00:02:49,362 --> 00:02:51,750
+Y, si partíamos de sesenta y dos noches,
+
+61
+00:02:51,888 --> 00:02:53,912
+¿llegaríamos así a las sesenta y ocho?
+
+62
+00:02:54,775 --> 00:02:56,588
+Haced la cuenta antes de seguir.
+
+63
+00:02:57,462 --> 00:03:00,300
+Nos quedan diecinueve identificadores
+distintos.
+
+64
+00:03:01,175 --> 00:03:03,588
+Y, en cuanto a las noches, quitamos dos y
+
+65
+00:03:03,600 --> 00:03:06,512
+añadimos tres, así que llegamos a sesenta y
+tres.
+
+66
+00:03:07,400 --> 00:03:09,388
+Podemos descartar este ejemplo como
+
+67
+00:03:09,400 --> 00:03:11,212
+explicación de las seis noches.
+
+68
+00:03:12,125 --> 00:03:13,875
+De hecho, en los dos ficheros
+
+69
+00:03:13,888 --> 00:03:16,438
+que estamos investigando aparecen las veinte
+claves
+
+70
+00:03:16,450 --> 00:03:18,762
+esperadas, una sola vez cada una.
+
+71
+00:03:19,638 --> 00:03:21,750
+Eso nos permite emparejar las reservas
+
+72
+00:03:21,762 --> 00:03:24,050
+por su número, aunque alguien haya ordenado
+
+73
+00:03:24,062 --> 00:03:25,425
+una de las hojas por hotel.
+
+74
+00:03:26,288 --> 00:03:29,438
+Ahora vamos a comparar las cifras de cada
+establecimiento.
+
+75
+00:03:30,300 --> 00:03:33,050
+Si utilizáis una tabla dinámica, llevad el
+hotel
+
+76
+00:03:33,062 --> 00:03:35,162
+a las filas y las noches a los valores.
+
+77
+00:03:36,038 --> 00:03:38,562
+Comprobad que habéis elegido la suma, porque
+si
+
+78
+00:03:38,575 --> 00:03:41,338
+aparece la cuenta, volveréis a contar
+reservas.
+
+79
+00:03:42,225 --> 00:03:44,212
+A continuación, restad a la cifra
+
+80
+00:03:44,225 --> 00:03:45,425
+del panel la del cierre.
+
+81
+00:03:46,300 --> 00:03:48,538
+Os dejo los cinco hoteles en pantalla.
+
+82
+00:03:49,400 --> 00:03:51,400
+¿A qué recepción llamaríais primero?
+
+83
+00:03:52,262 --> 00:03:54,025
+Efectivamente, a Laredo.
+
+84
+00:03:54,900 --> 00:03:56,725
+Finanzas cuenta doce noches y
+
+85
+00:03:56,738 --> 00:03:58,562
+el panel le atribuye dieciocho.
+
+86
+00:03:59,425 --> 00:04:00,688
+Ahí tenemos las seis que
+
+87
+00:04:00,700 --> 00:04:01,900
+nos sobran en el grupo.
+
+88
+00:04:02,775 --> 00:04:05,038
+A esto lo llamamos conciliar los datos.
+
+89
+00:04:05,900 --> 00:04:07,812
+Partimos de dos fuentes que deberían
+
+90
+00:04:07,825 --> 00:04:10,188
+coincidir y vamos acotando la diferencia.
+
+91
+00:04:11,062 --> 00:04:13,588
+Por cierto, ¿os acordáis de las dos reservas
+
+92
+00:04:13,600 --> 00:04:16,138
+de la presentación cuyos errores se
+compensaban?
+
+93
+00:04:17,000 --> 00:04:18,663
+Por eso, aunque empecemos por
+
+94
+00:04:18,675 --> 00:04:21,012
+Laredo, acabaremos revisando las veinte.
+
+95
+00:04:21,988 --> 00:04:25,126
+De momento, aquí tenéis las cinco reservas
+de Laredo.
+
+96
+00:04:25,988 --> 00:04:28,426
+Tapad la última columna y sumad conmigo.
+
+97
+00:04:29,300 --> 00:04:30,850
+Tres más dos son cinco.
+
+98
+00:04:31,726 --> 00:04:33,750
+Añadimos una, llevamos seis.
+
+99
+00:04:34,650 --> 00:04:35,926
+Cuatro más, diez.
+
+100
+00:04:36,838 --> 00:04:39,400
+Y con las dos últimas noches llegamos a
+doce.
+
+101
+00:04:40,263 --> 00:04:42,188
+Ahora destapad la columna del panel
+
+102
+00:04:42,200 --> 00:04:44,026
+y comparad cada pareja de cifras.
+
+103
+00:04:44,913 --> 00:04:46,863
+¿Cuál es la primera pregunta que le haríais
+
+104
+00:04:46,876 --> 00:04:49,038
+a la persona que os atienda en recepción?
+
+105
+00:04:49,913 --> 00:04:51,576
+Ahora sí podemos concretar.
+
+106
+00:04:52,463 --> 00:04:55,113
+¿Me puedes mirar cuántas noches figuraban
+ayer, a
+
+107
+00:04:55,126 --> 00:04:57,626
+las once, en la reserva número uno de
+Laredo?
+
+108
+00:04:58,500 --> 00:05:00,176
+En el cierre pone tres y en el
+
+109
+00:05:00,188 --> 00:05:02,188
+fichero que leyó el panel pone nueve.
+
+110
+00:05:03,063 --> 00:05:05,476
+Si os fijáis, solo cambia un carácter.
+
+111
+00:05:06,350 --> 00:05:08,463
+Hasta el importe sigue siendo el mismo.
+
+112
+00:05:09,338 --> 00:05:11,713
+Las otras diecinueve reservas coinciden.
+
+113
+00:05:12,576 --> 00:05:13,788
+Así que ya sabemos de
+
+114
+00:05:13,800 --> 00:05:15,438
+dónde salen las seis noches.
+
+115
+00:05:16,300 --> 00:05:18,163
+Lo que todavía no sabemos es cuándo
+
+116
+00:05:18,176 --> 00:05:19,813
+se cambió ese tres por un nueve.
+
+117
+00:05:20,700 --> 00:05:22,350
+Y ahora viene lo interesante.
+
+118
+00:05:23,250 --> 00:05:25,150
+Desde recepción os dicen que están
+
+119
+00:05:25,163 --> 00:05:27,063
+viendo nueve noches en su pantalla.
+
+120
+00:05:27,938 --> 00:05:29,963
+¿Corregiríais directamente el cierre?
+
+121
+00:05:30,838 --> 00:05:33,038
+Yo les pediría que abrieran el historial.
+
+122
+00:05:33,913 --> 00:05:37,013
+Imaginad que la estancia se amplió pasada la
+medianoche.
+
+123
+00:05:37,913 --> 00:05:40,150
+En ese caso, las nueve noches serían
+
+124
+00:05:40,163 --> 00:05:42,763
+correctas para recepción ahora, y las tres
+
+125
+00:05:42,776 --> 00:05:44,838
+serían correctas para el cierre de ayer.
+
+126
+00:05:45,700 --> 00:05:47,726
+En cambio, si ya eran nueve antes de
+
+127
+00:05:47,738 --> 00:05:51,363
+las once, tendríamos que revisar la
+exportación con Finanzas.
+
+128
+00:05:52,238 --> 00:05:55,876
+Sin darnos cuenta, hemos aplicado varios
+controles de calidad.
+
+129
+00:05:56,738 --> 00:06:00,363
+Al buscar las reservas que faltan,
+comprobamos la completitud.
+
+130
+00:06:01,226 --> 00:06:03,600
+Al buscar las repetidas, la unicidad.
+
+131
+00:06:04,463 --> 00:06:07,476
+Y fijaos en la diferencia entre validez y
+exactitud.
+
+132
+00:06:08,350 --> 00:06:10,488
+Nueve es un número entero y positivo.
+
+133
+00:06:11,350 --> 00:06:12,826
+Pasa la regla de validez.
+
+134
+00:06:13,713 --> 00:06:15,276
+Pero para saber si es exacto
+
+135
+00:06:15,288 --> 00:06:17,576
+necesitamos contrastarlo con el historial.
+
+136
+00:06:18,463 --> 00:06:20,726
+¿Qué pasaría si decidiésemos rechazar todas
+
+137
+00:06:20,738 --> 00:06:22,363
+las estancias de nueve noches?
+
+138
+00:06:23,250 --> 00:06:25,238
+También dejaríamos fuera a clientes
+
+139
+00:06:25,250 --> 00:06:26,776
+que sí las habían reservado.
+
+140
+00:06:27,650 --> 00:06:30,288
+Nos quedan dos comprobaciones que ya
+conocéis.
+
+141
+00:06:31,176 --> 00:06:32,813
+Cuando sumáis el detalle de cada
+
+142
+00:06:32,826 --> 00:06:34,426
+hotel y lo comparáis con el total
+
+143
+00:06:34,438 --> 00:06:37,088
+del grupo, estáis comprobando la coherencia.
+
+144
+00:06:37,950 --> 00:06:39,350
+Y cuando pedís la versión de
+
+145
+00:06:39,363 --> 00:06:41,926
+las once, comprobáis la adecuación temporal.
+
+146
+00:06:42,800 --> 00:06:44,588
+En otras palabras, que el dato
+
+147
+00:06:44,600 --> 00:06:46,776
+corresponda al momento que os han pedido.
+
+148
+00:06:47,650 --> 00:06:49,500
+Por eso conviene guardar, junto al
+
+149
+00:06:49,513 --> 00:06:51,150
+fichero, la hora del cierre.
+
+150
+00:06:52,026 --> 00:06:54,300
+Si volvéis a la primera tabla, veréis que
+
+151
+00:06:54,313 --> 00:06:56,863
+esa hora no aparece en ninguna de sus
+columnas.
+
+152
+00:06:57,750 --> 00:07:00,438
+Pero, bueno, ¿seis noches son muchas o
+pocas?
+
+153
+00:07:01,313 --> 00:07:03,813
+Mirad lo que ocurre al cambiar la
+referencia.
+
+154
+00:07:04,688 --> 00:07:06,863
+Para todo el grupo son seis sobre sesenta
+
+155
+00:07:06,876 --> 00:07:09,100
+y dos, algo menos del diez por ciento.
+
+156
+00:07:09,963 --> 00:07:11,800
+Para Laredo son seis sobre doce.
+
+157
+00:07:12,676 --> 00:07:13,388
+¡La mitad!
+
+158
+00:07:14,250 --> 00:07:16,000
+Y fijaos en la consecuencia.
+
+159
+00:07:16,876 --> 00:07:18,976
+Si dirección quiere llamar al hotel con más
+
+160
+00:07:18,988 --> 00:07:21,476
+noches reservadas, con el cierre llamaría a
+
+161
+00:07:21,488 --> 00:07:23,588
+Noja y con el panel llamaría a Laredo.
+
+162
+00:07:24,463 --> 00:07:26,738
+Una sola fila ha cambiado la decisión.
+
+163
+00:07:27,600 --> 00:07:30,038
+Eso sí, hablamos de noches reservadas.
+
+164
+00:07:30,913 --> 00:07:33,676
+Con estos datos no podemos calcular la
+ocupación.
+
+165
+00:07:34,538 --> 00:07:36,200
+Os propongo un último reto.
+
+166
+00:07:37,063 --> 00:07:38,763
+Volved al original de sesenta y
+
+167
+00:07:38,776 --> 00:07:40,838
+dos noches y haced una copia nueva.
+
+168
+00:07:41,700 --> 00:07:43,400
+En la primera reserva de Laredo,
+
+169
+00:07:43,513 --> 00:07:45,113
+cambiad el tres por un cuatro.
+
+170
+00:07:45,976 --> 00:07:48,063
+Y en la segunda, el dos por un uno.
+
+171
+00:07:48,950 --> 00:07:51,288
+Antes de seguir, pensad qué pasará con el
+
+172
+00:07:51,300 --> 00:07:53,113
+total del grupo y con el de Laredo.
+
+173
+00:07:53,976 --> 00:07:56,376
+Si los dos siguen cuadrando, ¿por qué otra
+
+174
+00:07:56,388 --> 00:07:59,088
+columna podríamos agrupar para descubrir el
+cambio?
+
+175
+00:07:59,950 --> 00:08:01,113
+Os doy una pista.
+
+176
+00:08:01,988 --> 00:08:03,776
+¿Cómo llegó cada reserva al hotel?
+
+177
+00:08:04,650 --> 00:08:06,576
+Eso es, por el canal de venta.
+
+178
+00:08:07,438 --> 00:08:08,876
+La primera llegó por la web
+
+179
+00:08:08,888 --> 00:08:10,526
+y la segunda por una agencia.
+
+180
+00:08:11,426 --> 00:08:12,626
+De modo que la web gana
+
+181
+00:08:12,638 --> 00:08:14,838
+una noche y las agencias pierden otra.
+
+182
+00:08:15,713 --> 00:08:17,613
+Seguimos teniendo sesenta y dos en
+
+183
+00:08:17,626 --> 00:08:19,100
+el grupo y doce en Laredo.
+
+184
+00:08:19,976 --> 00:08:22,726
+Ahora bien, si las dos reservas hubiesen
+llegado
+
+185
+00:08:22,738 --> 00:08:25,976
+por la web, también nos habría engañado ese
+desglose.
+
+186
+00:08:26,838 --> 00:08:28,313
+¿Qué comprobación nos queda?
+
+187
+00:08:29,188 --> 00:08:31,188
+Volver al identificador y comparar las
+
+188
+00:08:31,200 --> 00:08:33,313
+noches de cada reserva con el original.
+
+189
+00:08:34,300 --> 00:08:35,700
+Volvamos al teléfono.
+
+190
+00:08:36,575 --> 00:08:38,550
+Ya podemos explicar a dirección por
+
+191
+00:08:38,562 --> 00:08:40,375
+qué dejaríamos el panel en pausa.
+
+192
+00:08:41,312 --> 00:08:43,725
+La reserva uno de Laredo tiene tres noches
+en
+
+193
+00:08:43,737 --> 00:08:45,862
+el cierre y nueve en la entrada del panel.
+
+194
+00:08:46,738 --> 00:08:49,038
+Para averiguar cuándo cambió, pediremos la
+
+195
+00:08:49,050 --> 00:08:51,038
+copia que se preparó antes de subirla.
+
+196
+00:08:51,900 --> 00:08:54,662
+Si ya pone nueve, revisaremos cómo se
+preparó.
+
+197
+00:08:55,525 --> 00:08:58,612
+Si pone tres, comprobaremos qué versión se
+descargó.
+
+198
+00:08:59,488 --> 00:09:01,388
+Y si el programa leyó tres y mostró
+
+199
+00:09:01,400 --> 00:09:04,400
+nueve, entonces revisaremos cómo hizo las
+cuentas.
+
+200
+00:09:05,262 --> 00:09:06,900
+Ahora os toca a vosotros.
+
+201
+00:09:07,850 --> 00:09:10,138
+Guardad la comparación por hotel, las dos
+
+202
+00:09:10,150 --> 00:09:12,150
+filas de la reserva uno y el ejemplo
+
+203
+00:09:12,162 --> 00:09:13,925
+en el que los errores se compensan.
+
+204
+00:09:14,825 --> 00:09:16,925
+Y escribid un parte de tres frases.
+
+205
+00:09:17,800 --> 00:09:19,100
+¿Qué cifra está en duda?
+
+206
+00:09:19,975 --> 00:09:21,438
+¿Cómo lo habéis comprobado?
+
+207
+00:09:22,312 --> 00:09:24,425
+¿Qué recomendáis hacer antes de las ocho?
+
+208
+00:09:25,288 --> 00:09:28,288
+Con veinte reservas hemos podido mirar fila
+por fila.
+
+209
+00:09:29,175 --> 00:09:31,350
+Pero imaginad que faltan veinte minutos
+
+210
+00:09:31,362 --> 00:09:33,550
+y nos quedan quinientos gigas por revisar.
+
+211
+00:09:34,425 --> 00:09:35,550
+¿Llegamos a tiempo?
+
+212
+00:09:36,412 --> 00:09:38,850
+Vamos a calcularlo en el siguiente apartado.

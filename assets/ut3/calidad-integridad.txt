@@ -1,0 +1,61 @@
+UT3 · 3.1 · CALIDAD E INTEGRIDAD
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/calidad/
+
+00:00:00 · ¿De dónde salen las seis noches de más?
+Imaginad que cogéis el teléfono y llamáis a recepción. Buenos días, nos sobran seis noches en el informe. Y al otro lado os contestan, de acuerdo, ¿pero qué reserva queréis que mire? Pues ahí nos hemos quedado en la presentación de la unidad. Sabemos que Finanzas contó sesenta y dos noches y que el panel muestra sesenta y ocho. Ahora vamos a averiguar a qué hotel tenemos que llamar y, sobre todo, qué le vamos a preguntar.
+
+00:00:27 · Las tres primeras reservas
+Para empezar, abrid el fichero de reservas que utilizamos en la unidad anterior. Con una hoja de cálculo es suficiente. Fijaos en las tres primeras filas de datos. En Laredo tenemos una reserva de tres noches y otra de dos. En Potes, en cambio, solo hay una, pero es de cinco noches. Si estas fueran las únicas reservas, ¿en cuál de los dos hoteles diríais que se ha reservado más?
+
+00:00:54 · ¿Contamos filas o sumamos noches?
+Depende de lo que estemos contando, ¿verdad? Si contamos reservas, gana Laredo, dos frente a una. Sin embargo, si sumamos las noches, empatan a cinco. De manera que, antes de comparar dos informes, nos interesa aclarar qué representa cada fila, qué columna se suma y a qué momento se refiere. En nuestro caso, nos han pedido reconstruir el cierre de ayer a las once de la noche.
+
+00:01:20 · Tres preguntas distintas
+Pues bien, mientras hacéis las cuentas, os dicen desde sistemas que el fichero se puede abrir. Estupendo, ya hemos comprobado que está disponible. Ahora imaginad que, además, lo descargamos y comprobamos que conserva, uno por uno, los mismos bytes que enviamos. Eso nos habla de la integridad del fichero. Pero todavía nos queda una tercera pregunta. ¿Lo que enviamos representa de verdad las reservas de ayer a las once? Ahí entra la calidad de los datos.
+
+00:01:52 · ¿Qué nos dice la huella del fichero?
+Vamos a ponernos en dos situaciones. En la primera, al exportar las reservas, una se nos cuela dos veces. Si guardamos ese fichero y lo recuperamos tal cual, la huella coincide. Y, sin embargo, contamos de más. En la segunda, una herramienta cambia la forma de marcar el final de cada línea. En ese caso pueden cambiar los bytes y, por tanto, la huella, aunque al abrir la hoja sigamos viendo exactamente las mismas reservas. ¿Veis por qué necesitamos las dos comprobaciones?
+
+00:02:25 · Primera pista · Dos listas con 20 filas
+Vamos con la primera pista. Tenemos veinte filas en los dos ficheros. Aun así, probad a hacer lo siguiente, siempre sobre una copia. Quitad la reserva dos, que aportaba dos noches, y poned en su lugar otra vez la primera, que aportaba tres. Seguimos teniendo veinte filas. Ahora bien, ¿cuántas reservas distintas quedan? Y, si partíamos de sesenta y dos noches, ¿llegaríamos así a las sesenta y ocho? Haced la cuenta antes de seguir.
+
+00:02:57 · ¿Explica este cambio la incidencia?
+Nos quedan diecinueve identificadores distintos. Y, en cuanto a las noches, quitamos dos y añadimos tres, así que llegamos a sesenta y tres. Podemos descartar este ejemplo como explicación de las seis noches. De hecho, en los dos ficheros que estamos investigando aparecen las veinte claves esperadas, una sola vez cada una. Eso nos permite emparejar las reservas por su número, aunque alguien haya ordenado una de las hojas por hotel.
+
+00:03:25 · Segunda pista · Comparad los cinco hoteles
+Ahora vamos a comparar las cifras de cada establecimiento. Si utilizáis una tabla dinámica, llevad el hotel a las filas y las noches a los valores. Comprobad que habéis elegido la suma, porque si aparece la cuenta, volveréis a contar reservas. A continuación, restad a la cifra del panel la del cierre. Os dejo los cinco hoteles en pantalla. ¿A qué recepción llamaríais primero?
+
+00:03:51 · La diferencia se concentra en Laredo
+Efectivamente, a Laredo. Finanzas cuenta doce noches y el panel le atribuye dieciocho. Ahí tenemos las seis que nos sobran en el grupo. A esto lo llamamos conciliar los datos. Partimos de dos fuentes que deberían coincidir y vamos acotando la diferencia. Por cierto, ¿os acordáis de las dos reservas de la presentación cuyos errores se compensaban? Por eso, aunque empecemos por Laredo, acabaremos revisando las veinte.
+
+00:04:21 · Tercera pista · Las cinco reservas de Laredo
+De momento, aquí tenéis las cinco reservas de Laredo. Tapad la última columna y sumad conmigo. Tres más dos son cinco. Añadimos una, llevamos seis. Cuatro más, diez. Y con las dos últimas noches llegamos a doce. Ahora destapad la columna del panel y comparad cada pareja de cifras. ¿Cuál es la primera pregunta que le haríais a la persona que os atienda en recepción?
+
+00:04:49 · Reserva 1 · Solo cambia un carácter
+Ahora sí podemos concretar. ¿Me puedes mirar cuántas noches figuraban ayer, a las once, en la reserva número uno de Laredo? En el cierre pone tres y en el fichero que leyó el panel pone nueve. Si os fijáis, solo cambia un carácter. Hasta el importe sigue siendo el mismo. Las otras diecinueve reservas coinciden. Así que ya sabemos de dónde salen las seis noches. Lo que todavía no sabemos es cuándo se cambió ese tres por un nueve.
+
+00:05:20 · Recepción ve nueve noches ahora
+Y ahora viene lo interesante. Desde recepción os dicen que están viendo nueve noches en su pantalla. ¿Corregiríais directamente el cierre? Yo les pediría que abrieran el historial. Imaginad que la estancia se amplió pasada la medianoche. En ese caso, las nueve noches serían correctas para recepción ahora, y las tres serían correctas para el cierre de ayer. En cambio, si ya eran nueve antes de las once, tendríamos que revisar la exportación con Finanzas.
+
+00:05:51 · ¿Puede ser válido un dato inexacto?
+Sin darnos cuenta, hemos aplicado varios controles de calidad. Al buscar las reservas que faltan, comprobamos la completitud. Al buscar las repetidas, la unicidad. Y fijaos en la diferencia entre validez y exactitud. Nueve es un número entero y positivo. Pasa la regla de validez. Pero para saber si es exacto necesitamos contrastarlo con el historial. ¿Qué pasaría si decidiésemos rechazar todas las estancias de nueve noches? También dejaríamos fuera a clientes que sí las habían reservado.
+
+00:06:27 · ¿Cuadran las cifras y corresponde la fecha?
+Nos quedan dos comprobaciones que ya conocéis. Cuando sumáis el detalle de cada hotel y lo comparáis con el total del grupo, estáis comprobando la coherencia. Y cuando pedís la versión de las once, comprobáis la adecuación temporal. En otras palabras, que el dato corresponda al momento que os han pedido. Por eso conviene guardar, junto al fichero, la hora del cierre. Si volvéis a la primera tabla, veréis que esa hora no aparece en ninguna de sus columnas.
+
+00:06:57 · Una sola fila cambia el primer puesto
+Pero, bueno, ¿seis noches son muchas o pocas? Mirad lo que ocurre al cambiar la referencia. Para todo el grupo son seis sobre sesenta y dos, algo menos del diez por ciento. Para Laredo son seis sobre doce. ¡La mitad! Y fijaos en la consecuencia. Si dirección quiere llamar al hotel con más noches reservadas, con el cierre llamaría a Noja y con el panel llamaría a Laredo. Una sola fila ha cambiado la decisión. Eso sí, hablamos de noches reservadas. Con estos datos no podemos calcular la ocupación.
+
+00:07:34 · El reto · ¿Podéis engañar al total?
+Os propongo un último reto. Volved al original de sesenta y dos noches y haced una copia nueva. En la primera reserva de Laredo, cambiad el tres por un cuatro. Y en la segunda, el dos por un uno. Antes de seguir, pensad qué pasará con el total del grupo y con el de Laredo. Si los dos siguen cuadrando, ¿por qué otra columna podríamos agrupar para descubrir el cambio? Os doy una pista. ¿Cómo llegó cada reserva al hotel?
+
+00:08:04 · La pista estaba en el canal de venta
+Eso es, por el canal de venta. La primera llegó por la web y la segunda por una agencia. De modo que la web gana una noche y las agencias pierden otra. Seguimos teniendo sesenta y dos en el grupo y doce en Laredo. Ahora bien, si las dos reservas hubiesen llegado por la web, también nos habría engañado ese desglose. ¿Qué comprobación nos queda? Volver al identificador y comparar las noches de cada reserva con el original.
+
+00:08:33 · ¿En qué momento cambió el dato?
+Volvamos al teléfono. Ya podemos explicar a dirección por qué dejaríamos el panel en pausa. La reserva uno de Laredo tiene tres noches en el cierre y nueve en la entrada del panel. Para averiguar cuándo cambió, pediremos la copia que se preparó antes de subirla. Si ya pone nueve, revisaremos cómo se preparó. Si pone tres, comprobaremos qué versión se descargó. Y si el programa leyó tres y mostró nueve, entonces revisaremos cómo hizo las cuentas.
+
+00:09:04 · El parte de guardia en tres frases
+Ahora os toca a vosotros. Guardad la comparación por hotel, las dos filas de la reserva uno y el ejemplo en el que los errores se compensan. Y escribid un parte de tres frases. ¿Qué cifra está en duda? ¿Cómo lo habéis comprobado? ¿Qué recomendáis hacer antes de las ocho? Con veinte reservas hemos podido mirar fila por fila. Pero imaginad que faltan veinte minutos y nos quedan quinientos gigas por revisar. ¿Llegamos a tiempo? Vamos a calcularlo en el siguiente apartado.
