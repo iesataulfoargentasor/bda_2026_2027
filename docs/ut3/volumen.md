@@ -16,6 +16,17 @@ Con las 20 reservas del CSV pudisteis comparar cada fila. Ahora recuperamos los 
 
 Al terminar sabréis **justificar qué revisar ahora, qué dejar para más tarde y qué riesgo asumís con esa decisión**. Para defenderla tendréis que estimar la probabilidad de una incidencia, calcular cuánto espacio cuesta proteger los datos y medir cuánto se tarda en comprobarlos. Así trabajaréis el [criterio b) del RA3](ra3.md).
 
+## Vídeo introductorio
+
+**¿Da tiempo a revisar 500 GB antes de las ocho?** Calculad cuánto podéis leer si el panel tarda cuatro minutos en prepararse. Después, usad los resultados de una prueba de lectura con y sin huella para explicar a Finanzas qué revisaríais primero y qué riesgo quedaría pendiente.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/volumen-riesgo-portada.jpg" aria-label="3.2 Volumen, riesgo y sobrecarga. ¿Da tiempo a revisarlo todo antes de las ocho?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/volumen-riesgo.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/volumen-riesgo.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/volumen-riesgo.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/volumen-riesgo.es.srt){target="_blank" rel="noopener"}
+
 ## ¿Qué quiere decir Finanzas con «revisarlo todo»?
 
 Antes de abrir una terminal, preguntad a Finanzas qué necesita saber. Según la respuesta, cambia la prueba que tendréis que hacer.
