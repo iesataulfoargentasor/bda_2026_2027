@@ -1,0 +1,76 @@
+UT3 · 3.3 · SUMAS DE VERIFICACIÓN
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/checksums/
+
+00:00:00 · ¿Qué fichero leyó el panel?
+¿Os acordáis de la pregunta que dejamos en el aire? Si Finanzas guarda la huella de cada cierre, ¿cómo podemos compararla con la del fichero que acaba de llegar? Pues bien, son las siete y cuarenta de la mañana y ya tenemos los dos archivos sobre la mesa. Uno lo aprobó Finanzas anoche. El otro es el que ha leído el panel. Y, antes de abrirlos, hay algo que os va a llamar la atención.
+
+00:00:25 · El tamaño coincide. ¿Y las reservas?
+Fijaos. Veinte reservas en uno, veinte en el otro. Quinientos veintidós bytes en los dos. Si os fiáis de esos dos datos, parece que todo encaja. Ahora bien, leed conmigo la primera reserva de Laredo. En la de arriba hay tres noches. ¿Y en la de abajo? Nueve. ¿Cómo es posible que hayamos ganado seis noches sin que el fichero haya crecido ni un solo byte?
+
+00:00:53 · ¿Cuánto ocupa una noche en el CSV?
+Pensad en lo que habéis escrito. Había un tres y ahora hay un nueve. En este fichero de texto, cada uno de esos caracteres ocupa un byte. Por eso el tamaño sigue siendo el mismo. En cambio, si escribís doce, necesitáis dos caracteres. Haced una pausa y decidme qué miraríais para descubrir el primer cambio sin tener que leer las veinte reservas una a una.
+
+00:01:18 · Cuando el total cuadra y la reserva falla
+A lo mejor habéis pensado en sumar las noches. Vamos a probarlo con dos reservas. Tres más dos, cinco. Si cambiamos el tres por un nueve, nos da once. Hasta aquí funciona. Pero imaginad que una noche de la segunda reserva acaba en la primera. Cuatro más una, cinco. El total cuadra, y sin embargo, si llegáis al hotel con la segunda reserva, os han quitado una noche.
+
+00:01:47 · ¿Qué entra en la suma de verificación?
+Así que vamos a cambiar de pregunta. En lugar de sumar las noches, vamos a calcular un valor a partir de todos los bytes del archivo. Eso es una suma de verificación. Entran la cabecera, el nombre del hotel, las comas y hasta ese salto de línea que apenas se ve. Para comparar los dos ficheros completos utilizaremos una huella llamada SHA-256.
+
+00:02:11 · ¿De cuándo es la referencia?
+Ahora bien, ¿con qué la comparamos? Imaginad que calculo la huella del fichero de nueve noches, me voy a tomar un café y, al volver, la calculo otra vez. Coincide. ¿Puedo llamar a Finanzas y decirles que anoche aprobaron nueve noches? Claro que no. Para eso necesito la huella que guardaron a las once de la noche, justo después de validar el cierre.
+
+00:02:36 · El registro que necesitamos
+Y aquí hay un detalle importante. El registro de Finanzas tiene que identificar la versión, la hora y el algoritmo empleado. Además, debe quedar protegido por separado. En clase lo vamos a simular con un manifiesto, que es un fichero de texto donde guardaremos la huella y el nombre del archivo. La hora y la persona que lo aprobó las anotaremos aparte, en el cuaderno de incidencias.
+
+00:03:01 · Preparad el laboratorio del hotel
+Vamos a hacerlo. Recuperad la carpeta del laboratorio de la unidad dos y comprobad que tenéis los cuatro archivos que aparecen en los apuntes. Con Docker en marcha, ejecutad el script de preparación. Después, comprobad que los cuatro servicios siguen activos y entrad en el contenedor. Aunque se llame NameNode, de momento vamos a trabajar con ficheros locales. Todavía no hemos subido nada al sistema distribuido.
+
+00:03:30 · Una carpeta para cada ensayo
+Ya dentro, cread una carpeta temporal con la primera orden. La variable T guarda la ruta. Entrad en ella y apuntad dónde estáis, porque volveremos aquí en el apartado 3.5. A continuación, copiad el fichero de reservas con el nombre de aprobado. Así podremos hacer todas las pruebas sin tocar el original que tenéis en la carpeta compartida.
+
+00:03:53 · Guardad la huella antes del cambio
+Ahora ejecutad la primera línea. El signo mayor que dirige el resultado al manifiesto. Y con la segunda línea podéis leer lo que acabáis de guardar. A la izquierda tenéis sesenta y cuatro cifras hexadecimales. Cada una representa cuatro bits. De ahí salen los doscientos cincuenta y seis. A la derecha está el nombre del fichero. Por cierto, si cambiáis solo el nombre, ¿cambiará la huella? Enseguida lo vamos a comprobar.
+
+00:04:24 · Reproducid la incidencia de Laredo
+Vamos a reproducir la incidencia. La orden que veis en pantalla busca al principio de la línea la reserva uno de Laredo, del canal web, con tres noches. Sustituye el tres por un nueve y escribe el resultado en otro archivo. Antes de pulsar Intro, fijaos bien en el destino. Debe ser el candidato. El aprobado y el manifiesto se quedan como están.
+
+00:04:49 · Primera prueba · ¿Ha cambiado el contenido?
+Empezamos contando bytes y, efectivamente, hay empate. Ahora calculamos las dos huellas. Mirad cómo empiezan. En pantalla las he recortado para que se lean bien, pero vosotros comparadlas enteras. Son distintas. Ya podemos decir que los dos archivos contienen bytes diferentes. Y ahora os pregunto, viendo esas huellas tan distintas, ¿diríais que ha cambiado medio fichero o que ha cambiado un solo carácter?
+
+00:05:19 · Segunda prueba · ¿Dónde está la diferencia?
+Con la huella no podemos saberlo. Para encontrar el cambio vamos a comparar las líneas con la orden diff. Buscad el signo menos delante de la reserva. Esa es la línea del primer archivo. Justo debajo, el signo más nos enseña cómo aparece en el segundo. Leed la cuarta columna. Ahí está el cambio. Y si la orden devuelve un uno, tranquilos, en este caso significa que ha encontrado diferencias.
+
+00:05:48 · Tercera prueba · ¿Qué cambia en el informe?
+Nos falta traducir ese cambio al lenguaje de Finanzas. En el bucle de los apuntes usamos la coma para separar los campos, saltamos la cabecera y sumamos la cuarta columna. Además, cuando la segunda columna dice Laredo, acumulamos esas noches por separado. El grupo pasa de sesenta y dos a sesenta y ocho. Laredo, de doce a dieciocho. Por tanto, las seis noches de diferencia se explican enteras en ese hotel.
+
+00:06:17 · Haced vuestra apuesta
+Y ahora viene mi parte favorita de la práctica. Tenemos el candidato alterado en la misma carpeta que el original. Vamos a pedirle al verificador que compruebe el manifiesto. Parad el vídeo un momento y haced vuestra apuesta. ¿Dirá que todo está bien o que la comprobación ha fallado? Antes de contestar, volved a mirar el nombre que habíamos guardado a la derecha de la huella.
+
+00:06:42 · ¿Por qué aparece OK?
+Pues dice que está bien. Y tiene razón. La opción de comprobación lee el manifiesto y busca el fichero que figura en él. ¿Qué nombre habíamos escrito? Aprobado. Así que ha leído el original, que sigue intacto. El candidato estaba al lado, pero nadie le ha pedido al programa que lo abra. Siempre que veáis un resultado correcto, preguntad primero qué archivo se acaba de comprobar.
+
+00:07:10 · El mismo nombre en otra carpeta
+Para salir de dudas, cread la carpeta ensayo y copiad dentro el candidato con el nombre de aprobado. Entrad en esa carpeta y utilizad el mismo manifiesto, que está un nivel más arriba. Ahora sí, falla. Misma referencia, mismo nombre y distinto contenido. Los paréntesis nos devuelven a la carpeta inicial al terminar. Si os aparece que falta el archivo, revisad la ruta. En ese caso ni siquiera se ha podido calcular la huella.
+
+00:07:40 · Otra huella, las mismas estancias
+Os propongo otro caso. Un compañero abre el cierre original y lo guarda con finales de línea de Windows. Cada línea pasa de terminar con un byte a terminar con dos. Tenemos veinte reservas y una cabecera. En total, veintiún bytes más. La huella cambia, pero seguimos teniendo sesenta y dos noches. Por eso, antes de corregir una reserva, hay que averiguar qué ha cambiado. Si os piden una copia exacta, esta tampoco sirve.
+
+00:08:11 · ¿En qué fragmento está el cambio?
+Volvamos al fichero de Laredo. ¿Cómo comprueba Hadoop que puede leerlo sin detectar daños? Recordad los fragmentos del apartado anterior. En el primero caben quinientos doce bytes y en el segundo quedan diez. Contando desde uno, el tres que hemos sustituido estaba en la posición cincuenta y dos. Antes de ver los resultados, pensad cuál de las dos comprobaciones esperáis que cambie.
+
+00:08:37 · Dos comprobaciones por réplica
+Fijaos en la primera fila. El código de la izquierda y el de la derecha son distintos. En cambio, en la segunda fila coinciden, porque los diez últimos bytes siguen siendo los mismos. En el laboratorio usamos un control de redundancia cíclica, llamado CRC32C. Cada código ocupa cuatro bytes y ayuda a detectar daños accidentales cuando se lee una réplica.
+
+00:09:03 · ¿Cómo pueden leerse bien las dos versiones?
+Entonces, si subimos las dos versiones por separado, ¿por qué se pueden leer las dos sin que salte ningún aviso? Porque cada una se escribió con sus propias comprobaciones. Si entraron nueve noches y se recuperan esas mismas nueve, la lectura puede ser correcta. Para saber si eran las que aprobó Finanzas seguimos necesitando la referencia de las once de la noche.
+
+00:09:26 · Cómo leer la etiqueta de Hadoop
+Por cierto, cuando pidáis a Hadoop la suma del fichero, veréis una etiqueta como esta. El quinientos doce indica cuántos bytes caben en un fragmento. El cero que aparece antes no significa que se hayan calculado cero comprobaciones. Guardad la etiqueta y el valor juntos. Si queréis contrastar la descarga con el cierre, calculad sobre la descarga la misma huella que utilizó Finanzas.
+
+00:09:52 · El parte de guardia para Finanzas
+Y ahora sí, ya podemos devolver la llamada. La entrada del panel difiere del cierre aprobado. Hemos localizado el cambio en la reserva uno de Laredo y explica las seis noches de más. ¿Sabemos en qué momento ocurrió? En nuestro ensayo, sí. En el hotel, para averiguarlo, pediríamos también la copia inmediatamente anterior a la subida y la compararíamos con el cierre y con la descarga de esa misma versión.
+
+00:10:21 · ¿Quién calcula las sumas y guarda los datos?
+Dejad la sesión abierta y guardad la ruta, los dos ficheros y el manifiesto. Los vais a necesitar más adelante. Y os dejo una pregunta para el siguiente apartado. Si escribís la orden en un contenedor que se llama NameNode, ¿eso significa que es el propio NameNode quien calcula las sumas y guarda los datos? Vamos a seguir el viaje de esa reserva desde el cliente hasta los servidores para descubrirlo.

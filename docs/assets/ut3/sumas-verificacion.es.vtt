@@ -1,0 +1,1030 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.488
+¿Os acordáis de la pregunta
+
+2
+00:00:01.500 --> 00:00:02.700
+que dejamos en el aire?
+
+3
+00:00:03.562 --> 00:00:05.175
+Si Finanzas guarda la huella de
+
+4
+00:00:05.188 --> 00:00:07.600
+cada cierre, ¿cómo podemos compararla con la
+
+5
+00:00:07.612 --> 00:00:09.225
+del fichero que acaba de llegar?
+
+6
+00:00:10.112 --> 00:00:11.612
+Pues bien, son las siete y
+
+7
+00:00:11.625 --> 00:00:13.375
+cuarenta de la mañana y ya tenemos
+
+8
+00:00:13.388 --> 00:00:15.075
+los dos archivos sobre la mesa.
+
+9
+00:00:15.950 --> 00:00:17.862
+Uno lo aprobó Finanzas anoche.
+
+10
+00:00:18.725 --> 00:00:20.625
+El otro es el que ha leído el panel.
+
+11
+00:00:21.488 --> 00:00:23.275
+Y, antes de abrirlos, hay algo
+
+12
+00:00:23.288 --> 00:00:24.912
+que os va a llamar la atención.
+
+13
+00:00:25.762 --> 00:00:26.500
+Fijaos.
+
+14
+00:00:27.350 --> 00:00:29.962
+Veinte reservas en uno, veinte en el otro.
+
+15
+00:00:30.838 --> 00:00:32.912
+Quinientos veintidós bytes en los dos.
+
+16
+00:00:33.775 --> 00:00:35.150
+Si os fiáis de esos dos
+
+17
+00:00:35.162 --> 00:00:37.100
+datos, parece que todo encaja.
+
+18
+00:00:37.975 --> 00:00:41.050
+Ahora bien, leed conmigo la primera reserva
+de Laredo.
+
+19
+00:00:41.925 --> 00:00:43.750
+En la de arriba hay tres noches.
+
+20
+00:00:44.625 --> 00:00:45.662
+¿Y en la de abajo?
+
+21
+00:00:46.525 --> 00:00:47.112
+Nueve.
+
+22
+00:00:48.000 --> 00:00:50.688
+¿Cómo es posible que hayamos ganado seis
+noches sin
+
+23
+00:00:50.700 --> 00:00:53.075
+que el fichero haya crecido ni un solo byte?
+
+24
+00:00:53.950 --> 00:00:55.688
+Pensad en lo que habéis escrito.
+
+25
+00:00:56.550 --> 00:00:58.512
+Había un tres y ahora hay un nueve.
+
+26
+00:00:59.412 --> 00:01:01.350
+En este fichero de texto, cada
+
+27
+00:01:01.362 --> 00:01:03.438
+uno de esos caracteres ocupa un byte.
+
+28
+00:01:04.300 --> 00:01:06.588
+Por eso el tamaño sigue siendo el mismo.
+
+29
+00:01:07.462 --> 00:01:10.950
+En cambio, si escribís doce, necesitáis dos
+caracteres.
+
+30
+00:01:11.812 --> 00:01:13.912
+Haced una pausa y decidme qué miraríais
+
+31
+00:01:13.925 --> 00:01:16.100
+para descubrir el primer cambio sin tener
+que
+
+32
+00:01:16.112 --> 00:01:18.550
+leer las veinte reservas una a una.
+
+33
+00:01:19.425 --> 00:01:22.088
+A lo mejor habéis pensado en sumar las
+noches.
+
+34
+00:01:22.950 --> 00:01:25.038
+Vamos a probarlo con dos reservas.
+
+35
+00:01:25.912 --> 00:01:27.438
+Tres más dos, cinco.
+
+36
+00:01:28.312 --> 00:01:29.650
+Si cambiamos el tres por
+
+37
+00:01:29.662 --> 00:01:31.012
+un nueve, nos da once.
+
+38
+00:01:31.875 --> 00:01:33.162
+Hasta aquí funciona.
+
+39
+00:01:34.025 --> 00:01:35.600
+Pero imaginad que una noche de
+
+40
+00:01:35.612 --> 00:01:37.788
+la segunda reserva acaba en la primera.
+
+41
+00:01:38.688 --> 00:01:40.300
+Cuatro más una, cinco.
+
+42
+00:01:41.175 --> 00:01:43.038
+El total cuadra, y sin embargo,
+
+43
+00:01:43.162 --> 00:01:44.812
+si llegáis al hotel con la segunda
+
+44
+00:01:44.825 --> 00:01:46.888
+reserva, os han quitado una noche.
+
+45
+00:01:47.775 --> 00:01:49.850
+Así que vamos a cambiar de pregunta.
+
+46
+00:01:50.725 --> 00:01:52.375
+En lugar de sumar las noches,
+
+47
+00:01:52.625 --> 00:01:54.350
+vamos a calcular un valor a partir
+
+48
+00:01:54.362 --> 00:01:55.975
+de todos los bytes del archivo.
+
+49
+00:01:56.838 --> 00:01:58.800
+Eso es una suma de verificación.
+
+50
+00:01:59.662 --> 00:02:01.550
+Entran la cabecera, el nombre del
+
+51
+00:02:01.562 --> 00:02:03.600
+hotel, las comas y hasta ese salto
+
+52
+00:02:03.612 --> 00:02:05.012
+de línea que apenas se ve.
+
+53
+00:02:05.875 --> 00:02:08.025
+Para comparar los dos ficheros completos
+
+54
+00:02:08.038 --> 00:02:11.412
+utilizaremos una huella llamada SHA-256.
+
+55
+00:02:12.275 --> 00:02:14.350
+Ahora bien, ¿con qué la comparamos?
+
+56
+00:02:15.238 --> 00:02:17.538
+Imaginad que calculo la huella del fichero
+de
+
+57
+00:02:17.550 --> 00:02:19.250
+nueve noches, me voy a tomar un
+
+58
+00:02:19.262 --> 00:02:21.850
+café y, al volver, la calculo otra vez.
+
+59
+00:02:22.725 --> 00:02:23.512
+Coincide.
+
+60
+00:02:24.388 --> 00:02:26.300
+¿Puedo llamar a Finanzas y decirles
+
+61
+00:02:26.312 --> 00:02:28.088
+que anoche aprobaron nueve noches?
+
+62
+00:02:28.950 --> 00:02:29.775
+Claro que no.
+
+63
+00:02:30.650 --> 00:02:32.200
+Para eso necesito la huella que
+
+64
+00:02:32.212 --> 00:02:33.875
+guardaron a las once de la noche,
+
+65
+00:02:34.050 --> 00:02:35.862
+justo después de validar el cierre.
+
+66
+00:02:36.750 --> 00:02:38.562
+Y aquí hay un detalle importante.
+
+67
+00:02:39.438 --> 00:02:42.025
+El registro de Finanzas tiene que
+identificar la
+
+68
+00:02:42.038 --> 00:02:44.500
+versión, la hora y el algoritmo empleado.
+
+69
+00:02:45.375 --> 00:02:48.050
+Además, debe quedar protegido por separado.
+
+70
+00:02:48.912 --> 00:02:50.738
+En clase lo vamos a simular con un
+
+71
+00:02:50.750 --> 00:02:53.338
+manifiesto, que es un fichero de texto donde
+
+72
+00:02:53.350 --> 00:02:55.688
+guardaremos la huella y el nombre del
+archivo.
+
+73
+00:02:56.550 --> 00:02:58.288
+La hora y la persona que lo aprobó
+
+74
+00:02:58.300 --> 00:03:01.288
+las anotaremos aparte, en el cuaderno de
+incidencias.
+
+75
+00:03:02.150 --> 00:03:03.250
+Vamos a hacerlo.
+
+76
+00:03:04.150 --> 00:03:06.325
+Recuperad la carpeta del laboratorio de la
+
+77
+00:03:06.338 --> 00:03:08.212
+unidad dos y comprobad que tenéis los
+
+78
+00:03:08.225 --> 00:03:11.100
+cuatro archivos que aparecen en los apuntes.
+
+79
+00:03:11.975 --> 00:03:15.125
+Con Docker en marcha, ejecutad el script de
+preparación.
+
+80
+00:03:15.988 --> 00:03:18.550
+Después, comprobad que los cuatro servicios
+
+81
+00:03:18.562 --> 00:03:20.800
+siguen activos y entrad en el contenedor.
+
+82
+00:03:21.688 --> 00:03:23.712
+Aunque se llame NameNode, de momento
+
+83
+00:03:23.725 --> 00:03:25.850
+vamos a trabajar con ficheros locales.
+
+84
+00:03:26.725 --> 00:03:29.638
+Todavía no hemos subido nada al sistema
+distribuido.
+
+85
+00:03:30.512 --> 00:03:32.325
+Ya dentro, cread una carpeta
+
+86
+00:03:32.338 --> 00:03:34.038
+temporal con la primera orden.
+
+87
+00:03:34.912 --> 00:03:36.675
+La variable T guarda la ruta.
+
+88
+00:03:37.550 --> 00:03:39.712
+Entrad en ella y apuntad dónde estáis,
+
+89
+00:03:39.912 --> 00:03:42.438
+porque volveremos aquí en el apartado 3.5.
+
+90
+00:03:43.288 --> 00:03:45.438
+A continuación, copiad el fichero de
+
+91
+00:03:45.450 --> 00:03:47.262
+reservas con el nombre de aprobado.
+
+92
+00:03:48.125 --> 00:03:50.562
+Así podremos hacer todas las pruebas sin
+tocar
+
+93
+00:03:50.575 --> 00:03:53.050
+el original que tenéis en la carpeta
+compartida.
+
+94
+00:03:53.938 --> 00:03:55.938
+Ahora ejecutad la primera línea.
+
+95
+00:03:56.800 --> 00:03:59.912
+El signo mayor que dirige el resultado al
+manifiesto.
+
+96
+00:04:00.788 --> 00:04:02.375
+Y con la segunda línea podéis
+
+97
+00:04:02.388 --> 00:04:03.888
+leer lo que acabáis de guardar.
+
+98
+00:04:04.762 --> 00:04:08.038
+A la izquierda tenéis sesenta y cuatro
+cifras hexadecimales.
+
+99
+00:04:08.912 --> 00:04:10.762
+Cada una representa cuatro bits.
+
+100
+00:04:11.638 --> 00:04:14.188
+De ahí salen los doscientos cincuenta y
+seis.
+
+101
+00:04:15.050 --> 00:04:17.150
+A la derecha está el nombre del fichero.
+
+102
+00:04:18.025 --> 00:04:19.725
+Por cierto, si cambiáis solo
+
+103
+00:04:19.738 --> 00:04:21.538
+el nombre, ¿cambiará la huella?
+
+104
+00:04:22.412 --> 00:04:24.262
+Enseguida lo vamos a comprobar.
+
+105
+00:04:25.252 --> 00:04:27.340
+Vamos a reproducir la incidencia.
+
+106
+00:04:28.202 --> 00:04:30.152
+La orden que veis en pantalla busca al
+
+107
+00:04:30.164 --> 00:04:32.064
+principio de la línea la reserva uno
+
+108
+00:04:32.077 --> 00:04:34.752
+de Laredo, del canal web, con tres noches.
+
+109
+00:04:35.627 --> 00:04:37.277
+Sustituye el tres por un nueve
+
+110
+00:04:37.290 --> 00:04:39.464
+y escribe el resultado en otro archivo.
+
+111
+00:04:40.327 --> 00:04:43.264
+Antes de pulsar Intro, fijaos bien en el
+destino.
+
+112
+00:04:44.152 --> 00:04:45.627
+Debe ser el candidato.
+
+113
+00:04:46.490 --> 00:04:49.277
+El aprobado y el manifiesto se quedan como
+están.
+
+114
+00:04:50.140 --> 00:04:53.652
+Empezamos contando bytes y, efectivamente,
+hay empate.
+
+115
+00:04:54.527 --> 00:04:56.502
+Ahora calculamos las dos huellas.
+
+116
+00:04:57.377 --> 00:04:58.727
+Mirad cómo empiezan.
+
+117
+00:04:59.590 --> 00:05:01.440
+En pantalla las he recortado para que
+
+118
+00:05:01.452 --> 00:05:04.240
+se lean bien, pero vosotros comparadlas
+enteras.
+
+119
+00:05:05.127 --> 00:05:06.252
+Son distintas.
+
+120
+00:05:07.127 --> 00:05:08.414
+Ya podemos decir que los
+
+121
+00:05:08.427 --> 00:05:10.652
+dos archivos contienen bytes diferentes.
+
+122
+00:05:11.527 --> 00:05:13.864
+Y ahora os pregunto, viendo esas huellas
+
+123
+00:05:13.877 --> 00:05:16.927
+tan distintas, ¿diríais que ha cambiado
+medio fichero
+
+124
+00:05:16.940 --> 00:05:18.727
+o que ha cambiado un solo carácter?
+
+125
+00:05:19.590 --> 00:05:21.340
+Con la huella no podemos saberlo.
+
+126
+00:05:22.214 --> 00:05:23.852
+Para encontrar el cambio vamos a
+
+127
+00:05:23.864 --> 00:05:25.990
+comparar las líneas con la orden diff.
+
+128
+00:05:26.864 --> 00:05:29.277
+Buscad el signo menos delante de la reserva.
+
+129
+00:05:30.140 --> 00:05:32.177
+Esa es la línea del primer archivo.
+
+130
+00:05:33.040 --> 00:05:35.014
+Justo debajo, el signo más nos
+
+131
+00:05:35.027 --> 00:05:36.990
+enseña cómo aparece en el segundo.
+
+132
+00:05:37.864 --> 00:05:39.364
+Leed la cuarta columna.
+
+133
+00:05:40.240 --> 00:05:41.514
+Ahí está el cambio.
+
+134
+00:05:42.390 --> 00:05:44.864
+Y si la orden devuelve un uno, tranquilos,
+
+135
+00:05:45.052 --> 00:05:48.027
+en este caso significa que ha encontrado
+diferencias.
+
+136
+00:05:48.890 --> 00:05:51.952
+Nos falta traducir ese cambio al lenguaje de
+Finanzas.
+
+137
+00:05:52.814 --> 00:05:54.614
+En el bucle de los apuntes usamos
+
+138
+00:05:54.627 --> 00:05:57.152
+la coma para separar los campos, saltamos
+
+139
+00:05:57.164 --> 00:05:59.414
+la cabecera y sumamos la cuarta columna.
+
+140
+00:06:00.290 --> 00:06:02.527
+Además, cuando la segunda columna dice
+
+141
+00:06:02.540 --> 00:06:05.340
+Laredo, acumulamos esas noches por separado.
+
+142
+00:06:06.214 --> 00:06:07.752
+El grupo pasa de sesenta y
+
+143
+00:06:07.764 --> 00:06:09.014
+dos a sesenta y ocho.
+
+144
+00:06:09.877 --> 00:06:11.802
+Laredo, de doce a dieciocho.
+
+145
+00:06:12.652 --> 00:06:14.302
+Por tanto, las seis noches de
+
+146
+00:06:14.314 --> 00:06:16.902
+diferencia se explican enteras en ese hotel.
+
+147
+00:06:17.790 --> 00:06:20.277
+Y ahora viene mi parte favorita de la
+práctica.
+
+148
+00:06:21.190 --> 00:06:22.990
+Tenemos el candidato alterado en la
+
+149
+00:06:23.002 --> 00:06:24.727
+misma carpeta que el original.
+
+150
+00:06:25.602 --> 00:06:28.927
+Vamos a pedirle al verificador que compruebe
+el manifiesto.
+
+151
+00:06:29.802 --> 00:06:32.552
+Parad el vídeo un momento y haced vuestra
+apuesta.
+
+152
+00:06:33.414 --> 00:06:34.740
+¿Dirá que todo está bien o
+
+153
+00:06:34.752 --> 00:06:36.227
+que la comprobación ha fallado?
+
+154
+00:06:37.102 --> 00:06:39.514
+Antes de contestar, volved a mirar el nombre
+
+155
+00:06:39.527 --> 00:06:41.764
+que habíamos guardado a la derecha de la
+huella.
+
+156
+00:06:42.627 --> 00:06:43.902
+Pues dice que está bien.
+
+157
+00:06:44.764 --> 00:06:45.740
+Y tiene razón.
+
+158
+00:06:46.602 --> 00:06:49.127
+La opción de comprobación lee el manifiesto
+y
+
+159
+00:06:49.140 --> 00:06:50.940
+busca el fichero que figura en él.
+
+160
+00:06:51.814 --> 00:06:53.377
+¿Qué nombre habíamos escrito?
+
+161
+00:06:54.252 --> 00:06:55.014
+Aprobado.
+
+162
+00:06:55.877 --> 00:06:58.690
+Así que ha leído el original, que sigue
+intacto.
+
+163
+00:06:59.564 --> 00:07:02.052
+El candidato estaba al lado, pero nadie le
+
+164
+00:07:02.064 --> 00:07:03.740
+ha pedido al programa que lo abra.
+
+165
+00:07:04.602 --> 00:07:07.464
+Siempre que veáis un resultado correcto,
+preguntad
+
+166
+00:07:07.477 --> 00:07:09.602
+primero qué archivo se acaba de comprobar.
+
+167
+00:07:10.477 --> 00:07:13.214
+Para salir de dudas, cread la carpeta ensayo
+y
+
+168
+00:07:13.227 --> 00:07:15.902
+copiad dentro el candidato con el nombre de
+aprobado.
+
+169
+00:07:16.777 --> 00:07:19.077
+Entrad en esa carpeta y utilizad el mismo
+
+170
+00:07:19.090 --> 00:07:21.440
+manifiesto, que está un nivel más arriba.
+
+171
+00:07:22.290 --> 00:07:23.602
+Ahora sí, falla.
+
+172
+00:07:24.477 --> 00:07:27.664
+Misma referencia, mismo nombre y distinto
+contenido.
+
+173
+00:07:28.540 --> 00:07:30.152
+Los paréntesis nos devuelven a
+
+174
+00:07:30.164 --> 00:07:31.814
+la carpeta inicial al terminar.
+
+175
+00:07:32.690 --> 00:07:34.002
+Si os aparece que falta
+
+176
+00:07:34.014 --> 00:07:35.764
+el archivo, revisad la ruta.
+
+177
+00:07:36.627 --> 00:07:38.152
+En ese caso ni siquiera se
+
+178
+00:07:38.164 --> 00:07:39.714
+ha podido calcular la huella.
+
+179
+00:07:40.577 --> 00:07:41.977
+Os propongo otro caso.
+
+180
+00:07:42.840 --> 00:07:45.052
+Un compañero abre el cierre original y lo
+
+181
+00:07:45.064 --> 00:07:47.277
+guarda con finales de línea de Windows.
+
+182
+00:07:48.152 --> 00:07:49.827
+Cada línea pasa de terminar con
+
+183
+00:07:49.840 --> 00:07:51.302
+un byte a terminar con dos.
+
+184
+00:07:52.177 --> 00:07:54.564
+Tenemos veinte reservas y una cabecera.
+
+185
+00:07:55.427 --> 00:07:57.402
+En total, veintiún bytes más.
+
+186
+00:07:58.277 --> 00:08:00.077
+La huella cambia, pero seguimos
+
+187
+00:08:00.090 --> 00:08:01.840
+teniendo sesenta y dos noches.
+
+188
+00:08:02.714 --> 00:08:04.390
+Por eso, antes de corregir una
+
+189
+00:08:04.402 --> 00:08:06.677
+reserva, hay que averiguar qué ha cambiado.
+
+190
+00:08:07.540 --> 00:08:10.714
+Si os piden una copia exacta, esta tampoco
+sirve.
+
+191
+00:08:11.602 --> 00:08:13.377
+Volvamos al fichero de Laredo.
+
+192
+00:08:14.264 --> 00:08:17.477
+¿Cómo comprueba Hadoop que puede leerlo sin
+detectar daños?
+
+193
+00:08:18.352 --> 00:08:20.990
+Recordad los fragmentos del apartado
+anterior.
+
+194
+00:08:21.864 --> 00:08:23.714
+En el primero caben quinientos doce
+
+195
+00:08:23.727 --> 00:08:25.540
+bytes y en el segundo quedan diez.
+
+196
+00:08:26.414 --> 00:08:29.140
+Contando desde uno, el tres que hemos
+sustituido
+
+197
+00:08:29.152 --> 00:08:31.190
+estaba en la posición cincuenta y dos.
+
+198
+00:08:32.052 --> 00:08:34.465
+Antes de ver los resultados, pensad cuál
+
+199
+00:08:34.477 --> 00:08:36.890
+de las dos comprobaciones esperáis que
+cambie.
+
+200
+00:08:37.764 --> 00:08:39.402
+Fijaos en la primera fila.
+
+201
+00:08:40.264 --> 00:08:41.752
+El código de la izquierda y
+
+202
+00:08:41.764 --> 00:08:43.490
+el de la derecha son distintos.
+
+203
+00:08:44.352 --> 00:08:47.302
+En cambio, en la segunda fila coinciden,
+porque
+
+204
+00:08:47.314 --> 00:08:49.902
+los diez últimos bytes siguen siendo los
+mismos.
+
+205
+00:08:50.777 --> 00:08:52.740
+En el laboratorio usamos un control
+
+206
+00:08:52.752 --> 00:08:56.752
+de redundancia cíclica, llamado CRC32C.
+
+207
+00:08:57.627 --> 00:08:59.827
+Cada código ocupa cuatro bytes y ayuda a
+
+208
+00:08:59.840 --> 00:09:03.052
+detectar daños accidentales cuando se lee
+una réplica.
+
+209
+00:09:04.060 --> 00:09:06.660
+Entonces, si subimos las dos versiones por
+
+210
+00:09:06.672 --> 00:09:08.510
+separado, ¿por qué se pueden leer
+
+211
+00:09:08.522 --> 00:09:10.372
+las dos sin que salte ningún aviso?
+
+212
+00:09:11.248 --> 00:09:14.398
+Porque cada una se escribió con sus propias
+comprobaciones.
+
+213
+00:09:15.272 --> 00:09:17.635
+Si entraron nueve noches y se recuperan esas
+
+214
+00:09:17.648 --> 00:09:20.135
+mismas nueve, la lectura puede ser correcta.
+
+215
+00:09:20.985 --> 00:09:23.548
+Para saber si eran las que aprobó Finanzas
+seguimos
+
+216
+00:09:23.560 --> 00:09:26.172
+necesitando la referencia de las once de la
+noche.
+
+217
+00:09:27.148 --> 00:09:29.585
+Por cierto, cuando pidáis a Hadoop la suma
+
+218
+00:09:29.598 --> 00:09:32.160
+del fichero, veréis una etiqueta como esta.
+
+219
+00:09:33.022 --> 00:09:34.948
+El quinientos doce indica cuántos
+
+220
+00:09:34.960 --> 00:09:36.485
+bytes caben en un fragmento.
+
+221
+00:09:37.360 --> 00:09:38.935
+El cero que aparece antes no
+
+222
+00:09:38.948 --> 00:09:41.972
+significa que se hayan calculado cero
+comprobaciones.
+
+223
+00:09:42.848 --> 00:09:45.122
+Guardad la etiqueta y el valor juntos.
+
+224
+00:09:45.985 --> 00:09:49.160
+Si queréis contrastar la descarga con el
+cierre, calculad
+
+225
+00:09:49.172 --> 00:09:52.160
+sobre la descarga la misma huella que
+utilizó Finanzas.
+
+226
+00:09:53.022 --> 00:09:55.622
+Y ahora sí, ya podemos devolver la llamada.
+
+227
+00:09:56.510 --> 00:09:59.198
+La entrada del panel difiere del cierre
+aprobado.
+
+228
+00:10:00.098 --> 00:10:02.535
+Hemos localizado el cambio en la reserva uno
+
+229
+00:10:02.548 --> 00:10:04.922
+de Laredo y explica las seis noches de más.
+
+230
+00:10:05.822 --> 00:10:07.598
+¿Sabemos en qué momento ocurrió?
+
+231
+00:10:08.460 --> 00:10:10.022
+En nuestro ensayo, sí.
+
+232
+00:10:10.898 --> 00:10:14.022
+En el hotel, para averiguarlo, pediríamos
+también
+
+233
+00:10:14.035 --> 00:10:16.348
+la copia inmediatamente anterior a la subida
+
+234
+00:10:16.360 --> 00:10:18.035
+y la compararíamos con el cierre y
+
+235
+00:10:18.048 --> 00:10:20.635
+con la descarga de esa misma versión.
+
+236
+00:10:21.498 --> 00:10:23.522
+Dejad la sesión abierta y guardad la
+
+237
+00:10:23.535 --> 00:10:25.898
+ruta, los dos ficheros y el manifiesto.
+
+238
+00:10:26.760 --> 00:10:28.835
+Los vais a necesitar más adelante.
+
+239
+00:10:29.735 --> 00:10:32.422
+Y os dejo una pregunta para el siguiente
+apartado.
+
+240
+00:10:33.285 --> 00:10:35.735
+Si escribís la orden en un contenedor que se
+
+241
+00:10:35.748 --> 00:10:38.548
+llama NameNode, ¿eso significa que es el
+propio
+
+242
+00:10:38.560 --> 00:10:41.448
+NameNode quien calcula las sumas y guarda
+los datos?
+
+243
+00:10:42.310 --> 00:10:44.522
+Vamos a seguir el viaje de esa reserva
+
+244
+00:10:44.535 --> 00:10:47.398
+desde el cliente hasta los servidores para
+descubrirlo.
