@@ -1,0 +1,568 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.312
+¿Os acordáis de Ana?
+
+2
+00:00:02.175 --> 00:00:04.425
+Había reservado tres noches en Laredo.
+
+3
+00:00:05.300 --> 00:00:07.012
+Pues bien, hoy vamos a volver al
+
+4
+00:00:07.025 --> 00:00:08.950
+hotel, pero esta vez os toca estar
+
+5
+00:00:08.962 --> 00:00:10.700
+de guardia en el equipo de datos.
+
+6
+00:00:11.575 --> 00:00:13.088
+Son las siete y cuarenta de la
+
+7
+00:00:13.100 --> 00:00:15.150
+mañana y, justo cuando vais a abrir
+
+8
+00:00:15.162 --> 00:00:17.625
+el informe, llega un mensaje de Finanzas.
+
+9
+00:00:18.512 --> 00:00:19.750
+A ver qué os parece.
+
+10
+00:00:20.625 --> 00:00:22.512
+«Anoche cerramos el día con veinte
+
+11
+00:00:22.525 --> 00:00:24.450
+reservas y sesenta y dos noches.
+
+12
+00:00:25.312 --> 00:00:29.212
+Sin embargo, esta mañana seguimos teniendo
+veinte reservas, pero
+
+13
+00:00:29.225 --> 00:00:31.588
+el panel dice que son sesenta y ocho noches.
+
+14
+00:00:32.450 --> 00:00:34.400
+¿Nos podéis explicar qué ha pasado?»
+
+15
+00:00:35.300 --> 00:00:38.100
+Bueno, antes de seguir, pensadlo un momento.
+
+16
+00:00:38.962 --> 00:00:41.512
+Si no ha entrado ninguna reserva nueva,
+¿cómo
+
+17
+00:00:41.525 --> 00:00:43.650
+es posible que tengamos seis noches más?
+
+18
+00:00:44.538 --> 00:00:45.925
+Vamos a verlo con Ana.
+
+19
+00:00:46.800 --> 00:00:48.088
+Si llega el viernes y se
+
+20
+00:00:48.100 --> 00:00:50.500
+marcha el lunes, ¿cuántas reservas ha hecho?
+
+21
+00:00:51.362 --> 00:00:51.838
+Una.
+
+22
+00:00:52.712 --> 00:00:54.625
+¿Y cuántas noches pasa en el hotel?
+
+23
+00:00:55.500 --> 00:00:56.988
+Pues la del viernes, la del
+
+24
+00:00:57.000 --> 00:00:58.325
+sábado y la del domingo.
+
+25
+00:00:59.188 --> 00:01:02.062
+Ahora imaginad que decide quedarse hasta el
+martes.
+
+26
+00:01:02.938 --> 00:01:05.550
+Fijaos en que seguimos teniendo una sola
+fila.
+
+27
+00:01:06.425 --> 00:01:07.838
+Lo que cambia es el número que
+
+28
+00:01:07.850 --> 00:01:10.238
+vamos a sumar cuando preparemos el informe.
+
+29
+00:01:11.112 --> 00:01:12.412
+Y aquí viene un detalle que
+
+30
+00:01:12.425 --> 00:01:13.688
+a veces se nos escapa.
+
+31
+00:01:14.538 --> 00:01:16.588
+Supongamos que Ana llama a recepción a
+
+32
+00:01:16.600 --> 00:01:18.225
+las doce y cuarto de la noche.
+
+33
+00:01:19.188 --> 00:01:21.662
+Para quien prepara las habitaciones,
+interesa
+
+34
+00:01:21.675 --> 00:01:23.362
+saber que se queda un día más.
+
+35
+00:01:24.312 --> 00:01:26.225
+En cambio, si dirección ha pedido
+
+36
+00:01:26.238 --> 00:01:27.450
+el cierre de las once de la
+
+37
+00:01:27.462 --> 00:01:29.725
+noche, ¿qué cifra tendría que aparecer?
+
+38
+00:01:30.588 --> 00:01:32.962
+Las tres noches que figuraban a esa hora.
+
+39
+00:01:33.825 --> 00:01:36.312
+Así que, antes de corregir nada, vamos
+
+40
+00:01:36.325 --> 00:01:38.250
+a aclarar qué informe nos han pedido.
+
+41
+00:01:39.125 --> 00:01:41.875
+Hasta aquí, la diferencia se veía en el
+total.
+
+42
+00:01:42.788 --> 00:01:44.012
+Ahora bien, ¿y si los
+
+43
+00:01:44.025 --> 00:01:45.712
+dos informes sumasen lo mismo?
+
+44
+00:01:46.575 --> 00:01:48.562
+Mirad la última fila de la tabla.
+
+45
+00:01:49.438 --> 00:01:51.962
+Dos reservas, cinco noches a cada lado.
+
+46
+00:01:52.825 --> 00:01:55.338
+En principio parece que todo cuadra,
+¿verdad?
+
+47
+00:01:56.212 --> 00:01:58.388
+Os propongo que paréis un instante el vídeo
+
+48
+00:01:58.400 --> 00:02:01.212
+y comparéis, una a una, las reservas de
+arriba.
+
+49
+00:02:02.062 --> 00:02:02.750
+¿Lo veis?
+
+50
+00:02:03.625 --> 00:02:06.375
+A la primera reserva le hemos añadido dos
+noches
+
+51
+00:02:06.388 --> 00:02:08.613
+y a la segunda le hemos quitado otras dos.
+
+52
+00:02:09.475 --> 00:02:12.712
+Por eso, al sumar, una diferencia compensa
+la otra.
+
+53
+00:02:13.575 --> 00:02:16.338
+Ahora pensad en la persona que recibe la
+factura.
+
+54
+00:02:17.200 --> 00:02:18.312
+¿De qué le sirve que el
+
+55
+00:02:18.325 --> 00:02:19.925
+total del hotel esté bien si le
+
+56
+00:02:19.938 --> 00:02:21.800
+están cobrando dos noches de más?
+
+57
+00:02:22.738 --> 00:02:25.062
+De ahí que empecemos la unidad comprobando
+la
+
+58
+00:02:25.075 --> 00:02:27.550
+calidad de los datos, reserva por reserva.
+
+59
+00:02:28.412 --> 00:02:30.738
+Volvamos a las seis noches que nos sobran.
+
+60
+00:02:31.625 --> 00:02:34.488
+En la primera unidad, con Pentaho,
+seguisteis el
+
+61
+00:02:34.500 --> 00:02:36.550
+recorrido de los datos hasta el informe.
+
+62
+00:02:37.425 --> 00:02:39.612
+Y en la segunda aprendisteis a guardar los
+
+63
+00:02:39.625 --> 00:02:41.975
+ficheros en el sistema distribuido de
+Hadoop.
+
+64
+00:02:42.850 --> 00:02:46.112
+Pues vamos a aprovechar ese recorrido en
+sentido contrario.
+
+65
+00:02:46.975 --> 00:02:48.438
+¿Qué fichero leyó el panel?
+
+66
+00:02:49.312 --> 00:02:50.812
+¿Cuál subimos de madrugada?
+
+67
+00:02:51.675 --> 00:02:53.838
+Y, sobre todo, ¿en qué punto dejaron
+
+68
+00:02:53.850 --> 00:02:55.950
+de coincidir con el cierre de Finanzas?
+
+69
+00:02:56.825 --> 00:02:59.175
+Para averiguarlo vamos a guardar, junto con
+
+70
+00:02:59.188 --> 00:03:01.438
+el cierre, una especie de huella digital.
+
+71
+00:03:02.325 --> 00:03:03.512
+¿Cómo la obtenemos?
+
+72
+00:03:04.388 --> 00:03:06.175
+Un programa lee el contenido del
+
+73
+00:03:06.188 --> 00:03:07.762
+fichero y calcula un valor.
+
+74
+00:03:08.650 --> 00:03:11.762
+Pues bien, cuando recuperemos la copia,
+repetiremos
+
+75
+00:03:11.775 --> 00:03:14.325
+la operación y compararemos los dos
+resultados.
+
+76
+00:03:15.200 --> 00:03:17.938
+En el laboratorio vais a cambiar un solo
+carácter.
+
+77
+00:03:18.800 --> 00:03:20.225
+Ya veréis qué curioso.
+
+78
+00:03:21.100 --> 00:03:23.288
+El fichero ocupa exactamente lo mismo
+
+79
+00:03:23.300 --> 00:03:25.212
+y, sin embargo, la huella cambia.
+
+80
+00:03:26.075 --> 00:03:27.550
+En ese momento os llama un
+
+81
+00:03:27.562 --> 00:03:29.425
+compañero de sistemas y os dice que
+
+82
+00:03:29.438 --> 00:03:31.200
+los bloques están en buen estado.
+
+83
+00:03:32.062 --> 00:03:33.038
+Y tiene razón.
+
+84
+00:03:33.900 --> 00:03:35.462
+Pero fijaos en una cosa.
+
+85
+00:03:36.375 --> 00:03:38.625
+Si le entregamos al sistema un fichero que
+
+86
+00:03:38.638 --> 00:03:41.562
+ya trae seis noches de más, ¿qué esperamos
+recuperar?
+
+87
+00:03:42.438 --> 00:03:44.112
+Pues ese mismo fichero, con
+
+88
+00:03:44.125 --> 00:03:45.350
+las seis noches de más.
+
+89
+00:03:46.212 --> 00:03:48.138
+Por eso vamos a seguir la escritura y
+
+90
+00:03:48.150 --> 00:03:50.488
+la lectura paso a paso, para entender qué
+
+91
+00:03:50.500 --> 00:03:52.988
+comprueba cada uno de los equipos que
+intervienen.
+
+92
+00:03:53.875 --> 00:03:55.988
+Claro, con veinte reservas podemos
+
+93
+00:03:56.000 --> 00:03:58.000
+hacer todas estas pruebas enseguida.
+
+94
+00:03:58.862 --> 00:04:01.738
+Pero ¿os acordáis de los quinientos gigas
+del histórico?
+
+95
+00:04:02.600 --> 00:04:04.300
+Imaginad que conseguimos leer
+
+96
+00:04:04.312 --> 00:04:06.500
+doscientos cincuenta megas por segundo.
+
+97
+00:04:07.375 --> 00:04:09.712
+Si dividimos quinientos mil entre doscientos
+
+98
+00:04:09.725 --> 00:04:12.025
+cincuenta, obtenemos dos mil segundos.
+
+99
+00:04:12.888 --> 00:04:15.525
+Es decir, algo más de treinta y tres
+minutos.
+
+100
+00:04:16.400 --> 00:04:17.500
+Y solo para leer.
+
+101
+00:04:18.375 --> 00:04:20.600
+Entonces, si nos avisan a las siete y
+
+102
+00:04:20.612 --> 00:04:23.788
+cuarenta, ¿qué parte del trabajo nos
+convendría adelantar?
+
+103
+00:04:24.772 --> 00:04:26.734
+Vamos a llevar todo esto al aula.
+
+104
+00:04:27.610 --> 00:04:29.034
+En el mismo entorno que ya
+
+105
+00:04:29.047 --> 00:04:31.997
+conocéis, conservaremos el original de
+Finanzas y
+
+106
+00:04:32.010 --> 00:04:33.984
+provocaremos el cambio en una copia.
+
+107
+00:04:34.847 --> 00:04:37.634
+Así podremos investigar sin perder la
+referencia.
+
+108
+00:04:38.510 --> 00:04:41.022
+Después, una vez localizada la diferencia,
+
+109
+00:04:41.184 --> 00:04:43.284
+recuperaremos el cierre en otra ruta.
+
+110
+00:04:44.147 --> 00:04:46.010
+Y aquí os voy a pedir algo más.
+
+111
+00:04:46.872 --> 00:04:49.022
+Volved a leer lo que acabáis de restaurar
+
+112
+00:04:49.034 --> 00:04:51.047
+y haced las cuentas con esa descarga.
+
+113
+00:04:51.922 --> 00:04:53.810
+Imaginaos que lo hacéis y obtenéis
+
+114
+00:04:53.822 --> 00:04:55.310
+las sesenta y dos noches.
+
+115
+00:04:56.172 --> 00:04:57.034
+Estupendo.
+
+116
+00:04:57.910 --> 00:05:00.084
+Vais al panel, pulsáis actualizar y
+
+117
+00:05:00.097 --> 00:05:01.672
+ahí siguen las sesenta y ocho.
+
+118
+00:05:02.547 --> 00:05:04.284
+¿Por dónde empezaríais ahora?
+
+119
+00:05:05.160 --> 00:05:06.847
+Yo le preguntaría a quien preparó
+
+120
+00:05:06.860 --> 00:05:08.460
+el informe qué ruta utilizó.
+
+121
+00:05:09.322 --> 00:05:12.660
+Porque, a lo mejor, hemos recuperado
+perfectamente el cierre,
+
+122
+00:05:12.872 --> 00:05:15.397
+pero el programa sigue leyendo la copia de
+antes.
+
+123
+00:05:16.272 --> 00:05:17.910
+Y, si la ruta es la correcta,
+
+124
+00:05:18.022 --> 00:05:20.034
+tocará revisar cómo se hizo la suma.
+
+125
+00:05:20.897 --> 00:05:22.822
+Así que, cuando lleguen las ocho,
+
+126
+00:05:22.972 --> 00:05:25.310
+tendréis que darle una respuesta a
+dirección.
+
+127
+00:05:26.184 --> 00:05:27.210
+Y para eso os va a
+
+128
+00:05:27.222 --> 00:05:29.460
+venir muy bien el cuaderno de incidencias.
+
+129
+00:05:30.334 --> 00:05:33.034
+Apuntad qué habéis comprobado, qué resultado
+os ha
+
+130
+00:05:33.047 --> 00:05:35.372
+dado y qué os falta todavía por demostrar.
+
+131
+00:05:36.260 --> 00:05:39.172
+Luego, intercambiad el cuaderno con un
+compañero.
+
+132
+00:05:40.034 --> 00:05:43.197
+Si puede repetir vuestros pasos, vais por
+buen camino.
+
+133
+00:05:44.072 --> 00:05:44.972
+¿Empezamos?
+
+134
+00:05:45.834 --> 00:05:48.122
+Vamos a buscar esas seis noches de más.

@@ -1,0 +1,43 @@
+UT3 · LA UNIDAD · INTEGRIDAD DE DATOS Y MANTENIMIENTO DE SISTEMAS DE FICHEROS
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/
+
+00:00:00 · ¿Abrimos el panel de las ocho?
+¿Os acordáis de Ana? Había reservado tres noches en Laredo. Pues bien, hoy vamos a volver al hotel, pero esta vez os toca estar de guardia en el equipo de datos. Son las siete y cuarenta de la mañana y, justo cuando vais a abrir el informe, llega un mensaje de Finanzas. A ver qué os parece.
+
+00:00:20 · El mensaje de las 7:40
+«Anoche cerramos el día con veinte reservas y sesenta y dos noches. Sin embargo, esta mañana seguimos teniendo veinte reservas, pero el panel dice que son sesenta y ocho noches. ¿Nos podéis explicar qué ha pasado?» Bueno, antes de seguir, pensadlo un momento. Si no ha entrado ninguna reserva nueva, ¿cómo es posible que tengamos seis noches más?
+
+00:00:44 · Una reserva y tres noches
+Vamos a verlo con Ana. Si llega el viernes y se marcha el lunes, ¿cuántas reservas ha hecho? Una. ¿Y cuántas noches pasa en el hotel? Pues la del viernes, la del sábado y la del domingo. Ahora imaginad que decide quedarse hasta el martes. Fijaos en que seguimos teniendo una sola fila. Lo que cambia es el número que vamos a sumar cuando preparemos el informe.
+
+00:01:10 · ¿Qué versión necesitamos?
+Y aquí viene un detalle que a veces se nos escapa. Supongamos que Ana llama a recepción a las doce y cuarto de la noche. Para quien prepara las habitaciones, interesa saber que se queda un día más. En cambio, si dirección ha pedido el cierre de las once de la noche, ¿qué cifra tendría que aparecer? Las tres noches que figuraban a esa hora. Así que, antes de corregir nada, vamos a aclarar qué informe nos han pedido.
+
+00:01:38 · ¿Y si los totales coinciden?
+Hasta aquí, la diferencia se veía en el total. Ahora bien, ¿y si los dos informes sumasen lo mismo? Mirad la última fila de la tabla. Dos reservas, cinco noches a cada lado. En principio parece que todo cuadra, ¿verdad? Os propongo que paréis un instante el vídeo y comparéis, una a una, las reservas de arriba.
+
+00:02:01 · Dos errores que se compensan
+¿Lo veis? A la primera reserva le hemos añadido dos noches y a la segunda le hemos quitado otras dos. Por eso, al sumar, una diferencia compensa la otra. Ahora pensad en la persona que recibe la factura. ¿De qué le sirve que el total del hotel esté bien si le están cobrando dos noches de más? De ahí que empecemos la unidad comprobando la calidad de los datos, reserva por reserva.
+
+00:02:27 · El viaje del cierre
+Volvamos a las seis noches que nos sobran. En la primera unidad, con Pentaho, seguisteis el recorrido de los datos hasta el informe. Y en la segunda aprendisteis a guardar los ficheros en el sistema distribuido de Hadoop. Pues vamos a aprovechar ese recorrido en sentido contrario. ¿Qué fichero leyó el panel? ¿Cuál subimos de madrugada? Y, sobre todo, ¿en qué punto dejaron de coincidir con el cierre de Finanzas?
+
+00:02:56 · Una huella antes de enviar el fichero
+Para averiguarlo vamos a guardar, junto con el cierre, una especie de huella digital. ¿Cómo la obtenemos? Un programa lee el contenido del fichero y calcula un valor. Pues bien, cuando recuperemos la copia, repetiremos la operación y compararemos los dos resultados. En el laboratorio vais a cambiar un solo carácter. Ya veréis qué curioso. El fichero ocupa exactamente lo mismo y, sin embargo, la huella cambia.
+
+00:03:25 · ¿Cómo puede estar todo en buen estado?
+En ese momento os llama un compañero de sistemas y os dice que los bloques están en buen estado. Y tiene razón. Pero fijaos en una cosa. Si le entregamos al sistema un fichero que ya trae seis noches de más, ¿qué esperamos recuperar? Pues ese mismo fichero, con las seis noches de más. Por eso vamos a seguir la escritura y la lectura paso a paso, para entender qué comprueba cada uno de los equipos que intervienen.
+
+00:03:53 · ¿Llegamos a tiempo con 500 GB?
+Claro, con veinte reservas podemos hacer todas estas pruebas enseguida. Pero ¿os acordáis de los quinientos gigas del histórico? Imaginad que conseguimos leer doscientos cincuenta megas por segundo. Si dividimos quinientos mil entre doscientos cincuenta, obtenemos dos mil segundos. Es decir, algo más de treinta y tres minutos. Y solo para leer. Entonces, si nos avisan a las siete y cuarenta, ¿qué parte del trabajo nos convendría adelantar?
+
+00:04:24 · Tres versiones en el laboratorio
+Vamos a llevar todo esto al aula. En el mismo entorno que ya conocéis, conservaremos el original de Finanzas y provocaremos el cambio en una copia. Así podremos investigar sin perder la referencia. Después, una vez localizada la diferencia, recuperaremos el cierre en otra ruta. Y aquí os voy a pedir algo más. Volved a leer lo que acabáis de restaurar y haced las cuentas con esa descarga.
+
+00:04:51 · La prueba que falta
+Imaginaos que lo hacéis y obtenéis las sesenta y dos noches. Estupendo. Vais al panel, pulsáis actualizar y ahí siguen las sesenta y ocho. ¿Por dónde empezaríais ahora? Yo le preguntaría a quien preparó el informe qué ruta utilizó. Porque, a lo mejor, hemos recuperado perfectamente el cierre, pero el programa sigue leyendo la copia de antes. Y, si la ruta es la correcta, tocará revisar cómo se hizo la suma.
+
+00:05:20 · Os toca decidir
+Así que, cuando lleguen las ocho, tendréis que darle una respuesta a dirección. Y para eso os va a venir muy bien el cuaderno de incidencias. Apuntad qué habéis comprobado, qué resultado os ha dado y qué os falta todavía por demostrar. Luego, intercambiad el cuaderno con un compañero. Si puede repetir vuestros pasos, vais por buen camino. ¿Empezamos? Vamos a buscar esas seis noches de más.
