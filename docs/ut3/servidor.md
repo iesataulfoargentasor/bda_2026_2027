@@ -18,6 +18,17 @@ Antes de seguir, dibujad el recorrido que propone vuestro compañero. **¿Por d�
 
 En este apartado aprenderéis a distinguir **quién autoriza la escritura, quién calcula las sumas y quién conserva los datos**. Es lo que tendréis que justificar en el [criterio d) del RA3](ra3.md).
 
+## Vídeo introductorio
+
+**¿Por dónde pasan los 522 bytes del cierre de Laredo?** Dibujad el recorrido antes de darle al play. Después, usad dos colores para distinguir las peticiones al NameNode del envío de datos y sumas a los DataNodes. Al final tendréis que explicar cómo puede aparecer `HEALTHY` si todavía falta una réplica.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/cliente-namenode-datanodes-portada.jpg" aria-label="3.4 Cliente, NameNode y DataNodes. El recorrido del cierre de Laredo" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/cliente-namenode-datanodes.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/cliente-namenode-datanodes.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/cliente-namenode-datanodes.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/cliente-namenode-datanodes.es.srt){target="_blank" rel="noopener"}
+
 ## Una terminal, tres operaciones distintas
 
 En el [laboratorio de la UT2](../ut2/ecosistema.md) entrasteis en el contenedor `namenode` con `docker compose exec namenode bash`. Esa orden abrió una consola en una máquina donde ya estaba funcionando el servicio NameNode. Desde esa consola podéis ejecutar muchos programas. El nombre del contenedor indica **dónde** los ejecutáis. Para saber **quién hace el trabajo**, tenéis que mirar qué programa habéis lanzado.
