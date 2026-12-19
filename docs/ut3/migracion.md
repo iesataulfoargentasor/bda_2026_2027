@@ -19,6 +19,17 @@ La responsable de recepción os pregunta si ya puede consultar el cierre. Mientr
 !!! tip "Cómo seguir el apartado"
     Empezad por diseñar la copia entre dos clústeres sobre el papel. Después, en la [restauración del aula](#restauracion-que-si-podeis-ensayar-en-clase), recuperaréis el CSV local de Finanzas en el HDFS de Docker. Al final podréis practicar DistCp dentro del mismo clúster. Solo la restauración forma parte de la fase 3 de la [práctica integradora](practica-integradora.md).
 
+## Vídeo introductorio
+
+**¿Podemos reabrir el panel si la copia ha terminado correctamente?** Buscad tres errores en el inventario del lote y seguid la restauración del cierre de Finanzas en una ruta nueva. Después, comparad lo que mide vuestro cronómetro en Docker con el tiempo que necesita el hotel para volver a prestar el servicio.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/migracion-distcp-portada.jpg" aria-label="3.6 Migración y recuperación con DistCp. ¿Podemos consultar ya el cierre de anoche?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/migracion-distcp.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/migracion-distcp.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/migracion-distcp.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/migracion-distcp.es.srt){target="_blank" rel="noopener"}
+
 ## Acordad qué se va a copiar
 
 ### Elegid una versión y una hora de corte
