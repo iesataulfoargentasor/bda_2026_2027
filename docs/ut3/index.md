@@ -12,6 +12,17 @@ tags:
 
 En esta unidad aprenderéis a **localizar un dato que ha cambiado, averiguar en qué momento cambió y recuperar la versión correcta**. También tendréis que calcular cuánto tiempo y espacio cuestan esas comprobaciones cuando el histórico del grupo hotelero alcanza los 500 GB.
 
+## Vídeo introductorio
+
+**¿Abrimos el panel de las ocho?** Acompañad al equipo de guardia desde el aviso de Finanzas hasta la decisión que tendrá que comunicar a dirección. Cuando aparezcan las reservas A y B, pausad el vídeo y comparad las dos filas.
+
+<video controls playsinline preload="metadata" poster="../assets/ut3/la-unidad-portada.jpg" aria-label="UT3. ¿Abrimos el panel de las ocho? El caso de las seis noches de más" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../assets/ut3/la-unidad.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/la-unidad.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/la-unidad.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/la-unidad.es.srt){target="_blank" rel="noopener"}
+
 ## El caso de las seis noches de más
 
 Son las **7:40**. Estáis de guardia en el equipo de datos del grupo hotelero de Cantabria. Recibís este mensaje de Finanzas.
