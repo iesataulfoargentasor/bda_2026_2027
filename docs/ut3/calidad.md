@@ -14,6 +14,17 @@ Volved al [mensaje de Finanzas](index.md#el-caso-de-las-seis-noches-de-mas). Ima
 
 En este apartado vais a **pasar de una diferencia de seis noches a una reserva concreta**. Al terminar podréis explicar qué dato merece confianza, qué consecuencias tendría publicar el otro y qué queda por investigar. Es la primera evidencia del [criterio a) del RA3](ra3.md).
 
+## Vídeo introductorio
+
+**¿De dónde salen las seis noches de más?** Abrid una copia del [CSV de reservas](../assets/practicas/hotel-hadoop/reservas.csv) y acompañad al equipo de guardia. Cuando aparezcan los cinco hoteles, pausad el vídeo y decidid a qué recepción llamaríais primero.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/calidad-integridad-portada.jpg" aria-label="3.1 Calidad e integridad. ¿De dónde salen las seis noches de más?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/calidad-integridad.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/calidad-integridad.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/calidad-integridad.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/calidad-integridad.es.srt){target="_blank" rel="noopener"}
+
 ## Antes de contar, ¿qué representa cada fila?
 
 Abrid el [CSV de reservas de la UT2](../assets/practicas/hotel-hadoop/reservas.csv). Podéis seguir la investigación con una hoja de cálculo o con las tablas de esta página. De momento no necesitáis arrancar Docker. Conservad el original y trabajad sobre una copia.
