@@ -1,0 +1,67 @@
+UT3 · 3.2 · VOLUMEN, RIESGO Y SOBRECARGA
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/volumen/
+
+00:00:00 · ¿Da tiempo a revisarlo todo antes de las ocho?
+¿Os acordáis de la llamada a recepción? Al final encontramos las seis noches que nos sobraban en la reserva número uno de Laredo. Pues bien, imaginad que llamáis a Finanzas para contárselo y os dicen lo siguiente. Oye, y ya que habéis encontrado un error, ¿cómo sabemos que no hay más? ¿Os da tiempo a revisarlo todo antes de las ocho? Miráis el reloj. Son las siete y cuarenta. ¿Qué les contestaríais?
+
+00:00:28 · ¿Qué significa «revisarlo todo»?
+Yo, de momento, les devolvería la pregunta. Cuando decís todo, ¿qué queréis comprobar exactamente? Porque, si os preocupan las noches, tendremos que contrastar cada reserva con el historial de recepción. En cambio, si queréis saber si alguien ha modificado un fichero, compararemos su huella con la que guardamos al aprobarlo. Y si lo que os preocupa es perder el cierre, entonces habrá que intentar recuperarlo y volver a hacer las cuentas.
+
+00:00:57 · Cuando el error llega antes que la huella
+Fijaos en lo que pasaría si el programa de exportación hubiese escrito nueve noches en vez de tres justo antes de calcular la primera huella. Podríamos pasarnos la mañana leyendo los quinientos gigas del histórico. Todas las huellas podrían coincidir y, aun así, seguiríamos teniendo seis noches de más. Por eso, antes de ponernos a leer ficheros, vamos a preguntar qué versión del programa preparó el cierre de Laredo y en qué otros hoteles se utilizó.
+
+00:01:25 · ¿Qué cambia cuando crece el volumen?
+Supongamos que los cinco hoteles utilizan el mismo programa. Si una actualización introduce un error, una sola ejecución puede afectar a miles de reservas. Ahora pensad en otro problema distinto. Cada vez que mandamos un fichero, alguien tiene que elegir la carpeta de destino. Cuantos más envíos hagamos, más ocasiones tendremos de equivocarnos de carpeta. Y, si además el fichero es muy grande, ¿cuánto nos va a costar repetir el envío? Ahí tenéis las dos caras del riesgo. Qué probabilidad hay de que ocurra algo y qué consecuencias tendría.
+
+00:02:02 · Los mismos 500 GB, repartidos de dos maneras
+Vamos a ponerle números. Podemos repartir el histórico en cinco ficheros de cien gigas o en mil ficheros de medio giga. Al final movemos la misma cantidad de datos. Ahora bien, imaginad que se corta la conexión y hay que repetir entero el último fichero. ¿Qué preferiríais volver a enviar? Seguramente, medio giga. A cambio, tendremos que gestionar mil rutas en lugar de cinco. Y si pudiéramos reanudar la copia justo donde se cortó, ¿seguiríamos haciendo la misma cuenta?
+
+00:02:35 · ¿Y si falla al menos un envío?
+Vamos a quedarnos de momento con dos envíos, uno de Laredo y otro de Potes. Para practicar, suponed que cada uno tiene un diez por ciento de probabilidad de fallar y que lo que ocurre en un hotel no afecta al otro. ¿Qué probabilidad hay de que falle al menos uno? Si habéis pensado en sumar diez más diez, esperad un momento. ¿Qué hacemos con el caso en que fallan los dos?
+
+00:02:59 · La forma más sencilla es calcular el caso contrario
+Vamos a darle la vuelta. ¿Qué probabilidad hay de que todo salga bien? Para Laredo, el noventa por ciento. Para Potes, otro noventa por ciento. Como son independientes, multiplicamos cero coma nueve por cero coma nueve. Nos da cero coma ochenta y uno. Es decir, de cada cien parejas de envíos, en promedio, ochenta y una terminan sin problemas. ¿Y el resto? En las otras diecinueve falla al menos uno. Al sumar directamente habríamos contado dos veces el caso en que fallan ambos.
+
+00:03:34 · ¿Una incidencia de media significa un fallo seguro?
+Ahora imaginad que la probabilidad de incidencia por envío es muchísimo menor. Una entre diez mil. Seguimos suponiendo que los envíos son independientes. Mirad la última fila de la tabla. Para diez mil envíos esperamos, de media, una incidencia. Y, sin embargo, la probabilidad de que haya alguna ronda el sesenta y tres por ciento. ¿Cómo encajan esas dos cifras? Pues habrá noches en las que no falle nada y otras en las que fallen dos o más envíos. Una media de uno no significa que vaya a fallar uno cada noche.
+
+00:04:11 · ¿Podemos multiplicar por el número de equipos?
+Por cierto, si el problema está en el programa que comparten los cinco hoteles, ya no podemos tratar esos fallos como si fueran independientes. En ese caso nos interesa localizar todos los lotes que preparó la versión sospechosa. Y ahora sí, volvamos al reloj. Sistemas nos dice que, entre todos los equipos, podemos leer doscientos cincuenta megabytes por segundo. Fijaos en ese detalle. Entre todos. Si lanzamos tres tareas a la vez, tendrán que repartirse ese caudal.
+
+00:04:44 · Una lectura completa del histórico
+Coged papel y lápiz. Tenemos quinientos gigabytes y la velocidad está en megabytes por segundo. Así que, para trabajar con las mismas unidades, multiplicamos por mil. Ya tenemos quinientos mil megabytes. Dividimos entre doscientos cincuenta y obtenemos dos mil segundos. Es decir, treinta y tres minutos y veinte segundos. Si empezamos a las siete y cuarenta, ¿a qué hora acabamos? A las ocho, trece minutos y veinte segundos. Y todavía nos queda preparar el panel.
+
+00:05:18 · Hagamos la cuenta hacia atrás
+Esta vez os propongo que hagáis la cuenta hacia atrás. La reunión empieza a las ocho y, una vez comprobados los datos, el panel tarda cuatro minutos en recalcularse. De manera que tenemos que acabar la lectura a las siete y cincuenta y seis. ¿Cuánto tiempo nos queda desde las siete y cuarenta? Dieciséis minutos. Parad aquí el vídeo, pasad esos minutos a segundos y calculad cuántos gigas podríamos leer como máximo.
+
+00:05:46 · ¿Cuánto margen nos queda?
+Son novecientos sesenta segundos. Si en cada segundo leemos doscientos cincuenta megabytes, nos da un máximo de doscientos cuarenta gigas. Ahora bien, si apuramos hasta el último segundo, ¿qué pasa si hay que repetir una lectura? Vamos a probar con doscientos gigas. Acabaríamos de leer a las siete, cincuenta y tres minutos y veinte segundos. Añadimos los cuatro minutos del panel y nos quedan dos minutos y cuarenta segundos de margen. Eso sí, siempre que esos doscientos gigas incluyan todo lo que necesitamos revisar.
+
+00:06:22 · ¿Cuánto ocupan las comprobaciones?
+Hasta aquí hemos hablado de tiempo. Pero Finanzas propone guardar varias copias, así que vamos a mirar también cuánto espacio necesitamos. ¿Recordáis el pequeño fichero de las veinte reservas? Ocupa quinientos veintidós bytes. En nuestro ejemplo, el sistema calcula una suma de verificación por cada fragmento de hasta quinientos doce bytes. El primero se llena y nos quedan diez bytes. ¿Cuántas sumas necesitamos? Dos. Cada una ocupa cuatro bytes, aunque el último fragmento esté casi vacío.
+
+00:06:57 · Un solo byte más puede exigir otra suma
+Y ahora mirad qué curioso. Si el fichero tuviera quinientos doce bytes, bastaría una suma. Con un solo byte más, ya necesitamos dos. En cambio, en un bloque lleno de ciento veintiocho mebibytes, todos los fragmentos se aprovechan por completo. Por cada quinientos doce bytes de datos añadimos cuatro de comprobación. En total, un mebibyte adicional por bloque lleno. Eso supone algo menos del uno por ciento. En el fichero pequeño, en cambio, superamos el uno y medio por ciento.
+
+00:07:31 · Tres copias en total, cada una con sus sumas
+¿Qué ocurre si pedimos tres réplicas? Ojo, son tres copias en total. Cada una lleva sus propias sumas. Por tanto, para los quinientos gigas del histórico, necesitamos mil quinientos gigas de datos. Y, si casi todos los fragmentos están llenos, añadiremos unos doce gigas más para las comprobaciones. Todavía faltan los metadatos y el espacio que conviene dejar libre para trabajar. Por cierto, en el entorno de clase solo tenemos un nodo de datos. Pedirle tres copias no hace que aparezcan otros dos equipos.
+
+00:08:07 · Medidlo en vuestro ordenador
+Vamos a medir ahora algo que sí podéis comprobar en vuestro ordenador. Descargad el programa que tenéis en los apuntes y abrid una terminal en esa carpeta. Elegid la orden que corresponda a vuestro equipo. El ocho y el sesenta y cuatro indican el tamaño de los ficheros de prueba, en mebibytes. El programa primero hace una lectura de referencia y después alterna dos tareas. En una, simplemente lee. En la otra, además de leer, calcula la huella del fichero. ¿Cuánto tiempo añade ese cálculo?
+
+00:08:41 · ¿Con qué tiempo nos quedamos?
+Aquí tenéis los resultados de una de nuestras pruebas. Para ocho mebibytes, hemos ordenado los cinco tiempos de lectura de menor a mayor. Quedaos con el del centro, el tercero. Eso es la mediana. En este caso, cinco coma nueve milisegundos. Repetimos la operación con los tiempos de lectura con huella y obtenemos unos treinta y dos milisegundos. Restamos y vemos que calcular la huella ha añadido unos veintiséis milisegundos. Comparadlo con lo que os haya salido a vosotros.
+
+00:09:14 · ¿Por qué un porcentaje tan alto?
+A lo mejor os ha llamado la atención el porcentaje. ¿Cómo es posible que veintiséis milisegundos supongan más de un cuatrocientos por ciento adicional? Pues porque los estamos comparando con una lectura que duró menos de seis milisegundos. De ahí que convenga dar las dos cifras. Y tened en cuenta otra cosa. Después de la primera lectura, parte de los datos puede estar ya en memoria. Estamos midiendo nuestro equipo. Para saber lo que tardaría el hotel, habría que tener en cuenta también los discos, la red y el resto del proceso.
+
+00:09:49 · ¿Basta con revisar cinco reservas?
+Volvamos al encargo de Finanzas. Alguien propone elegir al azar cinco de las veinte reservas. Imaginad que solo hay una equivocada. Si elegimos cinco distintas, todas con la misma posibilidad de salir, ¿qué probabilidad tenemos de encontrarla? Cinco entre veinte. Una de cada cuatro veces. Dicho de otra manera, en tres de cada cuatro muestras se nos escaparía el error. Por tanto, si esas cinco reservas están bien, ¿os atreveríais a dar por bueno todo el cierre?
+
+00:10:22 · ¿Qué revisamos antes de las ocho?
+Yo empezaría por Laredo y por los lotes que compartieron el proceso sospechoso. Si los cierres anteriores ya se comprobaron, están protegidos y sabemos qué versión se validó, podemos concentrarnos en los nuevos y en los afectados. En cambio, si no conseguimos acotar el problema, dejaremos el panel en pausa y diremos a dirección cuál es el último cierre que podemos respaldar. Y para mañana, ¿por qué esperar a las siete y cuarenta? Podemos comprobar cada lote en cuanto llegue y guardar el resultado.
+
+00:10:54 · Vuestro turno · Dos lotes de 250 GB
+Os dejo el reto de la práctica. Tenemos dos lotes de doscientos cincuenta gigas. El primero quedó validado a medianoche y desde entonces no ha cambiado. El segundo llega a las siete y cuarenta. Recordad que hay que reservar cuatro minutos para el panel. Aunque leamos solo el segundo lote, ¿llegaremos a las ocho? Dibujad la línea de tiempo y proponed un cambio que os deje margen. Y, ya que vamos a guardar la huella de cada cierre, ¿cómo la comparamos con la de la descarga? Eso lo veremos en el siguiente apartado.
