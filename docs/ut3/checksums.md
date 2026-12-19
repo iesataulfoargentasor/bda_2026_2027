@@ -16,6 +16,17 @@ Finanzas os envía el CSV que aprobó a las 23:00 y una huella que guardó enton
 
 Vais a comprobarlo con tres herramientas. Una os dirá **si cambió el contenido**, otra os enseñará **dónde está la diferencia** y la tercera os permitirá **calcular sus consecuencias para el hotel**. Después explicaréis cómo puede HDFS aceptar y devolver correctamente los dos ficheros. Es la evidencia que vais a preparar para el [criterio c) del RA3](ra3.md).
 
+## Vídeo introductorio
+
+**¿Por qué aparece `OK` si acabáis de alterar la reserva de Laredo?** Antes de comprobar el manifiesto, decidid qué fichero va a leer el verificador. Después, seguid el cambio de tres a nueve noches desde la fila del CSV hasta el primer fragmento de HDFS.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/sumas-verificacion-portada.jpg" aria-label="3.3 Sumas de verificación. ¿Qué fichero leyó el panel?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/sumas-verificacion.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/sumas-verificacion.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/sumas-verificacion.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/sumas-verificacion.es.srt){target="_blank" rel="noopener"}
+
 ## Antes de calcular nada, haced una predicción
 
 Mirad las dos versiones de la reserva. El resto de las filas permanece igual en este ensayo.
