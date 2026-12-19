@@ -1,0 +1,94 @@
+UT3 · TALLER DE CONFIGURACIÓN EN AWS EMR
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/emr/
+
+00:00:00 · ¿Por qué vuelven las seis noches de más?
+Son las siete y cuarenta del día siguiente. Llegáis al hotel, abrís el parte de la guardia anterior y leéis que se ha recuperado el cierre de sesenta y dos noches. Además, hay dos copias sanas del fichero. Sin embargo, cuando abrís el panel, ¿sabéis qué cifra aparece? Sesenta y ocho. Otra vez las seis noches de Laredo. ¿Dónde miraríais primero?
+
+00:00:25 · Un clúster para cada turno
+Hoy el hotel quiere procesar los cierres en Amazon EMR, con máquinas virtuales de Amazon EC2. La idea es poner en marcha el clúster por la mañana y terminarlo al acabar el trabajo. Así que tenemos dos preguntas. ¿Qué fichero está leyendo realmente el panel? Y cuando mañana arranquemos otro clúster, ¿dónde encontraremos el cierre de hoy?
+
+00:00:48 · Dos formas de hacer el taller
+Para hacer el taller tenéis dos caminos. Si el docente os ha asignado un clúster, usad la terminal autorizada del nodo principal y las rutas de prácticas. Si no tenéis acceso, podéis trabajar con Docker y resolver el caso simulado que veremos al final. En la columna del entorno real escribiréis pendiente de comprobar. En ambos casos vais a preparar un manual gráfico para el siguiente turno.
+
+00:01:14 · Taller de consulta
+Es un taller de consulta. No hace falta crear ni terminar clústeres, cambiar permisos ni editar los ficheros de configuración. Y, por supuesto, dejad el fichero del aula en el entorno de prácticas. Para empezar el manual, recuperad el dibujo que hicimos en el apartado 3.4. Vamos a colocar en él los servicios que ya conocéis.
+
+00:01:37 · ¿Qué hace cada nodo?
+En una configuración sencilla, en el nodo principal encontramos al NameNode, que sabe dónde están los bloques, y al gestor de recursos de YARN, que organiza el trabajo de cálculo. Los nodos de datos, llamados core, pueden almacenar bloques y ejecutar tareas. Y luego podemos tener nodos de tareas, llamados task, que aportan capacidad de cálculo sin guardar réplicas como servidores de datos.
+
+00:02:02 · ¿Siete máquinas, siete destinos?
+Vamos a probarlo. Un nodo principal, dos de datos y cuatro dedicados a tareas. ¿Cuántas máquinas tenemos en total? Siete. ¿Y cuántas podrían guardar las réplicas de nuestro bloque en este dibujo? Solo dos. Ahora bien, ¿eso demuestra que el cierre tiene dos copias? Todavía falta localizar el fichero y consultar sus ubicaciones. Ya tenemos la primera ficha del manual.
+
+00:02:31 · ¿Basta con saber que se llama aprobado.csv?
+Llamamos al turno de noche y nos dicen que el proceso lee un fichero que se llama aprobado. ¿Os quedáis tranquilos con eso? Recordad lo que hicimos al comprobar el manifiesto. Llegamos a guardar el candidato con ese mismo nombre dentro de otra carpeta. Así que pedid la ruta completa de entrada y apuntad también dónde se escribe el resultado que consulta recepción.
+
+00:02:55 · Leed el principio de cada ruta
+Fijaos en cómo empieza cada ruta. Si empieza directamente por una barra, el cliente de Hadoop consulta su sistema predeterminado. Si la ruta identifica expresamente un servicio de Hadoop, iremos a ese servicio. Si empieza por S3, estamos pidiendo un objeto de Amazon. Y si lleva el esquema local, importa mucho en qué máquina se está ejecutando la orden.
+
+00:03:20 · ¿Por qué funciona una orden y falla la otra?
+Mirad ahora estas dos órdenes. A simple vista parecen buscar el mismo archivo. La primera consulta el disco local de vuestra terminal. La segunda entrega esa ruta a Hadoop. Si el cliente tiene configurado el sistema distribuido como predeterminado, buscará allí. Por eso podéis ver el fichero con la primera y recibir un aviso de que no existe con la segunda. Antes de volver a copiar nada, comprobad dónde estáis buscando.
+
+00:03:49 · Ficha 1 · Identificad el entorno
+Vamos a recoger las primeras evidencias. Anotad la primera línea que devuelve la consulta de versión de Hadoop. Si tenéis acceso a la consola del clúster asignado, buscad también la etiqueta de versión de Amazon EMR, las aplicaciones instaladas y los tipos de nodo. Hadoop es uno de los componentes. La etiqueta de Amazon identifica la distribución completa.
+
+00:04:14 · ¿Qué valores utiliza el cliente?
+En la terminal, ejecutad las consultas del primer apartado. Estos son los valores de referencia de Docker. En vuestra columna escribid lo que os devuelva el cliente. Por ejemplo, si dividís el tamaño de bloque entre mil veinticuatro y otra vez entre mil veinticuatro, obtenéis ciento veintiocho mebibytes. ¿Significa eso que hemos reservado todo ese espacio para las veinte reservas?
+
+00:04:40 · ¿Cuánto ocupa el CSV del aula?
+Nuestro fichero tiene quinientos veintidós bytes de contenido. Cabe en un bloque y, con los ajustes del aula, se comprueba en dos fragmentos. Los primeros quinientos doce bytes por un lado y los diez restantes por otro. Fijaos en que hemos usado dos propiedades distintas para contestar a dos preguntas distintas. Ahora vamos a localizar dónde se declaran.
+
+00:05:03 · Ficha 2 · Seguid la pista de una propiedad
+Para la segunda ficha del manual, elegid una propiedad y seguidle la pista. En la configuración general podéis buscar el sistema predeterminado y los conectores. En la del sistema distribuido, las réplicas y los bloques. En la de YARN, los recursos de cálculo. Y en la de MapReduce, el entorno que utilizaría un trabajo como la copia distribuida que vimos en el apartado anterior.
+
+00:05:29 · ¿Cambiaría el cierre de ayer?
+Imaginad que os pasan esta propuesta de configuración. Leedla sobre el papel, sin aplicarla. Pide dos réplicas por defecto y bloques de hasta ciento veintiocho mebibytes. Ayer escribimos el cierre con factor uno. Si hoy cambiase el valor predeterminado a dos, ¿aparecería de repente otra copia del cierre de ayer? El fichero que ya existía conserva su propio objetivo hasta que se modifique.
+
+00:05:55 · Consultad solo las claves del taller
+Con el programa de Python de los apuntes podéis leer solo las claves que nos interesan. Si os dice que no encuentra el fichero, revisad la carpeta de configuración. Si os deniega el acceso, anotad la limitación. Pero hay una tercera respuesta que quiero que veáis con calma. ¿Qué significa que una propiedad aparezca sin valor explícito?
+
+00:06:18 · Tres evidencias que conviene separar
+Imaginad que el programa no encuentra el tamaño de bloque en ese documento y, sin embargo, el cliente devuelve ciento veintiocho mebibytes. Las dos observaciones son compatibles. El cliente puede haber utilizado un valor predeterminado u otra fuente. Separad en la ficha lo que habéis leído en el documento, lo que utiliza el cliente y lo que habéis comprobado en el fichero concreto.
+
+00:06:42 · DistCp sigue en ACCEPTED
+Y si el trabajo de copia de ayer aparece aceptado, pero todavía no arranca, ¿cambiaríais el tamaño de bloque? Yo empezaría mirando qué trabajadores tiene registrados YARN, qué recursos quedan y cómo está la cola. La memoria que un trabajador tiene configurada y la memoria que le queda libre en este instante pueden ser muy distintas.
+
+00:07:03 · Ficha 3 · Elegid una entrada concreta
+Vamos con la tercera ficha. Recuperad la ruta del cierre del apartado 3.6 si seguís en Docker. Si estáis en Amazon, utilizad únicamente la ruta que os hayan asignado allí. Las variables de vuestra terminal anterior no viajan con vosotros. Pegad la ruta de un fichero concreto, sin comodines, credenciales ni enlaces firmados. Y ahora elegid qué comprobación corresponde a esa ruta.
+
+00:07:29 · Si la entrada está en HDFS
+Si el fichero está en el sistema distribuido del clúster, mirad primero el listado. Después buscad las ubicaciones del bloque y anotad el algoritmo de la suma. Supongamos que el cliente pide dos copias por defecto y el informe muestra una ubicación. Antes de abrir una incidencia, ¿qué dato os falta? El factor solicitado para ese fichero. Si es uno, puede estar completo. Si es dos, tenemos una copia pendiente.
+
+00:07:59 · Si la entrada está en Amazon S3
+¿Y si la entrada está en S3? Identificad el depósito, la clave y, si hay versionado, la versión que se leyó realmente. Anotad qué conector utiliza vuestro entorno. Para este objeto, en las casillas de bloques y réplicas del sistema de ficheros de Hadoop escribid no aplicable. Subir el factor de replicación de Hadoop no cambiaría la protección de este objeto.
+
+00:08:23 · ¿Podemos comparar directamente el ETag?
+Hay otro detalle. La etiqueta que devuelve el objeto puede parecer una huella conocida, pero una carga en varias partes puede dar una etiqueta distinta de la que obtendríais al resumir el fichero completo. Si aparece una suma, revisad el algoritmo, el formato y qué cubre. Para contrastar el cierre con Finanzas vamos a hacer la misma prueba en los dos entornos.
+
+00:08:46 · Una descarga para las dos comprobaciones
+Ejecutad completo el bloque de verificación del apartado tres del taller, solo con el fichero ficticio del aula. Hacemos una descarga a una carpeta temporal y sobre esa misma copia calculamos la huella y contamos las reservas. ¿Por qué una sola descarga? Imaginad que alguien sustituye el objeto entre dos lecturas. Podríamos acabar comprobando la huella de una versión y sumando las noches de otra.
+
+00:09:12 · ¿Qué significa 20 62 12 3?
+Si todo va bien, aparecen cuatro números. Veinte reservas, sesenta y dos noches en el grupo, doce en Laredo y tres en la primera reserva. Además, cada identificador del uno al veinte tiene que aparecer exactamente una vez. Buscad el mensaje final. Y ahora, si podéis repetir la prueba en Docker con el candidato, haced una predicción. ¿Veremos las sesenta y ocho noches?
+
+00:09:38 · ¿Por qué no aparece el recuento del candidato?
+Si la descarga termina y falla la huella, la secuencia se detiene ahí. Por eso no aparece el recuento del candidato. Es justo lo que queríamos comprobar. Guardad el mensaje y volved a seleccionar la ruta recuperada. Para investigar el error ya habíamos contado las noches de las dos versiones. Esta vez estamos decidiendo qué fichero puede pasar al panel.
+
+00:10:02 · ¿Podemos repetirlo con todos los hoteles?
+Antes de repetir esta receta para todos los hoteles, mirad el espacio libre. Tenemos un lote de doscientos cincuenta gigas y solo ochenta disponibles en el nodo principal. Ni siquiera cabe la descarga. Podemos repartir los ficheros cerrados entre trabajadores, conservar una huella por fichero y revisar el inventario y las claves entre particiones. Medid también el tráfico y el tiempo. Juntar huellas parciales no equivale a calcular la del fichero completo.
+
+00:10:33 · Caso simulado · ¿Qué fila explica las 68 noches?
+Ahora sí, volvamos a las siete y cuarenta. Este caso es simulado para toda la clase. El turno de noche nos deja tres rutas y nos avisa de que el clúster terminará a las ocho y cuarto. Alguien propone añadir otro nodo de tareas. Otra persona señala las dos copias sanas del cierre recuperado. Parad el vídeo, leed la tabla y decidme qué línea explica las sesenta y ocho noches.
+
+00:10:59 · La ruta explícita explica el resultado
+Fijaos en la segunda fila. El proceso apunta expresamente al candidato de S3. Esa ruta tiene prioridad sobre el sistema predeterminado. Las dos copias sanas que nos enseñaba el compañero pertenecen a otro fichero que el panel ni siquiera está leyendo. Y añadir un trabajador solo nos daría más capacidad para procesar la versión equivocada.
+
+00:11:23 · ¿Cuándo autorizaríais la reapertura?
+¿Cómo lo resolveríamos? Primero comprobaríamos la versión protegida con la cuenta del proceso, el manifiesto y los recuentos. Después propondríamos el cambio de entrada. Una vez autorizado, habría que repetir el cálculo, refrescar el panel y comprobar el corte de las once de la noche, las sesenta y dos noches del grupo y las doce de Laredo. Hasta entonces, recepción puede consultar el informe provisional de Finanzas.
+
+00:11:51 · Ficha 4 · ¿Qué quedará a las 8:15?
+Nos queda la cuarta ficha. A las ocho y cuarto, cuando termine el clúster del supuesto, perderemos su almacenamiento distribuido temporal. Tampoco podemos contar con la descarga del nodo principal. ¿Qué tiene que quedar fuera? La versión protegida del cierre, el manifiesto, el inventario y el resultado que seguirá consultando recepción. Y nos falta demostrar que otro entorno autorizado puede volver a leerlos.
+
+00:12:19 · El manual de guardia para mañana
+Para terminar, reunid las cuatro fichas. Entorno, configuración, entrada y continuidad. En cada una incluid una captura recortada, el valor observado, vuestra interpretación y la decisión. Ocultad los datos privados. Si no habéis podido consultar algo, dejadlo pendiente. Si esa propiedad no corresponde al sistema que habéis usado, indicad que no se aplica. Y entregad el manual a otro equipo. ¿Podría descubrir qué leyó hoy el panel y recuperar mañana las tres noches de Laredo sin tener que llamaros?

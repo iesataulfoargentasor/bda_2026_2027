@@ -1,0 +1,1204 @@
+1
+00:00:00,100 --> 00:00:02,450
+Son las siete y cuarenta del día siguiente.
+
+2
+00:00:03,325 --> 00:00:05,612
+Llegáis al hotel, abrís el parte de la
+
+3
+00:00:05,625 --> 00:00:07,312
+guardia anterior y leéis que se ha
+
+4
+00:00:07,325 --> 00:00:09,862
+recuperado el cierre de sesenta y dos
+noches.
+
+5
+00:00:10,738 --> 00:00:13,175
+Además, hay dos copias sanas del fichero.
+
+6
+00:00:14,038 --> 00:00:15,712
+Sin embargo, cuando abrís el
+
+7
+00:00:15,725 --> 00:00:17,638
+panel, ¿sabéis qué cifra aparece?
+
+8
+00:00:18,512 --> 00:00:19,612
+Sesenta y ocho.
+
+9
+00:00:20,488 --> 00:00:22,462
+Otra vez las seis noches de Laredo.
+
+10
+00:00:23,350 --> 00:00:24,825
+¿Dónde miraríais primero?
+
+11
+00:00:25,700 --> 00:00:27,912
+Hoy el hotel quiere procesar los cierres en
+
+12
+00:00:27,925 --> 00:00:31,750
+Amazon EMR, con máquinas virtuales de Amazon
+EC2.
+
+13
+00:00:32,612 --> 00:00:34,575
+La idea es poner en marcha el clúster
+
+14
+00:00:34,588 --> 00:00:37,162
+por la mañana y terminarlo al acabar el
+trabajo.
+
+15
+00:00:38,025 --> 00:00:39,862
+Así que tenemos dos preguntas.
+
+16
+00:00:40,725 --> 00:00:43,138
+¿Qué fichero está leyendo realmente el
+panel?
+
+17
+00:00:44,012 --> 00:00:46,312
+Y cuando mañana arranquemos otro clúster,
+
+18
+00:00:46,525 --> 00:00:48,438
+¿dónde encontraremos el cierre de hoy?
+
+19
+00:00:49,312 --> 00:00:51,450
+Para hacer el taller tenéis dos caminos.
+
+20
+00:00:52,312 --> 00:00:54,100
+Si el docente os ha asignado un
+
+21
+00:00:54,112 --> 00:00:56,362
+clúster, usad la terminal autorizada del
+
+22
+00:00:56,375 --> 00:00:58,525
+nodo principal y las rutas de prácticas.
+
+23
+00:00:59,388 --> 00:01:02,138
+Si no tenéis acceso, podéis trabajar con
+Docker
+
+24
+00:01:02,150 --> 00:01:04,762
+y resolver el caso simulado que veremos al
+final.
+
+25
+00:01:05,650 --> 00:01:07,062
+En la columna del entorno
+
+26
+00:01:07,075 --> 00:01:09,200
+real escribiréis pendiente de comprobar.
+
+27
+00:01:10,075 --> 00:01:11,750
+En ambos casos vais a preparar
+
+28
+00:01:11,762 --> 00:01:13,912
+un manual gráfico para el siguiente turno.
+
+29
+00:01:14,800 --> 00:01:16,350
+Es un taller de consulta.
+
+30
+00:01:17,225 --> 00:01:20,238
+No hace falta crear ni terminar clústeres,
+cambiar
+
+31
+00:01:20,250 --> 00:01:22,938
+permisos ni editar los ficheros de
+configuración.
+
+32
+00:01:23,812 --> 00:01:25,800
+Y, por supuesto, dejad el fichero
+
+33
+00:01:25,812 --> 00:01:27,738
+del aula en el entorno de prácticas.
+
+34
+00:01:28,612 --> 00:01:30,575
+Para empezar el manual, recuperad el
+
+35
+00:01:30,588 --> 00:01:32,950
+dibujo que hicimos en el apartado 3.4.
+
+36
+00:01:33,825 --> 00:01:35,012
+Vamos a colocar en él
+
+37
+00:01:35,025 --> 00:01:36,700
+los servicios que ya conocéis.
+
+38
+00:01:37,575 --> 00:01:40,675
+En una configuración sencilla, en el nodo
+principal
+
+39
+00:01:40,688 --> 00:01:43,262
+encontramos al NameNode, que sabe dónde
+están
+
+40
+00:01:43,275 --> 00:01:45,512
+los bloques, y al gestor de recursos
+
+41
+00:01:45,525 --> 00:01:48,125
+de YARN, que organiza el trabajo de cálculo.
+
+42
+00:01:49,000 --> 00:01:51,138
+Los nodos de datos, llamados core,
+
+43
+00:01:51,262 --> 00:01:53,725
+pueden almacenar bloques y ejecutar tareas.
+
+44
+00:01:54,600 --> 00:01:56,725
+Y luego podemos tener nodos de tareas,
+
+45
+00:01:56,838 --> 00:01:59,662
+llamados task, que aportan capacidad de
+cálculo
+
+46
+00:01:59,675 --> 00:02:02,288
+sin guardar réplicas como servidores de
+datos.
+
+47
+00:02:03,162 --> 00:02:04,312
+Vamos a probarlo.
+
+48
+00:02:05,200 --> 00:02:07,088
+Un nodo principal, dos de datos
+
+49
+00:02:07,100 --> 00:02:08,738
+y cuatro dedicados a tareas.
+
+50
+00:02:09,613 --> 00:02:11,438
+¿Cuántas máquinas tenemos en total?
+
+51
+00:02:12,312 --> 00:02:12,975
+Siete.
+
+52
+00:02:13,850 --> 00:02:15,912
+¿Y cuántas podrían guardar las réplicas
+
+53
+00:02:15,925 --> 00:02:17,575
+de nuestro bloque en este dibujo?
+
+54
+00:02:18,438 --> 00:02:19,288
+Solo dos.
+
+55
+00:02:20,175 --> 00:02:21,938
+Ahora bien, ¿eso demuestra que
+
+56
+00:02:21,950 --> 00:02:23,450
+el cierre tiene dos copias?
+
+57
+00:02:24,325 --> 00:02:27,988
+Todavía falta localizar el fichero y
+consultar sus ubicaciones.
+
+58
+00:02:28,862 --> 00:02:31,000
+Ya tenemos la primera ficha del manual.
+
+59
+00:02:31,888 --> 00:02:34,175
+Llamamos al turno de noche y nos dicen que
+
+60
+00:02:34,188 --> 00:02:36,788
+el proceso lee un fichero que se llama
+aprobado.
+
+61
+00:02:37,662 --> 00:02:39,300
+¿Os quedáis tranquilos con eso?
+
+62
+00:02:40,175 --> 00:02:42,988
+Recordad lo que hicimos al comprobar el
+manifiesto.
+
+63
+00:02:43,850 --> 00:02:45,675
+Llegamos a guardar el candidato con
+
+64
+00:02:45,688 --> 00:02:47,875
+ese mismo nombre dentro de otra carpeta.
+
+65
+00:02:48,750 --> 00:02:50,438
+Así que pedid la ruta completa
+
+66
+00:02:50,450 --> 00:02:52,388
+de entrada y apuntad también dónde se
+
+67
+00:02:52,400 --> 00:02:54,938
+escribe el resultado que consulta recepción.
+
+68
+00:02:55,800 --> 00:02:57,888
+Fijaos en cómo empieza cada ruta.
+
+69
+00:02:58,750 --> 00:03:01,100
+Si empieza directamente por una barra, el
+
+70
+00:03:01,112 --> 00:03:04,050
+cliente de Hadoop consulta su sistema
+predeterminado.
+
+71
+00:03:04,912 --> 00:03:07,100
+Si la ruta identifica expresamente un
+
+72
+00:03:07,112 --> 00:03:09,762
+servicio de Hadoop, iremos a ese servicio.
+
+73
+00:03:10,638 --> 00:03:12,650
+Si empieza por S3, estamos
+
+74
+00:03:12,662 --> 00:03:14,300
+pidiendo un objeto de Amazon.
+
+75
+00:03:15,162 --> 00:03:17,550
+Y si lleva el esquema local, importa mucho
+
+76
+00:03:17,562 --> 00:03:19,938
+en qué máquina se está ejecutando la orden.
+
+77
+00:03:20,800 --> 00:03:22,788
+Mirad ahora estas dos órdenes.
+
+78
+00:03:23,662 --> 00:03:26,238
+A simple vista parecen buscar el mismo
+archivo.
+
+79
+00:03:27,100 --> 00:03:30,150
+La primera consulta el disco local de
+vuestra terminal.
+
+80
+00:03:31,025 --> 00:03:33,200
+La segunda entrega esa ruta a Hadoop.
+
+81
+00:03:34,075 --> 00:03:35,988
+Si el cliente tiene configurado el
+
+82
+00:03:36,000 --> 00:03:39,088
+sistema distribuido como predeterminado,
+buscará allí.
+
+83
+00:03:39,988 --> 00:03:41,600
+Por eso podéis ver el fichero con
+
+84
+00:03:41,612 --> 00:03:43,100
+la primera y recibir un aviso
+
+85
+00:03:43,112 --> 00:03:44,788
+de que no existe con la segunda.
+
+86
+00:03:45,675 --> 00:03:46,988
+Antes de volver a copiar
+
+87
+00:03:47,000 --> 00:03:49,238
+nada, comprobad dónde estáis buscando.
+
+88
+00:03:50,100 --> 00:03:52,488
+Vamos a recoger las primeras evidencias.
+
+89
+00:03:53,375 --> 00:03:55,275
+Anotad la primera línea que devuelve
+
+90
+00:03:55,288 --> 00:03:56,925
+la consulta de versión de Hadoop.
+
+91
+00:03:57,800 --> 00:04:00,662
+Si tenéis acceso a la consola del clúster
+asignado,
+
+92
+00:04:00,825 --> 00:04:03,312
+buscad también la etiqueta de versión de
+Amazon
+
+93
+00:04:03,325 --> 00:04:06,975
+EMR, las aplicaciones instaladas y los tipos
+de nodo.
+
+94
+00:04:07,838 --> 00:04:09,825
+Hadoop es uno de los componentes.
+
+95
+00:04:10,700 --> 00:04:13,950
+La etiqueta de Amazon identifica la
+distribución completa.
+
+96
+00:04:14,932 --> 00:04:18,357
+En la terminal, ejecutad las consultas del
+primer apartado.
+
+97
+00:04:19,219 --> 00:04:21,657
+Estos son los valores de referencia de
+Docker.
+
+98
+00:04:22,632 --> 00:04:24,270
+En vuestra columna escribid lo
+
+99
+00:04:24,282 --> 00:04:25,757
+que os devuelva el cliente.
+
+100
+00:04:26,632 --> 00:04:28,682
+Por ejemplo, si dividís el tamaño de
+
+101
+00:04:28,694 --> 00:04:30,794
+bloque entre mil veinticuatro y otra vez
+
+102
+00:04:30,807 --> 00:04:34,494
+entre mil veinticuatro, obtenéis ciento
+veintiocho mebibytes.
+
+103
+00:04:35,357 --> 00:04:37,582
+¿Significa eso que hemos reservado todo
+
+104
+00:04:37,594 --> 00:04:39,582
+ese espacio para las veinte reservas?
+
+105
+00:04:40,457 --> 00:04:43,670
+Nuestro fichero tiene quinientos veintidós
+bytes de contenido.
+
+106
+00:04:44,557 --> 00:04:46,494
+Cabe en un bloque y, con los ajustes
+
+107
+00:04:46,507 --> 00:04:48,932
+del aula, se comprueba en dos fragmentos.
+
+108
+00:04:49,807 --> 00:04:51,920
+Los primeros quinientos doce bytes por un
+
+109
+00:04:51,932 --> 00:04:53,894
+lado y los diez restantes por otro.
+
+110
+00:04:54,757 --> 00:04:57,044
+Fijaos en que hemos usado dos propiedades
+
+111
+00:04:57,057 --> 00:04:59,894
+distintas para contestar a dos preguntas
+distintas.
+
+112
+00:05:00,770 --> 00:05:03,182
+Ahora vamos a localizar dónde se declaran.
+
+113
+00:05:04,044 --> 00:05:05,732
+Para la segunda ficha del manual,
+
+114
+00:05:05,907 --> 00:05:08,107
+elegid una propiedad y seguidle la pista.
+
+115
+00:05:08,970 --> 00:05:11,194
+En la configuración general podéis buscar
+
+116
+00:05:11,207 --> 00:05:13,582
+el sistema predeterminado y los conectores.
+
+117
+00:05:14,444 --> 00:05:16,120
+En la del sistema distribuido,
+
+118
+00:05:16,244 --> 00:05:17,832
+las réplicas y los bloques.
+
+119
+00:05:18,707 --> 00:05:21,032
+En la de YARN, los recursos de cálculo.
+
+120
+00:05:21,907 --> 00:05:24,032
+Y en la de MapReduce, el entorno
+
+121
+00:05:24,044 --> 00:05:26,132
+que utilizaría un trabajo como la copia
+
+122
+00:05:26,144 --> 00:05:28,570
+distribuida que vimos en el apartado
+anterior.
+
+123
+00:05:29,444 --> 00:05:32,482
+Imaginad que os pasan esta propuesta de
+configuración.
+
+124
+00:05:33,344 --> 00:05:35,732
+Leedla sobre el papel, sin aplicarla.
+
+125
+00:05:36,607 --> 00:05:38,357
+Pide dos réplicas por defecto y
+
+126
+00:05:38,370 --> 00:05:40,732
+bloques de hasta ciento veintiocho
+mebibytes.
+
+127
+00:05:41,594 --> 00:05:43,944
+Ayer escribimos el cierre con factor uno.
+
+128
+00:05:44,832 --> 00:05:47,407
+Si hoy cambiase el valor predeterminado a
+dos,
+
+129
+00:05:47,544 --> 00:05:50,294
+¿aparecería de repente otra copia del cierre
+de ayer?
+
+130
+00:05:51,157 --> 00:05:53,207
+El fichero que ya existía conserva
+
+131
+00:05:53,220 --> 00:05:55,407
+su propio objetivo hasta que se modifique.
+
+132
+00:05:56,307 --> 00:05:58,394
+Con el programa de Python de los apuntes
+
+133
+00:05:58,407 --> 00:06:00,894
+podéis leer solo las claves que nos
+interesan.
+
+134
+00:06:01,770 --> 00:06:03,220
+Si os dice que no encuentra
+
+135
+00:06:03,232 --> 00:06:05,982
+el fichero, revisad la carpeta de
+configuración.
+
+136
+00:06:06,857 --> 00:06:09,657
+Si os deniega el acceso, anotad la
+limitación.
+
+137
+00:06:10,520 --> 00:06:12,170
+Pero hay una tercera respuesta que
+
+138
+00:06:12,182 --> 00:06:13,507
+quiero que veáis con calma.
+
+139
+00:06:14,382 --> 00:06:17,720
+¿Qué significa que una propiedad aparezca
+sin valor explícito?
+
+140
+00:06:18,582 --> 00:06:20,632
+Imaginad que el programa no encuentra el
+
+141
+00:06:20,644 --> 00:06:22,857
+tamaño de bloque en ese documento y, sin
+
+142
+00:06:22,870 --> 00:06:26,294
+embargo, el cliente devuelve ciento
+veintiocho mebibytes.
+
+143
+00:06:27,157 --> 00:06:29,570
+Las dos observaciones son compatibles.
+
+144
+00:06:30,432 --> 00:06:32,257
+El cliente puede haber utilizado un
+
+145
+00:06:32,270 --> 00:06:34,257
+valor predeterminado u otra fuente.
+
+146
+00:06:35,132 --> 00:06:37,082
+Separad en la ficha lo que habéis leído
+
+147
+00:06:37,094 --> 00:06:39,844
+en el documento, lo que utiliza el cliente y
+
+148
+00:06:39,857 --> 00:06:42,232
+lo que habéis comprobado en el fichero
+concreto.
+
+149
+00:06:43,094 --> 00:06:44,370
+Y si el trabajo de copia
+
+150
+00:06:44,382 --> 00:06:46,744
+de ayer aparece aceptado, pero todavía no
+
+151
+00:06:46,757 --> 00:06:49,232
+arranca, ¿cambiaríais el tamaño de bloque?
+
+152
+00:06:50,094 --> 00:06:53,494
+Yo empezaría mirando qué trabajadores tiene
+registrados YARN,
+
+153
+00:06:53,670 --> 00:06:55,832
+qué recursos quedan y cómo está la cola.
+
+154
+00:06:56,694 --> 00:06:59,132
+La memoria que un trabajador tiene
+configurada
+
+155
+00:06:59,144 --> 00:07:00,594
+y la memoria que le queda libre
+
+156
+00:07:00,607 --> 00:07:02,932
+en este instante pueden ser muy distintas.
+
+157
+00:07:03,094 --> 00:07:04,770
+Vamos con la tercera ficha.
+
+158
+00:07:05,707 --> 00:07:07,457
+Recuperad la ruta del cierre del
+
+159
+00:07:07,470 --> 00:07:09,494
+apartado 3.6 si seguís en Docker.
+
+160
+00:07:10,407 --> 00:07:12,882
+Si estáis en Amazon, utilizad únicamente
+
+161
+00:07:12,894 --> 00:07:14,770
+la ruta que os hayan asignado allí.
+
+162
+00:07:15,670 --> 00:07:17,394
+Las variables de vuestra terminal
+
+163
+00:07:17,407 --> 00:07:19,307
+anterior no viajan con vosotros.
+
+164
+00:07:20,182 --> 00:07:21,620
+Pegad la ruta de un fichero
+
+165
+00:07:21,632 --> 00:07:25,357
+concreto, sin comodines, credenciales ni
+enlaces firmados.
+
+166
+00:07:26,232 --> 00:07:29,344
+Y ahora elegid qué comprobación corresponde
+a esa ruta.
+
+167
+00:07:30,207 --> 00:07:31,894
+Si el fichero está en el sistema
+
+168
+00:07:31,907 --> 00:07:34,794
+distribuido del clúster, mirad primero el
+listado.
+
+169
+00:07:35,670 --> 00:07:37,982
+Después buscad las ubicaciones del bloque
+
+170
+00:07:37,994 --> 00:07:39,744
+y anotad el algoritmo de la suma.
+
+171
+00:07:40,620 --> 00:07:43,044
+Supongamos que el cliente pide dos copias
+por
+
+172
+00:07:43,057 --> 00:07:45,570
+defecto y el informe muestra una ubicación.
+
+173
+00:07:46,444 --> 00:07:49,357
+Antes de abrir una incidencia, ¿qué dato os
+falta?
+
+174
+00:07:50,220 --> 00:07:52,544
+El factor solicitado para ese fichero.
+
+175
+00:07:53,420 --> 00:07:55,470
+Si es uno, puede estar completo.
+
+176
+00:07:56,357 --> 00:07:58,882
+Si es dos, tenemos una copia pendiente.
+
+177
+00:07:59,770 --> 00:08:01,670
+¿Y si la entrada está en S3?
+
+178
+00:08:02,544 --> 00:08:05,157
+Identificad el depósito, la clave y, si hay
+
+179
+00:08:05,170 --> 00:08:07,782
+versionado, la versión que se leyó
+realmente.
+
+180
+00:08:08,657 --> 00:08:11,144
+Anotad qué conector utiliza vuestro entorno.
+
+181
+00:08:12,020 --> 00:08:13,957
+Para este objeto, en las casillas
+
+182
+00:08:13,970 --> 00:08:15,732
+de bloques y réplicas del sistema de
+
+183
+00:08:15,744 --> 00:08:18,007
+ficheros de Hadoop escribid no aplicable.
+
+184
+00:08:18,894 --> 00:08:21,020
+Subir el factor de replicación de Hadoop
+
+185
+00:08:21,032 --> 00:08:23,320
+no cambiaría la protección de este objeto.
+
+186
+00:08:24,316 --> 00:08:25,404
+Hay otro detalle.
+
+187
+00:08:26,291 --> 00:08:28,766
+La etiqueta que devuelve el objeto puede
+parecer
+
+188
+00:08:28,778 --> 00:08:31,466
+una huella conocida, pero una carga en
+varias
+
+189
+00:08:31,478 --> 00:08:33,516
+partes puede dar una etiqueta distinta de
+
+190
+00:08:33,528 --> 00:08:36,216
+la que obtendríais al resumir el fichero
+completo.
+
+191
+00:08:36,391 --> 00:08:38,328
+Si aparece una suma, revisad el
+
+192
+00:08:38,341 --> 00:08:40,441
+algoritmo, el formato y qué cubre.
+
+193
+00:08:41,316 --> 00:08:43,729
+Para contrastar el cierre con Finanzas vamos
+a
+
+194
+00:08:43,741 --> 00:08:45,978
+hacer la misma prueba en los dos entornos.
+
+195
+00:08:46,854 --> 00:08:50,104
+Ejecutad completo el bloque de verificación
+del apartado tres
+
+196
+00:08:50,116 --> 00:08:52,804
+del taller, solo con el fichero ficticio del
+aula.
+
+197
+00:08:53,666 --> 00:08:55,641
+Hacemos una descarga a una carpeta
+
+198
+00:08:55,654 --> 00:08:58,066
+temporal y sobre esa misma copia calculamos
+
+199
+00:08:58,078 --> 00:08:59,954
+la huella y contamos las reservas.
+
+200
+00:09:00,816 --> 00:09:02,366
+¿Por qué una sola descarga?
+
+201
+00:09:03,241 --> 00:09:06,628
+Imaginad que alguien sustituye el objeto
+entre dos lecturas.
+
+202
+00:09:07,504 --> 00:09:09,816
+Podríamos acabar comprobando la huella de
+una
+
+203
+00:09:09,828 --> 00:09:11,904
+versión y sumando las noches de otra.
+
+204
+00:09:12,766 --> 00:09:15,278
+Si todo va bien, aparecen cuatro números.
+
+205
+00:09:16,241 --> 00:09:19,241
+Veinte reservas, sesenta y dos noches en el
+grupo,
+
+206
+00:09:19,416 --> 00:09:21,854
+doce en Laredo y tres en la primera reserva.
+
+207
+00:09:22,704 --> 00:09:24,928
+Además, cada identificador del uno al
+
+208
+00:09:24,941 --> 00:09:27,428
+veinte tiene que aparecer exactamente una
+vez.
+
+209
+00:09:28,304 --> 00:09:29,866
+Buscad el mensaje final.
+
+210
+00:09:30,741 --> 00:09:33,016
+Y ahora, si podéis repetir la prueba en
+
+211
+00:09:33,028 --> 00:09:35,591
+Docker con el candidato, haced una
+predicción.
+
+212
+00:09:36,454 --> 00:09:38,378
+¿Veremos las sesenta y ocho noches?
+
+213
+00:09:39,241 --> 00:09:40,916
+Si la descarga termina y falla
+
+214
+00:09:40,928 --> 00:09:43,041
+la huella, la secuencia se detiene ahí.
+
+215
+00:09:43,904 --> 00:09:46,316
+Por eso no aparece el recuento del
+candidato.
+
+216
+00:09:47,178 --> 00:09:49,128
+Es justo lo que queríamos comprobar.
+
+217
+00:09:50,004 --> 00:09:51,566
+Guardad el mensaje y volved
+
+218
+00:09:51,578 --> 00:09:53,441
+a seleccionar la ruta recuperada.
+
+219
+00:09:54,316 --> 00:09:56,178
+Para investigar el error ya habíamos
+
+220
+00:09:56,191 --> 00:09:58,404
+contado las noches de las dos versiones.
+
+221
+00:09:59,316 --> 00:10:01,004
+Esta vez estamos decidiendo qué
+
+222
+00:10:01,016 --> 00:10:02,528
+fichero puede pasar al panel.
+
+223
+00:10:03,404 --> 00:10:05,278
+Antes de repetir esta receta para
+
+224
+00:10:05,291 --> 00:10:07,754
+todos los hoteles, mirad el espacio libre.
+
+225
+00:10:08,616 --> 00:10:11,166
+Tenemos un lote de doscientos cincuenta
+gigas y
+
+226
+00:10:11,178 --> 00:10:13,728
+solo ochenta disponibles en el nodo
+principal.
+
+227
+00:10:14,628 --> 00:10:16,328
+Ni siquiera cabe la descarga.
+
+228
+00:10:17,204 --> 00:10:20,354
+Podemos repartir los ficheros cerrados entre
+trabajadores,
+
+229
+00:10:20,578 --> 00:10:22,816
+conservar una huella por fichero y revisar
+
+230
+00:10:22,828 --> 00:10:25,291
+el inventario y las claves entre
+particiones.
+
+231
+00:10:26,154 --> 00:10:28,291
+Medid también el tráfico y el tiempo.
+
+232
+00:10:29,154 --> 00:10:31,241
+Juntar huellas parciales no equivale a
+
+233
+00:10:31,254 --> 00:10:33,078
+calcular la del fichero completo.
+
+234
+00:10:33,954 --> 00:10:36,578
+Ahora sí, volvamos a las siete y cuarenta.
+
+235
+00:10:37,441 --> 00:10:39,854
+Este caso es simulado para toda la clase.
+
+236
+00:10:40,728 --> 00:10:42,466
+El turno de noche nos deja tres
+
+237
+00:10:42,478 --> 00:10:43,866
+rutas y nos avisa de que el
+
+238
+00:10:43,878 --> 00:10:46,004
+clúster terminará a las ocho y cuarto.
+
+239
+00:10:46,878 --> 00:10:49,316
+Alguien propone añadir otro nodo de tareas.
+
+240
+00:10:50,178 --> 00:10:51,841
+Otra persona señala las dos
+
+241
+00:10:51,854 --> 00:10:53,816
+copias sanas del cierre recuperado.
+
+242
+00:10:54,691 --> 00:10:56,941
+Parad el vídeo, leed la tabla y decidme
+
+243
+00:10:56,954 --> 00:10:59,416
+qué línea explica las sesenta y ocho noches.
+
+244
+00:11:00,316 --> 00:11:02,078
+Fijaos en la segunda fila.
+
+245
+00:11:02,954 --> 00:11:06,328
+El proceso apunta expresamente al candidato
+de S3.
+
+246
+00:11:07,191 --> 00:11:10,341
+Esa ruta tiene prioridad sobre el sistema
+predeterminado.
+
+247
+00:11:11,204 --> 00:11:13,278
+Las dos copias sanas que nos enseñaba
+
+248
+00:11:13,291 --> 00:11:15,354
+el compañero pertenecen a otro fichero
+
+249
+00:11:15,366 --> 00:11:17,304
+que el panel ni siquiera está leyendo.
+
+250
+00:11:18,204 --> 00:11:20,316
+Y añadir un trabajador solo nos daría
+
+251
+00:11:20,328 --> 00:11:23,004
+más capacidad para procesar la versión
+equivocada.
+
+252
+00:11:23,916 --> 00:11:25,291
+¿Cómo lo resolveríamos?
+
+253
+00:11:26,166 --> 00:11:29,128
+Primero comprobaríamos la versión protegida
+con la cuenta
+
+254
+00:11:29,141 --> 00:11:31,791
+del proceso, el manifiesto y los recuentos.
+
+255
+00:11:32,654 --> 00:11:35,104
+Después propondríamos el cambio de entrada.
+
+256
+00:11:36,004 --> 00:11:38,991
+Una vez autorizado, habría que repetir el
+cálculo,
+
+257
+00:11:39,228 --> 00:11:41,416
+refrescar el panel y comprobar el corte de
+
+258
+00:11:41,428 --> 00:11:43,741
+las once de la noche, las sesenta y dos
+
+259
+00:11:43,754 --> 00:11:45,816
+noches del grupo y las doce de Laredo.
+
+260
+00:11:46,704 --> 00:11:49,191
+Hasta entonces, recepción puede consultar
+
+261
+00:11:49,204 --> 00:11:51,141
+el informe provisional de Finanzas.
+
+262
+00:11:52,004 --> 00:11:53,516
+Nos queda la cuarta ficha.
+
+263
+00:11:54,478 --> 00:11:56,616
+A las ocho y cuarto, cuando termine el
+
+264
+00:11:56,628 --> 00:12:00,704
+clúster del supuesto, perderemos su
+almacenamiento distribuido temporal.
+
+265
+00:12:01,578 --> 00:12:04,766
+Tampoco podemos contar con la descarga del
+nodo principal.
+
+266
+00:12:05,628 --> 00:12:06,941
+¿Qué tiene que quedar fuera?
+
+267
+00:12:07,816 --> 00:12:10,828
+La versión protegida del cierre, el
+manifiesto, el
+
+268
+00:12:10,841 --> 00:12:14,216
+inventario y el resultado que seguirá
+consultando recepción.
+
+269
+00:12:15,091 --> 00:12:16,716
+Y nos falta demostrar que otro
+
+270
+00:12:16,728 --> 00:12:19,128
+entorno autorizado puede volver a leerlos.
+
+271
+00:12:19,991 --> 00:12:22,404
+Para terminar, reunid las cuatro fichas.
+
+272
+00:12:23,266 --> 00:12:26,354
+Entorno, configuración, entrada y
+continuidad.
+
+273
+00:12:27,228 --> 00:12:29,904
+En cada una incluid una captura recortada,
+el
+
+274
+00:12:29,916 --> 00:12:32,991
+valor observado, vuestra interpretación y la
+decisión.
+
+275
+00:12:33,854 --> 00:12:35,566
+Ocultad los datos privados.
+
+276
+00:12:36,428 --> 00:12:39,566
+Si no habéis podido consultar algo, dejadlo
+pendiente.
+
+277
+00:12:40,428 --> 00:12:42,878
+Si esa propiedad no corresponde al sistema
+que
+
+278
+00:12:42,891 --> 00:12:45,154
+habéis usado, indicad que no se aplica.
+
+279
+00:12:46,016 --> 00:12:47,978
+Y entregad el manual a otro equipo.
+
+280
+00:12:48,841 --> 00:12:50,604
+¿Podría descubrir qué leyó hoy el
+
+281
+00:12:50,616 --> 00:12:52,791
+panel y recuperar mañana las tres noches
+
+282
+00:12:52,804 --> 00:12:54,466
+de Laredo sin tener que llamaros?
