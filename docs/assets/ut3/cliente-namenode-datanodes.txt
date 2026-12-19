@@ -1,0 +1,79 @@
+UT3 · 3.4 · CLIENTE, NAMENODE Y DATANODES
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/servidor/
+
+00:00:00 · ¿Por qué pudo subir el fichero de 68 noches?
+¿Os acordáis de la reserva de Laredo? Finanzas había aprobado tres noches y en el panel aparecían nueve. Pues bien, imaginad que un compañero se acerca a vuestra mesa, mira la terminal y os dice lo siguiente. Oye, si hemos entrado en el contenedor que se llama NameNode, ¿cómo es que el NameNode ha dejado pasar un fichero con seis noches de más?
+
+00:00:22 · Dibujad el recorrido del cierre
+Antes de contestarle, coged un papel y dibujad tres elementos. A la izquierda, el cliente. Arriba, el NameNode. Y a la derecha, el DataNode. Ahora trazad el camino que creéis que siguen los quinientos veintidós bytes del cierre cuando lo subimos. ¿Pasan primero por arriba o van directamente a la derecha? Guardad el dibujo, que dentro de un momento vamos a volver a él.
+
+00:00:49 · Una terminal, tres operaciones
+Para empezar, fijaos en estas tres órdenes. Las podríamos escribir en la misma terminal. La primera es la que utilizamos para calcular la huella del cierre. Si os lleváis el fichero a casa y tenéis esa herramienta en vuestro portátil, podéis calcular exactamente la misma huella. Ni siquiera os hace falta estar conectados al hotel. Entonces, ¿quién hizo aquel cálculo? El programa que lanzasteis desde la consola.
+
+00:01:18 · Listar una carpeta sin descargar el histórico
+En cambio, con la segunda orden le pedimos al cliente de Hadoop que nos enseñe qué hay en la raíz del sistema distribuido. Para eso consulta al NameNode. Nos devuelve nombres, permisos y otros datos del listado. ¿Os imagináis tener que descargar los quinientos gigas del histórico cada vez que quisiéramos ver qué ficheros hay en una carpeta? Precisamente por eso nos interesa separar el catálogo del contenido.
+
+00:01:45 · ¿Dónde empieza y dónde termina la copia?
+Y ahora mirad la tercera orden. Aquí sí queremos mover los bytes. De momento, leedla conmigo, que la subida la haremos en el apartado 3.5. A la izquierda tenemos el fichero local y a la derecha el directorio de destino. ¿Y cómo sabe el cliente que esa ruta corresponde al clúster del aula? Porque consulta la configuración del sistema de ficheros predeterminado.
+
+00:02:10 · ¿Y si el cliente se ejecuta en Finanzas?
+Imaginad que mañana instalamos ese mismo cliente en un ordenador de Finanzas, con la configuración adecuada, conexión y permisos. ¿Qué tendríamos que cambiar en vuestro dibujo? El lugar desde el que sale la petición. El servicio que lleva el catálogo y el que conserva los bloques pueden seguir exactamente donde estaban. Ya veis por qué el nombre del contenedor nos daba una pista bastante pobre sobre quién hacía cada tarea.
+
+00:02:37 · 1 · El cliente solicita la creación
+Vamos a seguir la escritura paso a paso. Dibujad en azul la primera flecha. El cliente le pide al NameNode que le deje crear el fichero. El NameNode comprueba la ruta, los permisos y las condiciones de creación. Si todo encaja, registra que hay una escritura en curso y le concede al cliente el derecho temporal a seguir escribiendo. Hasta aquí, ¿cuántas noches ha contado? Ninguna.
+
+00:03:05 · 2 · ¿Puede calcularse ya el primer CRC?
+Mientras tanto, el cliente puede ir preparando los datos en memoria. Y aquí os propongo una pregunta. Ya tiene los primeros quinientos doce bytes y sabe qué algoritmo va a utilizar, pero todavía no conoce la dirección del servidor que recibirá el bloque. ¿Tiene que esperar para calcular la primera suma? Pensad un momento qué datos intervienen en ese cálculo.
+
+00:03:29 · El cliente prepara los datos y las sumas
+Para calcularla le basta con el contenido del fragmento y el algoritmo. La dirección del servidor le hará falta para enviarlo. Así que el cliente calcula un primer código para los quinientos doce bytes y otro para los diez restantes. Cada código ocupa cuatro bytes. En total, ocho bytes de comprobación, sin contar la cabecera. ¿Y cuántos bloques necesitamos para guardar el cierre?
+
+00:03:55 · Un bloque, dos fragmentos y una réplica
+Solo uno. En el aula caben hasta ciento veintiocho mebibytes en un bloque. Fijaos en que estamos contando cosas distintas. El bloque es lo que se distribuye y se replica. El fragmento delimita qué bytes comprueba cada suma. Y el paquete sirve para transportar datos y sumas por la red. Así que, aunque haya dos sumas, de ahí no podemos deducir cuántos paquetes han viajado ni cuántas copias tenemos.
+
+00:04:23 · 3 · ¿Dónde se guardará el bloque?
+Volvamos al dibujo. Añadid otra petición en azul. El cliente solicita un bloque y el NameNode le devuelve un identificador y los destinos elegidos. Para decidirlo tiene en cuenta cuántas copias se piden, qué servidores están disponibles y qué espacio tienen, entre otras cosas. En el aula tenemos un único DataNode. Lo vamos a llamar A.
+
+00:04:48 · 4 · Los 522 bytes van al DataNode
+Ahora sí, cambiad de color. En naranja dibujad el viaje de los datos. Salen del cliente y van directamente al servidor A, junto con sus sumas. ¿Habíais hecho pasar el fichero por el NameNode? Si es así, corregid esa flecha. El NameNode nos ha dicho dónde escribir. Los quinientos veintidós bytes del cierre han seguido otro camino.
+
+00:05:13 · 5 · Guardar, confirmar y cerrar
+En el servidor A se guarda la réplica del bloque y, a su lado, un fichero de metadatos con la cabecera y las sumas de los fragmentos. A medida que se procesan los paquetes, vuelven las confirmaciones. Al terminar, el cliente solicita al NameNode que complete el fichero. Por tanto, que nos hayan dejado empezar a escribir tampoco garantiza que hayamos conseguido terminar.
+
+00:05:36 · ¿Dónde buscaríais cada respuesta?
+Vamos a ordenar las pistas. Si quiero saber dónde está el bloque, consulto al NameNode. Si quiero comprobar un fragmento al leerlo, utilizo la información que acompaña a la réplica. Y si me llama Finanzas y me pregunta si he recuperado el cierre de las once de la noche, ¿qué necesito? Exacto, el manifiesto que guardamos en el apartado anterior.
+
+00:06:00 · ¿Qué sucede al subir el candidato?
+Y con esto ya podemos contestar a nuestro compañero. Si en lugar del aprobado le entregamos al cliente el candidato, ¿con qué cifra va a calcular la primera suma? Con el nueve que ha recibido. El candidato tendrá su propio bloque y sus propias comprobaciones. Podemos recuperar perfectamente esas nueve noches y seguir teniendo un problema en el informe. La decisión de publicar el panel sigue siendo nuestra.
+
+00:06:27 · Dos versiones o dos réplicas
+Ahora imaginad que alguien os dice que, como hay dos ficheros en la carpeta, ya tenemos dos copias del cierre. Vamos a ponerlo a prueba. Si se estropea el único disco en el que están los dos, ¿cuál podríamos leer desde otro servidor? Ninguno. Tenemos dos versiones distintas, cada una con su bloque. Para disponer de dos réplicas del aprobado necesitamos conservar ese mismo bloque en dos servidores distintos.
+
+00:06:55 · El hotel incorpora un segundo DataNode
+Supongamos que el hotel dispone de un segundo servidor, al que llamaremos B. El NameNode nos devuelve los dos destinos. Seguid las flechas naranjas. El cliente envía el paquete a A y, a medida que lo recibe, A lo reenvía a B. Es lo que llamamos una cadena de escritura. Así evitamos que el portátil de Finanzas tenga que enviar dos veces el fichero completo.
+
+00:07:20 · Las confirmaciones vuelven por la cadena
+¿Y cómo sabemos que el paquete ha recorrido la cadena? Ahora seguid las flechas en sentido contrario. B confirma a A y A confirma al cliente. Esas confirmaciones se conocen como acuses de recibo. Queda por completar el fichero y, por supuesto, contrastarlo con Finanzas. Para volver al dibujo del aula, tapad con la mano el servidor B. ¿Qué flechas desaparecen? ¿Sigue haciendo falta calcular las sumas?
+
+00:07:49 · Al descargar, los datos viajan hacia el cliente
+Claro que sí. Vamos a verlo al descargar el cierre. Primero, el cliente pregunta al NameNode dónde se encuentra el bloque. Después, se conecta a una de las réplicas disponibles y recibe los datos y la información de verificación. Durante una lectura normal, vuelve a calcular las sumas y las compara con las recibidas. Fijaos en que ahora los datos viajan hacia el cliente.
+
+00:08:15 · ¿Y si falla la comprobación?
+¿Y si una suma no coincide? Si tenemos otra réplica disponible, el cliente puede intentar leer de ella y comunicar la incidencia al NameNode. En cambio, si falla la única copia del aula, no hay una segunda a la que acudir. ¿Podríamos reconstruir los quinientos doce bytes originales a partir de los cuatro bytes de la suma? No. Necesitaríamos una copia sana, por ejemplo, la que custodia Finanzas.
+
+00:08:43 · ¿Cómo sabe el NameNode qué falta?
+Por cierto, ¿cómo sabe el NameNode qué servidores siguen ahí? De vez en cuando recibe una señal que llamamos latido. Además, recibe informes de los bloques que conserva cada servidor. Imaginad que A deja de comunicarse. Si queda una copia sana en B y hay otro destino adecuado, el NameNode puede ordenar que se haga una nueva copia. La transferencia vuelve a producirse entre los servidores de datos.
+
+00:09:10 · ¿HEALTHY con una réplica pendiente?
+Mirad ahora estas tres líneas del ensayo del aula. Solo hay un servidor de datos activo. Hemos pedido dos copias y hay una disponible. Sin embargo, abajo aparece un estado saludable. ¿Es una contradicción? El bloque sigue siendo accesible, pero falta una copia para alcanzar el objetivo. Si mañana se pierde la única que tenemos, ¿de dónde vamos a leer? Por eso conviene mirar también el contador de réplicas insuficientes.
+
+00:09:42 · ¿En qué momento cambiaron las noches?
+Volvamos a las seis noches de más. Esta vez las letras representan huellas. A es la del cierre aprobado y B la del candidato. Tapad la última columna de la tabla y buscad la primera diferencia de cada fila. En la primera, el cambio ya estaba antes de subir. En la segunda, revisad la ruta, la versión y la hora del envío antes de culpar al disco. Y en la tercera, ¿por qué da sesenta y ocho si hemos recuperado sesenta y dos?
+
+00:10:11 · El CSV tiene 62 noches y el panel muestra 68
+Yo empezaría preguntando qué fichero leyó realmente el panel. Si fue el aprobado, miraría si al unir las reservas con los cobros se duplicó alguna fila o si el panel muestra un resultado anterior. Para preparar la próxima práctica, guardad la ruta de trabajo y comprobad que seguís teniendo los tres archivos. De momento, dejad la subida y la descarga para el siguiente apartado.
+
+00:10:35 · Preparad la predicción para el 3.5
+Por último, consultad la configuración y el informe del clúster. Si os aparece el sistema local o no hay servidores de datos activos, revisad el entorno antes de continuar. Y dejad escrita vuestra predicción. ¿Se podrán leer las dos versiones? ¿Cuál coincidirá con Finanzas? Y si pedimos dos copias con un único servidor, ¿cuántas ubicaciones veremos de verdad? En el próximo apartado vamos a comprobarlo con vuestro propio clúster.
