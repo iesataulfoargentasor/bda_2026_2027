@@ -1,0 +1,85 @@
+UT3 · 3.6 · MIGRACIÓN Y RECUPERACIÓN CON DISTCP
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/migracion/
+
+00:00:00 · ¿Podemos consultar ya el cierre de anoche?
+Suena el teléfono. Es recepción. Oye, ¿podemos consultar ya el cierre de anoche? Miráis la pantalla y ahí siguen las sesenta y ocho noches. En el apartado anterior comprobamos que el candidato había vuelto exactamente como salió. Así que, si ahora hacemos otra copia de ese fichero, ¿cuántas noches vamos a recuperar? Las mismas sesenta y ocho. ¿Por dónde empezamos entonces?
+
+00:00:28 · Dos encargos para el equipo de guardia
+Tenemos dos encargos. Hoy necesitamos que el panel vuelva a leer las sesenta y dos noches que aprobó Finanzas. Y para mañana, dirección quiere que podamos recuperar el cierre aunque se pierda el clúster principal. Primero vamos a diseñar esa copia sobre el papel. Después haremos la restauración en el Docker del aula. Y al final os enseñaré cómo practicar la copia distribuida de forma opcional.
+
+00:00:54 · ¿A qué reserva pertenece la señal?
+Imaginad que anoche, a las once en punto, copiamos las veinte reservas. Tres minutos después entra una reserva nueva y el cliente paga una señal. A las once y cinco copiamos el fichero de cobros, que seguía abierto. Las dos copias han llegado intactas. Ahora bien, cuando crucéis los cobros con las reservas, ¿a qué reserva vais a asignar esa última señal?
+
+00:01:19 · Un único corte para reservas y cobros
+Ahí está el problema. Nos hemos llevado un cobro cuya reserva pertenece al siguiente cierre. Arrancar las dos copias a la vez tampoco garantiza que leamos un conjunto coherente. Por eso pedimos a la aplicación que termine las operaciones pendientes y publique juntos los ficheros del lote veintitrés en una carpeta que ya no modifique. También podríamos tomar una instantánea después de coordinar ese cierre.
+
+00:01:46 · Preparad el inventario de salida
+Antes de salir, preparad el inventario. Una fila por fichero. Anotad la versión, la hora de corte, la ruta relativa, los bytes, la huella completa y los permisos. Añadid los identificadores y las cifras que espera Finanzas. Guardad la referencia por separado. Si la calculáis por primera vez al llegar, ¿cómo descubriríais que alguien eligió el candidato de nueve noches en lugar del aprobado?
+
+00:02:13 · ¿Qué copia nos sirve en cada incidente?
+Volvamos un momento a las réplicas. Si un servidor se avería y tenemos otra réplica sana, podemos seguir leyendo esa versión. Si alguien sustituyó el cierre bueno por el equivocado, necesitamos volver atrás. Una instantánea conservada puede ayudarnos. Pero si perdemos el clúster entero, ¿dónde está esa instantánea? Para ese caso nos interesa un respaldo independiente, con una ruta protegida para cada versión.
+
+00:02:41 · ¿Cuánto espacio ocupan 600 GB?
+¿Y cuánto espacio nos costaría? Vamos a hacer una cuenta con seiscientos gigas. Con tres réplicas guardaríamos mil ochocientos. En cambio, si por cada seis unidades de datos añadimos tres de paridad, tendríamos seiscientos gigas de datos y trescientos de paridad. En total, novecientos. Es un ejemplo ideal con franjas completas. Reconstruir consume recursos y ninguna de las dos opciones nos devuelve por sí sola el cierre de ayer.
+
+00:03:12 · DistCp · Copia distribuida
+Ahora sí, vamos con DistCp. Imaginad miles de ficheros repartidos entre los hoteles. El cliente prepara una lista de rutas y utiliza MapReduce para repartir el trabajo entre varias tareas de copia, a las que llamamos mapas. En nuestro entorno, YARN asigna los recursos para ejecutarlas. Y aquí viene un detalle que suele pasar inadvertido cuando probamos la conexión desde el portátil.
+
+00:03:38 · ¿Desde dónde se conecta cada mapa?
+Cada mapa tiene que poder leer del origen y escribir en el destino. Así que comprobad desde los equipos que ejecutan esas tareas si resuelven los nombres de ambos clústeres, si llegan a sus servicios y si tienen permisos. ¿Y si ponemos cuatro mapas para nuestro único fichero de quinientos veintidós bytes? Apenas hay trabajo que repartir. Podríamos tardar más en arrancar el trabajo que en copiar el fichero.
+
+00:04:05 · Dos clústeres · Solo sobre el papel
+Leed esta orden conmigo, pero no la ejecutéis en clase. Los nombres de los dos clústeres son ficticios. El primero contiene el lote cerrado y el segundo tiene una carpeta de entrada que el panel todavía no consulta. La opción de actualización copia el contenido de la carpeta de origen y puede saltarse ficheros que ya están en destino. Fijaos en que el nombre del lote aparece una sola vez en cada ruta.
+
+00:04:30 · ¿Qué ocurriría si copiamos toda la carpeta?
+La otra opción pide conservar el usuario, el grupo, los permisos y las marcas de tiempo. Comprobad el resultado incluso en los archivos que se hayan omitido. Y cuidado con elegir como origen toda la carpeta de la práctica anterior. Si el panel suma el aprobado y el candidato, ¿qué cifra nos saldría? Sesenta y dos más sesenta y ocho. Ciento treinta noches. Acabamos de empeorar el problema.
+
+00:04:58 · Reto · Encontrad tres problemas
+Supongamos que se corta la red. Guardamos el identificador del trabajo, revisamos el error y, una vez resuelto, repetimos la copia desde el mismo lote cerrado. Un compañero dice que ya ha terminado y nos pasa esta tabla. Las letras representan huellas completas. Hay tres motivos para rechazar la entrega. Parad el vídeo un momento e intentad encontrarlos antes de seguir.
+
+00:05:24 · Comparad el inventario en ambos sentidos
+Empezamos por el origen. El aprobado mide lo mismo, pero la huella ha pasado de A a B. Además, falta el fichero de cobros. El de hoteles sí coincide. ¿Y el tercer problema? Ahora recorred la tabla en sentido contrario. En destino sobra el candidato. La actualización puede dejar archivos anteriores. Por eso hay que comparar en ambos sentidos y mantener esta carpeta fuera del panel.
+
+00:05:54 · La prueba de vuelta
+Cuando tengamos un respaldo válido, toca probar el viaje de vuelta. El respaldo pasa a ser el origen y elegimos una ruta nueva para recuperar los datos, sin pisar la última versión utilizable. Imaginad que el administrador abre el fichero y comprueba la huella, pero el usuario del panel recibe un aviso de acceso denegado. ¿Daríais por recuperado el servicio? Falta probarlo con la cuenta que lo va a utilizar.
+
+00:06:21 · Docker · Reconoced las rutas del 3.5
+Pasemos al Docker del aula. Esta es la restauración que forma parte de la práctica integradora. Recuperad la misma terminal del apartado 3.5. Revisad la carpeta local, la ruta de vuestro ensayo y los tres archivos. Comprobad también que el candidato ha vuelto al factor uno. Hoy el aprobado local representa la copia rescatada de Finanzas. Si perdiéramos el portátil, esa copia también podría perderse.
+
+00:06:50 · Probad la función conciliar
+Antes de poner el cronómetro en marcha, definid la función conciliar que tenéis en los apuntes. Probadla con las dos versiones conocidas. Los tres números que devuelve son las reservas, las noches del grupo y las noches de Laredo. Esperamos que acepte el aprobado y rechace el candidato. Si os indica que no ha podido abrir el fichero, resolved primero el problema de la ruta.
+
+00:07:15 · ¿Basta con comprobar los tres totales?
+¿Y por qué nos molestamos en comprobar también los identificadores? Mirad las reservas dos y veinte. Las dos son de Laredo y tienen dos noches. Imaginad que borramos la fila veinte y ponemos en su lugar otra copia de la dos. Seguiríamos viendo veinte reservas, sesenta y dos noches y doce en Laredo. Sin embargo, al contar las claves, la dos aparece dos veces y la veinte no aparece nunca.
+
+00:07:42 · Restaurad y medid en una sola ejecución
+Ahora leed el bloque completo del paso tres y ejecutadlo de una sola vez desde los apuntes. En pantalla os resumo lo que vais a medir. Primero comprobamos la fuente con el manifiesto original. Después creamos una ruta nueva, subimos el aprobado y lo descargamos en la carpeta de vuelta. Por último, verificamos la huella de esa descarga y conciliamos sus reservas. Anotad los segundos que marque vuestra ejecución.
+
+00:08:10 · ¿Qué archivo habéis comprobado?
+Fijaos bien en la última comprobación. ¿Qué pasaría si le pasáramos a la función el aprobado de la carpeta inicial? Obtendríamos las cifras correctas aunque la descarga fuese otra. La prueba tiene que hacerse sobre lo que ha vuelto. Y si falta el mensaje final, buscad la primera orden que falló. Si ya existía alguna carpeta, averiguad de qué ensayo procede antes de repetir. Conservad las evidencias.
+
+00:08:38 · Simulad la lectura desde la ruta recuperada
+Vamos a decirle al proceso dónde tendría que leer. Guardad la ruta recuperada en la variable de entrada y consultad su bloque, sus ubicaciones y la suma que comunica Hadoop. Después simulad la lectura desde esa ruta exacta. La tubería lleva los datos hasta la función de conciliación. Si falla la lectura, queremos enterarnos aunque el último programa termine bien. Para eso activamos la opción que veis en la segunda línea.
+
+00:09:06 · ¿El panel ya utiliza el cierre recuperado?
+Si vuelve a salir veinte, sesenta y dos, doce, ya tenemos una lectura de prueba conciliada. ¿Hemos cambiado con esto el panel del hotel? Todavía no. Hemos elegido una ruta en nuestra terminal. En producción habría que configurar el proceso, ejecutarlo con su usuario, refrescar la pantalla y comprobar tanto las cifras como la hora de corte. Conservad la configuración anterior por si hay que volver atrás.
+
+00:09:35 · Ampliación opcional · DistCp en Docker
+Si queréis hacer la ampliación con DistCp, comprobad primero que YARN tiene un gestor de nodos en ejecución y que la carpeta recuperada solo contiene el aprobado. Elegid una carpeta nueva al lado de la anterior, fuera del origen. Limitamos el trabajo a un mapa porque tenemos un único fichero pequeño. Guardad el identificador y seguid el trabajo en la consola de YARN. Si se queda en espera, revisad los recursos antes de lanzar otro.
+
+00:10:02 · Verificad la copia del mismo clúster
+Cuando termine, buscad el aprobado directamente en el destino. Descargadlo, verificadlo con el manifiesto y repetid la conciliación. ¿Qué hemos demostrado? Que sabemos lanzar y comprobar la copia. Las dos carpetas siguen dependiendo del mismo servidor de datos. Para demostrar que podemos sobrevivir a la pérdida del clúster, todavía tendríamos que recuperar desde un respaldo independiente.
+
+00:10:29 · RPO · ¿Cuánto trabajo podemos perder?
+A dirección le preocupan ahora dos tiempos. El primero mira hacia atrás. ¿Cuánto trabajo reciente podemos permitirnos perder? Es el punto de recuperación objetivo, o RPO. Si la última copia utilizable es de ayer a las once de la noche y hoy fallamos a las diez y cincuenta y cinco de la noche, quedan expuestas veintitrés horas y cincuenta y cinco minutos de cambios. ¿Le sirve eso a recepción si solo admite perder quince minutos?
+
+00:10:58 · RTO · ¿Llegamos a las 8:00?
+El segundo mira hacia delante. ¿Cuánto puede estar interrumpido el servicio? Es el tiempo de recuperación objetivo, o RTO. En este supuesto empezamos a las siete y cuarenta y tenemos veinte minutos. Doce para restaurar, diez para verificar y cuatro para recalcular y comprobar el panel. Haced la suma. Son veintiséis minutos. Llegaríamos a las ocho y seis. ¿Qué parte de ese trabajo habéis medido de verdad con vuestro cronómetro?
+
+00:11:30 · El parte de las 8:00
+Así que, a las ocho, yo le diría a recepción que el panel sigue en pausa. Podemos ofrecer de forma provisional el cierre validado de las once de la noche, indicando claramente la hora de corte. En nuestro ejemplo estimamos reabrir a las ocho y seis, siempre que el panel confirme las cifras. Para mañana, ¿qué ganaríamos si dejásemos una copia verificada antes de empezar el turno?
+
+00:11:54 · ¿Puede repetirlo otro equipo?
+Guardad las rutas, el manifiesto, las salidas y vuestra medición. Pedid a otro equipo que repita el procedimiento con su propia carpeta. Si consigue recuperar el cierre y justificar qué versión está utilizando, tendréis un procedimiento que podéis compartir en la siguiente guardia. Y ahora que ya funciona en el aula, ¿qué habrá que volver a comprobar cuando cambiemos de entorno? Ese es el reto que os espera en el taller de Amazon.

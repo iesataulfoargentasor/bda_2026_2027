@@ -1,0 +1,1171 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.325
+Suena el teléfono.
+
+2
+00:00:02.238 --> 00:00:03.212
+Es recepción.
+
+3
+00:00:04.075 --> 00:00:06.925
+Oye, ¿podemos consultar ya el cierre de
+anoche?
+
+4
+00:00:07.788 --> 00:00:09.525
+Miráis la pantalla y ahí siguen
+
+5
+00:00:09.538 --> 00:00:11.038
+las sesenta y ocho noches.
+
+6
+00:00:11.912 --> 00:00:13.962
+En el apartado anterior comprobamos que
+
+7
+00:00:13.975 --> 00:00:16.688
+el candidato había vuelto exactamente como
+salió.
+
+8
+00:00:17.562 --> 00:00:19.812
+Así que, si ahora hacemos otra copia de
+
+9
+00:00:19.825 --> 00:00:22.562
+ese fichero, ¿cuántas noches vamos a
+recuperar?
+
+10
+00:00:23.450 --> 00:00:25.025
+Las mismas sesenta y ocho.
+
+11
+00:00:25.875 --> 00:00:27.712
+¿Por dónde empezamos entonces?
+
+12
+00:00:28.588 --> 00:00:30.025
+Tenemos dos encargos.
+
+13
+00:00:30.938 --> 00:00:33.188
+Hoy necesitamos que el panel vuelva a leer
+
+14
+00:00:33.200 --> 00:00:35.650
+las sesenta y dos noches que aprobó
+Finanzas.
+
+15
+00:00:36.525 --> 00:00:39.312
+Y para mañana, dirección quiere que podamos
+recuperar
+
+16
+00:00:39.325 --> 00:00:41.850
+el cierre aunque se pierda el clúster
+principal.
+
+17
+00:00:42.750 --> 00:00:45.462
+Primero vamos a diseñar esa copia sobre el
+papel.
+
+18
+00:00:46.338 --> 00:00:49.225
+Después haremos la restauración en el Docker
+del aula.
+
+19
+00:00:50.100 --> 00:00:51.638
+Y al final os enseñaré cómo
+
+20
+00:00:51.650 --> 00:00:54.375
+practicar la copia distribuida de forma
+opcional.
+
+21
+00:00:55.250 --> 00:00:57.138
+Imaginad que anoche, a las once
+
+22
+00:00:57.150 --> 00:00:59.512
+en punto, copiamos las veinte reservas.
+
+23
+00:01:00.375 --> 00:01:02.475
+Tres minutos después entra una reserva
+
+24
+00:01:02.488 --> 00:01:04.562
+nueva y el cliente paga una señal.
+
+25
+00:01:05.463 --> 00:01:07.038
+A las once y cinco copiamos
+
+26
+00:01:07.050 --> 00:01:09.350
+el fichero de cobros, que seguía abierto.
+
+27
+00:01:10.225 --> 00:01:12.375
+Las dos copias han llegado intactas.
+
+28
+00:01:13.238 --> 00:01:16.350
+Ahora bien, cuando crucéis los cobros con
+las reservas,
+
+29
+00:01:16.488 --> 00:01:19.088
+¿a qué reserva vais a asignar esa última
+señal?
+
+30
+00:01:19.950 --> 00:01:21.275
+Ahí está el problema.
+
+31
+00:01:22.138 --> 00:01:23.688
+Nos hemos llevado un cobro cuya
+
+32
+00:01:23.700 --> 00:01:25.725
+reserva pertenece al siguiente cierre.
+
+33
+00:01:26.600 --> 00:01:28.325
+Arrancar las dos copias a la vez
+
+34
+00:01:28.338 --> 00:01:31.250
+tampoco garantiza que leamos un conjunto
+coherente.
+
+35
+00:01:32.150 --> 00:01:34.575
+Por eso pedimos a la aplicación que termine
+las
+
+36
+00:01:34.588 --> 00:01:37.500
+operaciones pendientes y publique juntos los
+ficheros del
+
+37
+00:01:37.512 --> 00:01:40.862
+lote veintitrés en una carpeta que ya no
+modifique.
+
+38
+00:01:41.800 --> 00:01:43.975
+También podríamos tomar una instantánea
+
+39
+00:01:43.988 --> 00:01:45.688
+después de coordinar ese cierre.
+
+40
+00:01:46.575 --> 00:01:48.925
+Antes de salir, preparad el inventario.
+
+41
+00:01:49.800 --> 00:01:51.125
+Una fila por fichero.
+
+42
+00:01:52.038 --> 00:01:54.762
+Anotad la versión, la hora de corte, la ruta
+
+43
+00:01:54.775 --> 00:01:58.125
+relativa, los bytes, la huella completa y
+los permisos.
+
+44
+00:01:59.000 --> 00:02:02.400
+Añadid los identificadores y las cifras que
+espera Finanzas.
+
+45
+00:02:03.262 --> 00:02:05.312
+Guardad la referencia por separado.
+
+46
+00:02:06.188 --> 00:02:07.938
+Si la calculáis por primera vez al
+
+47
+00:02:07.950 --> 00:02:11.200
+llegar, ¿cómo descubriríais que alguien
+eligió el candidato
+
+48
+00:02:11.212 --> 00:02:13.088
+de nueve noches en lugar del aprobado?
+
+49
+00:02:13.950 --> 00:02:15.988
+Volvamos un momento a las réplicas.
+
+50
+00:02:16.862 --> 00:02:19.050
+Si un servidor se avería y tenemos otra
+
+51
+00:02:19.062 --> 00:02:22.062
+réplica sana, podemos seguir leyendo esa
+versión.
+
+52
+00:02:22.925 --> 00:02:24.838
+Si alguien sustituyó el cierre bueno
+
+53
+00:02:24.850 --> 00:02:27.325
+por el equivocado, necesitamos volver atrás.
+
+54
+00:02:28.200 --> 00:02:30.825
+Una instantánea conservada puede ayudarnos.
+
+55
+00:02:31.738 --> 00:02:33.162
+Pero si perdemos el clúster
+
+56
+00:02:33.175 --> 00:02:35.338
+entero, ¿dónde está esa instantánea?
+
+57
+00:02:36.212 --> 00:02:39.125
+Para ese caso nos interesa un respaldo
+independiente,
+
+58
+00:02:39.325 --> 00:02:41.538
+con una ruta protegida para cada versión.
+
+59
+00:02:42.400 --> 00:02:44.212
+¿Y cuánto espacio nos costaría?
+
+60
+00:02:45.075 --> 00:02:47.750
+Vamos a hacer una cuenta con seiscientos
+gigas.
+
+61
+00:02:48.612 --> 00:02:51.288
+Con tres réplicas guardaríamos mil
+ochocientos.
+
+62
+00:02:52.150 --> 00:02:54.325
+En cambio, si por cada seis unidades
+
+63
+00:02:54.338 --> 00:02:57.700
+de datos añadimos tres de paridad,
+tendríamos seiscientos
+
+64
+00:02:57.712 --> 00:02:59.862
+gigas de datos y trescientos de paridad.
+
+65
+00:03:00.725 --> 00:03:02.350
+En total, novecientos.
+
+66
+00:03:03.212 --> 00:03:05.750
+Es un ejemplo ideal con franjas completas.
+
+67
+00:03:06.612 --> 00:03:10.062
+Reconstruir consume recursos y ninguna de
+las dos opciones
+
+68
+00:03:10.075 --> 00:03:12.312
+nos devuelve por sí sola el cierre de ayer.
+
+69
+00:03:13.175 --> 00:03:15.338
+Ahora sí, vamos con DistCp.
+
+70
+00:03:16.238 --> 00:03:19.500
+Imaginad miles de ficheros repartidos entre
+los hoteles.
+
+71
+00:03:20.388 --> 00:03:22.575
+El cliente prepara una lista de rutas y
+
+72
+00:03:22.588 --> 00:03:25.562
+utiliza MapReduce para repartir el trabajo
+entre varias
+
+73
+00:03:25.575 --> 00:03:28.175
+tareas de copia, a las que llamamos mapas.
+
+74
+00:03:29.050 --> 00:03:32.625
+En nuestro entorno, YARN asigna los recursos
+para ejecutarlas.
+
+75
+00:03:33.488 --> 00:03:35.438
+Y aquí viene un detalle que suele pasar
+
+76
+00:03:35.450 --> 00:03:38.512
+inadvertido cuando probamos la conexión
+desde el portátil.
+
+77
+00:03:39.388 --> 00:03:40.975
+Cada mapa tiene que poder leer
+
+78
+00:03:40.988 --> 00:03:42.900
+del origen y escribir en el destino.
+
+79
+00:03:43.775 --> 00:03:46.500
+Así que comprobad desde los equipos que
+ejecutan esas
+
+80
+00:03:46.512 --> 00:03:49.262
+tareas si resuelven los nombres de ambos
+clústeres,
+
+81
+00:03:49.575 --> 00:03:52.275
+si llegan a sus servicios y si tienen
+permisos.
+
+82
+00:03:53.150 --> 00:03:54.712
+¿Y si ponemos cuatro mapas para
+
+83
+00:03:54.725 --> 00:03:57.462
+nuestro único fichero de quinientos
+veintidós bytes?
+
+84
+00:03:58.338 --> 00:04:00.138
+Apenas hay trabajo que repartir.
+
+85
+00:04:01.012 --> 00:04:02.888
+Podríamos tardar más en arrancar el
+
+86
+00:04:02.900 --> 00:04:04.612
+trabajo que en copiar el fichero.
+
+87
+00:04:05.488 --> 00:04:07.412
+Leed esta orden conmigo, pero
+
+88
+00:04:07.425 --> 00:04:08.888
+no la ejecutéis en clase.
+
+89
+00:04:09.762 --> 00:04:12.438
+Los nombres de los dos clústeres son
+ficticios.
+
+90
+00:04:13.325 --> 00:04:15.288
+El primero contiene el lote cerrado y
+
+91
+00:04:15.300 --> 00:04:16.875
+el segundo tiene una carpeta de
+
+92
+00:04:16.888 --> 00:04:19.238
+entrada que el panel todavía no consulta.
+
+93
+00:04:20.125 --> 00:04:22.625
+La opción de actualización copia el
+contenido
+
+94
+00:04:22.638 --> 00:04:24.112
+de la carpeta de origen y puede
+
+95
+00:04:24.125 --> 00:04:26.488
+saltarse ficheros que ya están en destino.
+
+96
+00:04:26.700 --> 00:04:28.375
+Fijaos en que el nombre del lote
+
+97
+00:04:28.388 --> 00:04:30.362
+aparece una sola vez en cada ruta.
+
+98
+00:04:31.348 --> 00:04:33.973
+La otra opción pide conservar el usuario, el
+
+99
+00:04:33.986 --> 00:04:36.473
+grupo, los permisos y las marcas de tiempo.
+
+100
+00:04:37.336 --> 00:04:39.348
+Comprobad el resultado incluso en los
+
+101
+00:04:39.360 --> 00:04:41.010
+archivos que se hayan omitido.
+
+102
+00:04:41.898 --> 00:04:43.723
+Y cuidado con elegir como origen
+
+103
+00:04:43.736 --> 00:04:45.773
+toda la carpeta de la práctica anterior.
+
+104
+00:04:46.660 --> 00:04:48.286
+Si el panel suma el aprobado
+
+105
+00:04:48.298 --> 00:04:50.498
+y el candidato, ¿qué cifra nos saldría?
+
+106
+00:04:51.360 --> 00:04:53.336
+Sesenta y dos más sesenta y ocho.
+
+107
+00:04:54.210 --> 00:04:55.686
+Ciento treinta noches.
+
+108
+00:04:56.548 --> 00:04:58.448
+Acabamos de empeorar el problema.
+
+109
+00:04:59.298 --> 00:05:01.023
+Supongamos que se corta la red.
+
+110
+00:05:01.898 --> 00:05:04.973
+Guardamos el identificador del trabajo,
+revisamos el
+
+111
+00:05:04.986 --> 00:05:07.398
+error y, una vez resuelto, repetimos
+
+112
+00:05:07.410 --> 00:05:09.410
+la copia desde el mismo lote cerrado.
+
+113
+00:05:10.286 --> 00:05:11.673
+Un compañero dice que ya ha
+
+114
+00:05:11.686 --> 00:05:13.548
+terminado y nos pasa esta tabla.
+
+115
+00:05:14.423 --> 00:05:16.848
+Las letras representan huellas completas.
+
+116
+00:05:17.723 --> 00:05:20.098
+Hay tres motivos para rechazar la entrega.
+
+117
+00:05:20.960 --> 00:05:22.386
+Parad el vídeo un momento e
+
+118
+00:05:22.398 --> 00:05:24.536
+intentad encontrarlos antes de seguir.
+
+119
+00:05:25.410 --> 00:05:26.923
+Empezamos por el origen.
+
+120
+00:05:27.798 --> 00:05:29.760
+El aprobado mide lo mismo, pero la
+
+121
+00:05:29.773 --> 00:05:31.123
+huella ha pasado de A a B.
+
+122
+00:05:31.986 --> 00:05:34.198
+Además, falta el fichero de cobros.
+
+123
+00:05:35.060 --> 00:05:36.648
+El de hoteles sí coincide.
+
+124
+00:05:37.536 --> 00:05:38.798
+¿Y el tercer problema?
+
+125
+00:05:39.673 --> 00:05:42.310
+Ahora recorred la tabla en sentido
+contrario.
+
+126
+00:05:43.173 --> 00:05:45.110
+En destino sobra el candidato.
+
+127
+00:05:45.973 --> 00:05:48.798
+La actualización puede dejar archivos
+anteriores.
+
+128
+00:05:49.673 --> 00:05:51.698
+Por eso hay que comparar en ambos sentidos
+
+129
+00:05:51.710 --> 00:05:53.848
+y mantener esta carpeta fuera del panel.
+
+130
+00:05:54.710 --> 00:05:57.048
+Cuando tengamos un respaldo válido, toca
+
+131
+00:05:57.060 --> 00:05:58.498
+probar el viaje de vuelta.
+
+132
+00:05:59.373 --> 00:06:01.248
+El respaldo pasa a ser el origen
+
+133
+00:06:01.260 --> 00:06:03.586
+y elegimos una ruta nueva para recuperar los
+
+134
+00:06:03.598 --> 00:06:06.673
+datos, sin pisar la última versión
+utilizable.
+
+135
+00:06:07.573 --> 00:06:09.910
+Imaginad que el administrador abre el
+fichero
+
+136
+00:06:09.923 --> 00:06:12.186
+y comprueba la huella, pero el usuario del
+
+137
+00:06:12.198 --> 00:06:14.560
+panel recibe un aviso de acceso denegado.
+
+138
+00:06:15.460 --> 00:06:17.586
+¿Daríais por recuperado el servicio?
+
+139
+00:06:18.460 --> 00:06:19.998
+Falta probarlo con la cuenta
+
+140
+00:06:20.010 --> 00:06:21.086
+que lo va a utilizar.
+
+141
+00:06:21.960 --> 00:06:23.548
+Pasemos al Docker del aula.
+
+142
+00:06:24.410 --> 00:06:26.286
+Esta es la restauración que forma
+
+143
+00:06:26.298 --> 00:06:28.010
+parte de la práctica integradora.
+
+144
+00:06:28.898 --> 00:06:31.860
+Recuperad la misma terminal del apartado
+3.5.
+
+145
+00:06:32.723 --> 00:06:34.836
+Revisad la carpeta local, la ruta
+
+146
+00:06:34.848 --> 00:06:37.048
+de vuestro ensayo y los tres archivos.
+
+147
+00:06:37.923 --> 00:06:39.686
+Comprobad también que el candidato
+
+148
+00:06:39.698 --> 00:06:40.873
+ha vuelto al factor uno.
+
+149
+00:06:41.760 --> 00:06:43.498
+Hoy el aprobado local representa
+
+150
+00:06:43.510 --> 00:06:45.398
+la copia rescatada de Finanzas.
+
+151
+00:06:46.273 --> 00:06:49.998
+Si perdiéramos el portátil, esa copia
+también podría perderse.
+
+152
+00:06:50.873 --> 00:06:53.473
+Antes de poner el cronómetro en marcha,
+definid
+
+153
+00:06:53.486 --> 00:06:56.048
+la función conciliar que tenéis en los
+apuntes.
+
+154
+00:06:56.910 --> 00:06:59.298
+Probadla con las dos versiones conocidas.
+
+155
+00:07:00.148 --> 00:07:02.723
+Los tres números que devuelve son las
+reservas,
+
+156
+00:07:02.860 --> 00:07:05.186
+las noches del grupo y las noches de Laredo.
+
+157
+00:07:06.098 --> 00:07:09.336
+Esperamos que acepte el aprobado y rechace
+el candidato.
+
+158
+00:07:10.210 --> 00:07:12.098
+Si os indica que no ha podido abrir
+
+159
+00:07:12.110 --> 00:07:14.948
+el fichero, resolved primero el problema de
+la ruta.
+
+160
+00:07:15.810 --> 00:07:17.110
+¿Y por qué nos molestamos
+
+161
+00:07:17.123 --> 00:07:19.323
+en comprobar también los identificadores?
+
+162
+00:07:20.186 --> 00:07:22.160
+Mirad las reservas dos y veinte.
+
+163
+00:07:23.036 --> 00:07:25.548
+Las dos son de Laredo y tienen dos noches.
+
+164
+00:07:26.423 --> 00:07:28.973
+Imaginad que borramos la fila veinte y
+ponemos
+
+165
+00:07:28.986 --> 00:07:30.710
+en su lugar otra copia de la dos.
+
+166
+00:07:31.586 --> 00:07:34.310
+Seguiríamos viendo veinte reservas, sesenta
+y
+
+167
+00:07:34.323 --> 00:07:35.986
+dos noches y doce en Laredo.
+
+168
+00:07:36.848 --> 00:07:39.460
+Sin embargo, al contar las claves, la dos
+
+169
+00:07:39.473 --> 00:07:42.123
+aparece dos veces y la veinte no aparece
+nunca.
+
+170
+00:07:42.986 --> 00:07:45.360
+Ahora leed el bloque completo del paso tres
+
+171
+00:07:45.373 --> 00:07:48.010
+y ejecutadlo de una sola vez desde los
+apuntes.
+
+172
+00:07:48.886 --> 00:07:51.186
+En pantalla os resumo lo que vais a medir.
+
+173
+00:07:52.060 --> 00:07:55.186
+Primero comprobamos la fuente con el
+manifiesto original.
+
+174
+00:07:56.048 --> 00:07:59.160
+Después creamos una ruta nueva, subimos el
+aprobado
+
+175
+00:07:59.173 --> 00:08:01.298
+y lo descargamos en la carpeta de vuelta.
+
+176
+00:08:02.160 --> 00:08:04.248
+Por último, verificamos la huella de
+
+177
+00:08:04.260 --> 00:08:06.636
+esa descarga y conciliamos sus reservas.
+
+178
+00:08:07.498 --> 00:08:10.186
+Anotad los segundos que marque vuestra
+ejecución.
+
+179
+00:08:11.060 --> 00:08:13.323
+Fijaos bien en la última comprobación.
+
+180
+00:08:14.186 --> 00:08:15.848
+¿Qué pasaría si le pasáramos a la
+
+181
+00:08:15.860 --> 00:08:18.060
+función el aprobado de la carpeta inicial?
+
+182
+00:08:18.936 --> 00:08:22.498
+Obtendríamos las cifras correctas aunque la
+descarga fuese otra.
+
+183
+00:08:23.360 --> 00:08:24.736
+La prueba tiene que hacerse
+
+184
+00:08:24.748 --> 00:08:25.823
+sobre lo que ha vuelto.
+
+185
+00:08:26.686 --> 00:08:28.286
+Y si falta el mensaje final,
+
+186
+00:08:28.410 --> 00:08:30.223
+buscad la primera orden que falló.
+
+187
+00:08:31.098 --> 00:08:33.636
+Si ya existía alguna carpeta, averiguad
+
+188
+00:08:33.648 --> 00:08:35.673
+de qué ensayo procede antes de repetir.
+
+189
+00:08:36.561 --> 00:08:38.173
+Conservad las evidencias.
+
+190
+00:08:39.035 --> 00:08:41.736
+Vamos a decirle al proceso dónde tendría que
+leer.
+
+191
+00:08:42.623 --> 00:08:44.798
+Guardad la ruta recuperada en la variable
+
+192
+00:08:44.810 --> 00:08:47.073
+de entrada y consultad su bloque, sus
+
+193
+00:08:47.086 --> 00:08:49.436
+ubicaciones y la suma que comunica Hadoop.
+
+194
+00:08:50.310 --> 00:08:53.223
+Después simulad la lectura desde esa ruta
+exacta.
+
+195
+00:08:54.098 --> 00:08:55.536
+La tubería lleva los datos
+
+196
+00:08:55.548 --> 00:08:57.260
+hasta la función de conciliación.
+
+197
+00:08:58.110 --> 00:09:00.410
+Si falla la lectura, queremos enterarnos
+
+198
+00:09:00.423 --> 00:09:02.436
+aunque el último programa termine bien.
+
+199
+00:09:03.298 --> 00:09:04.960
+Para eso activamos la opción que
+
+200
+00:09:04.973 --> 00:09:06.373
+veis en la segunda línea.
+
+201
+00:09:07.372 --> 00:09:09.760
+Si vuelve a salir veinte, sesenta y dos,
+
+202
+00:09:09.884 --> 00:09:12.760
+doce, ya tenemos una lectura de prueba
+conciliada.
+
+203
+00:09:13.634 --> 00:09:15.847
+¿Hemos cambiado con esto el panel del hotel?
+
+204
+00:09:16.710 --> 00:09:17.622
+Todavía no.
+
+205
+00:09:18.484 --> 00:09:20.884
+Hemos elegido una ruta en nuestra terminal.
+
+206
+00:09:21.772 --> 00:09:25.122
+En producción habría que configurar el
+proceso, ejecutarlo
+
+207
+00:09:25.134 --> 00:09:28.097
+con su usuario, refrescar la pantalla y
+comprobar
+
+208
+00:09:28.110 --> 00:09:30.222
+tanto las cifras como la hora de corte.
+
+209
+00:09:31.134 --> 00:09:33.384
+Conservad la configuración anterior por
+
+210
+00:09:33.397 --> 00:09:34.622
+si hay que volver atrás.
+
+211
+00:09:35.497 --> 00:09:39.184
+Si queréis hacer la ampliación con DistCp,
+comprobad primero
+
+212
+00:09:39.197 --> 00:09:41.497
+que YARN tiene un gestor de nodos en
+ejecución
+
+213
+00:09:41.510 --> 00:09:44.297
+y que la carpeta recuperada solo contiene el
+aprobado.
+
+214
+00:09:44.460 --> 00:09:46.234
+Elegid una carpeta nueva al lado
+
+215
+00:09:46.247 --> 00:09:48.060
+de la anterior, fuera del origen.
+
+216
+00:09:48.960 --> 00:09:50.797
+Limitamos el trabajo a un mapa
+
+217
+00:09:50.810 --> 00:09:52.972
+porque tenemos un único fichero pequeño.
+
+218
+00:09:53.847 --> 00:09:55.734
+Guardad el identificador y seguid el
+
+219
+00:09:55.747 --> 00:09:57.410
+trabajo en la consola de YARN.
+
+220
+00:09:58.297 --> 00:10:00.084
+Si se queda en espera, revisad
+
+221
+00:10:00.097 --> 00:10:01.984
+los recursos antes de lanzar otro.
+
+222
+00:10:02.847 --> 00:10:06.284
+Cuando termine, buscad el aprobado
+directamente en el destino.
+
+223
+00:10:07.160 --> 00:10:09.160
+Descargadlo, verificadlo con el
+
+224
+00:10:09.172 --> 00:10:11.372
+manifiesto y repetid la conciliación.
+
+225
+00:10:12.234 --> 00:10:13.384
+¿Qué hemos demostrado?
+
+226
+00:10:14.260 --> 00:10:16.472
+Que sabemos lanzar y comprobar la copia.
+
+227
+00:10:17.334 --> 00:10:19.322
+Las dos carpetas siguen dependiendo
+
+228
+00:10:19.334 --> 00:10:20.984
+del mismo servidor de datos.
+
+229
+00:10:21.847 --> 00:10:24.460
+Para demostrar que podemos sobrevivir a la
+pérdida del
+
+230
+00:10:24.472 --> 00:10:28.710
+clúster, todavía tendríamos que recuperar
+desde un respaldo independiente.
+
+231
+00:10:29.584 --> 00:10:31.984
+A dirección le preocupan ahora dos tiempos.
+
+232
+00:10:32.847 --> 00:10:34.522
+El primero mira hacia atrás.
+
+233
+00:10:35.384 --> 00:10:38.222
+¿Cuánto trabajo reciente podemos permitirnos
+perder?
+
+234
+00:10:39.084 --> 00:10:42.022
+Es el punto de recuperación objetivo, o RPO.
+
+235
+00:10:42.884 --> 00:10:45.134
+Si la última copia utilizable es de ayer
+
+236
+00:10:45.147 --> 00:10:46.372
+a las once de la noche y
+
+237
+00:10:46.384 --> 00:10:48.072
+hoy fallamos a las diez y cincuenta y
+
+238
+00:10:48.084 --> 00:10:51.072
+cinco de la noche, quedan expuestas
+veintitrés
+
+239
+00:10:51.084 --> 00:10:53.484
+horas y cincuenta y cinco minutos de
+cambios.
+
+240
+00:10:54.347 --> 00:10:55.984
+¿Le sirve eso a recepción si
+
+241
+00:10:55.997 --> 00:10:57.960
+solo admite perder quince minutos?
+
+242
+00:10:58.834 --> 00:11:00.634
+El segundo mira hacia delante.
+
+243
+00:11:01.510 --> 00:11:03.784
+¿Cuánto puede estar interrumpido el
+servicio?
+
+244
+00:11:04.660 --> 00:11:07.610
+Es el tiempo de recuperación objetivo, o
+RTO.
+
+245
+00:11:08.472 --> 00:11:10.210
+En este supuesto empezamos a las
+
+246
+00:11:10.222 --> 00:11:12.447
+siete y cuarenta y tenemos veinte minutos.
+
+247
+00:11:13.310 --> 00:11:15.772
+Doce para restaurar, diez para verificar y
+
+248
+00:11:15.784 --> 00:11:18.060
+cuatro para recalcular y comprobar el panel.
+
+249
+00:11:18.934 --> 00:11:19.947
+Haced la suma.
+
+250
+00:11:20.810 --> 00:11:22.360
+Son veintiséis minutos.
+
+251
+00:11:23.272 --> 00:11:25.147
+Llegaríamos a las ocho y seis.
+
+252
+00:11:26.034 --> 00:11:27.622
+¿Qué parte de ese trabajo habéis
+
+253
+00:11:27.634 --> 00:11:29.660
+medido de verdad con vuestro cronómetro?
+
+254
+00:11:30.522 --> 00:11:32.634
+Así que, a las ocho, yo le diría
+
+255
+00:11:32.647 --> 00:11:34.822
+a recepción que el panel sigue en pausa.
+
+256
+00:11:35.747 --> 00:11:38.210
+Podemos ofrecer de forma provisional el
+cierre
+
+257
+00:11:38.222 --> 00:11:39.472
+validado de las once de la
+
+258
+00:11:39.484 --> 00:11:42.360
+noche, indicando claramente la hora de
+corte.
+
+259
+00:11:43.272 --> 00:11:45.734
+En nuestro ejemplo estimamos reabrir a las
+ocho
+
+260
+00:11:45.747 --> 00:11:48.560
+y seis, siempre que el panel confirme las
+cifras.
+
+261
+00:11:49.422 --> 00:11:51.897
+Para mañana, ¿qué ganaríamos si dejásemos
+una
+
+262
+00:11:51.910 --> 00:11:54.297
+copia verificada antes de empezar el turno?
+
+263
+00:11:55.210 --> 00:11:57.360
+Guardad las rutas, el manifiesto,
+
+264
+00:11:57.484 --> 00:11:59.234
+las salidas y vuestra medición.
+
+265
+00:12:00.110 --> 00:12:01.697
+Pedid a otro equipo que repita
+
+266
+00:12:01.710 --> 00:12:03.834
+el procedimiento con su propia carpeta.
+
+267
+00:12:04.697 --> 00:12:07.084
+Si consigue recuperar el cierre y justificar
+
+268
+00:12:07.097 --> 00:12:10.247
+qué versión está utilizando, tendréis un
+procedimiento
+
+269
+00:12:10.260 --> 00:12:12.484
+que podéis compartir en la siguiente
+guardia.
+
+270
+00:12:13.347 --> 00:12:15.634
+Y ahora que ya funciona en el aula, ¿qué
+
+271
+00:12:15.647 --> 00:12:18.422
+habrá que volver a comprobar cuando
+cambiemos de entorno?
+
+272
+00:12:19.284 --> 00:12:20.522
+Ese es el reto que os
+
+273
+00:12:20.534 --> 00:12:22.160
+espera en el taller de Amazon.
