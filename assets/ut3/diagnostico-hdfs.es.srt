@@ -1,0 +1,1156 @@
+1
+00:00:00,100 --> 00:00:01,975
+Faltan unos minutos para las ocho
+
+2
+00:00:01,988 --> 00:00:03,912
+y os llega un mensaje de Sistemas.
+
+3
+00:00:04,800 --> 00:00:06,450
+Hemos revisado el directorio y
+
+4
+00:00:06,462 --> 00:00:07,962
+Hadoop dice que está sano.
+
+5
+00:00:08,850 --> 00:00:10,188
+Estupendo, ¿verdad?
+
+6
+00:00:11,050 --> 00:00:13,325
+Pues justo entonces os llama Finanzas.
+
+7
+00:00:14,188 --> 00:00:16,012
+Oye, ¿abrimos ya el panel de
+
+8
+00:00:16,025 --> 00:00:17,500
+las sesenta y ocho noches?
+
+9
+00:00:18,362 --> 00:00:19,700
+¿Qué les contestaríais?
+
+10
+00:00:20,588 --> 00:00:22,912
+Antes de darles el visto bueno, vamos a
+
+11
+00:00:22,925 --> 00:00:26,025
+averiguar qué ha comprobado exactamente
+vuestro compañero.
+
+12
+00:00:26,888 --> 00:00:29,725
+Recuperad las tres predicciones del vídeo
+anterior.
+
+13
+00:00:30,588 --> 00:00:32,975
+¿Podremos leer los dos ficheros completos?
+
+14
+00:00:33,850 --> 00:00:35,462
+¿Cuál coincidirá con el cierre de
+
+15
+00:00:35,475 --> 00:00:36,662
+las once de la noche?
+
+16
+00:00:37,525 --> 00:00:39,438
+Y si pedimos dos copias, ¿cuántas
+
+17
+00:00:39,450 --> 00:00:40,925
+vamos a encontrar de verdad?
+
+18
+00:00:41,800 --> 00:00:44,125
+Dejad un hueco al lado de cada respuesta.
+
+19
+00:00:44,988 --> 00:00:47,425
+Hoy vais a rellenarlo con una orden, la
+
+20
+00:00:47,438 --> 00:00:49,262
+ruta que habéis consultado y la línea
+
+21
+00:00:49,275 --> 00:00:52,400
+del resultado que os permite defender
+vuestra conclusión.
+
+22
+00:00:53,275 --> 00:00:55,875
+Abrid el apartado 3.5 junto al vídeo.
+
+23
+00:00:56,750 --> 00:00:58,838
+Vamos a trabajar en la misma terminal del
+
+24
+00:00:58,850 --> 00:01:02,150
+contenedor que utilizasteis para preparar
+las dos versiones.
+
+25
+00:01:03,038 --> 00:01:04,463
+Ejecutad los bloques de los
+
+26
+00:01:04,475 --> 00:01:05,850
+apuntes de uno en uno.
+
+27
+00:01:06,750 --> 00:01:08,088
+Podéis parar el vídeo cada
+
+28
+00:01:08,100 --> 00:01:09,675
+vez que aparezca una orden.
+
+29
+00:01:10,538 --> 00:01:11,975
+Y un detalle importante.
+
+30
+00:01:12,850 --> 00:01:15,162
+El cambio de replicación que veremos después
+
+31
+00:01:15,175 --> 00:01:17,638
+lo haremos únicamente sobre el candidato de
+nuestro
+
+32
+00:01:17,650 --> 00:01:20,062
+ensayo temporal en el Docker del aula.
+
+33
+00:01:20,925 --> 00:01:22,275
+Empezamos en local.
+
+34
+00:01:23,162 --> 00:01:25,300
+Comparad la ruta que guarda la variable T
+
+35
+00:01:25,312 --> 00:01:27,075
+con el directorio en el que estáis.
+
+36
+00:01:27,938 --> 00:01:29,662
+Ahí deben aparecer el aprobado,
+
+37
+00:01:29,775 --> 00:01:31,538
+el candidato y el manifiesto.
+
+38
+00:01:32,400 --> 00:01:34,662
+Si la variable está vacía o falta alguno
+
+39
+00:01:34,675 --> 00:01:37,025
+de los archivos, volved al laboratorio del
+
+40
+00:01:37,038 --> 00:01:39,900
+apartado 3.3 y recuperad el punto de
+partida.
+
+41
+00:01:40,812 --> 00:01:42,850
+Es mucho más fácil resolverlo ahora
+
+42
+00:01:42,862 --> 00:01:45,350
+que después de mezclar dos ensayos
+distintos.
+
+43
+00:01:46,212 --> 00:01:49,312
+Ahora comprobad el aprobado con el
+manifiesto de Finanzas.
+
+44
+00:01:50,188 --> 00:01:51,725
+Si falla, deteneos.
+
+45
+00:01:52,575 --> 00:01:55,150
+Imaginad que para quitar el aviso calculamos
+una
+
+46
+00:01:55,162 --> 00:01:57,725
+huella nueva y la guardamos encima de la
+anterior.
+
+47
+00:01:58,625 --> 00:02:01,762
+¿Con qué demostraríamos luego qué aprobó
+Finanzas anoche?
+
+48
+00:02:02,638 --> 00:02:05,488
+Por eso vamos a conservar aquella referencia
+aparte.
+
+49
+00:02:06,375 --> 00:02:09,300
+A continuación, anotad las dos huellas
+completas.
+
+50
+00:02:10,162 --> 00:02:11,875
+Fijaos en que ya son distintas
+
+51
+00:02:11,888 --> 00:02:13,588
+y todavía no hemos subido nada.
+
+52
+00:02:14,450 --> 00:02:15,712
+Pasemos al clúster.
+
+53
+00:02:16,612 --> 00:02:18,900
+Las consultas de configuración nos dicen
+
+54
+00:02:18,912 --> 00:02:20,888
+qué ajustes va a utilizar el cliente.
+
+55
+00:02:21,750 --> 00:02:23,975
+Buscad el servicio del aula, el factor
+
+56
+00:02:23,988 --> 00:02:26,012
+de replicación y el tamaño de bloque.
+
+57
+00:02:26,875 --> 00:02:29,388
+Después, comprobad cuántos bytes cubre cada
+
+58
+00:02:29,400 --> 00:02:31,350
+suma y qué algoritmo se utiliza.
+
+59
+00:02:32,225 --> 00:02:35,238
+Con estos valores, cada fichero de
+quinientos veintidós
+
+60
+00:02:35,250 --> 00:02:37,762
+bytes cabe en un bloque y necesita dos
+sumas.
+
+61
+00:02:38,638 --> 00:02:41,150
+¿Podemos afirmar ya que hay una copia
+guardada?
+
+62
+00:02:42,038 --> 00:02:42,662
+Todavía no.
+
+63
+00:02:42,675 --> 00:02:43,962
+Una cosa es lo que vamos a
+
+64
+00:02:43,975 --> 00:02:45,775
+pedir y otra lo que hay disponible.
+
+65
+00:02:46,662 --> 00:02:50,125
+Con el informe de administración, comprobad
+cuántos servidores
+
+66
+00:02:50,138 --> 00:02:52,688
+de datos están activos y cuánto espacio
+queda.
+
+67
+00:02:53,575 --> 00:02:55,700
+En el entorno básico esperamos uno.
+
+68
+00:02:56,588 --> 00:02:59,300
+Si os aparece el sistema de ficheros local,
+si
+
+69
+00:02:59,312 --> 00:03:01,400
+el cliente no conecta o si no hay ningún
+
+70
+00:03:01,412 --> 00:03:05,162
+servidor con espacio, revisad el entorno
+antes de continuar.
+
+71
+00:03:06,038 --> 00:03:07,750
+Vamos a preparar dos rutas.
+
+72
+00:03:08,712 --> 00:03:11,462
+La variable T identifica nuestra carpeta
+local.
+
+73
+00:03:12,338 --> 00:03:14,050
+La variable R va a guardar la
+
+74
+00:03:14,062 --> 00:03:16,700
+ruta del ensayo dentro del sistema
+distribuido.
+
+75
+00:03:17,600 --> 00:03:19,388
+Fijaos en el final de las dos.
+
+76
+00:03:20,250 --> 00:03:22,262
+¿Veis que se repite el mismo sufijo?
+
+77
+00:03:23,125 --> 00:03:25,388
+Así, aunque todos los equipos de clase
+
+78
+00:03:25,400 --> 00:03:26,812
+hagáis la práctica a la vez,
+
+79
+00:03:27,025 --> 00:03:30,175
+podréis emparejar vuestras descargas con
+vuestra subida.
+
+80
+00:03:31,062 --> 00:03:33,650
+Anotad las dos rutas que os salgan a
+vosotros.
+
+81
+00:03:34,512 --> 00:03:37,288
+Ahora creamos el directorio remoto, subimos
+
+82
+00:03:37,300 --> 00:03:39,450
+las dos versiones y pedimos el listado.
+
+83
+00:03:40,312 --> 00:03:42,000
+Esos dos signos que unen las
+
+84
+00:03:42,012 --> 00:03:43,788
+órdenes hacen que solo pasemos a la
+
+85
+00:03:43,800 --> 00:03:45,875
+siguiente si la anterior termina bien.
+
+86
+00:03:46,762 --> 00:03:49,125
+Si algo falla a mitad de camino, mirad qué
+
+87
+00:03:49,138 --> 00:03:51,838
+ha llegado a crearse antes de repetir la
+operación.
+
+88
+00:03:52,700 --> 00:03:54,562
+Al final tendréis que encontrar dos
+
+89
+00:03:54,575 --> 00:03:56,662
+nombres diferentes y el mismo tamaño.
+
+90
+00:03:57,538 --> 00:03:58,725
+¿Recordáis por qué?
+
+91
+00:03:59,625 --> 00:04:01,875
+Tanto el tres como el nueve ocupan un byte.
+
+92
+00:04:02,738 --> 00:04:05,112
+Vamos a leer el primer informe de bloques.
+
+93
+00:04:05,988 --> 00:04:09,200
+Os propongo que, de momento, tapéis la
+última línea.
+
+94
+00:04:10,088 --> 00:04:12,025
+Empezad por el nombre del archivo.
+
+95
+00:04:12,888 --> 00:04:14,700
+Bajad hasta el identificador de su
+
+96
+00:04:14,712 --> 00:04:16,375
+bloque y comprobad la longitud.
+
+97
+00:04:17,238 --> 00:04:19,663
+A continuación buscad cuántas réplicas vivas
+
+98
+00:04:19,675 --> 00:04:21,250
+tiene y en qué servidor están.
+
+99
+00:04:22,138 --> 00:04:23,938
+Repetidlo con el otro archivo y
+
+100
+00:04:23,950 --> 00:04:26,125
+guardad el informe con la palabra antes.
+
+101
+00:04:26,988 --> 00:04:29,338
+Lo vamos a necesitar dentro de un momento.
+
+102
+00:04:30,316 --> 00:04:33,054
+Si dibujáis lo que habéis encontrado, en el
+aula
+
+103
+00:04:33,066 --> 00:04:35,828
+os debería quedar un servidor con dos
+bloques dentro.
+
+104
+00:04:36,691 --> 00:04:39,316
+Escribid en cada uno su identificador real.
+
+105
+00:04:40,191 --> 00:04:41,966
+¿Tenemos dos copias del aprobado?
+
+106
+00:04:42,828 --> 00:04:43,116
+No.
+
+107
+00:04:43,128 --> 00:04:45,516
+Uno de esos bloques pertenece al candidato.
+
+108
+00:04:46,378 --> 00:04:48,991
+Si perdemos ese servidor, podemos quedarnos
+
+109
+00:04:49,004 --> 00:04:50,716
+sin acceso a los dos ficheros.
+
+110
+00:04:51,604 --> 00:04:54,941
+Revisad también los avisos de bloques
+ausentes, dañados
+
+111
+00:04:54,954 --> 00:04:56,941
+o con menos réplicas de las previstas.
+
+112
+00:04:57,804 --> 00:04:59,878
+Antes de descargar, pedid a Hadoop
+
+113
+00:04:59,891 --> 00:05:01,228
+la suma de cada fichero.
+
+114
+00:05:02,104 --> 00:05:04,616
+Guardad la ruta, el algoritmo y el valor.
+
+115
+00:05:05,478 --> 00:05:07,778
+Y ahora decidme, ¿qué parte de esa salida
+
+116
+00:05:07,791 --> 00:05:10,778
+compararíais directamente con el manifiesto
+de Finanzas?
+
+117
+00:05:11,666 --> 00:05:12,441
+Ninguna.
+
+118
+00:05:13,366 --> 00:05:15,816
+Recordad que Hadoop ha combinado información
+
+119
+00:05:15,828 --> 00:05:17,391
+de las sumas de los fragmentos.
+
+120
+00:05:18,254 --> 00:05:21,366
+Finanzas calculó una huella sobre el fichero
+completo.
+
+121
+00:05:22,241 --> 00:05:25,366
+Para repetir su cálculo necesitamos
+recuperar los bytes.
+
+122
+00:05:26,228 --> 00:05:28,491
+Vamos a hacer los dos viajes de vuelta.
+
+123
+00:05:29,366 --> 00:05:31,891
+Creamos dos carpetas locales y descargamos
+
+124
+00:05:31,904 --> 00:05:33,241
+cada versión en la suya.
+
+125
+00:05:34,128 --> 00:05:37,191
+Hay algo que, a primera vista, parece una
+errata.
+
+126
+00:05:38,054 --> 00:05:40,766
+Las dos descargas acaban llamándose
+aprobado.
+
+127
+00:05:41,641 --> 00:05:42,216
+¿Por qué?
+
+128
+00:05:43,154 --> 00:05:44,604
+Porque ese es el nombre que va
+
+129
+00:05:44,616 --> 00:05:46,716
+a buscar el manifiesto en cada carpeta.
+
+130
+00:05:47,578 --> 00:05:50,241
+La carpeta nos recuerda de dónde vino cada
+copia.
+
+131
+00:05:51,141 --> 00:05:53,516
+Si no aparece el mensaje final, guardad
+
+132
+00:05:53,528 --> 00:05:55,554
+el error y deteneos antes de comparar.
+
+133
+00:05:56,441 --> 00:05:58,466
+Primera pregunta, la de Sistemas.
+
+134
+00:05:59,354 --> 00:06:00,528
+¿Ha vuelto lo que salió?
+
+135
+00:06:01,391 --> 00:06:03,228
+En la primera pareja comparamos el
+
+136
+00:06:03,241 --> 00:06:04,966
+aprobado local con su descarga.
+
+137
+00:06:05,828 --> 00:06:08,478
+En la segunda hacemos lo mismo con el
+candidato.
+
+138
+00:06:09,341 --> 00:06:11,291
+Contrastad también cada pareja con la
+
+139
+00:06:11,304 --> 00:06:13,228
+huella que anotasteis antes de subir.
+
+140
+00:06:14,104 --> 00:06:16,491
+En el ensayo coinciden las dos parejas.
+
+141
+00:06:17,354 --> 00:06:19,578
+Es decir, el candidato ha hecho el
+
+142
+00:06:19,591 --> 00:06:22,454
+viaje de ida y vuelta conservando
+perfectamente sus
+
+143
+00:06:22,466 --> 00:06:24,404
+nueve noches en la reserva de Laredo.
+
+144
+00:06:24,616 --> 00:06:26,778
+Segunda pregunta, la de Finanzas.
+
+145
+00:06:27,654 --> 00:06:28,928
+¿Cuál de los dos coincide
+
+146
+00:06:28,941 --> 00:06:30,341
+con lo que aprobamos anoche?
+
+147
+00:06:31,204 --> 00:06:34,416
+Ahora utilizamos la misma referencia en
+ambas carpetas.
+
+148
+00:06:35,328 --> 00:06:38,128
+El aprobado pasa la prueba y el candidato
+falla.
+
+149
+00:06:39,004 --> 00:06:41,354
+¿Se contradice esto con la pantalla
+anterior?
+
+150
+00:06:42,228 --> 00:06:43,041
+Pensadlo.
+
+151
+00:06:43,904 --> 00:06:47,054
+Hace un momento comparábamos al candidato
+consigo mismo.
+
+152
+00:06:47,928 --> 00:06:50,928
+Ahora lo estamos comparando con el cierre de
+Finanzas.
+
+153
+00:06:51,804 --> 00:06:53,604
+Si el mensaje dice que no se pudo
+
+154
+00:06:53,616 --> 00:06:56,378
+abrir el archivo, la comparación sigue
+pendiente.
+
+155
+00:06:57,254 --> 00:06:59,241
+Veamos dónde está la diferencia.
+
+156
+00:07:00,141 --> 00:07:02,378
+Esta vez comparamos las descargas, que
+
+157
+00:07:02,391 --> 00:07:04,591
+son los archivos que acabamos de recuperar.
+
+158
+00:07:05,504 --> 00:07:07,354
+Buscad la línea del signo menos
+
+159
+00:07:07,366 --> 00:07:08,466
+y la del signo más.
+
+160
+00:07:09,391 --> 00:07:12,154
+La clave sigue siendo uno, el hotel sigue
+siendo
+
+161
+00:07:12,166 --> 00:07:14,854
+Laredo y tampoco cambian el canal ni el
+importe.
+
+162
+00:07:15,741 --> 00:07:17,054
+Mirad el cuarto campo.
+
+163
+00:07:17,916 --> 00:07:19,678
+Ahí siguen el tres y el nueve.
+
+164
+00:07:20,566 --> 00:07:22,641
+La diferencia que habíamos visto antes
+
+165
+00:07:22,654 --> 00:07:24,428
+de subir ha vuelto con el candidato.
+
+166
+00:07:25,291 --> 00:07:27,278
+Ejecutad el recuento de los apuntes
+
+167
+00:07:27,291 --> 00:07:28,716
+y haced una resta conmigo.
+
+168
+00:07:29,578 --> 00:07:32,004
+En el aprobado, sesenta y dos noches menos
+
+169
+00:07:32,016 --> 00:07:34,166
+las doce de Laredo nos dejan cincuenta.
+
+170
+00:07:35,028 --> 00:07:36,704
+En el candidato, sesenta y
+
+171
+00:07:36,716 --> 00:07:39,041
+ocho menos dieciocho, otras cincuenta.
+
+172
+00:07:39,904 --> 00:07:42,266
+Laredo explica toda la diferencia neta.
+
+173
+00:07:43,141 --> 00:07:46,728
+Ahora bien, ¿podrían dos hoteles haberse
+compensado entre sí?
+
+174
+00:07:47,591 --> 00:07:48,066
+Sí.
+
+175
+00:07:48,978 --> 00:07:50,528
+Por eso también nos interesa la
+
+176
+00:07:50,541 --> 00:07:52,704
+comparación línea a línea, que en este
+
+177
+00:07:52,716 --> 00:07:54,691
+caso solo ha señalado una reserva.
+
+178
+00:07:55,541 --> 00:07:57,291
+En ese momento llama dirección y
+
+179
+00:07:57,304 --> 00:07:59,728
+propone guardar dos copias del candidato
+para
+
+180
+00:07:59,741 --> 00:08:01,154
+que esto no vuelva a pasar.
+
+181
+00:08:02,054 --> 00:08:04,641
+Antes de tocar nada, ¿cuántas noches tendría
+
+182
+00:08:04,654 --> 00:08:06,654
+la reserva uno en la segunda copia?
+
+183
+00:08:07,516 --> 00:08:08,641
+Nueve, claro.
+
+184
+00:08:09,516 --> 00:08:11,491
+Una réplica adicional nos ayudaría
+
+185
+00:08:11,504 --> 00:08:13,204
+si se estropease un servidor.
+
+186
+00:08:14,066 --> 00:08:16,154
+El error de la reserva seguiría ahí.
+
+187
+00:08:17,028 --> 00:08:19,704
+Vamos a observarlo en el entorno de
+prácticas.
+
+188
+00:08:20,616 --> 00:08:23,004
+Comprobad que estáis en vuestro Docker del
+aula,
+
+189
+00:08:23,254 --> 00:08:24,941
+que solo hay un servidor de datos
+
+190
+00:08:24,954 --> 00:08:27,078
+vivo y que el objetivo inicial es uno.
+
+191
+00:08:27,966 --> 00:08:30,178
+Leed la ruta completa en voz alta.
+
+192
+00:08:31,041 --> 00:08:33,328
+Tiene que terminar en el fichero candidato.
+
+193
+00:08:34,203 --> 00:08:36,754
+Si indicáis un directorio, podríais cambiar
+
+194
+00:08:36,766 --> 00:08:38,479
+todos los archivos que contiene.
+
+195
+00:08:39,341 --> 00:08:41,129
+En el listado, justo después de
+
+196
+00:08:41,141 --> 00:08:43,804
+los permisos, tenéis el factor solicitado.
+
+197
+00:08:44,666 --> 00:08:47,791
+Al lado, apuntad las ubicaciones reales del
+bloque.
+
+198
+00:08:48,772 --> 00:08:50,910
+Solo si se cumplen esas condiciones,
+
+199
+00:08:51,072 --> 00:08:53,072
+pedid dos réplicas para el candidato.
+
+200
+00:08:53,934 --> 00:08:55,560
+Utilizad la orden tal y como
+
+201
+00:08:55,572 --> 00:08:57,872
+aparece, sin añadir la opción de espera.
+
+202
+00:08:58,734 --> 00:09:01,234
+Con un único servidor nos quedaríamos
+esperando
+
+203
+00:09:01,247 --> 00:09:03,610
+una segunda ubicación que no puede aparecer.
+
+204
+00:09:04,472 --> 00:09:05,897
+Repetid el listado y el
+
+205
+00:09:05,910 --> 00:09:07,734
+informe sobre ese mismo fichero.
+
+206
+00:09:08,610 --> 00:09:10,660
+Guardad las dos salidas y comprobad que
+
+207
+00:09:10,672 --> 00:09:13,222
+estáis siguiendo el mismo identificador de
+bloque.
+
+208
+00:09:14,160 --> 00:09:16,584
+Aquí tenéis dos líneas del ensayo del aula.
+
+209
+00:09:17,447 --> 00:09:19,347
+Arriba nos avisa de que hemos pedido
+
+210
+00:09:19,360 --> 00:09:21,534
+dos réplicas y ha encontrado una viva.
+
+211
+00:09:22,422 --> 00:09:24,610
+Abajo dice que el estado es saludable.
+
+212
+00:09:25,484 --> 00:09:26,772
+¿Con cuál nos quedamos?
+
+213
+00:09:27,622 --> 00:09:28,472
+Con las dos.
+
+214
+00:09:29,334 --> 00:09:32,072
+El bloque sigue teniendo una ubicación
+accesible
+
+215
+00:09:32,084 --> 00:09:34,222
+y falta otra para alcanzar el objetivo.
+
+216
+00:09:35,072 --> 00:09:37,560
+La última línea, por sí sola, tampoco
+
+217
+00:09:37,572 --> 00:09:40,097
+demuestra que hayamos leído el archivo
+entero.
+
+218
+00:09:40,972 --> 00:09:42,097
+Vamos a leerlo.
+
+219
+00:09:42,972 --> 00:09:45,410
+Mientras falta esa réplica, volcamos el
+
+220
+00:09:45,422 --> 00:09:47,172
+candidato en un archivo local.
+
+221
+00:09:48,047 --> 00:09:49,497
+Solo si la lectura termina
+
+222
+00:09:49,510 --> 00:09:51,297
+bien calculamos las dos huellas.
+
+223
+00:09:52,160 --> 00:09:54,710
+Si coinciden, seguimos recuperando el mismo
+
+224
+00:09:54,722 --> 00:09:56,747
+candidato de sesenta y ocho noches.
+
+225
+00:09:57,622 --> 00:10:00,122
+Si la lectura falla, guardad el mensaje.
+
+226
+00:10:00,984 --> 00:10:02,834
+Y, tanto si ha funcionado como si
+
+227
+00:10:02,847 --> 00:10:05,197
+no, pasad ahora al siguiente paso para
+
+228
+00:10:05,210 --> 00:10:07,797
+devolver el ensayo a su configuración
+inicial.
+
+229
+00:10:08,684 --> 00:10:10,347
+Volvemos a pedir una copia para
+
+230
+00:10:10,360 --> 00:10:13,234
+el mismo candidato y repetimos las
+comprobaciones.
+
+231
+00:10:14,097 --> 00:10:15,610
+Si se os cortó la sesión,
+
+232
+00:10:15,760 --> 00:10:18,210
+recuperad primero vuestra ruta y
+verificadla.
+
+233
+00:10:19,072 --> 00:10:21,097
+Ahora comparad los tres informes.
+
+234
+00:10:21,972 --> 00:10:24,947
+Antes pedíamos una, durante la prueba
+pedimos dos
+
+235
+00:10:24,960 --> 00:10:26,722
+y al final volvemos a pedir una.
+
+236
+00:10:27,597 --> 00:10:30,347
+¿Cuánto ha cambiado el número de ubicaciones
+reales?
+
+237
+00:10:31,222 --> 00:10:31,834
+Nada.
+
+238
+00:10:32,710 --> 00:10:34,034
+Siempre ha habido una.
+
+239
+00:10:34,934 --> 00:10:37,097
+El aviso desaparece porque hemos devuelto
+
+240
+00:10:37,110 --> 00:10:38,847
+el objetivo a su valor inicial.
+
+241
+00:10:39,710 --> 00:10:41,372
+Y aquí está la diferencia entre
+
+242
+00:10:41,384 --> 00:10:42,597
+el ensayo y el hotel.
+
+243
+00:10:43,472 --> 00:10:45,834
+Si el hotel exige dos copias, bajar el
+
+244
+00:10:45,847 --> 00:10:48,497
+objetivo a una dejaría el problema sin
+resolver.
+
+245
+00:10:49,360 --> 00:10:51,172
+Habría que recuperar o añadir otro
+
+246
+00:10:51,184 --> 00:10:53,822
+servidor apto y comprobar las dos
+ubicaciones.
+
+247
+00:10:54,684 --> 00:10:56,697
+Si falla una suma, conservad el
+
+248
+00:10:56,710 --> 00:10:58,360
+error e identificad el bloque.
+
+249
+00:10:59,247 --> 00:11:00,510
+Y si se pierde la única
+
+250
+00:11:00,522 --> 00:11:03,272
+copia, necesitaréis una fuente
+independiente.
+
+251
+00:11:04,147 --> 00:11:06,110
+Conservad las evidencias sin editar
+
+252
+00:11:06,122 --> 00:11:08,010
+los archivos internos del servidor.
+
+253
+00:11:08,884 --> 00:11:10,784
+Volvamos a la llamada de las ocho.
+
+254
+00:11:11,660 --> 00:11:13,322
+¿Qué diríais en tres frases?
+
+255
+00:11:14,197 --> 00:11:15,734
+Yo les diría lo siguiente.
+
+256
+00:11:16,622 --> 00:11:18,310
+Mantenemos en pausa el panel
+
+257
+00:11:18,322 --> 00:11:19,772
+de sesenta y ocho noches.
+
+258
+00:11:20,647 --> 00:11:22,910
+La reserva uno de Laredo ya traía seis
+
+259
+00:11:22,922 --> 00:11:24,697
+noches de más antes de la subida.
+
+260
+00:11:25,672 --> 00:11:28,197
+Abriremos el panel cuando el proceso utilice
+el
+
+261
+00:11:28,210 --> 00:11:31,822
+cierre aprobado y confirmemos veinte
+reservas, sesenta y dos
+
+262
+00:11:31,834 --> 00:11:33,810
+noches en el grupo y doce en Laredo.
+
+263
+00:11:34,697 --> 00:11:37,060
+Y si después de recuperar el aprobado el
+panel
+
+264
+00:11:37,072 --> 00:11:40,034
+sigue mostrando sesenta y ocho, comprobad
+qué ruta
+
+265
+00:11:40,047 --> 00:11:42,997
+está leyendo y si alguna unión duplica las
+reservas.
+
+266
+00:11:43,872 --> 00:11:46,947
+Dejad abierta la terminal, conservad las dos
+rutas,
+
+267
+00:11:47,072 --> 00:11:49,997
+los originales, el manifiesto y las
+descargas.
+
+268
+00:11:50,860 --> 00:11:52,534
+En la próxima práctica vamos a
+
+269
+00:11:52,547 --> 00:11:54,560
+recuperar el cierre en una ruta nueva.
+
+270
+00:11:55,447 --> 00:11:57,110
+Y entonces nos quedará la prueba
+
+271
+00:11:57,122 --> 00:11:58,772
+que de verdad le importa al hotel.
+
+272
+00:11:59,647 --> 00:12:01,897
+¿Puede el proceso volver a trabajar con él?

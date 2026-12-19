@@ -1,0 +1,82 @@
+UT3 · 3.5 · DIAGNÓSTICO Y MANTENIMIENTO DE HDFS
+BDA · IES Ataúlfo Argenta
+Ejemplos ficticios.
+Fuente: https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/mantenimiento/
+
+00:00:00 · ¿Abrimos el panel de las 8:00?
+Faltan unos minutos para las ocho y os llega un mensaje de Sistemas. Hemos revisado el directorio y Hadoop dice que está sano. Estupendo, ¿verdad? Pues justo entonces os llama Finanzas. Oye, ¿abrimos ya el panel de las sesenta y ocho noches? ¿Qué les contestaríais? Antes de darles el visto bueno, vamos a averiguar qué ha comprobado exactamente vuestro compañero.
+
+00:00:26 · Recuperad las predicciones del 3.4
+Recuperad las tres predicciones del vídeo anterior. ¿Podremos leer los dos ficheros completos? ¿Cuál coincidirá con el cierre de las once de la noche? Y si pedimos dos copias, ¿cuántas vamos a encontrar de verdad? Dejad un hueco al lado de cada respuesta. Hoy vais a rellenarlo con una orden, la ruta que habéis consultado y la línea del resultado que os permite defender vuestra conclusión.
+
+00:00:52 · Antes de empezar la guardia
+Abrid el apartado 3.5 junto al vídeo. Vamos a trabajar en la misma terminal del contenedor que utilizasteis para preparar las dos versiones. Ejecutad los bloques de los apuntes de uno en uno. Podéis parar el vídeo cada vez que aparezca una orden. Y un detalle importante. El cambio de replicación que veremos después lo haremos únicamente sobre el candidato de nuestro ensayo temporal en el Docker del aula.
+
+00:01:20 · ¿En qué carpeta estáis?
+Empezamos en local. Comparad la ruta que guarda la variable T con el directorio en el que estáis. Ahí deben aparecer el aprobado, el candidato y el manifiesto. Si la variable está vacía o falta alguno de los archivos, volved al laboratorio del apartado 3.3 y recuperad el punto de partida. Es mucho más fácil resolverlo ahora que después de mezclar dos ensayos distintos.
+
+00:01:45 · Guardad la evidencia de partida
+Ahora comprobad el aprobado con el manifiesto de Finanzas. Si falla, deteneos. Imaginad que para quitar el aviso calculamos una huella nueva y la guardamos encima de la anterior. ¿Con qué demostraríamos luego qué aprobó Finanzas anoche? Por eso vamos a conservar aquella referencia aparte. A continuación, anotad las dos huellas completas. Fijaos en que ya son distintas y todavía no hemos subido nada.
+
+00:02:14 · ¿Qué ajustes utilizará el cliente?
+Pasemos al clúster. Las consultas de configuración nos dicen qué ajustes va a utilizar el cliente. Buscad el servicio del aula, el factor de replicación y el tamaño de bloque. Después, comprobad cuántos bytes cubre cada suma y qué algoritmo se utiliza. Con estos valores, cada fichero de quinientos veintidós bytes cabe en un bloque y necesita dos sumas. ¿Podemos afirmar ya que hay una copia guardada?
+
+00:02:41 · ¿Cuántos destinos están disponibles?
+Todavía no. Una cosa es lo que vamos a pedir y otra lo que hay disponible. Con el informe de administración, comprobad cuántos servidores de datos están activos y cuánto espacio queda. En el entorno básico esperamos uno. Si os aparece el sistema de ficheros local, si el cliente no conecta o si no hay ningún servidor con espacio, revisad el entorno antes de continuar.
+
+00:03:05 · Dos rutas para un mismo ensayo
+Vamos a preparar dos rutas. La variable T identifica nuestra carpeta local. La variable R va a guardar la ruta del ensayo dentro del sistema distribuido. Fijaos en el final de las dos. ¿Veis que se repite el mismo sufijo? Así, aunque todos los equipos de clase hagáis la práctica a la vez, podréis emparejar vuestras descargas con vuestra subida. Anotad las dos rutas que os salgan a vosotros.
+
+00:03:34 · Subid las dos versiones por separado
+Ahora creamos el directorio remoto, subimos las dos versiones y pedimos el listado. Esos dos signos que unen las órdenes hacen que solo pasemos a la siguiente si la anterior termina bien. Si algo falla a mitad de camino, mirad qué ha llegado a crearse antes de repetir la operación. Al final tendréis que encontrar dos nombres diferentes y el mismo tamaño. ¿Recordáis por qué? Tanto el tres como el nueve ocupan un byte.
+
+00:04:02 · Leed el informe desde la ruta hasta el bloque
+Vamos a leer el primer informe de bloques. Os propongo que, de momento, tapéis la última línea. Empezad por el nombre del archivo. Bajad hasta el identificador de su bloque y comprobad la longitud. A continuación buscad cuántas réplicas vivas tiene y en qué servidor están. Repetidlo con el otro archivo y guardad el informe con la palabra antes. Lo vamos a necesitar dentro de un momento.
+
+00:04:29 · ¿Dos bloques equivalen a dos copias del aprobado?
+Si dibujáis lo que habéis encontrado, en el aula os debería quedar un servidor con dos bloques dentro. Escribid en cada uno su identificador real. ¿Tenemos dos copias del aprobado? No. Uno de esos bloques pertenece al candidato. Si perdemos ese servidor, podemos quedarnos sin acceso a los dos ficheros. Revisad también los avisos de bloques ausentes, dañados o con menos réplicas de las previstas.
+
+00:04:57 · ¿Qué suma comunica Hadoop?
+Antes de descargar, pedid a Hadoop la suma de cada fichero. Guardad la ruta, el algoritmo y el valor. Y ahora decidme, ¿qué parte de esa salida compararíais directamente con el manifiesto de Finanzas? Ninguna. Recordad que Hadoop ha combinado información de las sumas de los fragmentos. Finanzas calculó una huella sobre el fichero completo. Para repetir su cálculo necesitamos recuperar los bytes.
+
+00:05:25 · Dos viajes de vuelta
+Vamos a hacer los dos viajes de vuelta. Creamos dos carpetas locales y descargamos cada versión en la suya. Hay algo que, a primera vista, parece una errata. Las dos descargas acaban llamándose aprobado. ¿Por qué? Porque ese es el nombre que va a buscar el manifiesto en cada carpeta. La carpeta nos recuerda de dónde vino cada copia. Si no aparece el mensaje final, guardad el error y deteneos antes de comparar.
+
+00:05:55 · Sistemas · ¿Ha vuelto lo que salió?
+Primera pregunta, la de Sistemas. ¿Ha vuelto lo que salió? En la primera pareja comparamos el aprobado local con su descarga. En la segunda hacemos lo mismo con el candidato. Contrastad también cada pareja con la huella que anotasteis antes de subir. En el ensayo coinciden las dos parejas. Es decir, el candidato ha hecho el viaje de ida y vuelta conservando perfectamente sus nueve noches en la reserva de Laredo.
+
+00:06:24 · Finanzas · ¿Cuál es el cierre autorizado?
+Segunda pregunta, la de Finanzas. ¿Cuál de los dos coincide con lo que aprobamos anoche? Ahora utilizamos la misma referencia en ambas carpetas. El aprobado pasa la prueba y el candidato falla. ¿Se contradice esto con la pantalla anterior? Pensadlo. Hace un momento comparábamos al candidato consigo mismo. Ahora lo estamos comparando con el cierre de Finanzas. Si el mensaje dice que no se pudo abrir el archivo, la comparación sigue pendiente.
+
+00:06:56 · Buscad la diferencia en las descargas
+Veamos dónde está la diferencia. Esta vez comparamos las descargas, que son los archivos que acabamos de recuperar. Buscad la línea del signo menos y la del signo más. La clave sigue siendo uno, el hotel sigue siendo Laredo y tampoco cambian el canal ni el importe. Mirad el cuarto campo. Ahí siguen el tres y el nueve. La diferencia que habíamos visto antes de subir ha vuelto con el candidato.
+
+00:07:24 · ¿Dónde están las seis noches de más?
+Ejecutad el recuento de los apuntes y haced una resta conmigo. En el aprobado, sesenta y dos noches menos las doce de Laredo nos dejan cincuenta. En el candidato, sesenta y ocho menos dieciocho, otras cincuenta. Laredo explica toda la diferencia neta. Ahora bien, ¿podrían dos hoteles haberse compensado entre sí? Sí. Por eso también nos interesa la comparación línea a línea, que en este caso solo ha señalado una reserva.
+
+00:07:55 · ¿Otra réplica corregiría la reserva?
+En ese momento llama dirección y propone guardar dos copias del candidato para que esto no vuelva a pasar. Antes de tocar nada, ¿cuántas noches tendría la reserva uno en la segunda copia? Nueve, claro. Una réplica adicional nos ayudaría si se estropease un servidor. El error de la reserva seguiría ahí. Vamos a observarlo en el entorno de prácticas.
+
+00:08:20 · Antes · Verificad el destino
+Comprobad que estáis en vuestro Docker del aula, que solo hay un servidor de datos vivo y que el objetivo inicial es uno. Leed la ruta completa en voz alta. Tiene que terminar en el fichero candidato. Si indicáis un directorio, podríais cambiar todos los archivos que contiene. En el listado, justo después de los permisos, tenéis el factor solicitado. Al lado, apuntad las ubicaciones reales del bloque.
+
+00:08:48 · Durante · Pedid una segunda réplica
+Solo si se cumplen esas condiciones, pedid dos réplicas para el candidato. Utilizad la orden tal y como aparece, sin añadir la opción de espera. Con un único servidor nos quedaríamos esperando una segunda ubicación que no puede aparecer. Repetid el listado y el informe sobre ese mismo fichero. Guardad las dos salidas y comprobad que estáis siguiendo el mismo identificador de bloque.
+
+00:09:13 · ¿Qué significa HEALTHY en este informe?
+Aquí tenéis dos líneas del ensayo del aula. Arriba nos avisa de que hemos pedido dos réplicas y ha encontrado una viva. Abajo dice que el estado es saludable. ¿Con cuál nos quedamos? Con las dos. El bloque sigue teniendo una ubicación accesible y falta otra para alcanzar el objetivo. La última línea, por sí sola, tampoco demuestra que hayamos leído el archivo entero. Vamos a leerlo.
+
+00:09:42 · ¿Se puede leer mientras falta una copia?
+Mientras falta esa réplica, volcamos el candidato en un archivo local. Solo si la lectura termina bien calculamos las dos huellas. Si coinciden, seguimos recuperando el mismo candidato de sesenta y ocho noches. Si la lectura falla, guardad el mensaje. Y, tanto si ha funcionado como si no, pasad ahora al siguiente paso para devolver el ensayo a su configuración inicial.
+
+00:10:08 · Después · Restableced el factor inicial
+Volvemos a pedir una copia para el mismo candidato y repetimos las comprobaciones. Si se os cortó la sesión, recuperad primero vuestra ruta y verificadla. Ahora comparad los tres informes. Antes pedíamos una, durante la prueba pedimos dos y al final volvemos a pedir una. ¿Cuánto ha cambiado el número de ubicaciones reales? Nada. Siempre ha habido una. El aviso desaparece porque hemos devuelto el objetivo a su valor inicial.
+
+00:10:39 · ¿Cuándo podemos cerrar el aviso?
+Y aquí está la diferencia entre el ensayo y el hotel. Si el hotel exige dos copias, bajar el objetivo a una dejaría el problema sin resolver. Habría que recuperar o añadir otro servidor apto y comprobar las dos ubicaciones. Si falla una suma, conservad el error e identificad el bloque. Y si se pierde la única copia, necesitaréis una fuente independiente. Conservad las evidencias sin editar los archivos internos del servidor.
+
+00:11:08 · El parte de las 8:00 en tres frases
+Volvamos a la llamada de las ocho. ¿Qué diríais en tres frases? Yo les diría lo siguiente. Mantenemos en pausa el panel de sesenta y ocho noches. La reserva uno de Laredo ya traía seis noches de más antes de la subida. Abriremos el panel cuando el proceso utilice el cierre aprobado y confirmemos veinte reservas, sesenta y dos noches en el grupo y doce en Laredo.
+
+00:11:34 · Dejad preparado el laboratorio del 3.6
+Y si después de recuperar el aprobado el panel sigue mostrando sesenta y ocho, comprobad qué ruta está leyendo y si alguna unión duplica las reservas. Dejad abierta la terminal, conservad las dos rutas, los originales, el manifiesto y las descargas. En la próxima práctica vamos a recuperar el cierre en una ruta nueva. Y entonces nos quedará la prueba que de verdad le importa al hotel. ¿Puede el proceso volver a trabajar con él?
