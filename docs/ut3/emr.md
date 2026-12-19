@@ -22,6 +22,17 @@ Vuestra tarea es preparar un **manual gráfico de guardia** que permita a otro e
 
     Este taller es de consulta. No tenéis que crear ni terminar clústeres, cambiar permisos, editar los XML o subir el CSV a una cuenta personal.
 
+## Vídeo introductorio
+
+**HDFS conserva dos copias sanas del cierre de 62 noches. ¿Por qué sigue mostrando 68 el panel?** Seguid la ruta que utiliza el proceso y preparad las cuatro fichas del manual de guardia. En el caso simulado, decidid qué debe quedar disponible cuando termine el clúster a las 8:15.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/taller-aws-emr-portada.jpg" aria-label="Taller de configuración en AWS EMR. ¿Por qué vuelven las seis noches de más?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/taller-aws-emr.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/taller-aws-emr.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/taller-aws-emr.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/taller-aws-emr.es.srt){target="_blank" rel="noopener"}
+
 ## 1. Identificad el sistema de ficheros
 
 ### Del portátil del aula a los nodos de EMR
