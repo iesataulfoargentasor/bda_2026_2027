@@ -1,0 +1,1058 @@
+1
+00:00:00,100 --> 00:00:02,050
+¿Os acordáis de la reserva de Laredo?
+
+2
+00:00:02,925 --> 00:00:05,162
+Finanzas había aprobado tres noches y
+
+3
+00:00:05,175 --> 00:00:06,712
+en el panel aparecían nueve.
+
+4
+00:00:07,600 --> 00:00:09,638
+Pues bien, imaginad que un compañero
+
+5
+00:00:09,650 --> 00:00:11,588
+se acerca a vuestra mesa, mira la
+
+6
+00:00:11,600 --> 00:00:13,312
+terminal y os dice lo siguiente.
+
+7
+00:00:14,188 --> 00:00:16,812
+Oye, si hemos entrado en el contenedor que
+se
+
+8
+00:00:16,825 --> 00:00:19,362
+llama NameNode, ¿cómo es que el NameNode ha
+
+9
+00:00:19,375 --> 00:00:21,962
+dejado pasar un fichero con seis noches de
+más?
+
+10
+00:00:22,850 --> 00:00:24,700
+Antes de contestarle, coged un
+
+11
+00:00:24,712 --> 00:00:26,525
+papel y dibujad tres elementos.
+
+12
+00:00:27,388 --> 00:00:29,162
+A la izquierda, el cliente.
+
+13
+00:00:30,038 --> 00:00:31,588
+Arriba, el NameNode.
+
+14
+00:00:32,450 --> 00:00:34,262
+Y a la derecha, el DataNode.
+
+15
+00:00:35,138 --> 00:00:37,412
+Ahora trazad el camino que creéis que siguen
+
+16
+00:00:37,425 --> 00:00:40,512
+los quinientos veintidós bytes del cierre
+cuando lo subimos.
+
+17
+00:00:41,388 --> 00:00:42,762
+¿Pasan primero por arriba o
+
+18
+00:00:42,775 --> 00:00:44,312
+van directamente a la derecha?
+
+19
+00:00:45,175 --> 00:00:46,938
+Guardad el dibujo, que dentro de
+
+20
+00:00:46,950 --> 00:00:48,600
+un momento vamos a volver a él.
+
+21
+00:00:49,488 --> 00:00:52,225
+Para empezar, fijaos en estas tres órdenes.
+
+22
+00:00:53,125 --> 00:00:55,525
+Las podríamos escribir en la misma terminal.
+
+23
+00:00:56,400 --> 00:00:58,062
+La primera es la que utilizamos
+
+24
+00:00:58,075 --> 00:00:59,850
+para calcular la huella del cierre.
+
+25
+00:01:00,750 --> 00:01:02,425
+Si os lleváis el fichero a casa
+
+26
+00:01:02,438 --> 00:01:04,112
+y tenéis esa herramienta en vuestro
+
+27
+00:01:04,125 --> 00:01:07,462
+portátil, podéis calcular exactamente la
+misma huella.
+
+28
+00:01:08,338 --> 00:01:11,212
+Ni siquiera os hace falta estar conectados
+al hotel.
+
+29
+00:01:12,088 --> 00:01:14,262
+Entonces, ¿quién hizo aquel cálculo?
+
+30
+00:01:15,125 --> 00:01:17,638
+El programa que lanzasteis desde la consola.
+
+31
+00:01:18,512 --> 00:01:21,112
+En cambio, con la segunda orden le pedimos
+
+32
+00:01:21,125 --> 00:01:23,012
+al cliente de Hadoop que nos enseñe
+
+33
+00:01:23,025 --> 00:01:25,200
+qué hay en la raíz del sistema distribuido.
+
+34
+00:01:26,075 --> 00:01:27,875
+Para eso consulta al NameNode.
+
+35
+00:01:28,738 --> 00:01:32,112
+Nos devuelve nombres, permisos y otros datos
+del listado.
+
+36
+00:01:32,988 --> 00:01:35,512
+¿Os imagináis tener que descargar los
+quinientos
+
+37
+00:01:35,525 --> 00:01:37,675
+gigas del histórico cada vez que quisiéramos
+
+38
+00:01:37,688 --> 00:01:40,050
+ver qué ficheros hay en una carpeta?
+
+39
+00:01:40,925 --> 00:01:42,725
+Precisamente por eso nos interesa
+
+40
+00:01:42,738 --> 00:01:44,562
+separar el catálogo del contenido.
+
+41
+00:01:45,438 --> 00:01:47,338
+Y ahora mirad la tercera orden.
+
+42
+00:01:48,200 --> 00:01:50,038
+Aquí sí queremos mover los bytes.
+
+43
+00:01:50,900 --> 00:01:53,075
+De momento, leedla conmigo, que la
+
+44
+00:01:53,088 --> 00:01:55,475
+subida la haremos en el apartado 3.5.
+
+45
+00:01:56,338 --> 00:01:58,450
+A la izquierda tenemos el fichero local y
+
+46
+00:01:58,462 --> 00:02:00,375
+a la derecha el directorio de destino.
+
+47
+00:02:01,250 --> 00:02:02,738
+¿Y cómo sabe el cliente que
+
+48
+00:02:02,750 --> 00:02:04,975
+esa ruta corresponde al clúster del aula?
+
+49
+00:02:05,850 --> 00:02:07,600
+Porque consulta la configuración
+
+50
+00:02:07,612 --> 00:02:09,750
+del sistema de ficheros predeterminado.
+
+51
+00:02:10,625 --> 00:02:12,938
+Imaginad que mañana instalamos ese mismo
+
+52
+00:02:12,950 --> 00:02:15,338
+cliente en un ordenador de Finanzas, con
+
+53
+00:02:15,350 --> 00:02:18,388
+la configuración adecuada, conexión y
+permisos.
+
+54
+00:02:19,250 --> 00:02:21,525
+¿Qué tendríamos que cambiar en vuestro
+dibujo?
+
+55
+00:02:22,388 --> 00:02:24,538
+El lugar desde el que sale la petición.
+
+56
+00:02:25,400 --> 00:02:27,438
+El servicio que lleva el catálogo y el
+
+57
+00:02:27,450 --> 00:02:30,900
+que conserva los bloques pueden seguir
+exactamente donde estaban.
+
+58
+00:02:31,762 --> 00:02:32,962
+Ya veis por qué el nombre
+
+59
+00:02:32,975 --> 00:02:35,175
+del contenedor nos daba una pista bastante
+
+60
+00:02:35,188 --> 00:02:37,050
+pobre sobre quién hacía cada tarea.
+
+61
+00:02:37,962 --> 00:02:40,438
+Vamos a seguir la escritura paso a paso.
+
+62
+00:02:41,325 --> 00:02:43,300
+Dibujad en azul la primera flecha.
+
+63
+00:02:44,200 --> 00:02:46,038
+El cliente le pide al NameNode
+
+64
+00:02:46,050 --> 00:02:47,562
+que le deje crear el fichero.
+
+65
+00:02:48,438 --> 00:02:50,550
+El NameNode comprueba la ruta, los
+
+66
+00:02:50,562 --> 00:02:52,788
+permisos y las condiciones de creación.
+
+67
+00:02:53,662 --> 00:02:56,138
+Si todo encaja, registra que hay una
+
+68
+00:02:56,150 --> 00:02:58,025
+escritura en curso y le concede al
+
+69
+00:02:58,038 --> 00:03:00,675
+cliente el derecho temporal a seguir
+escribiendo.
+
+70
+00:03:01,550 --> 00:03:03,775
+Hasta aquí, ¿cuántas noches ha contado?
+
+71
+00:03:04,638 --> 00:03:05,412
+Ninguna.
+
+72
+00:03:06,338 --> 00:03:08,425
+Mientras tanto, el cliente puede ir
+
+73
+00:03:08,438 --> 00:03:10,150
+preparando los datos en memoria.
+
+74
+00:03:11,012 --> 00:03:12,838
+Y aquí os propongo una pregunta.
+
+75
+00:03:13,688 --> 00:03:16,262
+Ya tiene los primeros quinientos doce bytes
+y sabe
+
+76
+00:03:16,275 --> 00:03:18,800
+qué algoritmo va a utilizar, pero todavía no
+
+77
+00:03:18,812 --> 00:03:21,675
+conoce la dirección del servidor que
+recibirá el bloque.
+
+78
+00:03:22,612 --> 00:03:25,075
+¿Tiene que esperar para calcular la primera
+suma?
+
+79
+00:03:25,938 --> 00:03:28,988
+Pensad un momento qué datos intervienen en
+ese cálculo.
+
+80
+00:03:29,862 --> 00:03:31,438
+Para calcularla le basta con el
+
+81
+00:03:31,450 --> 00:03:33,575
+contenido del fragmento y el algoritmo.
+
+82
+00:03:34,450 --> 00:03:37,325
+La dirección del servidor le hará falta para
+enviarlo.
+
+83
+00:03:38,200 --> 00:03:39,800
+Así que el cliente calcula un
+
+84
+00:03:39,812 --> 00:03:42,012
+primer código para los quinientos doce bytes
+
+85
+00:03:42,025 --> 00:03:43,775
+y otro para los diez restantes.
+
+86
+00:03:44,638 --> 00:03:46,475
+Cada código ocupa cuatro bytes.
+
+87
+00:03:47,350 --> 00:03:48,762
+En total, ocho bytes de
+
+88
+00:03:48,775 --> 00:03:51,012
+comprobación, sin contar la cabecera.
+
+89
+00:03:51,875 --> 00:03:54,675
+¿Y cuántos bloques necesitamos para guardar
+el cierre?
+
+90
+00:03:55,550 --> 00:03:56,375
+Solo uno.
+
+91
+00:03:57,275 --> 00:03:58,788
+En el aula caben hasta ciento
+
+92
+00:03:58,800 --> 00:04:00,638
+veintiocho mebibytes en un bloque.
+
+93
+00:04:01,512 --> 00:04:04,338
+Fijaos en que estamos contando cosas
+distintas.
+
+94
+00:04:05,200 --> 00:04:06,175
+El bloque es lo que
+
+95
+00:04:06,188 --> 00:04:07,888
+se distribuye y se replica.
+
+96
+00:04:08,762 --> 00:04:11,600
+El fragmento delimita qué bytes comprueba
+cada suma.
+
+97
+00:04:12,462 --> 00:04:14,350
+Y el paquete sirve para transportar
+
+98
+00:04:14,362 --> 00:04:15,825
+datos y sumas por la red.
+
+99
+00:04:16,688 --> 00:04:18,575
+Así que, aunque haya dos sumas,
+
+100
+00:04:18,700 --> 00:04:20,888
+de ahí no podemos deducir cuántos paquetes
+
+101
+00:04:20,900 --> 00:04:23,038
+han viajado ni cuántas copias tenemos.
+
+102
+00:04:24,100 --> 00:04:25,438
+Volvamos al dibujo.
+
+103
+00:04:26,300 --> 00:04:28,062
+Añadid otra petición en azul.
+
+104
+00:04:28,962 --> 00:04:31,425
+El cliente solicita un bloque y el NameNode
+
+105
+00:04:31,438 --> 00:04:34,338
+le devuelve un identificador y los destinos
+elegidos.
+
+106
+00:04:35,200 --> 00:04:37,500
+Para decidirlo tiene en cuenta cuántas
+copias
+
+107
+00:04:37,512 --> 00:04:39,950
+se piden, qué servidores están disponibles
+
+108
+00:04:39,962 --> 00:04:42,538
+y qué espacio tienen, entre otras cosas.
+
+109
+00:04:43,412 --> 00:04:45,600
+En el aula tenemos un único DataNode.
+
+110
+00:04:46,475 --> 00:04:47,688
+Lo vamos a llamar A.
+
+111
+00:04:48,562 --> 00:04:50,375
+Ahora sí, cambiad de color.
+
+112
+00:04:51,262 --> 00:04:53,700
+En naranja dibujad el viaje de los datos.
+
+113
+00:04:54,575 --> 00:04:56,675
+Salen del cliente y van directamente
+
+114
+00:04:56,688 --> 00:04:58,688
+al servidor A, junto con sus sumas.
+
+115
+00:04:59,575 --> 00:05:02,088
+¿Habíais hecho pasar el fichero por el
+NameNode?
+
+116
+00:05:02,962 --> 00:05:05,112
+Si es así, corregid esa flecha.
+
+117
+00:05:06,062 --> 00:05:08,325
+El NameNode nos ha dicho dónde escribir.
+
+118
+00:05:09,200 --> 00:05:11,012
+Los quinientos veintidós bytes del
+
+119
+00:05:11,025 --> 00:05:12,650
+cierre han seguido otro camino.
+
+120
+00:05:13,525 --> 00:05:15,600
+En el servidor A se guarda la réplica del
+
+121
+00:05:15,612 --> 00:05:18,288
+bloque y, a su lado, un fichero de metadatos
+
+122
+00:05:18,300 --> 00:05:20,725
+con la cabecera y las sumas de los
+fragmentos.
+
+123
+00:05:21,600 --> 00:05:22,862
+A medida que se procesan
+
+124
+00:05:22,875 --> 00:05:25,338
+los paquetes, vuelven las confirmaciones.
+
+125
+00:05:26,200 --> 00:05:28,425
+Al terminar, el cliente solicita al
+
+126
+00:05:28,438 --> 00:05:30,275
+NameNode que complete el fichero.
+
+127
+00:05:31,138 --> 00:05:33,362
+Por tanto, que nos hayan dejado empezar a
+
+128
+00:05:33,375 --> 00:05:36,525
+escribir tampoco garantiza que hayamos
+conseguido terminar.
+
+129
+00:05:37,412 --> 00:05:39,138
+Vamos a ordenar las pistas.
+
+130
+00:05:40,038 --> 00:05:41,438
+Si quiero saber dónde está
+
+131
+00:05:41,450 --> 00:05:43,388
+el bloque, consulto al NameNode.
+
+132
+00:05:44,250 --> 00:05:47,025
+Si quiero comprobar un fragmento al leerlo,
+utilizo
+
+133
+00:05:47,038 --> 00:05:49,325
+la información que acompaña a la réplica.
+
+134
+00:05:50,200 --> 00:05:51,625
+Y si me llama Finanzas y me
+
+135
+00:05:51,638 --> 00:05:53,512
+pregunta si he recuperado el cierre de
+
+136
+00:05:53,525 --> 00:05:55,638
+las once de la noche, ¿qué necesito?
+
+137
+00:05:56,500 --> 00:06:00,025
+Exacto, el manifiesto que guardamos en el
+apartado anterior.
+
+138
+00:06:00,912 --> 00:06:03,750
+Y con esto ya podemos contestar a nuestro
+compañero.
+
+139
+00:06:04,612 --> 00:06:06,638
+Si en lugar del aprobado le entregamos
+
+140
+00:06:06,650 --> 00:06:08,475
+al cliente el candidato, ¿con qué
+
+141
+00:06:08,488 --> 00:06:10,488
+cifra va a calcular la primera suma?
+
+142
+00:06:11,350 --> 00:06:12,862
+Con el nueve que ha recibido.
+
+143
+00:06:13,738 --> 00:06:15,338
+El candidato tendrá su propio
+
+144
+00:06:15,350 --> 00:06:17,362
+bloque y sus propias comprobaciones.
+
+145
+00:06:18,238 --> 00:06:21,038
+Podemos recuperar perfectamente esas nueve
+noches y
+
+146
+00:06:21,050 --> 00:06:23,175
+seguir teniendo un problema en el informe.
+
+147
+00:06:24,050 --> 00:06:27,025
+La decisión de publicar el panel sigue
+siendo nuestra.
+
+148
+00:06:27,888 --> 00:06:29,900
+Ahora imaginad que alguien os dice que,
+
+149
+00:06:30,150 --> 00:06:31,425
+como hay dos ficheros en la
+
+150
+00:06:31,438 --> 00:06:33,925
+carpeta, ya tenemos dos copias del cierre.
+
+151
+00:06:34,812 --> 00:06:36,350
+Vamos a ponerlo a prueba.
+
+152
+00:06:37,212 --> 00:06:39,300
+Si se estropea el único disco en el que
+
+153
+00:06:39,312 --> 00:06:42,400
+están los dos, ¿cuál podríamos leer desde
+otro servidor?
+
+154
+00:06:43,275 --> 00:06:44,050
+Ninguno.
+
+155
+00:06:44,975 --> 00:06:48,288
+Tenemos dos versiones distintas, cada una
+con su bloque.
+
+156
+00:06:49,175 --> 00:06:52,012
+Para disponer de dos réplicas del aprobado
+necesitamos
+
+157
+00:06:52,025 --> 00:06:55,050
+conservar ese mismo bloque en dos servidores
+distintos.
+
+158
+00:06:55,912 --> 00:06:57,712
+Supongamos que el hotel dispone de
+
+159
+00:06:57,725 --> 00:07:00,000
+un segundo servidor, al que llamaremos B.
+
+160
+00:07:00,875 --> 00:07:03,412
+El NameNode nos devuelve los dos destinos.
+
+161
+00:07:04,288 --> 00:07:06,088
+Seguid las flechas naranjas.
+
+162
+00:07:06,950 --> 00:07:09,125
+El cliente envía el paquete a A y, a
+
+163
+00:07:09,138 --> 00:07:11,438
+medida que lo recibe, A lo reenvía a B.
+
+164
+00:07:12,325 --> 00:07:14,650
+Es lo que llamamos una cadena de escritura.
+
+165
+00:07:15,538 --> 00:07:18,138
+Así evitamos que el portátil de Finanzas
+tenga
+
+166
+00:07:18,150 --> 00:07:20,438
+que enviar dos veces el fichero completo.
+
+167
+00:07:21,312 --> 00:07:22,425
+¿Y cómo sabemos que el
+
+168
+00:07:22,438 --> 00:07:24,075
+paquete ha recorrido la cadena?
+
+169
+00:07:24,950 --> 00:07:27,588
+Ahora seguid las flechas en sentido
+contrario.
+
+170
+00:07:28,462 --> 00:07:30,962
+B confirma a A y A confirma al cliente.
+
+171
+00:07:31,838 --> 00:07:35,088
+Esas confirmaciones se conocen como acuses
+de recibo.
+
+172
+00:07:35,950 --> 00:07:37,600
+Queda por completar el fichero y,
+
+173
+00:07:37,712 --> 00:07:40,112
+por supuesto, contrastarlo con Finanzas.
+
+174
+00:07:40,988 --> 00:07:42,638
+Para volver al dibujo del aula,
+
+175
+00:07:42,788 --> 00:07:44,450
+tapad con la mano el servidor B.
+
+176
+00:07:44,462 --> 00:07:45,775
+¿Qué flechas desaparecen?
+
+177
+00:07:46,638 --> 00:07:48,938
+¿Sigue haciendo falta calcular las sumas?
+
+178
+00:07:49,812 --> 00:07:50,662
+Claro que sí.
+
+179
+00:07:51,538 --> 00:07:53,675
+Vamos a verlo al descargar el cierre.
+
+180
+00:07:54,562 --> 00:07:56,988
+Primero, el cliente pregunta al NameNode
+
+181
+00:07:57,000 --> 00:07:58,488
+dónde se encuentra el bloque.
+
+182
+00:07:59,375 --> 00:08:02,475
+Después, se conecta a una de las réplicas
+disponibles
+
+183
+00:08:02,488 --> 00:08:05,350
+y recibe los datos y la información de
+verificación.
+
+184
+00:08:06,225 --> 00:08:09,025
+Durante una lectura normal, vuelve a
+calcular las
+
+185
+00:08:09,038 --> 00:08:11,125
+sumas y las compara con las recibidas.
+
+186
+00:08:11,988 --> 00:08:13,275
+Fijaos en que ahora los
+
+187
+00:08:13,288 --> 00:08:15,012
+datos viajan hacia el cliente.
+
+188
+00:08:15,888 --> 00:08:17,550
+¿Y si una suma no coincide?
+
+189
+00:08:18,425 --> 00:08:22,162
+Si tenemos otra réplica disponible, el
+cliente puede intentar
+
+190
+00:08:22,175 --> 00:08:25,038
+leer de ella y comunicar la incidencia al
+NameNode.
+
+191
+00:08:25,900 --> 00:08:28,150
+En cambio, si falla la única copia del
+
+192
+00:08:28,162 --> 00:08:30,375
+aula, no hay una segunda a la que acudir.
+
+193
+00:08:31,238 --> 00:08:34,487
+¿Podríamos reconstruir los quinientos doce
+bytes originales a
+
+194
+00:08:34,500 --> 00:08:36,362
+partir de los cuatro bytes de la suma?
+
+195
+00:08:37,225 --> 00:08:37,737
+No.
+
+196
+00:08:38,600 --> 00:08:40,850
+Necesitaríamos una copia sana, por
+
+197
+00:08:40,862 --> 00:08:42,900
+ejemplo, la que custodia Finanzas.
+
+198
+00:08:43,876 --> 00:08:45,414
+Por cierto, ¿cómo sabe el
+
+199
+00:08:45,426 --> 00:08:47,364
+NameNode qué servidores siguen ahí?
+
+200
+00:08:48,238 --> 00:08:49,576
+De vez en cuando recibe
+
+201
+00:08:49,588 --> 00:08:51,276
+una señal que llamamos latido.
+
+202
+00:08:52,151 --> 00:08:54,101
+Además, recibe informes de los
+
+203
+00:08:54,114 --> 00:08:56,038
+bloques que conserva cada servidor.
+
+204
+00:08:56,901 --> 00:08:58,964
+Imaginad que A deja de comunicarse.
+
+205
+00:08:59,838 --> 00:09:01,501
+Si queda una copia sana en B
+
+206
+00:09:01,514 --> 00:09:04,114
+y hay otro destino adecuado, el NameNode
+puede
+
+207
+00:09:04,126 --> 00:09:06,101
+ordenar que se haga una nueva copia.
+
+208
+00:09:06,964 --> 00:09:08,938
+La transferencia vuelve a producirse
+
+209
+00:09:08,951 --> 00:09:10,526
+entre los servidores de datos.
+
+210
+00:09:11,401 --> 00:09:14,338
+Mirad ahora estas tres líneas del ensayo del
+aula.
+
+211
+00:09:15,238 --> 00:09:17,476
+Solo hay un servidor de datos activo.
+
+212
+00:09:18,338 --> 00:09:20,988
+Hemos pedido dos copias y hay una
+disponible.
+
+213
+00:09:21,864 --> 00:09:24,788
+Sin embargo, abajo aparece un estado
+saludable.
+
+214
+00:09:25,651 --> 00:09:26,914
+¿Es una contradicción?
+
+215
+00:09:27,801 --> 00:09:30,088
+El bloque sigue siendo accesible, pero
+
+216
+00:09:30,101 --> 00:09:32,514
+falta una copia para alcanzar el objetivo.
+
+217
+00:09:33,364 --> 00:09:34,964
+Si mañana se pierde la única
+
+218
+00:09:34,976 --> 00:09:36,964
+que tenemos, ¿de dónde vamos a leer?
+
+219
+00:09:37,838 --> 00:09:39,376
+Por eso conviene mirar también
+
+220
+00:09:39,388 --> 00:09:41,614
+el contador de réplicas insuficientes.
+
+221
+00:09:42,488 --> 00:09:44,464
+Volvamos a las seis noches de más.
+
+222
+00:09:45,376 --> 00:09:47,676
+Esta vez las letras representan huellas.
+
+223
+00:09:48,526 --> 00:09:50,001
+A es la del cierre aprobado
+
+224
+00:09:50,014 --> 00:09:51,214
+y B la del candidato.
+
+225
+00:09:52,076 --> 00:09:54,088
+Tapad la última columna de la tabla y
+
+226
+00:09:54,101 --> 00:09:56,388
+buscad la primera diferencia de cada fila.
+
+227
+00:09:57,264 --> 00:09:58,701
+En la primera, el cambio
+
+228
+00:09:58,714 --> 00:10:00,126
+ya estaba antes de subir.
+
+229
+00:10:00,976 --> 00:10:03,651
+En la segunda, revisad la ruta, la versión y
+
+230
+00:10:03,664 --> 00:10:05,951
+la hora del envío antes de culpar al disco.
+
+231
+00:10:06,814 --> 00:10:08,914
+Y en la tercera, ¿por qué da sesenta
+
+232
+00:10:08,926 --> 00:10:11,151
+y ocho si hemos recuperado sesenta y dos?
+
+233
+00:10:12,038 --> 00:10:15,388
+Yo empezaría preguntando qué fichero leyó
+realmente el panel.
+
+234
+00:10:16,264 --> 00:10:18,714
+Si fue el aprobado, miraría si al unir
+
+235
+00:10:18,726 --> 00:10:21,401
+las reservas con los cobros se duplicó
+alguna fila
+
+236
+00:10:21,414 --> 00:10:23,776
+o si el panel muestra un resultado anterior.
+
+237
+00:10:23,951 --> 00:10:26,926
+Para preparar la próxima práctica, guardad
+la ruta de
+
+238
+00:10:26,938 --> 00:10:29,964
+trabajo y comprobad que seguís teniendo los
+tres archivos.
+
+239
+00:10:30,851 --> 00:10:32,664
+De momento, dejad la subida y
+
+240
+00:10:32,676 --> 00:10:34,688
+la descarga para el siguiente apartado.
+
+241
+00:10:35,551 --> 00:10:38,014
+Por último, consultad la configuración
+
+242
+00:10:38,026 --> 00:10:39,351
+y el informe del clúster.
+
+243
+00:10:40,201 --> 00:10:41,976
+Si os aparece el sistema local
+
+244
+00:10:41,988 --> 00:10:43,851
+o no hay servidores de datos activos,
+
+245
+00:10:43,976 --> 00:10:46,126
+revisad el entorno antes de continuar.
+
+246
+00:10:47,001 --> 00:10:49,064
+Y dejad escrita vuestra predicción.
+
+247
+00:10:49,914 --> 00:10:51,888
+¿Se podrán leer las dos versiones?
+
+248
+00:10:52,751 --> 00:10:54,551
+¿Cuál coincidirá con Finanzas?
+
+249
+00:10:55,426 --> 00:10:57,088
+Y si pedimos dos copias con un
+
+250
+00:10:57,101 --> 00:11:00,126
+único servidor, ¿cuántas ubicaciones veremos
+de verdad?
+
+251
+00:11:01,014 --> 00:11:02,764
+En el próximo apartado vamos a
+
+252
+00:11:02,776 --> 00:11:04,838
+comprobarlo con vuestro propio clúster.
