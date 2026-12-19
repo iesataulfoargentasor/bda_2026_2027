@@ -25,6 +25,17 @@ Recuperad las predicciones del [3.4](servidor.md). Dejad una columna libre junto
 !!! tip "Cómo trabajar en esta página"
     Ejecutad los bloques Bash por orden, uno a uno, en la misma terminal. Leed la salida antes de abrir cada explicación. Guardad la orden, la ruta y las líneas que justifican vuestra conclusión para la [fase 3 de la práctica integradora](practica-integradora.md). Los ejemplos de salida están abreviados. Utilizad en vuestro informe los valores de vuestro ensayo.
 
+## Vídeo introductorio
+
+**HDFS indica `HEALTHY`. ¿Abriríais el panel de 68 noches?** Acompañad al equipo de guardia en la subida y la descarga de los dos CSV. Comparad cada descarga con su origen y con el manifiesto de Finanzas. Después, seguid el mismo bloque antes, durante y después de pedir una segunda réplica en el Docker del aula.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/diagnostico-hdfs-portada.jpg" aria-label="3.5 Diagnóstico y mantenimiento de HDFS. ¿Abrimos el panel de las 8:00?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/diagnostico-hdfs.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+[Descargar el vídeo](../assets/ut3/diagnostico-hdfs.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/diagnostico-hdfs.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/diagnostico-hdfs.es.srt){target="_blank" rel="noopener"}
+
 ## 1. Comprobad el entorno
 
 ### ¿Desde dónde estamos trabajando?
