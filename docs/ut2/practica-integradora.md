@@ -68,7 +68,7 @@ Una captura sin la operación y sin la interpretación no acredita el criterio. 
 Los datos son **ficticios** y son otro conjunto, distinto de los ficheros pequeños de los apartados 2.2 a 2.9. El generador y el contrato de totales viajan en la plantilla, en `datos/generar_cierre.py` y `datos/totales_esperados.json`. Los mismos archivos están en el sitio: [generar_cierre.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/generar_cierre.py) y [totales_esperados.json](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/totales_esperados.json).
 
 !!! tip "Elegid una sola ruta de generación"
-    Si trabajáis en la plantilla, seguid las instrucciones de abajo. Para generar el mismo lote en `bda-laboratorios`, ejecutad `python practicas/generar_cierre.py --perfil aula --salida evidencias/bruto --comprobar practicas/totales_esperados.json` y trasladad los ficheros de `evidencias/bruto/` a `datos/bruto/` de la plantilla. No volváis a generar el lote.
+    Si trabajáis en la plantilla, seguid las instrucciones de abajo. Si preferís usar `bda-laboratorios`, seguid el [paso 2 de la videoguía del cierre](https://iesataulfoargentasor.github.io/bda-laboratorios/cierre/#2-prepara-la-entrada-de-evaluacion). Primero generad el lote y después verificadlo con `--comprobar`. Copiad los cuatro CSV de `evidencias/bruto/` a `datos/bruto/` de la plantilla en vuestro equipo. No volváis a generar el lote.
 
 La semilla es **2026** y el perfil por defecto es `aula`. Quien ejecuta el generador sin cambiar argumentos obtiene los mismos totales. El bruto se escribe en `datos/bruto/` y no se sube. No hace falta escribir las filas a mano, ni inventar otro volumen, otra semilla u otros hoteles.
 
