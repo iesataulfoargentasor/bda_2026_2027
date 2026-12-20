@@ -8,6 +8,10 @@ tags:
 
 # RA3 y criterios de evaluación
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la guía de UT3](https://iesataulfoargentasor.github.io/bda-laboratorios/ut3/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+
 ## Resultado de aprendizaje 3
 
 **RA3.** Genera mecanismos de integridad de los datos, comprobando su mantenimiento en los sistemas de ficheros distribuidos y valorando la sobrecarga que conlleva en el tratamiento de los datos.

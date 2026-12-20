@@ -8,6 +8,11 @@ tags:
 
 # 3.1 Calidad e integridad
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/calidad/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 **Son las 7:40 y tenéis dos cifras encima de la mesa.** Finanzas cerró ayer con 62 noches. El panel de dirección muestra 68. En ambos casos aparecen 20 reservas. Sistemas acaba de confirmar que HDFS indica `HEALTHY`.
 
 Volved al [mensaje de Finanzas](index.md#el-caso-de-las-seis-noches-de-mas). Imaginad que llamáis a recepción y os preguntan «¿Qué reserva queréis que revise?». Con la información que tenéis ahora, ¿sabríais responder?
@@ -16,7 +21,7 @@ En este apartado vais a **pasar de una diferencia de seis noches a una reserva c
 
 ## Vídeo introductorio
 
-**¿De dónde salen las seis noches de más?** Abrid una copia del [CSV de reservas](../assets/practicas/hotel-hadoop/reservas.csv) y acompañad al equipo de guardia. Cuando aparezcan los cinco hoteles, pausad el vídeo y decidid a qué recepción llamaríais primero.
+**¿De dónde salen las seis noches de más?** Abrid una copia del [CSV de reservas](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv) y acompañad al equipo de guardia. Cuando aparezcan los cinco hoteles, pausad el vídeo y decidid a qué recepción llamaríais primero.
 
 <video controls playsinline preload="metadata" poster="../../assets/ut3/calidad-integridad-portada.jpg" aria-label="3.1 Calidad e integridad. ¿De dónde salen las seis noches de más?" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
   <source src="../../assets/ut3/calidad-integridad.mp4" type="video/mp4">
@@ -27,7 +32,7 @@ En este apartado vais a **pasar de una diferencia de seis noches a una reserva c
 
 ## Antes de contar, ¿qué representa cada fila?
 
-Abrid el [CSV de reservas de la UT2](../assets/practicas/hotel-hadoop/reservas.csv). Podéis seguir la investigación con una hoja de cálculo o con las tablas de esta página. De momento no necesitáis arrancar Docker. Conservad el original y trabajad sobre una copia.
+Abrid el [CSV de reservas de la UT2](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv). Podéis seguir la investigación con una hoja de cálculo o con las tablas de esta página. De momento no necesitáis arrancar Docker. Conservad el original y trabajad sobre una copia.
 
 | id_reserva | hotel | canal | noches | importe |
 | ---: | --- | --- | ---: | ---: |

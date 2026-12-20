@@ -7,6 +7,11 @@ tags:
 ---
 
 # 3.5 Diagnóstico y mantenimiento de HDFS
+
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/integridad/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
 **Falta poco para abrir el panel de las 8:00.** Finanzas cerró a las 23:00 con 20 reservas y 62 noches. El proceso de madrugada ha contado las mismas 20 reservas, pero suma 68 noches. En el [3.3](checksums.md) localizasteis la diferencia en la reserva 1 de Laredo. Ahora el responsable de sistemas os dice que HDFS informa de que el directorio está sano.
 
 > «Si Hadoop dice que todo está bien, ¿por qué seguimos sin abrir el panel?»
@@ -77,7 +82,7 @@ Las cinco consultas con `getconf` leen la configuración que utiliza el cliente.
 | Tipo de suma | `CRC32C` | Se calcula un CRC por fragmento. |
 | Informe del clúster | `Live datanodes (1)` | Solo hay un DataNode vivo para guardar réplicas. |
 
-Si aparece `file:///`, si el cliente no conecta o si no hay DataNodes vivos con espacio, revisad el [arranque de la UT2](../ut2/ecosistema.md) y el [config.env del aula](../assets/practicas/hotel-hadoop/config.env). No sigáis hasta identificar el clúster de prácticas.
+Si aparece `file:///`, si el cliente no conecta o si no hay DataNodes vivos con espacio, revisad el [arranque de la UT2](../ut2/ecosistema.md) y el [config.env del aula](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/config.env). No sigáis hasta identificar el clúster de prácticas.
 
 ??? question "¿Podemos afirmar ya que el candidato tiene una réplica?"
     Todavía no lo habéis subido. Sabéis qué se pedirá por defecto y cuántos nodos hay disponibles. Para saber cuántas copias existen tendréis que consultar el bloque después de escribirlo.
@@ -315,3 +320,15 @@ Redactad tres frases. Indicad si abriríais el panel actual, qué dato justifica
     Conservad `T`, `R`, los dos CSV originales, `cierre.sha256` y las descargas. Dejad el candidato en su ruta con factor 1. En el [3.6 · Migración y recuperación con DistCp](migracion.md) restauraréis el aprobado en una ruta nueva y comprobaréis si el proceso puede volver a trabajar con él.
 
 [Guía de administración de HDFS](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html) · [Comandos del sistema de ficheros](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html)
+
+## Ampliación · Comprobar dos copias reales
+
+Terminada la secuencia manual hasta 3.6, exportad las evidencias y salid de Bash. Desde el PC, iniciad el escenario de tres DataNodes.
+
+```bash
+python aula.py parar
+python aula.py iniciar ut3-integridad
+python aula.py probar ut3-integridad
+```
+
+Anotad la ruta nueva que muestra la prueba. En el informe de bloques buscad `Live_repl=2` para el aprobado y `Live_repl=1` para el candidato. ¿Qué evidencia faltaba cuando solo disponíais de un DataNode?

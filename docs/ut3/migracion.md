@@ -7,6 +7,11 @@ tags:
 ---
 
 # 3.6 Migración y recuperación con DistCp
+
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/migracion/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
 **El panel de las 8:00 sigue en pausa.** En el [3.5](mantenimiento.md) demostrasteis que HDFS devolvió exactamente lo que recibió. El candidato conserva 20 reservas y 68 noches. En la reserva 1 de Laredo aparecen nueve noches donde Finanzas había aprobado tres. Volver a copiar ese candidato conservaría también las seis noches de más.
 
 La responsable de recepción os pregunta si ya puede consultar el cierre. Mientras tanto, dirección quiere que, a partir de mañana, cada cierre quede guardado en un segundo clúster. Tenéis dos trabajos con plazos distintos.
@@ -308,6 +313,18 @@ echo "Copia de DistCp verificada"
 
 ??? question "¿Qué habéis probado si la copia de DistCp se valida?"
     Habéis lanzado un trabajo, comprobado la ubicación final y leído el contenido. Las dos rutas dependen del mismo DataNode. Si ese nodo se pierde de forma definitiva, ambas pueden quedar inaccesibles. Sigue pendiente demostrar la recuperación desde otro clúster.
+
+### Ampliación · Ida y vuelta entre dos clústeres
+
+Al acabar el recorrido manual, guardad vuestras evidencias fuera del contenedor y salid con `exit`. Ejecutad en el PC
+
+```bash
+python aula.py parar
+python aula.py iniciar ut3-migracion
+python aula.py probar ut3-migracion
+```
+
+Seguid el aprobado desde `hdfs://namenode:8020` hasta `hdfs://destino:8020` y localizad su recuperación en una ruta distinta del origen. Contrastad [origen](http://localhost:9870) y [destino](http://localhost:19870), anotad las rutas y justificad la igualdad de los bytes. Ambos clústeres comparten un ordenador. ¿Qué pasaría si se avería su disco?
 
 ## ¿Cada cuánto y con cuánto margen?
 

@@ -8,6 +8,11 @@ tags:
 
 # 3.2 Volumen, riesgo y sobrecarga
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/calidad/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 **Son las 7:40. Faltan veinte minutos para que dirección abra el panel.** En el [apartado 3.1](calidad.md) habéis localizado las seis noches de más en la reserva 1 de Laredo. Finanzas os hace una pregunta razonable.
 
 > Si hemos encontrado un error en una reserva, ¿cómo sabemos que no hay más? ¿Podéis revisar todo el histórico antes de las ocho?
@@ -163,11 +168,7 @@ El Docker del aula tiene **un único DataNode**. Pedirle tres copias no crea tre
 
 El equipo de sistemas os propone calcular además una huella SHA-256 de cada cierre. **¿Cuánto tiempo añade esa operación?** Para contestar, comparad dos lecturas del mismo contenido en vuestro equipo. En la primera solo leéis los bytes. En la segunda los leéis y calculáis la huella mientras pasan por la memoria.
 
-Descargad [medir_ut3.py](../assets/practicas/hotel-hadoop/medir_ut3.py). Abrid una terminal en la carpeta de descarga y ejecutad una de estas órdenes según el nombre de vuestro intérprete. Necesitáis Python 3.8 o posterior. El programa utiliza la biblioteca estándar, crea datos sintéticos temporales y los elimina al finalizar.
-
-- Windows con el lanzador de Python → `py medir_ut3.py 8 64`.
-- Linux o macOS → `python3 medir_ut3.py 8 64`.
-- Si vuestro intérprete se llama `python` → `python medir_ut3.py 8 64`.
+En el PC, desde `bda-laboratorios`, ejecutad `python practicas/medir_ut3.py 8 64` o `python3 practicas/medir_ut3.py 8 64` en Ubuntu. El programa utiliza la biblioteca estándar y elimina los datos sintéticos temporales al finalizar.
 
 Los números **8 y 64 son tamaños en MiB**. Para cada tamaño el programa realiza una lectura previa de referencia y después alterna cinco pasadas de cada modalidad. Guardad la salida completa. Interpretad juntos los campos antes de calcular porcentajes.
 

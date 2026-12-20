@@ -8,14 +8,19 @@ tags:
 
 # Práctica integradora de la UT3
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/recuperacion/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 ## ¿Abrimos el panel de las 8:00?
 
 Sois el equipo de guardia del [grupo hotelero](../ut1/caso-hotel.md). Finanzas confirma que cerró a las 23:00 con 20 reservas y 62 noches. El proceso de madrugada ha leído un candidato con 68. Tenéis que entregar **una ruta recuperada, un procedimiento repetible y una decisión para dirección**. Conservad las dos versiones para que otro equipo pueda auditar lo sucedido.
 
 ### Material
 
-- El [mini-clúster de la UT2](../ut2/ecosistema.md) y su [CSV](../assets/practicas/hotel-hadoop/reservas.csv).
-- Una terminal Bash en el servicio `namenode` y Python 3.8 o posterior en el ordenador para [medir_ut3.py](../assets/practicas/hotel-hadoop/medir_ut3.py).
+- El perfil `ut2-hadoop` con un DataNode y `/practicas/reservas.csv`. Seguid la [preparación de 3.3](checksums.md) para entrar en Bash.
+- Python 3.9 o posterior en el PC para `python practicas/medir_ut3.py 8 64`. Completad la secuencia manual antes de cambiar de perfil.
 - Una carpeta de evidencias con el manifiesto original, las salidas relevantes y vuestro informe. Usad solo los datos ficticios de aula.
 
 ## Fase 1 · Reconstruid el cierre (a)
@@ -53,7 +58,7 @@ Ahora Finanzas propone procesar **dos lotes de 250 GB**. El primero quedó valid
 Redactad cinco líneas para dirección: indicador afectado, alcance, evidencia de la causa, ruta o versión autorizada y hora prevista. Si no podéis confirmar una versión antes de las 8:00, proponed una alternativa identificada como provisional. No presentéis tiempos estimados como resultados medidos.
 
 !!! tip "Antes de cerrar la terminal"
-    Copiad las evidencias al equipo anfitrión. Anotad la ruta que muestra `pwd` dentro del contenedor. Desde otra terminal, en la carpeta de Compose, utilizad `docker compose cp namenode:/tmp/ut3.XXXXXXXX ./evidencias-ut3` sustituyendo la ruta por la real y escogiendo una carpeta nueva. Guardad aparte las salidas de consola y la medición local. Comprobad que el candidato vuelve a tener factor 1.
+    Copiad las evidencias al equipo anfitrión. Anotad la ruta que muestra `pwd` dentro del contenedor. Desde otra terminal, en la carpeta de Compose, utilizad `docker compose --profile ut2-hadoop cp namenode:/tmp/ut3.XXXXXXXX ./evidencias-ut3` sustituyendo la ruta por la real y escogiendo una carpeta nueva. Guardad aparte las salidas de consola y la medición local. Comprobad que el candidato vuelve a tener factor 1.
 
 ## Defensa en el aula
 

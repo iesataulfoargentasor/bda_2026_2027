@@ -8,6 +8,11 @@ tags:
 
 # 3.4 Cliente, NameNode y DataNodes
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/huellas/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 **Seguís en la terminal del [3.3](checksums.md).** En la carpeta temporal tenéis el cierre de Finanzas, la versión que leyó el panel y el manifiesto con la huella de referencia. Sabéis que en la reserva 1 de Laredo el carácter `3` pasó a ser un `9`. También sabéis que esa diferencia explica las seis noches de más.
 
 Un compañero mira la terminal y comenta:
@@ -31,7 +36,7 @@ En este apartado aprenderéis a distinguir **quién autoriza la escritura, quié
 
 ## Una terminal, tres operaciones distintas
 
-En el [laboratorio de la UT2](../ut2/ecosistema.md) entrasteis en el contenedor `namenode` con `docker compose exec namenode bash`. Esa orden abrió una consola en una máquina donde ya estaba funcionando el servicio NameNode. Desde esa consola podéis ejecutar muchos programas. El nombre del contenedor indica **dónde** los ejecutáis. Para saber **quién hace el trabajo**, tenéis que mirar qué programa habéis lanzado.
+En el [laboratorio de la UT2](../ut2/ecosistema.md) entrasteis en el contenedor `namenode` con `docker compose --profile ut2-hadoop exec namenode bash`. Esa orden abrió una consola en una máquina donde ya estaba funcionando el servicio NameNode. Desde esa consola podéis ejecutar muchos programas. El nombre del contenedor indica **dónde** los ejecutáis. Para saber **quién hace el trabajo**, tenéis que mirar qué programa habéis lanzado.
 
 Comparad estas tres órdenes. Son ejemplos para interpretar. La subida la haréis en el [3.5](mantenimiento.md), cuando hayáis preparado la ruta de destino.
 

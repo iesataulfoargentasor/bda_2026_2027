@@ -8,6 +8,11 @@ tags:
 
 # 3.3 Sumas de verificación
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/huellas/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 **Seguís de guardia en el grupo hotelero.** En el [3.1](calidad.md) descubristeis que la reserva 1 de Laredo tenía tres noches en el cierre de Finanzas y nueve en la entrada del panel. En el [3.2](volumen.md) calculasteis que releer los 500 GB del histórico llevaría más de media hora. Dirección abre el informe a las 8:00 y necesitáis una primera prueba sobre el lote afectado.
 
 Finanzas os envía el CSV que aprobó a las 23:00 y una huella que guardó entonces. Sistemas os entrega el fichero que leyó el panel. Los dos tienen **20 reservas y 522 bytes**.
@@ -116,29 +121,15 @@ Si cambian las fronteras de los bloques, la suma clásica puede cambiar aunque l
 
 Vais a reproducir la incidencia de forma controlada. Primero trabajaréis con ficheros locales dentro del contenedor. En [3.5](mantenimiento.md) subiréis las dos versiones a HDFS y repetiréis la comprobación después de descargarlas.
 
-**En el equipo anfitrión.** Recuperad la carpeta del [entorno de 2.2](../ut2/ecosistema.md). Si os falta algún archivo, guardad los cuatro juntos con sus nombres originales.
-
-| Archivo | Función |
-| --- | --- |
-| [compose.yaml](../assets/practicas/hotel-hadoop/compose.yaml) | Define los servicios y los volúmenes del clúster. |
-| [config.env](../assets/practicas/hotel-hadoop/config.env) | Contiene los parámetros de Hadoop del aula. |
-| [reservas.csv](../assets/practicas/hotel-hadoop/reservas.csv) | Representa el cierre de referencia de Finanzas. |
-| [preparar_ut3.sh](../assets/practicas/hotel-hadoop/preparar_ut3.sh) | Comprueba los volúmenes e inicia los servicios. |
-
-Con Docker activo, abrid Bash en esa carpeta. En Windows podéis utilizar Git Bash o WSL con Docker. Conservad los saltos de línea LF del script.
+**En el PC**, desde `bda-laboratorios`, utilizad el escenario de un DataNode. Si tenéis otro perfil, guardad las evidencias y ejecutad antes `python aula.py parar`.
 
 ```bash
-bash preparar_ut3.sh
-docker compose ps
+python aula.py iniciar ut2-hadoop
+docker compose --profile ut2-hadoop exec namenode bash
 ```
 
-El script ajusta el propietario de un volumen vacío si hace falta. Solo inicializa un NameNode nuevo si los dos volúmenes están vacíos. Si encuentra datos sin permisos de escritura o metadatos incompletos, deteneos y revisad el aviso con el docente. Evitad formatear el almacenamiento.
+El CSV de referencia ya está en `/practicas/reservas.csv`. Mantened este Bash y las variables `$T` y `$R` durante el recorrido manual de 3.3 a 3.6. Reservad el cambio de perfil para después de exportar las evidencias.
 
-Comprobad que siguen activos `namenode`, `datanode`, `resourcemanager` y `nodemanager`. A continuación entrad en el contenedor.
-
-```bash
-docker compose exec namenode bash
-```
 
 !!! info "A partir de aquí, dentro del contenedor"
     El directorio `/practicas` muestra los archivos de la carpeta compartida. Trabajaréis sobre copias en `/tmp`. Ejecutar una orden en el contenedor llamado `namenode` no convierte esa orden en una operación sobre HDFS. Mantened abierta esta terminal para los pasos siguientes.

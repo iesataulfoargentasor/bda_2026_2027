@@ -8,6 +8,12 @@ tags:
 
 # U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros
 
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la guía de UT3](https://iesataulfoargentasor.github.io/bda-laboratorios/ut3/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+    Conservad el original y decidid si el candidato se puede publicar. Seguid primero 3.3 a 3.6 con un DataNode. Guardad las evidencias antes de pasar a las réplicas reales y la recuperación entre clústeres.
+
+
 ¿Recordáis las **tres noches de Ana en Laredo**? En la [UT1](../ut1/caso-hotel.md) seguisteis su reserva desde recepción hasta el informe de gerencia. En la [UT2](../ut2/hdfs.md) aprendisteis a guardar las reservas en HDFS y a recuperarlas. Ahora os toca decidir **si dirección puede fiarse del informe que va a abrir a las 8:00**.
 
 En esta unidad aprenderéis a **localizar un dato que ha cambiado, averiguar en qué momento cambió y recuperar la versión correcta**. También tendréis que calcular cuánto tiempo y espacio cuestan esas comprobaciones cuando el histórico del grupo hotelero alcanza los 500 GB.
@@ -29,7 +35,7 @@ Son las **7:40**. Estáis de guardia en el equipo de datos del grupo hotelero de
 
 > Anoche cerramos el día con 20 reservas y 62 noches. Esta mañana el panel muestra las mismas 20 reservas, pero suma 68 noches. En veinte minutos empieza la reunión de dirección. ¿De dónde salen esas seis noches? ¿Podemos usar el informe?
 
-Para entender el problema, pensad en cómo se prepara el panel. Cada fila del [fichero de reservas de la UT2](../assets/practicas/hotel-hadoop/reservas.csv) representa una reserva. Una familia que se queda tres noches aporta **una reserva y tres noches** al informe. El programa cuenta las filas para obtener el número de reservas y suma la columna `noches` para obtener el segundo indicador.
+Para entender el problema, pensad en cómo se prepara el panel. Cada fila del [fichero de reservas de la UT2](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv) representa una reserva. Una familia que se queda tres noches aporta **una reserva y tres noches** al informe. El programa cuenta las filas para obtener el número de reservas y suma la columna `noches` para obtener el segundo indicador.
 
 **¿Cómo pueden coincidir las reservas y cambiar las noches?** Probad con estas dos filas inventadas antes de investigar el fichero del hotel.
 

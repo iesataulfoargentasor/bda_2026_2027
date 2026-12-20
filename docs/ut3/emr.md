@@ -7,6 +7,10 @@ tags:
 ---
 
 # Taller de configuración en AWS EMR
+
+!!! tip "Laboratorio del grupo hotelero · UT3"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/emr/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
 **Son las 7:40 del día siguiente.** En el [3.6](migracion.md) recuperasteis el cierre de Finanzas. Ya sabéis qué debe mostrar el panel de las 8:00 para el lote de las 23:00. Hay 20 reservas y 62 noches, 12 de ellas en Laredo. El candidato de 68 noches sigue apartado como evidencia.
 
 El grupo hotelero quiere repetir ese control en **Amazon EMR sobre EC2**. La idea es poner en marcha un clúster para procesar los cierres de todos los hoteles y terminarlo al acabar. Antes de aprobar la propuesta, dirección os hace dos preguntas.
@@ -72,7 +76,7 @@ En S3, `hotel-ejemplo` es el depósito (*bucket*) y `cierres/lote-023/aprobado.c
 
 ### Recoged la primera evidencia
 
-En Docker, si seguís en la terminal del [3.6](migracion.md), mantenedla abierta para conservar vuestras variables. Si solo vais a consultar la configuración, podéis entrar desde la carpeta de Compose con `docker compose exec namenode bash`. En EMR utilizad la terminal autorizada del nodo principal.
+En Docker, si seguís en la terminal del [3.6](migracion.md), mantenedla abierta para conservar vuestras variables. Si solo vais a consultar la configuración, podéis entrar desde la carpeta de Compose con `docker compose --profile ut2-hadoop exec namenode bash`. En EMR utilizad la terminal autorizada del nodo principal.
 
 ```bash
 hadoop version
@@ -102,7 +106,7 @@ Los valores de Docker proceden del ensayo de la unidad. Contrastadlos con los de
 
 ### ¿Quién utiliza cada ajuste?
 
-En el [config.env del aula](../assets/practicas/hotel-hadoop/config.env) aparece `HDFS-SITE.XML_dfs.replication=1`. La imagen de Docker utiliza esa entrada para preparar la configuración. En Amazon EMR podéis encontrar ajustes de la aplicación agrupados por **clasificación**. Por ejemplo, `hdfs-site` agrupa propiedades de `hdfs-site.xml`.
+En el [config.env del aula](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/config.env) aparece `HDFS-SITE.XML_dfs.replication=1`. La imagen de Docker utiliza esa entrada para preparar la configuración. En Amazon EMR podéis encontrar ajustes de la aplicación agrupados por **clasificación**. Por ejemplo, `hdfs-site` agrupa propiedades de `hdfs-site.xml`.
 
 | Fichero | Clave | Qué os ayuda a explicar |
 | --- | --- | --- |
