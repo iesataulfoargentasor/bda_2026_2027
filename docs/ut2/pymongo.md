@@ -8,6 +8,11 @@ tags:
 
 # 2.9. MongoDB y Python
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/pymongo/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 En la [práctica de Pentaho](../ut1/tarea-clase.md) dejasteis a gerencia un informe que podía volver a generarse. Ahora os pide repetir desde Python el parte de noches que habéis consultado en MongoDB. Volved a las **15 reservas originales de 2.6**. Si la consulta manual da **11 noches en Laredo y 46 en total**, ¿qué esperáis que muestre el programa al leer los mismos documentos? Comprobar ambos números os ayudará a detectar tanto una base equivocada como un error de agrupación.
 
 **PyMongo** permite enviar la consulta desde Python. MongoDB calcula los subtotales y el programa los presenta. Después probaréis qué ocurre al modificar una reserva en la base de ejercicios.
@@ -34,7 +39,9 @@ Los subtítulos están visibles en la imagen. Podéis pausar los ejemplos y cons
 
 ## Del parte manual al programa de Python
 
-[PyMongo](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/) es el driver oficial. Usaremos Python 3.12, **PyMongo 4.x** y MongoDB 7, en coherencia con el laboratorio. Desde la raíz del repositorio, cread el entorno de Python; si ya existe, reutilizadlo:
+[PyMongo](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/) es el driver oficial. Para trabajar desde Jupyter, iniciad `ut2-mongo`, ejecutad `docker compose --profile ut2-mongo exec cuaderno jupyter server list` y usad el token en [JupyterLab](http://127.0.0.1:18888). Mantenedlo privado. Dentro de Docker la URI del servidor independiente es `mongodb://mongo:27017`.
+
+Para seguir los ejemplos locales y Flask desde el PC, utilizad `mongodb://localhost:27017`. Cread el entorno de Python desde la raíz de `bda-laboratorios`.
 
 ```powershell
 python -m venv .venv
@@ -48,7 +55,7 @@ La URI típica es `mongodb://localhost:27017`. Atlas trae usuario, `tls` y a men
 
 ## El primer cable
 
-Primero detened el laboratorio de 2.8 que ocupe el puerto 27017 y arrancad el servidor independiente de [2.6](mongodb.md). **Los volúmenes del servidor independiente y del replica set son diferentes**: cambiar la URI no copia los datos.
+Si venís de las réplicas, guardad el trabajo y ejecutad `python aula.py parar` en el PC. Iniciad el servidor independiente con `python aula.py iniciar ut2-mongo` y preparad los datos con `python aula.py probar ut2-mongo`. Los volúmenes de los perfiles son independientes.
 
 | Recorrido | Conexión y base | Qué se conserva |
 | --- | --- | --- |
@@ -58,7 +65,7 @@ Primero detened el laboratorio de 2.8 que ocupe el puerto 27017 y arrancad el se
 | Transacción — ampliación | Replica set de 2.8, `hotel_tx` | Cupo y reservas propios del experimento |
 | Flask — ampliación | Servidor de 2.6, `hotel` | Lectura de los originales |
 
-Importad una sola vez los JSONL en `hotel`: deben existir **15 reservas y 6 opiniones**. Las consultas de este bloque utilizan esos datos originales. `MongoClient` crea un cliente, el acceso a `cliente["hotel"]` obtiene una referencia a la base y `find_one` envía una consulta. No son tres formas equivalentes de conectar.
+Verificad la carga del perfil en `hotel`: deben existir **15 reservas y 6 opiniones**. Las consultas de este bloque utilizan esos datos originales. `MongoClient` crea un cliente, el acceso a `cliente["hotel"]` obtiene una referencia a la base y `find_one` envía una consulta. No son tres formas equivalentes de conectar.
 
 En programas completos, reutilizad el cliente y cerradlo al terminar, por ejemplo con `with MongoClient(...) as cliente:`. Para comprobar conectividad de manera explícita utilizad `cliente.admin.command("ping")`.
 
@@ -75,20 +82,11 @@ print(reservas.find_one({"hotel": "Laredo"}))
 
 Hasta el bloque de escrituras, los fragmentos reutilizan `cliente`, `hotel` y `reservas` de esta sesión Python. Cerrad `cliente.close()` al finalizar ese recorrido. No concatenéis todos los fragmentos como si fueran un único programa; los scripts descargables sí son programas completos.
 
-Si no habéis importado aún, desde la **raíz del repo** y con `mongoimport` instalado en el PC (el procedimiento y la comprobación de carga están en el [2.6](mongodb.md)):
+Desde el PC, contrastad vuestro resultado con el programa incluido en el laboratorio. La variable de conexión se aplica a este proceso dentro de Docker.
 
 ```bash
-mongoimport --host 127.0.0.1 --port 27017 --db hotel --collection reservas --file docs/assets/practicas/reservas_mongo.jsonl
-mongoimport --host 127.0.0.1 --port 27017 --db hotel --collection opiniones --file docs/assets/practicas/hotel-mongo/opiniones.jsonl
-```
-
-Comprobad los recuentos antes de importar: repetir la carga puede duplicar documentos, porque los archivos no incluyen `_id`. Si no trabajáis con el repositorio completo, descargad [reservas_mongo.jsonl](../assets/practicas/reservas_mongo.jsonl) y [opiniones.jsonl](../assets/practicas/hotel-mongo/opiniones.jsonl) y adaptad solo la ruta de `--file`. El procedimiento alternativo dentro del contenedor está en 2.6.
-
-Hay un script de aula que imprime el parte: [`parte_gerencia.py`](../assets/practicas/hotel-pymongo/parte_gerencia.py). Arrancad un `mongod` (el del [2.6](mongodb.md), no el *replica set* y el suelto a la vez: los dos quieren el **27017**).
-
-```powershell
-$env:HOTEL_MONGO_URI = "mongodb://localhost:27017"
-python docs/assets/practicas/hotel-pymongo/parte_gerencia.py
+python aula.py probar ut2-mongo
+docker compose --profile ut2-mongo exec -e HOTEL_MONGO_URI=mongodb://mongo:27017 cuaderno python /practicas/parte_gerencia.py
 ```
 
 El script verifica 15 reservas, 6 opiniones, fechas BSON y 46 noches antes de presentar el parte. Estos controles detectan problemas habituales, pero no certifican por sí solos que todos los campos coincidan con el archivo original. La media impresa es **importe por reserva**, no precio por noche ni cobro realizado.
@@ -399,21 +397,21 @@ Valores: `PRIMARY`, `PRIMARY_PREFERRED`, `SECONDARY`, `SECONDARY_PREFERRED` y `N
 
 ### Ejecutar Python dentro de la red del replica set
 
-Los nombres `rs-laredo`, `rs-potes` y `rs-noja` son internos de Docker. Para que el driver descubra los miembros sin configurar el DNS de Windows, mantened `hotel-rs` levantado y ejecutad desde la **raíz del repositorio**, en PowerShell:
-
-```powershell
-docker run --rm -it --network hotel-rs_default -v "${PWD}:/trabajo:ro" -w /trabajo python:3.12-slim bash
-```
-
-Este contenedor cliente necesita acceso a Internet para instalar PyMongo. En su Bash:
+Guardad los cuadernos y cerrad las conexiones anteriores. Para descubrir los tres miembros por su nombre, utilizaremos el cliente del perfil de réplicas. Desde el PC ejecutad
 
 ```bash
-python -m pip install "pymongo>=4,<5"
-export HOTEL_MONGO_URI='mongodb://rs-laredo:27017,rs-potes:27017,rs-noja:27017/?replicaSet=hotelrs'
-python docs/assets/practicas/hotel-pymongo/reservar_parking.py
+python aula.py parar
+python aula.py iniciar ut2-replicas
+docker compose --profile ut2-replicas exec cuaderno bash
 ```
 
-La red se llama `hotel-rs_default` con el nombre de proyecto del Compose incluido. Si se ha cambiado el nombre del proyecto, adaptad la red. Usar `localhost:27017` dentro del contenedor cliente apuntaría al propio cliente, no a MongoDB.
+En el Bash del cliente configurad la conexión. Ejecutad el programa dos veces y comparad con la tabla del apartado siguiente. Dejad abierta la sesión para comprobar el aborto.
+
+```bash
+export HOTEL_MONGO_URI='mongodb://rs-laredo:27017,rs-potes:27017,rs-noja:27017/?replicaSet=hotelrs'
+python /practicas/reservar_parking.py
+python /practicas/reservar_parking.py
+```
 
 ## Dos papeles, un “sí” (transacciones)
 
@@ -421,7 +419,7 @@ Una actualización de un documento es atómica. Si la regla exige confirmar junt
 
 MongoDB ofrece una API explícita de inicio/commit/abort y una API de callback, `with_transaction`. Esta última puede reejecutar el callback o reintentar el commit ante determinados errores. Por tanto, dentro del callback no enviamos correos ni realizamos efectos externos que pudieran duplicarse.
 
-El programa completo está en [reservar_parking.py](../assets/practicas/hotel-pymongo/reservar_parking.py). Usa una base independiente, `hotel_tx`, e inicializa **una plaza**, únicamente si aún no existe. Su núcleo es:
+El programa completo está en [reservar_parking.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservar_parking.py). Usa una base independiente, `hotel_tx`, e inicializa **una plaza**, únicamente si aún no existe. Su núcleo es:
 
 ```python
 def operacion(sesion):
@@ -454,10 +452,10 @@ No repongáis una plaza antes de la segunda ejecución: el objetivo es probar el
 
 ### Comprobar también el aborto
 
-La tercera fila de la tabla necesita una prueba diferente: sin plazas, el callback se detiene antes de insertar. Para provocar un error **después** del descuento sin cambiar `hotel_tx`, descargad también [comprobar_transaccion.py](../assets/practicas/hotel-pymongo/comprobar_transaccion.py) junto a `reservar_parking.py` y ejecutadlo desde la misma conexión al set:
+La tercera fila de la tabla necesita una prueba diferente: sin plazas, el callback se detiene antes de insertar. Para provocar un error **después** del descuento sin cambiar `hotel_tx`, localizad [comprobar_transaccion.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/comprobar_transaccion.py) junto a `reservar_parking.py` y ejecutadlo desde la misma conexión al set:
 
 ```bash
-python docs/assets/practicas/hotel-pymongo/comprobar_transaccion.py
+python /practicas/comprobar_transaccion.py
 ```
 
 Crea una base temporal propia con nombre `hotel_tx_prueba_...`, que muestra al iniciar. Comprueba tres casos: reserva correcta, rechazo sin cupo y una inserción con `_id` duplicado después del descuento. En este último debe mantenerse **una plaza y una reserva preexistente**, sin el segundo documento. El comprobador elimina únicamente su base temporal si pasan todas las comprobaciones; si falla, la conserva para investigar. No reinicia el trabajo anterior.
@@ -469,7 +467,7 @@ La transacción controla documentos de MongoDB; no confirma un cargo bancario ni
 
 ## Extra: una URL para gerencia (Flask)
 
-Volved a la conexión del servidor de 2.6 que contiene `hotel` original, deteniendo antes el set si ambos necesitan 27017. En PowerShell: `$env:HOTEL_MONGO_URI = "mongodb://localhost:27017"`. Comprobad de nuevo el parte antes de arrancar Flask. Los ficheros siguientes son una aplicación aparte; no se pegan al final de los ejemplos de transacciones.
+Salid del cliente con `exit`. En el PC, ejecutad `python aula.py parar` y después `python aula.py iniciar ut2-mongo`. En PowerShell restaurad `$env:HOTEL_MONGO_URI = "mongodb://localhost:27017"` y comprobad el parte antes de arrancar Flask. Esta aplicación se ejecuta en el PC.
 
 El RA2 **no** pide un MVC. Si el profesor quiere ver el dato en el navegador, Flask basta. Distinto del “Hola / Adiós / listado de usuarios” de otros apuntes: aquí la ruta muestra **noches reservadas por hotel**.
 
@@ -597,12 +595,7 @@ Diez preguntas (A–D, **una** correcta). No puntúan en Moodle. **Comprobar res
 
 <div class="dwec-quiz" data-dwec-quiz data-src="../../assets/quizzes/ut2-2-9.json"></div>
 
-Al terminar, cerrad los clientes de Python y detened Flask. Salid del contenedor cliente con `exit` si lo utilizasteis; al haberse iniciado con `--rm`, se retira al salir, pero eso no detiene los servidores MongoDB. Desde la terminal del PC, elegid la parada que corresponda:
-
-- **Servidor independiente de 2.6 (`hotel-mongo`), utilizado para consultas, parte y Flask:** ejecutad `docker stop hotel-mongo`. Se creó con `docker run`, por lo que no se detiene con Compose.
-- **Conjunto de réplicas de 2.8 (`hotel-rs`):** ejecutad `docker compose stop` desde `docs/assets/practicas/hotel-rs`, donde está su `compose.yaml`.
-
-Ambas paradas conservan los volúmenes y sus datos. No uséis `down -v` para alternar entornos.
+Cerrad los clientes, detened Flask y guardad las evidencias. En el PC, ejecutad `python aula.py parar` para conservar los volúmenes.
 
 ## Referencias
 

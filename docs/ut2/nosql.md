@@ -8,6 +8,11 @@ tags:
 
 # 2.5. Familias NoSQL
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/mongo/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 Gerencia ya tiene su total de noches. En el mostrador de Laredo, Ana pide añadir parking a la reserva de tres noches que conocéis de la UT1. **Si la atendierais vosotros, ¿qué dato buscaríais y qué dato cambiaríais?** El informe agregado ha perdido el detalle de cada reserva. Volved al [caso del hotel](../ut1/caso-hotel.md) y pensad cómo querríais recuperar una ficha con sus extras.
 
 !!! info "Ruta de estudio"

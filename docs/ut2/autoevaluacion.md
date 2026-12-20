@@ -8,6 +8,10 @@ tags:
 
 # Autoevaluación de la UT2
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la guía de UT2](https://iesataulfoargentasor.github.io/bda-laboratorios/ut2/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+
 Como en la UT1, elegid una respuesta y anotad qué dato del enunciado os ha llevado a ella. En cada pregunta, pulsad **Comprobar respuesta** para ver la explicación. El enlace *Repasar* os lleva al apartado correspondiente. Cuando hayáis comprobado las 54 preguntas veréis el resultado conjunto. Podéis volver a intentarlo. Este repaso tiene cuatro opciones por pregunta y una correcta. No puntúa en Moodle.
 
 ## Antes de responder

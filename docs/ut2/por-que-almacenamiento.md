@@ -8,6 +8,11 @@ tags:
 
 # 2.1. Por qué un almacén masivo
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/hadoop/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 En la [transición de los 500 GB](../ut1/transicion-ut2.md) estimasteis que, a 100 MB/s sostenidos, una sola lectura del histórico lleva al menos 83 minutos. Volved a la hoja de decisiones de la UT1. **¿Qué os falta cronometrar para prometer a gerencia el informe de las 8:00?** Seguid el cierre desde que llega la última entrada hasta que el CSV comprobado queda disponible.
 
 !!! info "Ruta de estudio"

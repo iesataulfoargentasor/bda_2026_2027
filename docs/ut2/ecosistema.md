@@ -8,7 +8,12 @@ tags:
 
 # 2.2. Ecosistema Hadoop
 
-En Pentaho agrupasteis por hotel y canal para saber cuánto se había cobrado. Gerencia os pide ahora **las noches reservadas por hotel**. Abrid el [CSV de este taller](../assets/practicas/hotel-hadoop/reservas.csv). La primera reserva aporta tres noches a Laredo. Si cada trabajador lee una parte del fichero, ¿cómo llegarán todas las filas de Laredo a la misma suma? Seguid esa primera fila mientras identificáis las piezas de Hadoop.
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/hadoop/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
+En Pentaho agrupasteis por hotel y canal para saber cuánto se había cobrado. Gerencia os pide ahora **las noches reservadas por hotel**. Abrid el [CSV de este taller](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv). La primera reserva aporta tres noches a Laredo. Si cada trabajador lee una parte del fichero, ¿cómo llegarán todas las filas de Laredo a la misma suma? Seguid esa primera fila mientras identificáis las piezas de Hadoop.
 
 !!! info "Ruta de estudio"
     **Esencial:** distinguir HDFS, YARN y MapReduce; seguir una reserva desde el fichero hasta el resultado comprobado.
@@ -38,7 +43,7 @@ Hadoop reúne herramientas de almacenamiento y procesamiento. Puede utilizarse e
 
 El fichero incluye el precio de la reserva. Para averiguar cuánto se ha cobrado necesitaríamos relacionarlo con los pagos, como hicisteis en la [práctica de la UT1](../ut1/tarea-clase.md).
 
-Las prácticas utilizan Hadoop **3.x**. Anotad la versión efectiva con `hadoop version` y la imagen indicada por el profesor: la etiqueta `apache/hadoop:3` puede cambiar. Las referencias a Hadoop 1 permiten interpretar materiales antiguos.
+Trabajaremos con Hadoop **3.4.1**. El laboratorio añade Python 3 a la imagen `apache/hadoop:3.4.1` para ejecutar los programas de Streaming. Confirmad la versión efectiva con `hadoop version`.
 
 ### Recorrido mínimo de la sesión
 
@@ -322,125 +327,38 @@ En la v1, el *JobTracker* vivía en el maestro (junto al NameNode) y los *TaskTr
 Tres caminos. El profesor dirá cuál:
 
 1. **VM Linux** del centro, en modo *pseudo-distribuido*: un solo host hace de **coordinador y trabajador**. Entendéis los **procesos**. En producción hay un maestro (o HA) y varios trabajadores.
-2. **Docker** con la imagen oficial `apache/hadoop:3`.
+2. **Docker** con el perfil `ut2-hadoop` del laboratorio de aula.
 3. **Cloud**, si el profesor proporciona un entorno y permisos. También exige configuración y control de costes.
 
 No hace falta la OVA ni el usuario de otro ciclo. Si instaláis a mano en Ubuntu, el artículo típico es “Apache Hadoop en Ubuntu 22.04”; la versión de Hadoop la marca el aula (3.3.x / 3.4.x). El raíz suele ser `/opt/hadoop` y `$HADOOP_HOME/etc/hadoop` guarda los XML.
 
 ### Mini-clúster Docker de este módulo
 
-Este laboratorio simula las funciones de un clúster en **un ordenador**. Necesitáis Docker con contenedores Linux, memoria suficiente y los ficheros de la carpeta de prácticas descargados juntos. Los comandos `docker compose` se ejecutan en el host; los comandos `hdfs`, `yarn` y `mapred`, en el Bash del NameNode salvo indicación contraria.
+El grupo hotelero necesita contar las palabras de las opiniones. Usaremos HDFS para almacenar el texto y YARN para ejecutar el trabajo. Si ya tenéis el laboratorio, abrid su carpeta y saltad la descarga. Para descargarlo por primera vez, ejecutad en el PC
 
-El directorio local está montado como `/practicas`, solo para lectura, y los datos HDFS se guardan en volúmenes. `docker compose down` detiene el laboratorio y conserva esos volúmenes; `down -v` los elimina. Si ya teníais un clúster creado sin volúmenes, exportad sus ficheros antes de recrearlo con esta configuración.
-
-Después del arranque y antes de Streaming, ejecutad `docker compose exec nodemanager python3 --version`. Si no hay intérprete, el docente debe proporcionar una imagen Hadoop con Python 3 en los nodos ejecutores. No basta con tener Python instalado en Windows. Los primeros jobs Java no requieren Python.
-
-Ficheros en [hotel-hadoop](../assets/practicas/hotel-hadoop/compose.yaml): proyecto `hotel-hadoop`, hostnames `namenode` / `resourcemanager`. **No** copies el proyecto ni los contenedores `iabd-*` de otro temario.
-
-[compose.yaml](../assets/practicas/hotel-hadoop/compose.yaml):
-
-```yaml
-# Mini-clúster de aula (un NameNode, un DataNode, RM y NM).
-# Nombres propios del IES: no copies el proyecto iabd-hadoop.
-
-name: hotel-hadoop
-
-services:
-  namenode:
-    image: "${HOTEL_HADOOP_IMAGE:-apache/hadoop:3}"
-    hostname: namenode
-    command: ["hdfs", "namenode"]
-    ports:
-      - "9870:9870"
-    env_file:
-      - ./config.env
-    environment:
-      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
-    working_dir: /practicas
-    volumes:
-      - .:/practicas:ro
-      - hdfs_name:/tmp/hadoop-root/dfs/name
-
-  datanode:
-    image: "${HOTEL_HADOOP_IMAGE:-apache/hadoop:3}"
-    hostname: datanode
-    command: ["hdfs", "datanode"]
-    volumes:
-      - hdfs_data:/tmp/hadoop-root/dfs/data
-    env_file:
-      - ./config.env
-
-  resourcemanager:
-    image: "${HOTEL_HADOOP_IMAGE:-apache/hadoop:3}"
-    hostname: resourcemanager
-    command: ["yarn", "resourcemanager"]
-    ports:
-      - "8088:8088"
-    env_file:
-      - ./config.env
-
-  nodemanager:
-    image: "${HOTEL_HADOOP_IMAGE:-apache/hadoop:3}"
-    hostname: nodemanager
-    command: ["yarn", "nodemanager"]
-    env_file:
-      - ./config.env
-
-volumes:
-  hdfs_name:
-  hdfs_data:
+```bash
+git clone https://github.com/iesataulfoargentasor/bda-laboratorios.git
+cd bda-laboratorios
 ```
 
-[config.env](../assets/practicas/hotel-hadoop/config.env) (la imagen oficial traduce estas variables a XML):
+Con Docker en marcha y desde la carpeta que contiene `aula.py`, comprobad el entorno. Si tenéis otro perfil, guardad antes las evidencias y ejecutad `python aula.py parar`.
 
-```text
-CORE-SITE.XML_fs.defaultFS=hdfs://namenode:8020
-HDFS-SITE.XML_dfs.namenode.rpc-address=namenode:8020
-HDFS-SITE.XML_dfs.replication=1
-MAPRED-SITE.XML_mapreduce.framework.name=yarn
-MAPRED-SITE.XML_yarn.app.mapreduce.am.env=HADOOP_MAPRED_HOME=/opt/hadoop
-MAPRED-SITE.XML_mapreduce.map.env=HADOOP_MAPRED_HOME=/opt/hadoop
-MAPRED-SITE.XML_mapreduce.reduce.env=HADOOP_MAPRED_HOME=/opt/hadoop
-YARN-SITE.XML_yarn.resourcemanager.hostname=resourcemanager
-YARN-SITE.XML_yarn.nodemanager.pmem-check-enabled=false
-YARN-SITE.XML_yarn.nodemanager.vmem-check-enabled=false
-YARN-SITE.XML_yarn.nodemanager.delete.debug-delay-sec=600
-YARN-SITE.XML_yarn.nodemanager.aux-services=mapreduce_shuffle
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.maximum-applications=10000
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.maximum-am-resource-percent=0.1
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.resource-calculator=org.apache.hadoop.yarn.util.resource.DefaultResourceCalculator
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.queues=default
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.capacity=100
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.user-limit-factor=1
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.maximum-capacity=100
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.state=RUNNING
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.acl_submit_applications=*
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.root.default.acl_administer_queue=*
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.node-locality-delay=40
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.queue-mappings=
-CAPACITY-SCHEDULER.XML_yarn.scheduler.capacity.queue-mappings-override.enable=false
-HDFS-SITE.XML_dfs.namenode.name.dir=file:///tmp/hadoop-root/dfs/name
-HDFS-SITE.XML_dfs.datanode.data.dir=file:///tmp/hadoop-root/dfs/data
+```bash
+python aula.py validar
+python aula.py iniciar ut2-hadoop
+python aula.py estado
+docker compose --profile ut2-hadoop exec nodemanager python3 --version
+docker compose --profile ut2-hadoop exec namenode bash
 ```
 
-Guardad juntos `compose.yaml`, `config.env`, los dos ficheros de datos y los cuatro scripts de la sección de Streaming. Comprobad que no se hayan descargado como páginas HTML.
-
-Arranque desde el anfitrión, en la carpeta de esos archivos. La ruta siguiente corresponde al repositorio; si descargasteis los materiales en otra carpeta, entrad en ella:
-
-```text
-cd docs/assets/practicas/hotel-hadoop
-docker compose config
-docker compose up -d
-docker compose ps
-docker compose exec namenode bash
-```
+La última orden abre Bash dentro del NameNode. Encontraréis los datos y programas en `/practicas`, montado en modo lectura. Consultad [compose.yaml](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/compose.yaml) para identificar servicios y volúmenes y [config.env](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/config.env) para interpretar los ajustes de Hadoop. Dejad abierta esta terminal.
 
 UIs desde el **host** (el Windows del aula):
 
 - NameNode / explorador HDFS: [http://localhost:9870](http://localhost:9870)
 - YARN (jobs y contenedores): [http://localhost:8088](http://localhost:8088)
 
-`ENSURE_NAMENODE_DIR` le dice a la imagen que **prepare** el directorio del NameNode la primera vez (equivale, en espíritu, a no tener que formatear a mano en este compose). En una VM clásica **sí** formateáis vosotros.
+El arranque prepara el almacenamiento del NameNode. No formateéis HDFS ni eliminéis volúmenes al repetir una práctica.
 
 El laboratorio tiene **un DataNode y un NodeManager**. `dfs.replication=1` solicita una copia por bloque: no demuestra tolerancia por réplica. Un factor mayor sin más DataNodes no crea copias en otras máquinas. El factor de producción depende del diseño.
 
@@ -455,20 +373,10 @@ yarn node -list
 ls /practicas
 ```
 
-Debe aparecer un DataNode vivo y un NodeManager registrado. Si no aparecen, revisad desde el anfitrión `docker compose logs datanode nodemanager`. Salid del Bash con `exit` antes de ejecutar comandos Docker. Para terminar la sesión: `docker compose down`, sin `-v` si queréis conservar HDFS.
+Esperad a ver un DataNode vivo y un NodeManager registrado. Si falta alguno, ejecutad `docker compose --profile ut2-hadoop logs --tail 40 datanode nodemanager` en otra terminal del PC.
 
-### Preparación docente antes de la sesión
+**Comprobación de referencia.** En esa segunda terminal, `python aula.py probar ut2-hadoop` ejecuta el recuento de control. Contrastad las 62 noches con vuestro resultado manual. Conservad las salidas antes de cerrar. Al terminar el apartado, salid de Bash con `exit` y ejecutad `python aula.py parar` en el PC si vais a cambiar de perfil.
 
-Descargad juntos los archivos de `hotel-hadoop`. Para la comparación de 2.4, añadid también [compose.dos-workers.yaml](../assets/practicas/hotel-hadoop/compose.dos-workers.yaml). Antes de dar el entorno al grupo, comprobad:
-
-1. Docker con contenedores Linux, puertos disponibles y memoria/CPU suficientes para los servicios y las tareas YARN. Registrad los límites de Docker y los recursos anunciados por cada NodeManager; más contenedores no crean más hardware.
-2. Misma imagen Hadoop en todos los servicios. Anotad su identificador o digest, `hadoop version`, versión de Java y `python3 --version` en NameNode y NodeManagers. El NameNode también necesita Python para la comprobación de salida.
-3. Un wordcount correcto y el agregado de 20 reservas validado con `comprobar_noches.py`: cinco hoteles y 62 noches. Esta prueba confirma también que el ejecutor dispone de Python y que recibe los scripts.
-4. La comparación A/B de 2.4 ensayada antes de clase, con tareas realmente ejecutadas en ambos trabajadores en B. Si faltan intérprete o recursos, corregid el entorno antes de asignarlo.
-
-El Compose permite seleccionar una imagen de aula compatible mediante `HOTEL_HADOOP_IMAGE`; si no se define, utiliza `apache/hadoop:3`. Para fijar la imagen disponible, el docente establece en PowerShell `$env:HOTEL_HADOOP_IMAGE = "nombre-o-digest-validado"`, sustituyendo el texto por la referencia real, antes de arrancar. La imagen debe mantener el arranque y la traducción de `config.env` del laboratorio e incluir Python 3 en los servicios indicados. No utilicéis una imagen distinta solo por tener Hadoop en su nombre. Conservad la referencia elegida en la ficha de entorno y usadla durante toda la comparación.
-
-Una comprobación de configuración no sustituye estas ejecuciones. Si el equipo de un alumno no puede sostener el entorno, el docente realizará la demostración común de 2.4 y 2.8; cada alumno entregará sus observaciones e interpretación.
 
 ### Ficheros XML (`$HADOOP_HOME/etc/hadoop`)
 
@@ -550,13 +458,13 @@ La **primera** vez, en una VM, hay que **formatear** el NameNode. **Borra metada
 hdfs namenode -format
 ```
 
-En el compose de este módulo, `ENSURE_NAMENODE_DIR` cubre ese primer arranque.
+En el laboratorio, `aula.py` gestiona el primer arranque del NameNode.
 
 Si el entorno no arranca, comunicad el error y los logs al profesor. Un entorno cloud debe prepararse previamente; no hace falta contratarlo para seguir el apartado.
 
 ## Arrancar y mirar
 
-Los comandos `start-dfs.sh` y `start-yarn.sh` siguientes corresponden a una **instalación tradicional**. En el Compose ya se arranca un servicio por contenedor: usad `docker compose ps` y `docker compose logs nombre_servicio`. No ejecutéis un segundo arranque dentro del contenedor. `jps` muestra únicamente procesos Java del entorno desde el que se invoca, no todos los del clúster.
+Los comandos `start-dfs.sh` y `start-yarn.sh` siguientes corresponden a una **instalación tradicional**. En el Compose ya se arranca un servicio por contenedor: usad `python aula.py estado` y `docker compose --profile ut2-hadoop logs nombre_servicio`. No ejecutéis un segundo arranque dentro del contenedor. `jps` muestra únicamente procesos Java del entorno desde el que se invoca, no todos los del clúster.
 
 En una instalación clásica (scripts en `$HADOOP_HOME/sbin`):
 
@@ -583,7 +491,7 @@ Y, si lo habéis arrancado, `JobHistoryServer`.
 - HDFS UI: puerto **9870**. Explorador de ficheros, *live nodes*, capacidad.
 - YARN UI: puerto **8088**. Aplicaciones, contenedores, cola del *scheduler*.
 
-En Docker no usáis `start-dfs.sh`: cada **servicio** del compose *es* un proceso (`hdfs namenode`, `yarn resourcemanager`…). El equivalente de `jps` es `docker compose ps` más entrar al contenedor.
+En Docker no usáis `start-dfs.sh`: cada **servicio** del compose *es* un proceso (`hdfs namenode`, `yarn resourcemanager`…). El equivalente de `jps` es `python aula.py estado` más entrar al contenedor.
 
 ## Primer job: el *wordcount* (y el nuestro)
 
@@ -593,7 +501,7 @@ Los comandos con `$HADOOP_HOME` y `\` al final de línea se ejecutan en **Bash d
 
 El “Hola mundo” histórico de Hadoop cuenta **palabras** de un texto. Hadoop trae ejemplos ya compilados en `$HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar` (`wordcount`, `pi`, *grep*…).
 
-En este módulo **no** usamos el Quijote como caso de gerencia. Contáis palabras de [opiniones.txt](../assets/practicas/hotel-hadoop/opiniones.txt) (reseñas de Laredo, Potes, Santander, Noja y Comillas) o noches de [reservas.csv](../assets/practicas/hotel-hadoop/reservas.csv). El jar de ejemplo cuenta palabras: **no calcula noches por hotel**. Ese agregado utiliza los scripts específicos.
+En este módulo **no** usamos el Quijote como caso de gerencia. Contáis palabras de [opiniones.txt](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/opiniones.txt) (reseñas de Laredo, Potes, Santander, Noja y Comillas) o noches de [reservas.csv](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv). El jar de ejemplo cuenta palabras: **no calcula noches por hotel**. Ese agregado utiliza los scripts específicos.
 
 Comandos de HDFS (el detalle de cada uno está en el [2.3](hdfs.md)):
 
@@ -732,7 +640,7 @@ El API nativo de MapReduce está escrito en **Java**. **Hadoop Streaming** permi
 
 Oficio: no reescribís el *framework*. Escribís dos programas con responsabilidades concretas y **el clúster** los reparte.
 
-Los scripts de esta página están en [hotel-hadoop](../assets/practicas/hotel-hadoop/mapper.py): [mapper.py](../assets/practicas/hotel-hadoop/mapper.py), [reducer.py](../assets/practicas/hotel-hadoop/reducer.py), y el par de **noches por hotel** ([mapper_noches.py](../assets/practicas/hotel-hadoop/mapper_noches.py), [reducer_noches.py](../assets/practicas/hotel-hadoop/reducer_noches.py)).
+Los scripts de esta página están en `practicas/`: [mapper.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/mapper.py), [reducer.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reducer.py), y el par de **noches por hotel** ([mapper_noches.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/mapper_noches.py), [reducer_noches.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reducer_noches.py)).
 
 ### Mapper (palabra → 1)
 
@@ -790,7 +698,7 @@ for palabra, n in dict_palabras.items():
     print(f"{palabra}\t{n}")
 ```
 
-Hadoop **ya agrupa claves consecutivas** después del *sort*. Basta acumular la clave **actual** (el patrón de `itertools.groupby`, o el bucle de [reducer.py](../assets/practicas/hotel-hadoop/reducer.py)):
+Hadoop **ya agrupa claves consecutivas** después del *sort*. Basta acumular la clave **actual** (el patrón de `itertools.groupby`, o el bucle de [reducer.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reducer.py)):
 
 ```python
 #!/usr/bin/env python3

@@ -8,6 +8,12 @@ tags:
 
 # U.T. 2. Gestión de sistemas de almacenamiento y su ecosistema
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la guía de UT2](https://iesataulfoargentasor.github.io/bda-laboratorios/ut2/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+    Empezad con las opiniones en HDFS y comparad uno y dos ejecutores. Después trabajad con las reservas en MongoDB hasta preparar el cierre.
+
+
 ¿Recordáis las **tres noches de Ana en Laredo**? En la UT1 seguisteis su reserva desde el mostrador hasta el informe de gerencia. Con Pentaho cruzasteis reservas y cobros, sumasteis lo cobrado por hotel y canal y dejasteis aparte las reservas pendientes de revisar. Finanzas sigue cerrando a las **23:00** y dirección sigue abriendo el informe a las **8:00 del día siguiente**. [El caso del grupo hotelero](../ut1/caso-hotel.md) · [La práctica de Pentaho](../ut1/tarea-clase.md)
 
 ## De dónde venimos y qué cambia

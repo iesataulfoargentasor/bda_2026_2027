@@ -8,6 +8,11 @@ tags:
 
 # 2.8. Réplicas y particiones
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/replicas/) · [Particionamiento](https://iesataulfoargentasor.github.io/bda-laboratorios/sharding/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 Una recepcionista acaba de guardar una reserva de dos noches en Laredo. El proceso que aceptó la escritura se detiene. Su compañero necesita abrir la misma ficha y registrar la siguiente reserva. En [1.2](../ut1/clusters.md) propusisteis qué tendría que pasar si fallaba un nodo. **¿Qué lectura y qué escritura haríais ahora para comprobar vuestra predicción?**
 
 !!! info "Ruta de estudio"
@@ -129,31 +134,24 @@ Si Laredo aceptó un `insert` con `w: 1`, se apagó **antes** de que Potes lo co
 
 ## Laboratorio: set `hotelrs` (tres sedes)
 
-Compose en [`docs/assets/practicas/hotel-rs/`](../assets/practicas/hotel-rs/compose.yaml). Imagen `mongo:7`, puertos **27017–27019**, volúmenes con nombre. Trabajáis **dentro** de la red Docker: los hostnames `rs-laredo` los resuelve Compose, no el `localhost` de Windows.
+Guardad las evidencias del perfil anterior. En el PC, iniciad el conjunto de tres miembros. El laboratorio configura `hotelrs` y espera la elección de un primario. La última orden abre una conexión directa a Laredo.
 
-Antes de empezar, desde la terminal del PC, comprobad `docker info`. Iniciad el motor si no está disponible. **Detened `hotel-mongo` de 2.6 antes de arrancar este conjunto**, porque ambos publican 27017; detenerlo conserva su volumen. Revisad espacio, memoria y puertos con el docente: se ejecutan tres servidores a la vez.
-
-El repositorio debe incluir `compose.yaml` e `iniciar-rs.js` en la misma carpeta. `docker compose config` permite revisar el archivo sin arrancar los servicios. Los comandos siguientes parten de la raíz del repositorio:
-
-```powershell
-cd docs/assets/practicas/hotel-rs
-docker compose up -d
-docker compose exec rs-laredo mongosh "mongodb://localhost:27017/?directConnection=true"
+```bash
+python aula.py parar
+python aula.py iniciar ut2-replicas
+docker compose --profile ut2-replicas exec rs-laredo mongosh "mongodb://localhost:27017/?directConnection=true"
 ```
 
 | Desde dónde | Dirección de Laredo / Potes / Noja |
 | --- | --- |
 | Red de Compose | `rs-laredo:27017`, `rs-potes:27017`, `rs-noja:27017` |
-| PC anfitrión, inspección directa | `127.0.0.1:27017`, `127.0.0.1:27018`, `127.0.0.1:27019` |
+| PC anfitrión, inspección directa | `127.0.0.1:27217`, `127.0.0.1:27218`, `127.0.0.1:27219` |
 
 Los puertos publicados no cambian los nombres anunciados por el conjunto. Un cliente del PC no podrá descubrir miembros con nombres Docker si no los puede resolver; `directConnection=true` permite inspeccionar uno, pero no aporta failover del cliente.
 
-Si la conexión inicial se rechaza porque el servidor aún arranca, revisad `docker compose logs --tail 30` y repetid la conexión cuando esté listo. Un contenedor encendido no demuestra que `mongod` ya acepte operaciones.
-
-En ese `mongosh`, **solo en la primera inicialización de estos volúmenes**:
+En `mongosh` identificad el primario real. La inicialización ya está hecha.
 
 ```javascript
-load("/scripts/iniciar-rs.js")
 rs.status()
 ```
 
@@ -181,10 +179,10 @@ db.reservas.insertOne(
 
 El identificador de prueba es fijo para reconocer la operación. Si repetís la inserción y ya existe, consultadlo: un error de clave duplicada no significa que la primera escritura fallara. Para otra ejecución completa usad identificadores nuevos y anotadlos.
 
-Desde **otra terminal del host**, dentro de la carpeta `hotel-rs`:
+Desde **otra terminal del host**, dentro de la carpeta `bda-laboratorios`:
 
 ```powershell
-docker compose exec rs-potes mongosh "mongodb://localhost:27017/?directConnection=true"
+docker compose --profile ut2-replicas exec rs-potes mongosh "mongodb://localhost:27017/?directConnection=true"
 ```
 
 En ese shell, comprobad que Potes sigue siendo secundario; si es el primario, elegid otro miembro para esta parte. Ejecutad los comandos uno a uno, porque la última escritura debe producir un error esperado:
@@ -199,7 +197,7 @@ db.reservas.insertOne({_id: "prueba-escritura-secundario", hotel: "Potes"})
 
 La lectura puede necesitar esperar a que se aplique la réplica. La escritura directa al secundario debe rechazarse: cambiar la preferencia de lectura no lo convierte en primario. Las opciones iniciales del cliente pueden permitir o impedir la lectura antes de `setReadPref`; anotad lo observado y la URI, sin asumir un error universal.
 
-`rs.help()` enumera operaciones de administración. No repitáis `rs.initiate()` sobre un conjunto ya inicializado. Compass desde Windows puede inspeccionar un miembro mediante `mongodb://localhost:27017/?directConnection=true`, pero esa conexión directa **no ofrece descubrimiento ni cambio automático de primario**. Para probar failover con un driver, ejecutad el cliente en la red que resuelve los tres hostnames.
+`rs.help()` enumera operaciones de administración. No repitáis `rs.initiate()` sobre un conjunto ya inicializado. Compass desde Windows puede inspeccionar un miembro mediante `mongodb://localhost:27217/?directConnection=true`, pero esa conexión directa **no ofrece descubrimiento ni cambio automático de primario**. Para probar failover con un driver, ejecutad el cliente en la red que resuelve los tres hostnames.
 
 ## Qué puede prometer recepción
 
@@ -264,7 +262,7 @@ Hay dos experimentos diferentes:
 2. **Caída de proceso:** desde el host, detened el servicio que sea primario. Si es Laredo, el comando es:
 
 ```powershell
-docker compose stop rs-laredo
+docker compose --profile ut2-replicas stop rs-laredo
 ```
 
 Desde uno de los dos nodos restantes, comprobad `rs.status()` hasta que aparezca otro primario. Conectaos directamente a ese primario, seleccionad `hotel_replica_lab` y verificad contenido, no solo existencia:
@@ -283,7 +281,7 @@ La primera reserva debe conservar `noches: 2` e `importe: 124`; la segunda debe 
 Recuperad el miembro detenido desde el host:
 
 ```powershell
-docker compose start rs-laredo
+docker compose --profile ut2-replicas start rs-laredo
 ```
 
 Debe reincorporarse y sincronizarse. Por su prioridad puede recuperar más adelante el cargo de primario. Si detuvisteis otro miembro, adaptad el nombre en ambos comandos.
@@ -300,7 +298,7 @@ Al reincorporarse, esperad a que aparezca sano como secundario o primario y comp
 **Evidencia mínima:** estado antes, fallo provocado, elección, lectura del dato previo, escritura nueva y recuperación del miembro. Esto prueba tolerancia a la caída de un proceso del conjunto; todos los contenedores dependen todavía del mismo ordenador.
 
 !!! warning "No mezclar laboratorios"
-    El servidor independiente del 2.6 y `hotel-rs` publican 27017. Detened `hotel-mongo` antes de arrancar el conjunto; detenerlo conserva su volumen. No borréis los volúmenes para cambiar de ejercicio.
+    Restaurad el miembro detenido y verificad el estado del conjunto antes de cambiar de práctica. Cada perfil mantiene sus propios datos.
 
 ## Cuando copiar ya no basta: partir
 
@@ -368,72 +366,36 @@ Si el conjunto ya estaba registrado, su lista actual no muestra la incorporació
 
 ## Laboratorio opcional: Trasmiera y Liébana
 
-Utilizad la carpeta completa `docs/assets/practicas/hotel-shards`, con sus scripts junto al archivo Compose. Descargar solo el YAML no proporciona los archivos que monta.
+Salid de `mongosh` y guardad las evidencias. Ahora el cliente entra por `recepcion`, el router `mongos`. Detrás están `cfg-santander` y dos shards con dos miembros cada uno. Desde el PC ejecutad
 
-El [Compose de sharding](../assets/practicas/hotel-shards/compose.yaml) incluye un `mongos` en el puerto 27117, un miembro de configuración y dos shards de dos miembros cada uno. Todos los procesos `mongod` usan explícitamente 27017 dentro de la red. **Es un laboratorio de reparto, no de alta disponibilidad completa**: un conjunto de dos votantes necesita ambos, y el único config server es un punto de fallo.
-
-Este laboratorio tiene seis procesos (cinco `mongod` y un `mongos`); reservad recursos y evitad ejecutarlo junto al de réplicas si el equipo no puede sostener ambos. Desde la carpeta `hotel-rs`, `docker compose stop` conserva sus volúmenes. La prueba de particionado usa otros volúmenes y sus propios datos.
-
-Desde la raíz del repositorio, en el host:
-
-```powershell
-cd docs/assets/practicas/hotel-shards
-docker compose up -d
-docker compose exec cfg-santander mongosh --eval "load('/scripts/iniciar-cfg.js')"
-docker compose exec cfg-santander mongosh --eval "db.hello()"
+```bash
+python aula.py parar
+python aula.py iniciar ut2-sharding
+docker compose --profile ut2-sharding exec recepcion mongosh hotel --eval "sh.status()"
 ```
 
-Esperad `isWritablePrimary: true`. Después inicializad cada shard y comprobad igualmente que tiene primario; no basta con que su contenedor esté encendido:
+Guardad el registro del primer inicio. [El script de alta](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/anadir-shards.js) registra los shards. En el PC, Compass puede acceder al router en `127.0.0.1:27117`.
 
-```powershell
-docker compose exec trasmiera-a mongosh --eval "load('/scripts/iniciar-trasmiera.js')"
-docker compose exec trasmiera-a mongosh --eval "rs.status()"
-docker compose exec liebana-a mongosh --eval "load('/scripts/iniciar-liebana.js')"
-docker compose exec liebana-a mongosh --eval "rs.status()"
+### ¿Dónde quedarán las reservas de Santander?
+
+Antes de ejecutar [el reparto](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reparto.js), situad Santander respecto al corte en Potes. El primer ensayo carga las 15 reservas, prepara `reservas_rango` y `reservas_hash` y mueve el rango superior a Liébana. En sucesivas ejecuciones comprueba el estado existente.
+
+```bash
+python aula.py probar ut2-sharding
+docker compose --profile ut2-sharding exec recepcion mongosh hotel
 ```
 
-Con los tres conjuntos listos:
-
-```powershell
-docker compose restart recepcion
-docker compose exec recepcion mongosh --eval "load('/scripts/anadir-shards.js')"
-```
-
-El registro de shards muestra la lista antes y después de cada incorporación. Conservad esa evidencia: ambos procesos pueden estar arrancados antes, pero solo pasan a formar parte del clúster cuando `mongos` los registra. No confundáis número de contenedores con número de shards registrados.
-
-Los scripts `iniciar-*.js` se ejecutan **una vez** sobre volúmenes nuevos. En reanudaciones, consultad el estado en lugar de volver a inicializar. `anadir-shards.js` sí comprueba los ya registrados y evita añadirlos otra vez.
-
-Importad **antes de crear las colecciones de comparación**, desde el host con Database Tools, sobre una colección `hotel.reservas` vacía en este laboratorio:
-
-```powershell
-mongoimport --host 127.0.0.1 --port 27117 --db hotel --collection reservas --file ../reservas_mongo.jsonl
-docker compose exec recepcion mongosh
-```
-
-En el shell del router:
+Desde `mongosh`, comparad la ubicación de los documentos con los totales del hotel.
 
 ```javascript
-use hotel
-db.reservas.countDocuments({}) // 15 si se importó una vez
-sh.enableSharding("hotel")
-db.reservas.aggregate([{ $out: "reservas_rango" }])
-db.reservas.aggregate([{ $out: "reservas_hash" }])
-db.reservas_rango.createIndex({ hotel: 1 })
-db.reservas_hash.createIndex({ _id: "hashed" })
-sh.shardCollection("hotel.reservas_rango", { hotel: 1 })
-sh.shardCollection("hotel.reservas_hash", { _id: "hashed" })
 sh.status()
 db.reservas_rango.getShardDistribution()
 db.reservas_hash.getShardDistribution()
+load("/practicas/comprobar-particiones.js")
 ```
 
-Las dos copias contienen los mismos documentos. `reservas` queda como referencia sin particionar. Este bloque prepara destinos nuevos: `$out` no puede repetirse sobre un destino ya particionado. Para un segundo experimento, usad nombres nuevos y anotadlos. No vaciéis datos para conseguir una captura determinada.
+El último script verifica los resultados sin modificar las colecciones. Contrastad los subtotales con esta referencia.
 
-Antes de mover datos, ejecutad el [comprobador de particiones](../assets/practicas/hotel-shards/comprobar-particiones.js), incluido en la carpeta y montado por Compose. Desde la terminal del PC, en `hotel-shards`:
-
-```text
-docker compose exec recepcion mongosh hotel --quiet --file /scripts/comprobar-particiones.js
-```
 
 No modifica datos: compara documentos completos, `_id`, tipos BSON de los campos principales y noches por hotel de ambas copias con `reservas`. El original debe tener **15 reservas y 46 noches**, diferentes de las 20 reservas y 62 noches del laboratorio Hadoop.
 
@@ -450,18 +412,7 @@ Igualar solo el total puede ocultar errores compensados entre hoteles. El compro
 
 ### Chunks que no se mueven solos (aún)
 
-Con solo 15 documentos puede no haber suficiente volumen para que el balanceador mueva datos. La distribución inicial depende de la clave y de si la colección estaba vacía al particionarse. Observad `sh.status()` sin asumir un número fijo de chunks.
-
-Para distinguir **dividir un rango** y **moverlo**, haced una prueba controlada sobre la colección por rangos recién creada:
-
-```javascript
-sh.splitAt("hotel.reservas_rango", { hotel: "Potes" })
-sh.moveChunk("hotel.reservas_rango", { hotel: "Potes" }, "liebana")
-db.reservas_rango.getShardDistribution()
-db.reservas_rango.countDocuments({}) // debe seguir siendo 15
-```
-
-Primero inspeccionad la ubicación: si el rango ya está en `liebana`, elegid `trasmiera` como destino para observar un movimiento. Si el punto de corte ya existe, no volváis a dividirlo. `splitAt` crea un límite; `moveChunk` solicita el traslado de un rango concreto. `splitFind` busca un punto intermedio dentro de un chunk, pero no lo usamos sobre un hash pasando un identificador de negocio como si fuera su valor hash.
+Con 15 documentos el balanceador puede no necesitar mover datos. Buscad en `reparto.js` las instrucciones `sh.splitAt` y `sh.moveChunk` ya ejecutadas. ¿Cuál crea la frontera y cuál cambia la ubicación? Justificadlo con `sh.status()` y explicad por qué las 46 noches deben conservarse. Evitad repetir el movimiento manualmente.
 
 Repetid el comprobador después del movimiento. Comparad también todos los documentos y el agregado de noches antes y después: mover datos debe preservar contenido, tipos e identificadores, no solo el total. Una captura de distribución prueba ubicación, no mejora de rendimiento. El router consulta los metadatos de configuración y encamina operaciones; no almacena las reservas ni equivale exactamente al NameNode.
 
@@ -493,7 +444,7 @@ Guardad comandos, conexión utilizada, configuración, resultados y explicación
 5. **Resultado incierto.** Una escritura devuelve un error de espera de confirmación. ¿Puede haberse aplicado? Diseñad una comprobación por identificador y un reintento que no duplique la operación. Distinguid «no confirmado» de «deshecho».
 6. **Tres decisiones.** Para un informe que admite retraso, proponed preferencia de lectura, read concern y write concern del proceso que genera los datos. Explicad qué aporta cada uno y por qué `majority` no equivale a «última versión».
 7. **Clave y consultas.** El 90 % de las altas pertenece a Laredo. Comparad `hotel`, una fecha creciente y `_id` hashed. Justificad reparto y coste de una consulta solo por hotel; el hash de `hotel` no elimina la concentración en ese mismo valor.
-8. **Particionar — evidencia común de e).** Ejecutad la secuencia o seguid la demostración docente. Registrad los shards antes y después de incorporarlos y preparad las colecciones de comparación. Mostrad ubicación antes y después de dividir y mover un rango. Contrastad los documentos originales, sus identificadores y noches por hotel. Si el rango ya estaba en el destino, elegid el otro shard y anotadlo.
+8. **Particionar — evidencia común de e).** Ejecutad la secuencia o seguid la demostración docente. Registrad los shards antes y después de incorporarlos y preparad las colecciones de comparación. Mostrad ubicación antes y después de dividir y mover un rango. Contrastad los documentos originales, sus identificadores y noches por hotel. Si el ensayo ya se había ejecutado, utilizad el registro inicial del docente y anotad qué habéis observado directamente.
 9. **Dominios de fallo.** Explicad qué sucede si cae un proceso del replica set, un miembro de un shard de dos votantes, el único config server o el ordenador. Indicad qué mejora requeriría cada caso y qué no habéis probado.
 10. **Oplog y backup.** Un secundario tarda en volver y su historial pendiente ya no está en el oplog. Explicad cómo puede recuperarse y por qué ni la réplica ni ampliar el oplog sustituyen una copia de seguridad ante un borrado erróneo.
 
@@ -512,7 +463,7 @@ Diez preguntas (A–D, **una** correcta). No puntúan en Moodle. **Comprobar res
 
 <div class="dwec-quiz" data-dwec-quiz data-src="../../assets/quizzes/ut2-2-8.json"></div>
 
-Al terminar, salid de `mongosh` con `exit` y ejecutad `docker compose stop` en la carpeta del laboratorio que queráis detener. No uséis `down -v` para cambiar de apartado: elimina los volúmenes. Para volver a 2.6 o 2.9, detened primero el entorno que ocupe su puerto y arrancad el servidor correspondiente. Los datos de cada entorno no se fusionan al cambiar de conexión.
+Salid de `mongosh` con `exit` y ejecutad `python aula.py parar` en el PC. Para volver al servidor independiente utilizad `python aula.py iniciar ut2-mongo`. Cambiar de perfil conserva los volúmenes de cada escenario por separado.
 
 ## Referencias
 

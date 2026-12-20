@@ -8,6 +8,11 @@ tags:
 
 # 2.7. Modelado documental
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/mongo/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 En la [práctica de Pentaho](../ut1/tarea-clase.md) usasteis `id_hotel` para recuperar el nombre de cada hotel. Imaginad que mañana cambia el nombre del establecimiento de Laredo. **¿Qué nombre querríais ver en la reserva que se confirmó ayer? ¿Qué teléfono daríais a quien llama hoy?** Seguid esas dos preguntas en la ficha de prueba `R27-1`, que guarda el nombre histórico y una referencia al hotel.
 
 !!! info "Ruta de estudio"
@@ -388,18 +393,17 @@ El modelo **parte de las historias de usuario** y se ajusta a la carga, los patr
 
 Utilizad el servidor de MongoDB 7 del [2.6](mongodb.md). Este apartado usa **otra base, `hotel_modelado`**: no importéis ni modifiquéis `hotel.reservas` o `hotel.opiniones`. Los ejemplos de JSON anteriores ilustran decisiones; el conjunto ejecutable se prepara con el archivo siguiente.
 
-Descargad [preparar_modelado.js](../assets/practicas/hotel-modelado/preparar_modelado.js). Desde la raíz del repositorio, en la **terminal del PC**:
+Mantened activo `ut2-mongo`. Preparad una sola vez la base de trabajo separada y abrid la consola desde el PC.
 
-```text
-docker cp docs/assets/practicas/hotel-modelado/preparar_modelado.js hotel-mongo:/tmp/preparar_modelado.js
-docker exec hotel-mongo mongosh hotel_modelado --quiet --file /tmp/preparar_modelado.js
-docker exec -it hotel-mongo mongosh hotel_modelado
+```bash
+docker compose --profile ut2-mongo exec mongo mongosh hotel_modelado --quiet --file /practicas/preparar_modelado.js
+docker compose --profile ut2-mongo exec mongo mongosh hotel_modelado
 ```
 
 Con `mongosh` instalado en el PC, la alternativa es:
 
 ```text
-mongosh "mongodb://127.0.0.1:27017/hotel_modelado" --quiet --file docs/assets/practicas/hotel-modelado/preparar_modelado.js
+mongosh "mongodb://127.0.0.1:27017/hotel_modelado" --quiet --file practicas/preparar_modelado.js
 mongosh "mongodb://127.0.0.1:27017/hotel_modelado"
 ```
 
@@ -525,17 +529,16 @@ db.medidas_hora.find().sort({"_id.hora": 1})
 
 La suma 1470 no es una temperatura ambiental; es un acumulador para calcular la media de lecturas igualmente espaciadas. Comprobad **los 120 identificadores**, no solo los recuentos y las medias: una repetición y una omisión podrían compensarse. Si faltan medidas se divide por las recibidas, sin afirmar que representan todos los minutos; si se necesita una media temporal con intervalos irregulares, habrá que definir ponderaciones.
 
-Para comprobar la conservación podéis usar [comprobar_buckets.js](../assets/practicas/hotel-modelado/comprobar_buckets.js), de **solo lectura**. Revisa cada identificador, instante y temperatura, además de sumas y medias. Se utiliza con los 120 datos originales, antes de las ampliaciones:
+Para comprobar la conservación podéis usar [comprobar_buckets.js](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/comprobar_buckets.js), de **solo lectura**. Revisa cada identificador, instante y temperatura, además de sumas y medias. Se utiliza con los 120 datos originales, antes de las ampliaciones:
 
 ```text
-docker cp docs/assets/practicas/hotel-modelado/comprobar_buckets.js hotel-mongo:/tmp/comprobar_buckets.js
-docker exec hotel-mongo mongosh hotel_modelado --quiet --file /tmp/comprobar_buckets.js
+docker compose --profile ut2-mongo exec mongo mongosh hotel_modelado --quiet --file /practicas/comprobar_buckets.js
 ```
 
 Con `mongosh` en el PC:
 
 ```text
-mongosh "mongodb://127.0.0.1:27017/hotel_modelado" --quiet --file docs/assets/practicas/hotel-modelado/comprobar_buckets.js
+mongosh "mongodb://127.0.0.1:27017/hotel_modelado" --quiet --file practicas/comprobar_buckets.js
 ```
 
 Ante un error, revisad la entrada, la clave de agrupación y el cálculo. No ajustéis las sumas esperadas para ocultar la pérdida de una medida. El comprobador está pensado para el conjunto pequeño de aula; no es una prueba de rendimiento.

@@ -8,6 +8,11 @@ tags:
 
 # 2.3. HDFS
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/hadoop/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 En el [taller de S3](../ut1/aws-academy-s3.md) subisteis una copia a un cubo privado y comprobasteis que podíais recuperarla. Ahora tenéis el CSV de reservas del 2.2 en el sistema de ficheros de Hadoop. **¿Cómo comprobaríais que al descargarlo recuperáis la misma entrada? ¿Qué tendríais que mirar además para saber si existe otra copia en otro nodo?**
 
 !!! info "Ruta de estudio"
@@ -137,6 +142,13 @@ El dibujo ilustra una instalación con varios DataNodes y dos racks; no reproduc
 
 Distinguid el sistema local del contenedor y el sistema distribuido. En `hdfs dfs -put reservas.csv /user/bda/`, el primer argumento es un fichero local; el segundo es una ruta HDFS. En `-cp`, ambos argumentos son HDFS. En `-get`, copiamos de HDFS al entorno local desde el que ejecutamos el comando.
 
+Si aún no estáis en el Bash del NameNode, ejecutad en el PC desde `bda-laboratorios`
+
+```bash
+python aula.py iniciar ut2-hadoop
+docker compose --profile ut2-hadoop exec namenode bash
+```
+
 En el Compose, `/practicas` está montado solo para lectura. Para las descargas y pruebas que escriben ficheros locales, preparad un directorio de trabajo escribible en el Bash del NameNode:
 
 ```bash
@@ -145,7 +157,7 @@ cp /practicas/reservas.csv /practicas/opiniones.txt /tmp/practica-hdfs/
 cd /tmp/practica-hdfs
 ```
 
-Los ficheros de `/tmp` no son los del host. Si queréis conservar una descarga fuera del contenedor, usad `docker compose cp namenode:/tmp/practica-hdfs/fichero .` desde el host, sustituyendo `fichero` por su nombre real.
+Los ficheros de `/tmp` no son los del host. Si queréis conservar una descarga fuera del contenedor, usad `docker compose --profile ut2-hadoop cp namenode:/tmp/practica-hdfs/fichero .` desde el host, sustituyendo `fichero` por su nombre real.
 
 Desde el terminal se usa el comando `hdfs` y un segundo parámetro. Ante la duda: [documentación oficial de la *shell*](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html).
 
@@ -186,7 +198,7 @@ hdfs dfs -rm -r /user/bda/salida_wc
 
 Este recorrido empieza con destinos que no existen. Si ya lo realizasteis, elegid otra carpeta HDFS y otros nombres locales para conservar las evidencias; no añadáis sobrescritura sin revisar lo que reemplazáis.
 
-Ficheros: [reservas.csv](../assets/practicas/hotel-hadoop/reservas.csv) y [opiniones.txt](../assets/practicas/hotel-hadoop/opiniones.txt).
+Ficheros: [reservas.csv](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv) y [opiniones.txt](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/opiniones.txt).
 
 ```text
 hdfs dfs -mkdir -p /user/bda/datos
@@ -339,7 +351,7 @@ Ante un fallo, el cliente intenta reconstruir la tubería según las políticas 
 
 La imagen del sistema de ficheros y el registro de operaciones permiten reconstruir nombres, permisos y asociación con bloques. Los informes de los DataNodes permiten conocer las ubicaciones actuales. Por eso copiar solo un directorio de bloques no equivale a tener una copia utilizable de todo el sistema: los metadatos también importan.
 
-Los cambios del clúster viven en ficheros del NameNode. La carpeta se configura en `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` (`dfs.namenode.name.dir`). El XML siguiente ilustra una instalación tradicional; el [Compose](../assets/practicas/hotel-hadoop/config.env) usa `/tmp/hadoop-root/dfs/name`. No sustituyáis sus rutas.
+Los cambios del clúster viven en ficheros del NameNode. La carpeta se configura en `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` (`dfs.namenode.name.dir`). El XML siguiente ilustra una instalación tradicional; el [Compose](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/config.env) usa `/tmp/hadoop-root/dfs/name`. No sustituyáis sus rutas.
 
 ```xml
 <property>
@@ -368,7 +380,7 @@ Un diario largo puede aumentar el tiempo de recuperación. Consolidar metadatos,
 
 Los identificadores y rutas que siguen son ejemplos de una instalación. En el Compose consultad `hdfs getconf -confKey dfs.datanode.data.dir`; la ruta configurada es `/tmp/hadoop-root/dfs/data`. No editéis directamente `blk_*`: usad la API de HDFS.
 
-Para **ver varios bloques** con el tamaño predeterminado hace falta un fichero que **ocupe más de 128 MiB**. El [reservas.csv](../assets/practicas/hotel-hadoop/reservas.csv) de aula cabe en **un** bloque: útil para comandos, suficiente para comprobar salud y ubicaciones. Generad uno grande en local (no va a git) con [generar_reservas_grandes.py](../assets/practicas/hotel-hadoop/generar_reservas_grandes.py) o usad un Parquet de prácticas que ya pese. En el host, desde `docs/assets/practicas/hotel-hadoop`, podéis ejecutar `python generar_reservas_grandes.py --lineas 4500000`. Anotad el tamaño que imprime; ajustad las filas si necesitáis más bloques. Dentro del NameNode, el fichero estará en `/practicas/reservas_grandes.csv`: ejecutad el siguiente `-put` desde `/practicas` o utilizad esa ruta absoluta.
+Para **ver varios bloques** con el tamaño predeterminado hace falta un fichero que **ocupe más de 128 MiB**. El [reservas.csv](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv) de aula cabe en **un** bloque: útil para comandos, suficiente para comprobar salud y ubicaciones. Generad uno grande en local (no va a git) con [generar_reservas_grandes.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/generar_reservas_grandes.py) o usad un Parquet de prácticas que ya pese. En el host, desde `bda-laboratorios`, podéis ejecutar `python practicas/generar_reservas_grandes.py --lineas 4500000 --salida practicas/reservas_grandes.csv`. Anotad el tamaño que imprime; ajustad las filas si necesitáis más bloques. Dentro del NameNode, el fichero estará en `/practicas/reservas_grandes.csv`: ejecutad el siguiente `-put` desde `/practicas` o utilizad esa ruta absoluta.
 
 ```text
 hdfs dfs -mkdir -p /user/bda/prueba-hdfs
@@ -414,7 +426,7 @@ En la UI 9870, el explorador muestra información de bloques y el *Block Pool ID
 Como **ampliación de solo lectura**, desde el anfitrión entrad en el DataNode:
 
 ```text
-docker compose exec datanode bash
+docker compose --profile ut2-hadoop exec datanode bash
 ```
 
 Dentro de ese Bash, consultad la ruta y los archivos reales del Compose:
@@ -617,7 +629,7 @@ Sin Kerberos usamos `InsecureClient` en una red de aula controlada. Este código
 
 Esta ampliación requiere más que `pip install`: el entorno necesita Java, bibliotecas Hadoop como `libhdfs`, classpath y conectividad con NameNode y DataNodes. Utilizad un entorno de cliente Hadoop preparado por el docente. Un error al cargar `libhdfs` indica una dependencia local; uno de conexión indica red o servicio. Son diagnósticos diferentes.
 
-PyArrow permite usar un sistema de ficheros HDFS para leer y escribir formatos compatibles, como Parquet. [hdfs_hotel.py](../assets/practicas/hotel-hadoop/hdfs_hotel.py).
+PyArrow permite usar un sistema de ficheros HDFS para leer y escribir formatos compatibles, como Parquet. [hdfs_hotel.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/hdfs_hotel.py).
 
 **Desde Windows, con este Compose, ninguna de las dos vías está preparada automáticamente.** WebHDFS necesita llegar al NameNode y a los DataNodes de sus redirecciones. PyArrow necesita además las bibliotecas nativas y RPC: el NameNode se anuncia como `namenode:8020`, una dirección interna de Docker. Publicar solo 9870 no resuelve esas dependencias ni esa red.
 

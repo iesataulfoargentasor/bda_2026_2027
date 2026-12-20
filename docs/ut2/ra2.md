@@ -7,6 +7,10 @@ tags:
 
 # Resultado de aprendizaje 2 (RA2)
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la guía de UT2](https://iesataulfoargentasor.github.io/bda-laboratorios/ut2/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+
 Esta unidad desarrolla el **RA2** del módulo *Big Data aplicado* (código **5075**), según el Real Decreto 279/2021 y el currículo de Cantabria establecido por la [Orden EDU/48/2024, anexo VI, página 148](https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=410716#page=148).
 
 ## Enunciado

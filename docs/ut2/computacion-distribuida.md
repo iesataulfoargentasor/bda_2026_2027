@@ -8,7 +8,12 @@ tags:
 
 # 2.4. Computación distribuida
 
-Revisad las cinco filas de Laredo en el [CSV de reservas](../assets/practicas/hotel-hadoop/reservas.csv). Sus noches son 3, 2, 1, 4 y 2. Un compañero suma las dos primeras y otro las tres restantes. **¿Qué total tiene que recibir gerencia?** Conservad ese 12 como referencia mientras cambiáis el reparto. En la prueba de tiempos haréis el mismo contraste con la entrada de mayor tamaño y sus propios totales.
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/distribuido/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
+Revisad las cinco filas de Laredo en el [CSV de reservas](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv). Sus noches son 3, 2, 1, 4 y 2. Un compañero suma las dos primeras y otro las tres restantes. **¿Qué total tiene que recibir gerencia?** Conservad ese 12 como referencia mientras cambiáis el reparto. En la prueba de tiempos haréis el mismo contraste con la entrada de mayor tamaño y sus propios totales.
 
 !!! info "Ruta de estudio"
     **Esencial:** seguir el cálculo map → shuffle/sort → reduce; distinguir tareas, simultaneidad y máquinas; comprobar resultados antes de comparar tiempos.
@@ -49,7 +54,7 @@ Una suma por hotel puede dividirse porque la suma de enteros es asociativa: suma
 
 ### Map: transformar cada registro
 
-Partimos del [CSV de la práctica](../assets/practicas/hotel-hadoop/reservas.csv):
+Partimos del [CSV de la práctica](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas.csv):
 
 ```csv
 id_reserva,hotel,canal,noches,importe
@@ -124,7 +129,7 @@ En Hadoop 1, JobTracker y TaskTracker asumían las funciones de ejecución. YARN
 
 ### Preparar una entrada común
 
-Trabaja con `reservas.csv`, [mapper_noches.py](../assets/practicas/hotel-hadoop/mapper_noches.py) y [reducer_noches.py](../assets/practicas/hotel-hadoop/reducer_noches.py), en `docs/assets/practicas/hotel-hadoop`. **No sustituyas el CSV por uno de UT1 sin adaptar las columnas**: aquellos ejercicios pueden incluir `entrada` o `id_hotel` en otras posiciones.
+Trabaja con `reservas.csv`, [mapper_noches.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/mapper_noches.py) y [reducer_noches.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reducer_noches.py), en `bda-laboratorios/practicas`. **No sustituyas el CSV por uno de UT1 sin adaptar las columnas**: aquellos ejercicios pueden incluir `entrada` o `id_hotel` en otras posiciones.
 
 | Campo | Contrato | Uso |
 | --- | --- | --- |
@@ -198,7 +203,7 @@ assert dict(totales) == esperados
 assert sum(totales.values()) == 62
 ```
 
-El ejemplo anterior confirma la referencia del CSV original, pero todavía hay que contrastarla con la salida real. Descargad [comprobar_noches.py](../assets/practicas/hotel-hadoop/comprobar_noches.py) en la misma carpeta y ejecutad:
+El ejemplo anterior confirma la referencia del CSV original, pero todavía hay que contrastarla con la salida real. Descargad [comprobar_noches.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/comprobar_noches.py) en la misma carpeta y ejecutad:
 
 ```text
 python comprobar_noches.py reservas.csv noches_local.tsv
@@ -210,15 +215,13 @@ También podéis usar pandas o DuckDB sobre **el mismo fichero**, comprobando el
 
 ### Ejecutar el mismo cálculo en Hadoop
 
-Primero, desde el anfitrión y en la carpeta del Compose, comprobad que los servicios del [2.2](ecosistema.md) están disponibles y que el ejecutor tiene Python:
+En el PC, desde `bda-laboratorios`, iniciad el primer escenario. Los scripts ya están en `/practicas`. La opción `-files` los distribuye a los ejecutores, que necesitan tener Python instalado.
 
-```text
-docker compose ps
-docker compose exec nodemanager python3 --version
-docker compose exec namenode bash
+```bash
+python aula.py iniciar ut2-hadoop
+docker compose --profile ut2-hadoop exec nodemanager python3 --version
+docker compose --profile ut2-hadoop exec namenode bash
 ```
-
-Si falta Python, utilizad la imagen preparada por el profesor. `-files` distribuye los scripts, **no instala dependencias**. Copiad también comprobar_noches.py en la carpeta local montada como /practicas.
 
 Ya en el Bash del NameNode, utilizad rutas propias de 2.4 para no sobrescribir las salidas de 2.2:
 
@@ -262,39 +265,33 @@ El mapper, el reducer y el comprobador conservan el nombre del hotel, incluidos 
 
 Todo el alumnado debe observar e interpretar esta comparación. Puede ejecutarse individualmente o como demostración docente con registros compartidos y una explicación individual. No basta con diseñar una prueba que no se ha realizado. El profesor prepara antes el entorno siguiendo 2.2; si no funciona, registra la incidencia y reprograma la observación.
 
-Utilizaremos el mismo agregado y una entrada que produzca al menos dos splits. Primero se comprueba el CSV pequeño; después se prepara la entrada mayor del bloque siguiente. La configuración A tiene un NodeManager; B incorpora `nodemanager2` mediante el complemento descargable. Se mantienen imagen, HDFS, entrada, scripts y número de reducers. Cambia el número de ejecutores y su capacidad YARN anunciada; ambos siguen compartiendo el ordenador y sus límites físicos.
+Utilizaremos el mismo agregado y una entrada que produzca al menos dos splits. Primero se comprueba el CSV pequeño; después se prepara la entrada mayor del bloque siguiente. La configuración A tiene un NodeManager; B incorpora `nodemanager2` mediante el perfil `ut2-distribuido`. Se mantienen imagen, HDFS, entrada, scripts y número de reducers. Cambia el número de ejecutores y su capacidad YARN anunciada; ambos siguen compartiendo el ordenador y sus límites físicos.
 
-Desde el host, en `docs/assets/practicas/hotel-hadoop`, comprobad la configuración combinada:
+**A · Un ejecutor.** Si ya estáis dentro del NameNode, seguid allí. Para empezar desde el PC con el escenario parado, utilizad
 
-```text
-docker compose -f compose.yaml -f compose.dos-workers.yaml config
+```bash
+python aula.py iniciar ut2-hadoop
+python aula.py probar ut2-hadoop
+docker compose --profile ut2-hadoop exec namenode bash
 ```
 
-Para **A**, si el segundo trabajador estaba arrancado, detenedlo sin borrar datos; después arrancad los cuatro servicios básicos:
+Comprobad `yarn node -list`. Preparad la entrada grande del apartado siguiente y haced un calentamiento y tres ejecuciones con salidas distintas. Guardad los tiempos y registros fuera del contenedor. Anotad las rutas HDFS que reutilizaréis y salid con `exit`.
 
-```text
-docker compose -f compose.yaml -f compose.dos-workers.yaml stop nodemanager2
-docker compose up -d
-```
+**B · Dos ejecutores.** Desde el PC, cambiamos de perfil. Se conservan los volúmenes de HDFS. Volved a definir las variables de Bash y verificad la entrada con `hdfs dfs -ls`. La prueba automática es un control previo, se excluye de la medición.
 
-Si aún no se creó `nodemanager2`, no hay ningún segundo servicio que detener. Desde el Bash del NameNode, registrad `yarn node -list`: antes de medir debe aparecer un único trabajador en estado RUNNING. Aplicad el protocolo de calentamiento y tres ejecuciones de más abajo, siempre con salidas nuevas.
-
-Para **B**, desde el host:
-
-```text
-docker compose -f compose.yaml -f compose.dos-workers.yaml up -d nodemanager2
-docker compose -f compose.yaml -f compose.dos-workers.yaml exec nodemanager2 python3 --version
+```bash
+python aula.py parar
+python aula.py iniciar ut2-distribuido
+python aula.py probar ut2-distribuido
+docker compose --profile ut2-distribuido exec nodemanager2 python3 --version
+docker compose --profile ut2-distribuido exec namenode bash
 ```
 
 Esperad a que `yarn node -list` muestre dos trabajadores RUNNING. Repetid el mismo protocolo y anotad los hosts donde se ejecutan las tareas. Dos trabajadores registrados no prueban que ambos hayan calculado: si el planificador solo utiliza uno, investigad los splits, la capacidad asignada y las esperas. Esa ejecución se conserva como diagnóstico, pero falta completar la observación del reparto entre trabajadores.
 
 **Entrega mínima individual:** entrada identificada; imagen y recursos A/B; aplicación y tareas por trabajador; los tres tiempos y mediana de cada configuración; verificación de todos los subtotales; conclusión sobre corrección, reparto, tiempo y límites. Una configuración B más lenta también es un resultado válido. Las capturas o logs de la demostración pueden ser comunes; las conclusiones deben ser propias.
 
-Al terminar, detened todos los servicios con la configuración combinada:
-
-```text
-docker compose -f compose.yaml -f compose.dos-workers.yaml stop
-```
+Guardad los registros, salid con `exit` y ejecutad `python aula.py parar` en el PC.
 
 La incorporación del segundo trabajador también permite observar una ampliación de recursos, pero no sustituye la evidencia común de almacenamiento y reparto del criterio e) que se concreta en 2.8.
 
@@ -302,10 +299,10 @@ La incorporación del segundo trabajador también permite observar una ampliaci�
 
 El fichero pequeño sirve para verificar el algoritmo. No es una prueba convincente de rendimiento: iniciar servicios y tareas puede costar más que sumar sus veinte filas.
 
-Para generar una entrada mayor, descargad [generar_reservas_grandes.py](../assets/practicas/hotel-hadoop/generar_reservas_grandes.py) y ejecutad desde el anfitrión, en la carpeta de prácticas:
+En otra terminal del PC, desde la raíz de `bda-laboratorios`, generad una entrada mayor para ambos ensayos.
 
 ```text
-python generar_reservas_grandes.py --lineas 4500000 --salida reservas_grandes.csv
+python practicas/generar_reservas_grandes.py --lineas 4500000 --salida practicas/reservas_grandes.csv
 ```
 
 El tamaño depende del contenido generado; anotad los bytes que imprime y el número de registros solicitado. No subáis el archivo grande al repositorio. Cargadlo en una ruta HDFS propia, ejecutad el mismo agregado con salida nueva y pasad **esa entrada y esa salida** a comprobar_noches.py. Esta referencia se calcula fuera del intervalo que medimos del job.

@@ -8,6 +8,11 @@ tags:
 
 # Práctica Integradora de la UT2
 
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/cierre/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
 Esta práctica cierra la **UT2**. Durante unas **20 horas** vais a gestionar el almacenamiento y el procesamiento del [grupo hotelero de Cantabria](../ut1/caso-hotel.md): el histórico que se recorre entero en el cierre y la recepción que sigue cambiando reservas. El encargo desarrolla el **[RA2](ra2.md)** en sus criterios **a)** a **e)**.
 
 Los apartados [2.1](por-que-almacenamiento.md) a [2.9](pymongo.md) siguen siendo la referencia técnica y trabajan con ficheros pequeños para poder revisar cada comando. Aquí conectáis esas funciones con un conjunto ficticio de cerca de **1 GB** y con dos usos distintos del mismo negocio. Cada alumno trabaja en un repositorio propio, creado desde la [plantilla](#el-repositorio). En Moodle se entregan la URL y el identificador del commit. Esta página no sustituye a la [autoevaluación](autoevaluacion.md).
@@ -60,7 +65,10 @@ Una captura sin la operación y sin la interpretación no acredita el criterio. 
 
 ## Los datos
 
-Los datos son **ficticios** y son otro conjunto, distinto de los ficheros pequeños de los apartados 2.2 a 2.9. El generador y el contrato de totales viajan en la plantilla, en `datos/generar_cierre.py` y `datos/totales_esperados.json`. Los mismos archivos están en el sitio: [generar_cierre.py](../assets/practicas/hotel-ut2/generar_cierre.py) y [totales_esperados.json](../assets/practicas/hotel-ut2/totales_esperados.json).
+Los datos son **ficticios** y son otro conjunto, distinto de los ficheros pequeños de los apartados 2.2 a 2.9. El generador y el contrato de totales viajan en la plantilla, en `datos/generar_cierre.py` y `datos/totales_esperados.json`. Los mismos archivos están en el sitio: [generar_cierre.py](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/generar_cierre.py) y [totales_esperados.json](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/totales_esperados.json).
+
+!!! tip "Elegid una sola ruta de generación"
+    Si trabajáis en la plantilla, seguid las instrucciones de abajo. Para generar el mismo lote en `bda-laboratorios`, ejecutad `python practicas/generar_cierre.py --perfil aula --salida evidencias/bruto --comprobar practicas/totales_esperados.json` y trasladad los ficheros de `evidencias/bruto/` a `datos/bruto/` de la plantilla. No volváis a generar el lote.
 
 La semilla es **2026** y el perfil por defecto es `aula`. Quien ejecuta el generador sin cambiar argumentos obtiene los mismos totales. El bruto se escribe en `datos/bruto/` y no se sube. No hace falta escribir las filas a mano, ni inventar otro volumen, otra semilla u otros hoteles.
 

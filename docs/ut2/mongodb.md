@@ -8,7 +8,12 @@ tags:
 
 # 2.6. MongoDB
 
-En el taller de [formatos de la UT1](../ut1/formatos.md) leísteis registros con campos diferentes. Abrid ahora las dos primeras líneas de [reservas_mongo.jsonl](../assets/practicas/reservas_mongo.jsonl). La reserva de Laredo incluye parking y la de Potes carece del campo `extras`. **¿Cómo pediríais a la base que os devolviera las reservas de Laredo con parking?** Escribid primero la condición en palabras y contrastad después los documentos que devuelve.
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la práctica guiada](https://iesataulfoargentasor.github.io/bda-laboratorios/mongo/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+    Ejecutad las órdenes del PC en `bda-laboratorios`. En Ubuntu usad `python3`. Guardad las evidencias antes de cambiar de perfil.
+
+
+En el taller de [formatos de la UT1](../ut1/formatos.md) leísteis registros con campos diferentes. Abrid ahora las dos primeras líneas de [reservas_mongo.jsonl](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas_mongo.jsonl). La reserva de Laredo incluye parking y la de Potes carece del campo `extras`. **¿Cómo pediríais a la base que os devolviera las reservas de Laredo con parking?** Escribid primero la condición en palabras y contrastad después los documentos que devuelve.
 
 !!! info "Ruta de estudio"
     **Esencial:** documentos y tipos BSON; carga comprobada; filtros, proyecciones, arrays, fechas y recuentos; escrituras con resultado verificado.
@@ -146,55 +151,20 @@ Las Database Tools y `mongosh` son herramientas distintas del servidor. Comproba
 
 ### Docker
 
-Antes de arrancar, comprobad `docker info`. Si no conecta, iniciad Docker Desktop y esperad a que el motor esté listo. Revisad con `docker ps -a` si ya existe `hotel-mongo`. Si el laboratorio de réplicas de 2.8 ocupa el puerto 27017, detened ese laboratorio siguiendo sus instrucciones; no pueden compartir el mismo puerto del PC.
+En el PC, comprobad `docker info` y abrid la carpeta `bda-laboratorios`. Guardad el trabajo del perfil anterior. El escenario prepara MongoDB y Jupyter. La orden `iniciar` carga los datos de referencia en las colecciones vacías. Después, `probar` comprueba los resultados.
 
-
-Anotad `db.version()` al conectar. El ejemplo fija la versión principal `mongo:7` y conserva datos en un volumen. Si el contenedor ya existe, usad `docker start hotel-mongo`; no hace falta volver a crearlo. Este servidor independiente sirve para consultas, pero **no** para transacciones multidocumento: esas se prueban con el replica set del 2.8.
-
-```text
-docker run -p 127.0.0.1:27017:27017 --name hotel-mongo -v hotel_mongo_data:/data/db -d mongo:7
+```bash
+python aula.py parar
+python aula.py iniciar ut2-mongo
+python aula.py probar ut2-mongo
+docker compose --profile ut2-mongo exec mongo mongosh hotel
 ```
 
-!!! warning "Procesadores sin AVX"
-    En plataformas x86-64, las versiones modernas requieren AVX. Si el equipo no es compatible, utilizad el servidor de aula o Atlas que indique el docente; no cambiéis automáticamente a una versión antigua sin soporte.
-
-Cargar el hotel. Los comandos se lanzan **desde la raíz del repositorio** (la carpeta donde está `docs`).
-
-La disponibilidad de `mongoimport` depende de la imagen instalada; podéis comprobarla con `docker exec hotel-mongo mongoimport --version`. Para que los comandos siguientes se ejecuten desde el PC, instalad las [Database Tools](https://www.mongodb.com/try/download/database-tools) en el PC y apuntáis al puerto que publicó el `docker run`:
-
-```text
-mongoimport --host 127.0.0.1 --port 27017 --db hotel --collection reservas --file docs/assets/practicas/reservas_mongo.jsonl
-mongoimport --host 127.0.0.1 --port 27017 --db hotel --collection opiniones --file docs/assets/practicas/hotel-mongo/opiniones.jsonl
-```
-
-Comprobad el mensaje final de cada importación: deben haberse importado **15** y **6** documentos, respectivamente, sin errores. En PowerShell, `$LASTEXITCODE` debe ser 0 inmediatamente después del comando; en Bash, comprobad `$?`.
-
-Si no habéis descargado el repositorio completo, descargad [reservas_mongo.jsonl](../assets/practicas/reservas_mongo.jsonl) y [opiniones.jsonl](../assets/practicas/hotel-mongo/opiniones.jsonl) en una carpeta. Abrid allí la terminal y sustituid las rutas de `--file` por los nombres de los archivos. Son JSONL: un documento por línea, por eso no añadimos `--jsonArray`.
-
-No usamos el *sample dataset* de Atlas (`sample_mflix`, `sample_training`). El caso es el **grupo hotelero**.
-
-### Alternativa: importar con las herramientas del contenedor
-
-Elegid esta vía **en lugar de** la importación desde el PC, no después. Requiere que `docker exec hotel-mongo mongoimport --version` funcione. Desde la raíz del repositorio, en la terminal del PC, comprobad primero que ambas colecciones están vacías:
-
-```text
-docker exec hotel-mongo mongosh hotel --quiet --eval "print(db.reservas.countDocuments({})); print(db.opiniones.countDocuments({}))"
-```
-
-Si alguno de los recuentos no es cero, revisad las cargas previas y no importéis otra vez. Con ambos a cero:
-
-```text
-docker cp docs/assets/practicas/reservas_mongo.jsonl hotel-mongo:/tmp/reservas_mongo.jsonl
-docker cp docs/assets/practicas/hotel-mongo/opiniones.jsonl hotel-mongo:/tmp/opiniones.jsonl
-docker exec hotel-mongo mongoimport --db hotel --collection reservas --file /tmp/reservas_mongo.jsonl
-docker exec hotel-mongo mongoimport --db hotel --collection opiniones --file /tmp/opiniones.jsonl
-```
-
-Comprobad el éxito de cada comando antes de continuar y después seguid las verificaciones siguientes: 15 reservas, 6 opiniones y fechas BSON. Una carga parcial debe investigarse antes de repetirla. Si la imagen no incluye Database Tools, utilizad la instalación en el PC explicada arriba. Descargar archivos sueltos solo cambia las rutas de origen de `docker cp`.
+La última orden abre `mongosh` en la base `hotel`. Esperamos 15 reservas, 6 opiniones y 46 noches. Si una carga es parcial, revisad los recuentos y la base seleccionada antes de actuar. Evitad una segunda importación manual.
 
 ### Comprobar la carga antes de practicar
 
-La entrada original tiene **15 reservas** y **6 opiniones**. Importad una sola vez en colecciones vacías: como el JSONL no fija `_id`, repetir la importación añade duplicados. Si los recuentos no coinciden, revisad la base y las cargas previas antes de continuar.
+La entrada original tiene **15 reservas** y **6 opiniones**. El perfil ya se ha encargado de la carga. Como el JSONL no fija `_id`, repetir la importación añade duplicados. Si los recuentos no coinciden, revisad la base y las cargas previas antes de continuar.
 
 ```javascript
 use hotel
@@ -233,7 +203,7 @@ El *Load Sample Dataset* de Atlas es opcional y **ajeno** a estas prácticas. Si
 Tras `mongod` (Docker o Atlas), el cliente es **`mongosh`** (antes se llamaba `mongo`). Habla **JavaScript**. Flecha arriba = comando anterior.
 
 ```text
-docker exec -it hotel-mongo mongosh hotel
+docker compose --profile ut2-mongo exec mongo mongosh hotel
 ```
 
 Sin argumentos entra en `test` de `localhost`. `use hotel` cambia (y **crea** la base al **insertar** el primer documento; `use` solo no basta).
@@ -383,7 +353,7 @@ db.reservas.findOne()
 
 `find()` devuelve un **cursor**, que se consume por lotes y puede caducar según los límites de cursor y sesión. El *shell* muestra **20** y espera `it` para seguir. `findOne()` = un documento (o `null`).
 
-Los ejemplos de abajo asumen [reservas_mongo.jsonl](../assets/practicas/reservas_mongo.jsonl) y [opiniones.jsonl](../assets/practicas/hotel-mongo/opiniones.jsonl) ya importados (`use hotel`).
+Los ejemplos de abajo asumen [reservas_mongo.jsonl](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/reservas_mongo.jsonl) y [opiniones.jsonl](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/opiniones.jsonl) ya importados (`use hotel`).
 
 ### Criterios (Y implícita)
 
@@ -780,7 +750,7 @@ Sin filtro, `deleteMany({})` vacía la colección **documento a documento**. `de
 
 Quitar un **campo** = `$unset`, no `delete`.
 
-`drop()` elimina la colección y sus índices; `dropDatabase()` elimina la base activa. Son operaciones distintas de borrar documentos. No las ejecutéis en `hotel`: conservamos sus originales para 2.9. Para terminar la sesión local basta con `docker stop hotel-mongo` desde la terminal del PC; el volumen conserva los datos.
+`drop()` elimina la colección y sus índices; `dropDatabase()` elimina la base activa. Son operaciones distintas de borrar documentos. No las ejecutéis en `hotel`: conservamos sus originales para 2.9. Para terminar la sesión local basta con `python aula.py parar` desde la terminal del PC; el volumen conserva los datos.
 
 ## Relación con el RA2
 
@@ -798,7 +768,7 @@ El rendimiento depende de consultas, índices y recursos. Para agregados grandes
 
 Seguid este orden y conservad **pregunta, base activa, comando, resultado e interpretación**. Las actividades 1–3 usan `hotel` original; la 4 usa una copia nueva en `hotel_escrituras`. Las condiciones de entrega se concretan en Moodle. No es necesario contratar Atlas ni utilizar una interfaz gráfica para resolverlas.
 
-1. **Puesta en marcha.** Docker `hotel-mongo` o conexión asignada por el profesor. Registrad versión y base activa; comprobad 15 reservas, 6 opiniones y 15 fechas BSON. Explicad dónde se ejecutan `mongoimport` y `db.reservas.find()`. Compass es opcional.
+1. **Puesta en marcha.** Perfil `ut2-mongo` o conexión asignada por el profesor. Registrad versión y base activa; comprobad 15 reservas, 6 opiniones y 15 fechas BSON. Explicad dónde se ejecutan `mongoimport` y `db.reservas.find()`. Compass es opcional.
 2. **Consultas sobre `reservas`:**
     1. Todos; el primero (`findOne`).
     2. Hotel `Laredo`; cuántos hay.
@@ -851,19 +821,12 @@ Se aplican a los archivos originales, sin las demostraciones ni escrituras. Los 
 | `wifi` en el cuerpo principal | «Spa y wifi». El texto de comentarios es otro campo |
 | Reservas con checkin en abril UTC | 3 documentos |
 
-Podéis descargar [comprobar_consultas.js](../assets/practicas/hotel-mongo/comprobar_consultas.js). Realiza **30 comprobaciones de solo lectura** sobre la base de la conexión. No modifica datos ni certifica que todo el contenido sea idéntico al original; sirve para detectar errores frecuentes de carga y de resultados.
+Podéis descargar [comprobar_consultas.js](https://github.com/iesataulfoargentasor/bda-laboratorios/blob/main/practicas/comprobar_consultas.js). Realiza **30 comprobaciones de solo lectura** sobre la base de la conexión. No modifica datos ni certifica que todo el contenido sea idéntico al original; sirve para detectar errores frecuentes de carga y de resultados.
 
-Si utilizáis Docker, desde la raíz del repositorio en la **terminal del PC**:
+Para repetir solo las consultas sobre el estado actual, abrid otra terminal del PC en `bda-laboratorios`.
 
-```text
-docker cp docs/assets/practicas/hotel-mongo/comprobar_consultas.js hotel-mongo:/tmp/comprobar_consultas.js
-docker exec hotel-mongo mongosh hotel --quiet --file /tmp/comprobar_consultas.js
-```
-
-Si tenéis `mongosh` en el PC:
-
-```text
-mongosh "mongodb://127.0.0.1:27017/hotel" --quiet --file docs/assets/practicas/hotel-mongo/comprobar_consultas.js
+```bash
+docker compose --profile ut2-mongo exec mongo mongosh hotel --quiet --file /practicas/comprobar_consultas.js
 ```
 
 Para un servidor compartido o Atlas, utilizad la conexión y base asignadas, sin publicar credenciales. Si descargasteis el script suelto, ajustad su ruta. El resultado esperado es `Pruebas: 30; fallos: 0`. Ante un error, revisad base activa, tipos y cargas anteriores; no modifiquéis la referencia para ocultarlo.
