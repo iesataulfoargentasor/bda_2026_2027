@@ -94,8 +94,13 @@ Al terminar la [práctica integradora](practica-integradora.md) tendréis que en
 4. [Cliente y servidores](servidor.md). Seguid el viaje de los datos y de los metadatos.
 5. [Diagnóstico en Docker](mantenimiento.md). Subid dos versiones y comprobad qué certifica cada herramienta.
 6. [Migración y recuperación](migracion.md). Diseñad la copia del cierre y ensayad la restauración.
+7. [Integridad y recuperación del índice vectorial](integridad-vectorial.md) · Ampliación optativa. Detectad qué opiniones faltan, sobran o han cambiado en el índice de Qdrant y verificad su reconstrucción.
 
 El [taller de AWS EMR](emr.md) permite contrastar la configuración con la del aula. Podéis completar la [práctica integradora](practica-integradora.md) y la [autoevaluación](autoevaluacion.md) con Docker, sin abrir recursos de pago.
+
+### Videoguía de la ampliación
+
+En [¿Qué versión devuelve el buscador?](https://iesataulfoargentasor.github.io/bda-laboratorios/integridad-vectorial/) retomaréis las opiniones de [2.12](../ut2/retrieval.md). Antes de cambiar al perfil `ut3-vectorial`, terminad la restauración manual y guardad las pruebas de HDFS. La ampliación utiliza una copia de las opiniones y mantiene separado el cierre de reservas de la práctica integradora.
 
 !!! tip "Preparad el cuaderno de incidencias"
     Abrid una tabla con hora, ruta, orden ejecutada, resultado e interpretación. Dejad una última columna para **qué falta por demostrar**. Consultad el [RA3 y los criterios](ra3.md) antes de empezar.
