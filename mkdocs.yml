@@ -117,6 +117,9 @@ nav:
     - 2.7 Modelado documental: ut2/modelado.md
     - 2.8 Réplicas y particiones: ut2/replicas-shards.md
     - 2.9 MongoDB y Python: ut2/pymongo.md
+    - 2.10 Embeddings y similitud semántica: ut2/embeddings.md
+    - 2.11 Almacenamiento vectorial con Qdrant: ut2/qdrant.md
+    - 2.12 Recuperación semántica y evaluación: ut2/retrieval.md
     - Práctica Integradora de la UT2: ut2/practica-integradora.md
     - Autoevaluación: ut2/autoevaluacion.md
   - U.T. 3. Integridad de datos y mantenimiento de sistemas de ficheros:
@@ -128,6 +131,7 @@ nav:
     - 3.4 Cliente, NameNode y DataNodes: ut3/servidor.md
     - 3.5 Diagnóstico y mantenimiento de HDFS: ut3/mantenimiento.md
     - 3.6 Migración y recuperación con DistCp: ut3/migracion.md
+    - 3.7 Integridad y recuperación del índice vectorial: ut3/integridad-vectorial.md
     - Taller de configuración en AWS EMR: ut3/emr.md
     - Práctica integradora de la UT3: ut3/practica-integradora.md
     - Autoevaluación: ut3/autoevaluacion.md
