@@ -86,6 +86,27 @@ En el turno anterior, los vectores estaban en una tabla de números de Python ll
 !!! tip "Qué sabréis hacer al terminar"
     Seguiréis una opinión desde el texto original hasta su ficha en Qdrant, distinguiréis una consulta por ID de una búsqueda por parecido y comprobaréis qué ocurre si dos recepciones usan el mismo número. Podéis resolver los ejemplos visuales antes de abrir el [laboratorio](#inspeccionad-el-servicio-del-laboratorio).
 
+## Vídeo introductorio
+
+Tened a mano la nota del turno de ayer. Vamos a seguir la **opinión 1** desde MongoDB hasta Qdrant y a comprobar qué cambia cuando buscamos solo en Laredo. Después, el envío de una reseña desde Potes pondrá a prueba la forma de numerar las fichas. **Duración de 15 minutos y 32 segundos.**
+
+<video controls playsinline preload="metadata" poster="../../assets/ut2/qdrant-almacenamiento-portada.jpg" aria-label="Almacenamiento vectorial con Qdrant. Dos llamadas a la recepción de Laredo" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut2/qdrant-almacenamiento.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+Los subtítulos están visibles en la imagen. La transcripción incluye las marcas de tiempo de las 26 escenas.
+
+[Descargar el vídeo](../assets/ut2/qdrant-almacenamiento.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut2/qdrant-almacenamiento.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut2/qdrant-almacenamiento.es.srt){target="_blank" rel="noopener"}
+
+??? tip "Cuatro pausas para trabajar en clase"
+    | Minuto | Antes de seguir, comentad en parejas |
+    |---|---|
+    | **03:32** | Dibujad la ficha del punto 1. ¿Dónde buscaríais el nombre del hotel? ¿Qué parte utilizaríais para comparar dos reseñas? |
+    | **08:17** | Tachad Comillas en la lista A. ¿Obtendréis esa misma lista si pedís a Qdrant tres resultados de Laredo? |
+    | **10:39** | Anotad el número de puntos y el hotel del ID 1 tras cada envío. ¿Qué pasará cuando Potes envíe su ficha? |
+    | **14:15** | Quitad el filtro de Laredo. Leed las tres reseñas sobre el aparcamiento. ¿Cuáles llevaríais a una reunión sobre quejas y por qué? |
+
 ## ¿Qué es Qdrant?
 
 Una **base de datos** permite guardar información organizada y volver a consultarla. **Qdrant** es una base de datos vectorial. Está preparada para guardar vectores junto con los datos que los identifican y para localizar los vectores más parecidos al de una consulta.
