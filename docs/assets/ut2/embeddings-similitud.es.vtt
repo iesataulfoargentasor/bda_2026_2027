@@ -1,0 +1,817 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:03.568
+Imaginad que estáis en recepción,
+en el hotel de Laredo.
+
+00:00:03.992 --> 00:00:07.555
+Faltan diez minutos para las ocho
+y os llaman de Calidad.
+
+00:00:07.980 --> 00:00:11.993
+Necesitan saber qué huéspedes han
+tenido problemas para descansar.
+
+00:00:12.418 --> 00:00:15.493
+Bueno, pues fijaos en estos dos mensajes.
+
+00:00:15.918 --> 00:00:19.818
+Una familia escribe, «No pudimos
+pegar ojo en toda la noche».
+
+00:00:20.242 --> 00:00:24.355
+Y otra nos cuenta, «Vinimos a descansar
+y dormimos de maravilla».
+
+00:00:24.768 --> 00:00:28.580
+Si solo pudierais llevar uno
+a la reunión, ¿cuál elegiríais?
+
+00:00:29.005 --> 00:00:31.630
+Seguramente habéis elegido el primero.
+
+00:00:32.055 --> 00:00:36.162
+Y ahora viene lo curioso.
+Si abrís el buscador y le pedís
+
+00:00:36.218 --> 00:00:39.705
+que localice la palabra descansar,
+¿cuál os va a devolver?
+
+00:00:40.130 --> 00:00:42.118
+Precisamente el segundo.
+
+00:00:42.568 --> 00:00:45.805
+Ahí la tenéis, justo después de «vinimos a».
+
+00:00:46.255 --> 00:00:49.080
+La búsqueda literal
+ha hecho lo que le pedimos.
+
+00:00:49.505 --> 00:00:52.162
+Lo que ocurre es que,
+al plantear la búsqueda,
+
+00:00:52.218 --> 00:00:56.605
+hemos dado por hecho que la familia
+utilizaría la misma palabra que nosotros.
+
+00:00:57.092 --> 00:00:59.975
+En el apartado anterior
+nos preguntaban cuántas noches
+
+00:01:00.030 --> 00:01:02.092
+se habían reservado en Laredo.
+
+00:01:02.518 --> 00:01:04.642
+Sabíamos en qué campo mirar.
+
+00:01:05.080 --> 00:01:09.738
+Ahora, en cambio, podemos tener el nombre
+del hotel, la fecha y el comentario,
+
+00:01:09.792 --> 00:01:12.642
+y seguir sin saber cómo durmió la familia.
+
+00:01:13.055 --> 00:01:17.092
+¿Y si, además de buscar palabras,
+buscáramos por el significado?
+
+00:01:17.518 --> 00:01:20.117
+A eso lo llamamos búsqueda semántica.
+
+00:01:20.542 --> 00:01:23.867
+Y, por supuesto,
+podemos combinar ambas cosas.
+
+00:01:24.280 --> 00:01:26.425
+Primero elegimos las opiniones de Laredo
+
+00:01:26.480 --> 00:01:30.818
+y después buscamos en ellas experiencias
+relacionadas con el descanso.
+
+00:01:31.268 --> 00:01:33.012
+Por cierto, antes de seguir,
+
+00:01:33.068 --> 00:01:36.755
+¿le diríais a la responsable
+que esa noche hubo mucho ruido?
+
+00:01:37.180 --> 00:01:39.080
+Volved a leer la frase.
+
+00:01:39.492 --> 00:01:42.068
+Sabemos que la familia no pudo dormir.
+
+00:01:42.492 --> 00:01:46.430
+Pero ¿fue por el ruido, por el calor,
+o por cualquier otro motivo?
+
+00:01:46.842 --> 00:01:49.142
+De momento, no lo sabemos.
+
+00:01:49.568 --> 00:01:53.638
+Guardad esta idea, porque al final
+vamos a preparar un parte y tendremos
+
+00:01:53.693 --> 00:01:57.205
+que justificar cada afirmación
+con las palabras del huésped.
+
+00:01:57.750 --> 00:02:02.012
+Bien, ¿y cómo hacemos para que un programa
+pueda comparar dos frases?
+
+00:02:02.500 --> 00:02:05.275
+Vamos a empezar por algo que ya conocéis.
+
+00:02:05.700 --> 00:02:09.075
+Llega una reserva de tres
+noches para dos personas.
+
+00:02:09.525 --> 00:02:13.170
+Si acordamos escribir primero
+las noches y después las personas,
+
+00:02:13.225 --> 00:02:15.950
+podemos anotarlo así, tres, dos.
+
+00:02:16.375 --> 00:02:18.688
+Acabamos de construir un vector.
+
+00:02:19.100 --> 00:02:23.438
+En este ejemplo, sencillamente,
+es una lista ordenada de números.
+
+00:02:23.875 --> 00:02:27.875
+Cada número ocupa una posición
+y recibe el nombre de componente.
+
+00:02:28.288 --> 00:02:32.138
+Como tenemos dos componentes,
+hablamos de dos dimensiones.
+
+00:02:32.562 --> 00:02:34.438
+Vamos a darle la vuelta.
+
+00:02:34.862 --> 00:02:37.237
+Ahora apuntamos dos, tres.
+
+00:02:37.662 --> 00:02:41.275
+¿Reservaríais la misma habitación
+para las mismas fechas?
+
+00:02:41.700 --> 00:02:43.038
+Pues fijaos.
+
+00:02:43.438 --> 00:02:47.462
+En el primer caso se quedan dos
+personas durante tres noches.
+
+00:02:47.888 --> 00:02:51.888
+En el segundo, llegan tres personas
+y se quedan dos noches.
+
+00:02:52.312 --> 00:02:56.545
+Aunque al multiplicar nos salga seis
+en los dos casos, a recepción le importa
+
+00:02:56.600 --> 00:03:01.895
+mucho saber qué significa cada posición. Esa
+es una de las razones por las que debemos
+
+00:03:01.950 --> 00:03:05.882
+construir los vectores que vayamos
+a comparar siguiendo el mismo criterio.
+
+00:03:05.938 --> 00:03:08.962
+Claro, en una reserva ya teníamos números.
+
+00:03:09.375 --> 00:03:12.825
+¿De dónde los sacamos cuando
+lo que tenemos es una frase?
+
+00:03:13.263 --> 00:03:15.388
+Os propongo un pequeño juego.
+
+00:03:15.800 --> 00:03:18.962
+Vamos a rellenar dos
+casillas por cada opinión.
+
+00:03:19.388 --> 00:03:22.612
+En la primera, ponemos un uno
+si habla de dormir.
+
+00:03:23.088 --> 00:03:26.412
+En la segunda, otro uno
+si expresa una queja.
+
+00:03:26.838 --> 00:03:30.200
+Cuando la respuesta sea
+que no, pondremos un cero.
+
+00:03:30.625 --> 00:03:33.788
+Empezamos por la familia
+que no pudo pegar ojo.
+
+00:03:34.200 --> 00:03:36.962
+¿Habla de dormir? Sí.
+
+00:03:37.425 --> 00:03:40.112
+¿Se queja? También.
+
+00:03:40.525 --> 00:03:42.888
+Así que escribimos uno, uno.
+
+00:03:43.312 --> 00:03:45.400
+Ahora os toca a vosotros.
+
+00:03:45.900 --> 00:03:50.450
+Pensad en la familia que durmió de maravilla
+y en este otro comentario de Noja.
+
+00:03:50.875 --> 00:03:54.275
+«El ruido del comedor era
+molesto durante el almuerzo».
+
+00:03:54.688 --> 00:03:57.987
+Podéis pausar el vídeo
+y completar las dos filas.
+
+00:03:58.400 --> 00:03:59.638
+¿Lo tenéis?
+
+00:04:00.062 --> 00:04:03.725
+La familia de Laredo habla de dormir,
+pero está encantada.
+
+00:04:04.162 --> 00:04:05.588
+Uno, cero.
+
+00:04:06.000 --> 00:04:08.608
+En cambio, en el comedor sí hay una queja,
+
+00:04:08.662 --> 00:04:10.825
+aunque no tiene que ver con el sueño.
+
+00:04:11.238 --> 00:04:12.725
+Cero, uno.
+
+00:04:13.175 --> 00:04:16.562
+¿Veis por qué nos interesaba
+separar las dos preguntas?
+
+00:04:17.118 --> 00:04:19.580
+Al día siguiente nos vuelven a llamar.
+
+00:04:20.005 --> 00:04:24.068
+Esta vez quieren saber quién
+se ha quejado del precio del aparcamiento.
+
+00:04:24.493 --> 00:04:29.750
+Mirad qué pasa con nuestra ficha. Tanto
+el comentario del comedor como el de alguien
+
+00:04:29.806 --> 00:04:34.480
+que pagó demasiado por dejar el coche
+acabarían con un cero y un uno.
+
+00:04:34.968 --> 00:04:36.706
+¿Cómo los distinguimos?
+
+00:04:37.118 --> 00:04:39.518
+Tendríamos que volver a los textos.
+
+00:04:39.930 --> 00:04:44.250
+Y, si tenemos miles de comentarios
+y cada semana nos piden algo distinto,
+
+00:04:44.306 --> 00:04:47.656
+rellenar casillas a mano
+empieza a complicarse.
+
+00:04:48.080 --> 00:04:52.738
+Aquí es donde entra el modelo de embeddings.
+Pensad en él como un programa
+
+00:04:52.793 --> 00:04:56.606
+que ha aprendido patrones a partir
+de muchos ejemplos de lenguaje.
+
+00:04:57.018 --> 00:04:58.838
+Le damos el texto de una opinión
+
+00:04:58.893 --> 00:05:03.130
+y nos devuelve una lista de números
+que recoge aspectos de su significado.
+
+00:05:03.556 --> 00:05:05.950
+A ese vector, calculado por el modelo,
+
+00:05:06.006 --> 00:05:08.218
+lo llamamos embedding de la frase.
+
+00:05:08.630 --> 00:05:10.206
+¿Y para qué nos sirve?
+
+00:05:10.618 --> 00:05:14.426
+Para poder comparar la opinión
+con otra reseña, o con una pregunta,
+
+00:05:14.480 --> 00:05:17.580
+aunque las hayamos escrito
+de maneras diferentes.
+
+00:05:17.993 --> 00:05:21.638
+A ver, si alguien os dice
+«El aparcamiento cuesta demasiado»,
+
+00:05:21.693 --> 00:05:25.338
+y otra persona comenta
+«Dejar el coche allí sale carísimo»,
+
+00:05:25.393 --> 00:05:28.018
+enseguida relacionáis las dos frases.
+
+00:05:28.430 --> 00:05:31.663
+Durante el entrenamiento podemos
+utilizar ejemplos como estos
+
+00:05:31.718 --> 00:05:36.543
+para enseñar al modelo qué expresiones
+deberían dar vectores parecidos.
+
+00:05:36.956 --> 00:05:39.163
+Si los resultados quedan muy alejados,
+
+00:05:39.218 --> 00:05:42.280
+el proceso de aprendizaje
+ajusta los cálculos.
+
+00:05:42.718 --> 00:05:44.638
+Y así, con muchos ejemplos,
+
+00:05:44.693 --> 00:05:48.980
+el modelo puede llegar a relacionar
+también frases que nunca había visto.
+
+00:05:49.406 --> 00:05:52.768
+En clase vamos a utilizar uno
+que ya viene entrenado.
+
+00:05:53.310 --> 00:05:54.998
+Volvamos a Laredo.
+
+00:05:55.422 --> 00:05:58.210
+¿Qué significa ojo en «me duele el ojo»?
+
+00:05:58.622 --> 00:06:00.860
+¿Y en «no pudimos pegar ojo»?
+
+00:06:01.272 --> 00:06:03.555
+La palabra es la misma y, sin embargo,
+
+00:06:03.610 --> 00:06:07.622
+habéis pasado de pensar en una parte
+del cuerpo a pensar en el sueño.
+
+00:06:08.035 --> 00:06:11.210
+Fijaos en cómo recibe
+la frase nuestro modelo.
+
+00:06:11.622 --> 00:06:15.322
+Primero la divide en pequeñas
+piezas, llamadas tokens.
+
+00:06:15.748 --> 00:06:19.110
+A veces una palabra se reparte
+entre varias piezas.
+
+00:06:19.535 --> 00:06:23.905
+Después calcula una representación
+para cada una teniendo en cuenta las demás,
+
+00:06:23.960 --> 00:06:27.722
+y combina esos valores
+para representar la frase completa.
+
+00:06:28.135 --> 00:06:30.610
+Y aquí tenéis el resultado de verdad.
+
+00:06:31.022 --> 00:06:34.918
+Solo mostramos los tres primeros números
+y el último, porque el modelo
+
+00:06:34.972 --> 00:06:39.298
+del laboratorio produce trescientos
+ochenta y cuatro valores por texto.
+
+00:06:39.710 --> 00:06:44.148
+¿Significa ese primer número negativo
+que la familia está descontenta?
+
+00:06:44.560 --> 00:06:46.410
+No podemos deducirlo.
+
+00:06:46.835 --> 00:06:51.022
+Antes, nosotros habíamos decidido
+qué quería decir cada casilla.
+
+00:06:51.435 --> 00:06:55.648
+Ahora, la información está
+repartida entre muchas posiciones.
+
+00:06:56.072 --> 00:06:59.172
+Por eso vamos a comparar
+los vectores completos.
+
+00:06:59.585 --> 00:07:04.310
+Y conservaremos el mensaje original
+para poder leerlo cuando nos haga falta.
+
+00:07:04.735 --> 00:07:06.635
+Y ahora nos falta algo.
+
+00:07:07.060 --> 00:07:09.780
+Tenemos las opiniones
+convertidas en números,
+
+00:07:09.835 --> 00:07:13.898
+pero la responsable de Calidad
+nos ha hecho una pregunta con palabras.
+
+00:07:14.372 --> 00:07:15.960
+¿Qué hacemos con ella?
+
+00:07:16.372 --> 00:07:18.248
+Exactamente lo mismo.
+
+00:07:18.672 --> 00:07:20.948
+La pasamos por el mismo modelo.
+
+00:07:21.372 --> 00:07:23.405
+Si hemos elegido seis opiniones,
+
+00:07:23.460 --> 00:07:27.748
+tendremos seis filas con trescientos
+ochenta y cuatro números en cada una.
+
+00:07:28.172 --> 00:07:30.472
+A esa tabla la llamamos matriz.
+
+00:07:30.910 --> 00:07:33.548
+Al lado tenemos el vector de la pregunta.
+
+00:07:33.960 --> 00:07:36.180
+Vamos a compararlo con la primera fila,
+
+00:07:36.235 --> 00:07:39.522
+luego con la segunda,
+y así hasta llegar a la sexta.
+
+00:07:40.062 --> 00:07:43.762
+Pero, ¿cómo medimos el parecido
+entre dos listas de números?
+
+00:07:44.225 --> 00:07:46.870
+Por un momento, volvamos a dos dimensiones,
+
+00:07:46.924 --> 00:07:49.512
+que así podemos dibujarlas en la pizarra.
+
+00:07:49.924 --> 00:07:53.412
+Imaginad que estáis en el origen
+mirando hacia la derecha.
+
+00:07:53.850 --> 00:07:56.274
+Esa es la dirección de la pregunta.
+
+00:07:56.687 --> 00:08:00.874
+Para dibujar la flecha A,
+avanzamos tres cuadros y subimos cuatro.
+
+00:08:01.324 --> 00:08:04.837
+Para dibujar la B,
+avanzamos cuatro y subimos tres.
+
+00:08:05.274 --> 00:08:07.007
+Ahora, sin mover los pies,
+
+00:08:07.062 --> 00:08:10.537
+¿hacia cuál de las dos tendríais
+que girar menos la cabeza?
+
+00:08:10.950 --> 00:08:12.712
+Hacia la B, ¿verdad?
+
+00:08:13.124 --> 00:08:16.124
+Pues vamos a prolongarla
+hasta que mida el doble.
+
+00:08:16.550 --> 00:08:19.744
+A la nueva flecha la llamaremos C.
+Llega más lejos, pero,
+
+00:08:19.800 --> 00:08:24.774
+si ya estáis mirando hacia la B, ¿tenéis
+que girar un poco más para mirar hacia la C?
+
+00:08:25.200 --> 00:08:26.587
+En absoluto.
+
+00:08:27.012 --> 00:08:29.674
+Las dos apuntan en la misma dirección.
+
+00:08:30.100 --> 00:08:33.900
+Acabáis de entender la idea
+que utiliza la similitud coseno.
+
+00:08:34.324 --> 00:08:38.475
+El parecido depende del ángulo
+que forma cada flecha con la pregunta.
+
+00:08:38.900 --> 00:08:43.350
+Si las dos flechas apuntan en la misma
+dirección, el coseno vale uno.
+
+00:08:43.799 --> 00:08:46.637
+Si forman un ángulo recto, vale cero.
+
+00:08:47.050 --> 00:08:50.700
+Y, si apuntan en sentidos
+opuestos, vale menos uno.
+
+00:08:51.124 --> 00:08:55.087
+En nuestro dibujo, la B avanza
+cuatro cuadros y mide cinco.
+
+00:08:55.499 --> 00:09:00.312
+Como la pregunta apunta hacia la derecha
+y mide uno, dividimos cuatro entre cinco.
+
+00:09:00.724 --> 00:09:02.674
+Nos da cero coma ocho.
+
+00:09:03.099 --> 00:09:06.650
+Para la C, ocho entre diez,
+exactamente lo mismo.
+
+00:09:07.062 --> 00:09:10.050
+En cambio, la A obtiene cero coma seis.
+
+00:09:10.462 --> 00:09:14.650
+La misma cuenta sirve con trescientas
+ochenta y cuatro dimensiones.
+
+00:09:15.174 --> 00:09:19.462
+Vamos a probarlo con seis de las
+veinticuatro opiniones del laboratorio.
+
+00:09:19.886 --> 00:09:22.819
+El número de cada ficha
+nos servirá para reconocerla,
+
+00:09:22.874 --> 00:09:24.874
+aunque luego cambie de puesto.
+
+00:09:25.286 --> 00:09:29.249
+Si queréis, parad aquí y elegid
+las que llevaríais a la reunión.
+
+00:09:29.674 --> 00:09:32.462
+Merece la pena leer despacio la cuarta.
+
+00:09:32.874 --> 00:09:36.162
+Empieza diciendo
+«¡Qué maravilla de aislamiento!».
+
+00:09:36.574 --> 00:09:41.162
+Pero luego añade que oyeron cada ronquido
+del vecino y amanecieron agotados.
+
+00:09:41.574 --> 00:09:43.724
+Ahora se entiende la ironía.
+
+00:09:44.136 --> 00:09:47.774
+Nos interesan la uno,
+la dos, la tres y la cuatro.
+
+00:09:48.212 --> 00:09:50.574
+Escribimos la primera pregunta.
+
+00:09:50.999 --> 00:09:53.849
+¿Qué huéspedes tuvieron
+problemas para descansar?
+
+00:09:54.262 --> 00:09:58.636
+Y aquí tenéis las seis opiniones,
+ordenadas de mayor a menor parecido.
+
+00:09:59.061 --> 00:10:02.599
+¿Cuál ha quedado la primera? La cinco.
+
+00:10:03.012 --> 00:10:05.762
+Otra vez la familia que durmió de maravilla.
+
+00:10:06.174 --> 00:10:08.832
+Si seguimos leyendo, encontramos dos quejas
+
+00:10:08.886 --> 00:10:12.332
+útiles, la música que no dejó
+dormir a un huésped de Comillas
+
+00:10:12.386 --> 00:10:14.712
+y los ronquidos del vecino de Laredo.
+
+00:10:15.149 --> 00:10:19.262
+Y la que buscábamos al principio,
+la de no pegar ojo, ¿dónde está?
+
+00:10:19.686 --> 00:10:21.836
+Fijaos en la barra granate.
+
+00:10:22.299 --> 00:10:24.474
+Ha quedado en quinta posición.
+
+00:10:24.899 --> 00:10:26.786
+Vamos a hacer una prueba.
+
+00:10:27.212 --> 00:10:31.149
+Conservamos las seis opiniones,
+sus vectores y el modelo.
+
+00:10:31.574 --> 00:10:34.612
+Lo único que cambiamos
+es la forma de preguntar.
+
+00:10:35.024 --> 00:10:37.224
+¿Quién no pudo dormir por la noche?
+
+00:10:37.649 --> 00:10:42.136
+Antes de mirar la lista, ¿dónde creéis
+que aparecerá ahora la opinión uno?
+
+00:10:42.561 --> 00:10:45.162
+Pues ahí la tenéis, en primer lugar.
+
+00:10:45.624 --> 00:10:49.799
+Y eso que en la pregunta seguimos
+sin utilizar la expresión pegar ojo.
+
+00:10:50.212 --> 00:10:52.849
+Esta vez las tres primeras nos sirven.
+
+00:10:53.274 --> 00:10:55.456
+Eso sí, la familia de Santander,
+
+00:10:55.512 --> 00:10:59.612
+a la que despertaron las voces del pasillo,
+se nos sigue quedando fuera.
+
+00:11:00.150 --> 00:11:03.875
+Cuando abráis el cuaderno,
+fijaos en estas tres líneas.
+
+00:11:04.287 --> 00:11:07.538
+La primera os permite comprobar
+la forma de la matriz.
+
+00:11:07.988 --> 00:11:12.150
+Deberíais ver seis filas
+y trescientas ochenta y cuatro columnas.
+
+00:11:12.562 --> 00:11:15.275
+La segunda prepara el vector de la pregunta.
+
+00:11:15.738 --> 00:11:20.638
+Y en la tercera, la arroba indica una
+multiplicación de la matriz por ese vector.
+
+00:11:21.050 --> 00:11:24.958
+Como en esta práctica hemos ajustado
+la longitud de los vectores a uno,
+
+00:11:25.012 --> 00:11:28.525
+obtenemos directamente las seis
+puntuaciones del coseno.
+
+00:11:28.950 --> 00:11:32.775
+Después las ordenamos
+y recuperamos el texto de cada ficha.
+
+00:11:33.212 --> 00:11:38.212
+Y ya que tenemos preparadas las seis filas,
+vamos a aprovecharlas para otra cosa.
+
+00:11:38.637 --> 00:11:42.358
+Imaginad que nos llama la encargada
+del restaurante y nos pregunta,
+
+00:11:42.412 --> 00:11:45.100
+«¿A quién le molestó el ruido
+mientras comía?».
+
+00:11:45.525 --> 00:11:50.088
+Acordaos de aquella opinión que habíamos
+descartado al hablar del descanso.
+
+00:11:50.525 --> 00:11:54.075
+¿La recuperaríais ahora? Probadlo.
+
+00:11:54.500 --> 00:11:57.945
+En nuestra prueba, la ficha seis,
+la del comedor de Noja,
+
+00:11:58.000 --> 00:12:02.158
+pasó al primer puesto.
+Y para hacer la búsqueda solo hemos tenido
+
+00:12:02.212 --> 00:12:05.212
+que calcular un vector nuevo,
+el de la pregunta.
+
+00:12:05.742 --> 00:12:10.280
+Con seis opiniones podemos hacer todas
+las comparaciones en nuestro programa.
+
+00:12:10.717 --> 00:12:15.180
+Ahora imaginad que los seis hoteles
+nos envían reseñas todos los días.
+
+00:12:15.617 --> 00:12:18.354
+Nos interesa conservar esos cálculos.
+
+00:12:18.780 --> 00:12:22.892
+A cambio de ocupar un poco más
+de espacio, podemos reutilizarlos.
+
+00:12:23.304 --> 00:12:26.017
+MongoDB conserva los originales.
+
+00:12:26.442 --> 00:12:29.824
+Para guardar los vectores usaremos
+una base de datos vectorial,
+
+00:12:29.879 --> 00:12:34.274
+llamada Qdrant. Cada vector irá
+acompañado del número de su ficha
+
+00:12:34.329 --> 00:12:37.267
+y de los datos que necesitamos
+para localizarla.
+
+00:12:37.704 --> 00:12:40.750
+Así, cuando alguien nos pida
+una búsqueda semántica,
+
+00:12:40.804 --> 00:12:43.242
+ya sabéis cómo encajan las piezas.
+
+00:12:43.667 --> 00:12:46.500
+El modelo representa
+el significado con números,
+
+00:12:46.554 --> 00:12:51.042
+Qdrant busca vectores parecidos
+y nosotros leemos la reseña original.
+
+00:12:51.454 --> 00:12:54.642
+Y ahora sí, volvamos
+a la reunión de las ocho.
+
+00:12:55.054 --> 00:12:57.467
+¿Qué le contaríais a la responsable?
+
+00:12:57.892 --> 00:13:01.800
+Podríamos decirle que, al preguntar
+quién no pudo dormir por la noche,
+
+00:13:01.854 --> 00:13:04.904
+hemos encontrado tres
+quejas en tres lecturas.
+
+00:13:05.342 --> 00:13:08.642
+Una familia de Laredo cuenta
+que no pudo pegar ojo.
+
+00:13:09.054 --> 00:13:13.267
+Seguimos sin saber la causa, así
+que tendremos que preguntársela.
+
+00:13:13.680 --> 00:13:16.350
+Para vuestro parte,
+guardad las dos preguntas
+
+00:13:16.404 --> 00:13:20.604
+y anotad qué opiniones aparecen
+en los tres primeros puestos de cada una.
+
+00:13:21.092 --> 00:13:24.924
+En el siguiente apartado veremos
+cómo guardar esas fichas y cómo volver,
+
+00:13:24.979 --> 00:13:28.079
+desde los números,
+a las palabras del huésped.
+

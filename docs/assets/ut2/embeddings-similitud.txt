@@ -1,0 +1,100 @@
+UT2 · 2.10 · Embeddings y similitud semántica
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://iesataulfoargentasor.github.io/bda_2026_2027/ut2/embeddings/
+
+00:00:00  Embeddings y similitud semántica
+
+Imaginad que estáis en recepción, en el hotel de Laredo. Faltan diez minutos para las ocho y os llaman de Calidad. Necesitan saber qué huéspedes han tenido problemas para descansar. Bueno, pues fijaos en estos dos mensajes. Una familia escribe, «No pudimos pegar ojo en toda la noche». Y otra nos cuenta, «Vinimos a descansar y dormimos de maravilla». Si solo pudierais llevar uno a la reunión, ¿cuál elegiríais?
+
+00:00:29  La palabra aparece en la otra ficha
+
+Seguramente habéis elegido el primero. Y ahora viene lo curioso. Si abrís el buscador y le pedís que localice la palabra descansar, ¿cuál os va a devolver? Precisamente el segundo. Ahí la tenéis, justo después de «vinimos a». La búsqueda literal ha hecho lo que le pedimos. Lo que ocurre es que, al plantear la búsqueda, hemos dado por hecho que la familia utilizaría la misma palabra que nosotros.
+
+00:00:57  Tres preguntas distintas en recepción
+
+En el apartado anterior nos preguntaban cuántas noches se habían reservado en Laredo. Sabíamos en qué campo mirar. Ahora, en cambio, podemos tener el nombre del hotel, la fecha y el comentario, y seguir sin saber cómo durmió la familia. ¿Y si, además de buscar palabras, buscáramos por el significado? A eso lo llamamos búsqueda semántica. Y, por supuesto, podemos combinar ambas cosas. Primero elegimos las opiniones de Laredo y después buscamos en ellas experiencias relacionadas con el descanso.
+
+00:01:31  ¿Qué podemos afirmar con esa frase?
+
+Por cierto, antes de seguir, ¿le diríais a la responsable que esa noche hubo mucho ruido? Volved a leer la frase. Sabemos que la familia no pudo dormir. Pero ¿fue por el ruido, por el calor, o por cualquier otro motivo? De momento, no lo sabemos. Guardad esta idea, porque al final vamos a preparar un parte y tendremos que justificar cada afirmación con las palabras del huésped.
+
+00:01:57  De una reserva a un vector
+
+Bien, ¿y cómo hacemos para que un programa pueda comparar dos frases? Vamos a empezar por algo que ya conocéis. Llega una reserva de tres noches para dos personas. Si acordamos escribir primero las noches y después las personas, podemos anotarlo así, tres, dos. Acabamos de construir un vector. En este ejemplo, sencillamente, es una lista ordenada de números. Cada número ocupa una posición y recibe el nombre de componente. Como tenemos dos componentes, hablamos de dos dimensiones.
+
+00:02:32  ¿Da igual el orden de los números?
+
+Vamos a darle la vuelta. Ahora apuntamos dos, tres. ¿Reservaríais la misma habitación para las mismas fechas? Pues fijaos. En el primer caso se quedan dos personas durante tres noches. En el segundo, llegan tres personas y se quedan dos noches. Aunque al multiplicar nos salga seis en los dos casos, a recepción le importa mucho saber qué significa cada posición. Esa es una de las razones por las que debemos construir los vectores que vayamos a comparar siguiendo el mismo criterio.
+
+00:03:06  Una ficha para describir cada comentario
+
+Claro, en una reserva ya teníamos números. ¿De dónde los sacamos cuando lo que tenemos es una frase? Os propongo un pequeño juego. Vamos a rellenar dos casillas por cada opinión. En la primera, ponemos un uno si habla de dormir. En la segunda, otro uno si expresa una queja. Cuando la respuesta sea que no, pondremos un cero. Empezamos por la familia que no pudo pegar ojo. ¿Habla de dormir? Sí. ¿Se queja? También. Así que escribimos uno, uno.
+
+00:03:43  El tema y la valoración son cosas distintas
+
+Ahora os toca a vosotros. Pensad en la familia que durmió de maravilla y en este otro comentario de Noja. «El ruido del comedor era molesto durante el almuerzo». Podéis pausar el vídeo y completar las dos filas. ¿Lo tenéis? La familia de Laredo habla de dormir, pero está encantada. Uno, cero. En cambio, en el comedor sí hay una queja, aunque no tiene que ver con el sueño. Cero, uno. ¿Veis por qué nos interesaba separar las dos preguntas?
+
+00:04:17  Mañana preguntarán por el aparcamiento
+
+Al día siguiente nos vuelven a llamar. Esta vez quieren saber quién se ha quejado del precio del aparcamiento. Mirad qué pasa con nuestra ficha. Tanto el comentario del comedor como el de alguien que pagó demasiado por dejar el coche acabarían con un cero y un uno. ¿Cómo los distinguimos? Tendríamos que volver a los textos. Y, si tenemos miles de comentarios y cada semana nos piden algo distinto, rellenar casillas a mano empieza a complicarse.
+
+00:04:48  ¿Qué es el embedding de una frase?
+
+Aquí es donde entra el modelo de embeddings. Pensad en él como un programa que ha aprendido patrones a partir de muchos ejemplos de lenguaje. Le damos el texto de una opinión y nos devuelve una lista de números que recoge aspectos de su significado. A ese vector, calculado por el modelo, lo llamamos embedding de la frase. ¿Y para qué nos sirve? Para poder comparar la opinión con otra reseña, o con una pregunta, aunque las hayamos escrito de maneras diferentes.
+
+00:05:18  ¿Cómo aprende a relacionar dos frases?
+
+A ver, si alguien os dice «El aparcamiento cuesta demasiado», y otra persona comenta «Dejar el coche allí sale carísimo», enseguida relacionáis las dos frases. Durante el entrenamiento podemos utilizar ejemplos como estos para enseñar al modelo qué expresiones deberían dar vectores parecidos. Si los resultados quedan muy alejados, el proceso de aprendizaje ajusta los cálculos. Y así, con muchos ejemplos, el modelo puede llegar a relacionar también frases que nunca había visto. En clase vamos a utilizar uno que ya viene entrenado.
+
+00:05:53  Seguid la palabra «ojo»
+
+Volvamos a Laredo. ¿Qué significa ojo en «me duele el ojo»? ¿Y en «no pudimos pegar ojo»? La palabra es la misma y, sin embargo, habéis pasado de pensar en una parte del cuerpo a pensar en el sueño. Fijaos en cómo recibe la frase nuestro modelo. Primero la divide en pequeñas piezas, llamadas tokens. A veces una palabra se reparte entre varias piezas. Después calcula una representación para cada una teniendo en cuenta las demás, y combina esos valores para representar la frase completa.
+
+00:06:28  Una frase, 384 componentes
+
+Y aquí tenéis el resultado de verdad. Solo mostramos los tres primeros números y el último, porque el modelo del laboratorio produce trescientos ochenta y cuatro valores por texto. ¿Significa ese primer número negativo que la familia está descontenta? No podemos deducirlo. Antes, nosotros habíamos decidido qué quería decir cada casilla. Ahora, la información está repartida entre muchas posiciones. Por eso vamos a comparar los vectores completos. Y conservaremos el mensaje original para poder leerlo cuando nos haga falta.
+
+00:07:04  La pregunta también necesita un vector
+
+Y ahora nos falta algo. Tenemos las opiniones convertidas en números, pero la responsable de Calidad nos ha hecho una pregunta con palabras. ¿Qué hacemos con ella? Exactamente lo mismo. La pasamos por el mismo modelo. Si hemos elegido seis opiniones, tendremos seis filas con trescientos ochenta y cuatro números en cada una. A esa tabla la llamamos matriz. Al lado tenemos el vector de la pregunta. Vamos a compararlo con la primera fila, luego con la segunda, y así hasta llegar a la sexta.
+
+00:07:40  ¿Cuánto hay que girar?
+
+Pero, ¿cómo medimos el parecido entre dos listas de números? Por un momento, volvamos a dos dimensiones, que así podemos dibujarlas en la pizarra. Imaginad que estáis en el origen mirando hacia la derecha. Esa es la dirección de la pregunta. Para dibujar la flecha A, avanzamos tres cuadros y subimos cuatro. Para dibujar la B, avanzamos cuatro y subimos tres. Ahora, sin mover los pies, ¿hacia cuál de las dos tendríais que girar menos la cabeza?
+
+00:08:11  La flecha más larga puede empatar
+
+Hacia la B, ¿verdad? Pues vamos a prolongarla hasta que mida el doble. A la nueva flecha la llamaremos C. Llega más lejos, pero, si ya estáis mirando hacia la B, ¿tenéis que girar un poco más para mirar hacia la C? En absoluto. Las dos apuntan en la misma dirección. Acabáis de entender la idea que utiliza la similitud coseno. El parecido depende del ángulo que forma cada flecha con la pregunta.
+
+00:08:39  Del giro a una puntuación
+
+Si las dos flechas apuntan en la misma dirección, el coseno vale uno. Si forman un ángulo recto, vale cero. Y, si apuntan en sentidos opuestos, vale menos uno. En nuestro dibujo, la B avanza cuatro cuadros y mide cinco. Como la pregunta apunta hacia la derecha y mide uno, dividimos cuatro entre cinco. Nos da cero coma ocho. Para la C, ocho entre diez, exactamente lo mismo. En cambio, la A obtiene cero coma seis. La misma cuenta sirve con trescientas ochenta y cuatro dimensiones.
+
+00:09:15  Seis opiniones para una reunión
+
+Vamos a probarlo con seis de las veinticuatro opiniones del laboratorio. El número de cada ficha nos servirá para reconocerla, aunque luego cambie de puesto. Si queréis, parad aquí y elegid las que llevaríais a la reunión. Merece la pena leer despacio la cuarta. Empieza diciendo «¡Qué maravilla de aislamiento!». Pero luego añade que oyeron cada ronquido del vecino y amanecieron agotados. Ahora se entiende la ironía. Nos interesan la uno, la dos, la tres y la cuatro.
+
+00:09:48  Primera pregunta · Seguid la barra granate
+
+Escribimos la primera pregunta. ¿Qué huéspedes tuvieron problemas para descansar? Y aquí tenéis las seis opiniones, ordenadas de mayor a menor parecido. ¿Cuál ha quedado la primera? La cinco. Otra vez la familia que durmió de maravilla. Si seguimos leyendo, encontramos dos quejas útiles, la música que no dejó dormir a un huésped de Comillas y los ronquidos del vecino de Laredo. Y la que buscábamos al principio, la de no pegar ojo, ¿dónde está? Fijaos en la barra granate. Ha quedado en quinta posición.
+
+00:10:25  Segunda pregunta · Las mismas seis opiniones
+
+Vamos a hacer una prueba. Conservamos las seis opiniones, sus vectores y el modelo. Lo único que cambiamos es la forma de preguntar. ¿Quién no pudo dormir por la noche? Antes de mirar la lista, ¿dónde creéis que aparecerá ahora la opinión uno? Pues ahí la tenéis, en primer lugar. Y eso que en la pregunta seguimos sin utilizar la expresión pegar ojo. Esta vez las tres primeras nos sirven. Eso sí, la familia de Santander, a la que despertaron las voces del pasillo, se nos sigue quedando fuera.
+
+00:11:00  Repetid la búsqueda en el cuaderno
+
+Cuando abráis el cuaderno, fijaos en estas tres líneas. La primera os permite comprobar la forma de la matriz. Deberíais ver seis filas y trescientas ochenta y cuatro columnas. La segunda prepara el vector de la pregunta. Y en la tercera, la arroba indica una multiplicación de la matriz por ese vector. Como en esta práctica hemos ajustado la longitud de los vectores a uno, obtenemos directamente las seis puntuaciones del coseno. Después las ordenamos y recuperamos el texto de cada ficha.
+
+00:11:33  Ahora os toca cambiar de tema
+
+Y ya que tenemos preparadas las seis filas, vamos a aprovecharlas para otra cosa. Imaginad que nos llama la encargada del restaurante y nos pregunta, «¿A quién le molestó el ruido mientras comía?». Acordaos de aquella opinión que habíamos descartado al hablar del descanso. ¿La recuperaríais ahora? Probadlo. En nuestra prueba, la ficha seis, la del comedor de Noja, pasó al primer puesto. Y para hacer la búsqueda solo hemos tenido que calcular un vector nuevo, el de la pregunta.
+
+00:12:05  ¿Dónde guardamos los vectores?
+
+Con seis opiniones podemos hacer todas las comparaciones en nuestro programa. Ahora imaginad que los seis hoteles nos envían reseñas todos los días. Nos interesa conservar esos cálculos. A cambio de ocupar un poco más de espacio, podemos reutilizarlos. MongoDB conserva los originales. Para guardar los vectores usaremos una base de datos vectorial, llamada Qdrant. Cada vector irá acompañado del número de su ficha y de los datos que necesitamos para localizarla. Así, cuando alguien nos pida una búsqueda semántica, ya sabéis cómo encajan las piezas. El modelo representa el significado con números, Qdrant busca vectores parecidos y nosotros leemos la reseña original.
+
+00:12:51  El parte de las ocho
+
+Y ahora sí, volvamos a la reunión de las ocho. ¿Qué le contaríais a la responsable? Podríamos decirle que, al preguntar quién no pudo dormir por la noche, hemos encontrado tres quejas en tres lecturas. Una familia de Laredo cuenta que no pudo pegar ojo. Seguimos sin saber la causa, así que tendremos que preguntársela. Para vuestro parte, guardad las dos preguntas y anotad qué opiniones aparecen en los tres primeros puestos de cada una. En el siguiente apartado veremos cómo guardar esas fichas y cómo volver, desde los números, a las palabras del huésped.
