@@ -78,6 +78,13 @@ Tenemos el hotel, la fecha y el texto de cada opinión. **¿En qué campo mirar�
 !!! tip "Qué sabréis hacer al terminar"
     Podréis explicar cómo se convierte una reseña en números, probar dos preguntas sobre los mismos textos y justificar qué resultados enseñaríais a Calidad. Podéis explorar los gráficos aquí mismo. Al final encontraréis el [laboratorio en Jupyter](#primera-busqueda-sin-indice).
 
+!!! tip "Taller en Google Colab · ¿Qué tres reseñas llevaríais a la reunión de Calidad?"
+    Empezad en **2.10** con seis reseñas. Antes de ejecutar la búsqueda, decidid si «No pudimos pegar ojo» y «Dormimos de maravilla» deberían llegar juntas a la reunión de Calidad.
+
+    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT2_Buscador_hotelero.ipynb){ .md-button download="UT2_Buscador_hotelero.ipynb" }
+
+    Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
+
 ## Vídeo introductorio
 
 Son las 7:50 en Laredo. Una familia escribe «No pudimos pegar ojo en toda la noche». ¿Cómo encontraríais su mensaje si desde Calidad os preguntan por los problemas para **descansar**? Empezaremos con una reserva de hotel para entender qué es un vector y acabaremos probando dos preguntas con las mismas seis reseñas. **Duración de 13 minutos y 29 segundos.**

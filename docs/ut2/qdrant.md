@@ -86,6 +86,13 @@ En el turno anterior, los vectores estaban en una tabla de números de Python ll
 !!! tip "Qué sabréis hacer al terminar"
     Seguiréis una opinión desde el texto original hasta su ficha en Qdrant, distinguiréis una consulta por ID de una búsqueda por parecido y comprobaréis qué ocurre si dos recepciones usan el mismo número. Podéis resolver los ejemplos visuales antes de abrir el [laboratorio](#inspeccionad-el-servicio-del-laboratorio).
 
+!!! tip "Taller en Google Colab · ¿Qué tres reseñas llevaríais a la reunión de Calidad?"
+    En **2.11** guardaréis 24 opiniones en Qdrant, inspeccionaréis el punto 1 y comprobaréis qué ocurre al repetir un identificador. Después, comparad filtrar por Laredo antes y después de elegir tres fichas.
+
+    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT2_Buscador_hotelero.ipynb){ .md-button download="UT2_Buscador_hotelero.ipynb" }
+
+    Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
+
 ## Vídeo introductorio
 
 Tened a mano la nota del turno de ayer. Vamos a seguir la **opinión 1** desde MongoDB hasta Qdrant y a comprobar qué cambia cuando buscamos solo en Laredo. Después, el envío de una reseña desde Potes pondrá a prueba la forma de numerar las fichas. **Duración de 15 minutos y 32 segundos.**

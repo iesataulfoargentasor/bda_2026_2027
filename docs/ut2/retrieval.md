@@ -79,6 +79,13 @@ Son dos preguntas distintas. Para responder a la primera basta con revisar lo qu
 !!! tip "El encargo de vuestro turno"
     Vais a elegir reseñas, comparar dos maneras de buscarlas y preparar una recomendación para Calidad. Podéis hacer todo el recorrido con las fichas de esta página antes de [comprobarlo en el laboratorio](#comprobadlo-en-el-laboratorio).
 
+!!! tip "Taller en Google Colab · ¿Qué tres reseñas llevaríais a la reunión de Calidad?"
+    En **2.12** compararéis la búsqueda literal y la semántica. Cambiad la pregunta, el hotel y el número de plazas de lectura. Guardad los resultados en un CSV y justificad vuestra recomendación a Calidad.
+
+    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT2_Buscador_hotelero.ipynb){ .md-button download="UT2_Buscador_hotelero.ipynb" }
+
+    Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
+
 ## Vídeo introductorio
 
 Tened a mano papel y lápiz. Dibujaremos **tres plazas para las reseñas que leerá Calidad** y compararemos las fichas que llegan a la mesa con las quejas que había en el archivo. Después probaremos qué cambia al leer una opinión más, reformular la pregunta o limitar la reunión a Laredo. **Duración de 16 minutos y 8 segundos.**
