@@ -82,6 +82,27 @@ Abrís las dos aplicaciones. Ambas funcionan. Las dos muestran **24 registros**.
 !!! tip "El encargo del turno de mañana"
     Antes de entregar el parte vais a localizar las diferencias, decidir qué conservar y comprobar que el buscador utiliza la corrección. Después tendréis que demostrar que podéis volver a construirlo si se pierde. Podéis resolver el caso con los esquemas antes de [abrir el laboratorio](#laboratorio-guiado).
 
+## Vídeo introductorio
+
+Tened a mano dos hojas. En una vais a anotar lo que ve recepción y en la otra, lo que devuelve el buscador de Calidad. **¿Por qué sigue apareciendo la opinión 1 cuando preguntamos quién no pudo dormir, incluso después de reparar el índice?** Guardad las dos versiones para contrastar vuestra explicación al final. El vídeo dura **16 minutos y 49 segundos**.
+
+<video controls playsinline preload="metadata" poster="../../assets/ut3/integridad-vectorial-portada.jpg" aria-label="3.7 Integridad y recuperación del índice vectorial. Dos versiones de la opinión 1 en el hotel de Laredo" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut3/integridad-vectorial.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+Los subtítulos están visibles en la imagen. La transcripción incluye las marcas de tiempo de las 30 escenas.
+
+[Descargar el vídeo](../assets/ut3/integridad-vectorial.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut3/integridad-vectorial.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut3/integridad-vectorial.es.srt){target="_blank" rel="noopener"} · [Versión WebVTT](../assets/ut3/integridad-vectorial.es.vtt){target="_blank" rel="noopener"}
+
+??? tip "Cuatro pausas para trabajar en clase"
+    | Minuto | Antes de seguir, comentad en parejas |
+    |---|---|
+    | **04:05** | Rodead el número que solo aparece en recepción y el que solo aparece en el buscador. ¿Por qué coinciden los totales? |
+    | **05:40** | Quitad únicamente el punto final de la opinión corregida. ¿Cambiará la huella? ¿Enviaríais la queja a otro equipo por ese cambio? |
+    | **09:41** | Contad cuántos vectores se calculan al reparar y al reconstruir. ¿Qué operaciones consumen tiempo aunque no se calcule ningún vector nuevo? |
+    | **12:08** | La opinión 1 ya aparecía entre las tres primeras durante el fallo. ¿Qué prueba necesitáis para decidir si la información que recibió Calidad era correcta? |
+
 ## ¿Qué es un índice vectorial?
 
 Imaginad que recepción archiva las opiniones por número. Encontrar la ficha 1 es fácil. Ahora pedid que os busquen a quienes se quejan de lo que cuesta dejar el coche. Una familia escribe «parking», otra dice «garaje» y otra habla de pagar treinta euros al día. ¿Cómo encontraríais las tres sin tener que leer todas las opiniones cada vez?
