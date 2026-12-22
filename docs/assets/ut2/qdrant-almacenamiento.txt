@@ -1,0 +1,108 @@
+UT2 · 2.11 · Almacenamiento vectorial con Qdrant
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://iesataulfoargentasor.github.io/bda_2026_2027/ut2/qdrant/
+
+00:00:00  Almacenamiento vectorial con Qdrant
+
+Son las ocho de la mañana y acabáis de llegar a la recepción del hotel de Laredo. Os han dejado una nota junto al teléfono. Dice, «Opinión uno. No pudimos pegar ojo en toda la noche». ¿Os acordáis de esa familia? Ayer, con solo cambiar la pregunta, su comentario pasó del quinto al primer puesto. Bueno, pues hoy la responsable de Calidad os va a llamar dos veces. Escuchad con atención lo que pide en cada llamada.
+
+00:00:30  Dos llamadas con diez minutos de diferencia
+
+A las ocho y cinco os dice, «Abridme la opinión uno. Quiero comprobar exactamente qué escribió la familia». Y diez minutos después vuelve a llamar. «Una cosa más. ¿A qué huéspedes les costó dormir? Solo me interesan los de Laredo». Si estuvierais en recepción, ¿qué dato utilizaríais en la primera llamada? ¿Y en la segunda? En la primera ya tenemos el número de la ficha. En la segunda tendremos que descubrir qué fichas nos sirven. Y ahí es donde empieza el trabajo de hoy.
+
+00:01:05  ¿Qué queda al cerrar el cuaderno?
+
+Vamos a abrir el cuaderno de ayer. ¿Recordáis aquella tabla de números que llamamos matriz? Cada fila representaba una reseña. Pues bien, imaginad que hemos reiniciado el programa y que esa tabla solo estaba en la memoria. Al intentar leerla, nos encontramos con que la variable ya no existe. ¿Hemos perdido también las opiniones? Por suerte, las veinticuatro siguen en MongoDB. Podríamos volver a calcular los vectores, claro. Pero ¿tiene sentido repetir ese trabajo cada vez que cambia el turno?
+
+00:01:40  ¿Qué aporta una base de datos vectorial?
+
+Pensad en lo que hace recepción con una reserva. La anota una vez y, a partir de ahí, cualquier compañero del siguiente turno puede consultarla. Con las opiniones queremos hacer algo parecido. Primero pasamos el texto por un modelo que lo representa mediante una lista de números. Esa lista es el embedding que vimos ayer. Y ahora vamos a guardarla en Qdrant, una base de datos vectorial. ¿Qué tiene de especial? Que, además de guardar esas listas, nos permite encontrar las más parecidas a otra que le enviemos.
+
+00:02:15  Una pregunta nueva en el turno de mañana
+
+Vamos a ponerle números. Si empezamos de cero y queremos hacer una búsqueda, tenemos que convertir las veinticuatro opiniones y, además, la pregunta. En total, veinticinco textos. Imaginad ahora que los vectores de las opiniones ya están guardados. Mientras sigamos usando los mismos textos, el mismo modelo y la misma preparación, ¿cuántos textos tenemos que convertir esta mañana? Solo uno, la pregunta nueva. A cambio, necesitamos espacio para guardar los vectores. Y cuidado con las barras del gráfico. Todavía queda buscar las coincidencias y devolverlas a recepción.
+
+00:02:56  Seguid la opinión 1 desde MongoDB
+
+Volvamos a la ficha de la familia. Leed despacio el comentario. ¿En qué parte de la frase aparece la palabra Laredo? En ninguna. Entonces, ¿cómo sabemos en qué hotel se alojaron? Fijaos en el documento de MongoDB. Junto al texto tenemos el hotel, la fecha, el canal por el que llegó la opinión y su número. En el laboratorio enviamos al modelo únicamente el texto. El modelo devuelve trescientos ochenta y cuatro números. Ahora nuestro programa ya puede reunir todas las piezas.
+
+00:03:32  Abrid la ficha de Qdrant
+
+Imaginad que desplegamos una ficha sobre el mostrador. Tiene tres partes. La primera es el identificador. En nuestro ejemplo, el uno. Nos permite volver a esta opinión aunque mañana aparezca en otro puesto. La segunda es el vector. Aquí van juntos los trescientos ochenta y cuatro números que nos servirán para comparar. Y la tercera se llama payload. Es el conjunto de datos que decidimos guardar junto al vector. Por ejemplo, el nombre del hotel. Si Calidad pide solo Laredo, ¿en qué parte de la ficha miraríais?
+
+00:04:09  Del resultado al mensaje original
+
+Exacto, miraríamos el hotel en los datos asociados. Ahí hemos guardado también una copia del comentario para poder leerlo enseguida. ¿Y si queremos comprobar el original? Tomamos el número del punto, el uno, y en MongoDB buscamos la opinión cuyo campo de identificación vale uno. Fijaos en el nombre del campo en la pantalla, sin guion bajo. Y ahora pensadlo al revés. Si recepción corrige el texto original, ¿cambia la copia por sí sola? Nuestro programa tendrá que calcular el nuevo vector y actualizar la ficha.
+
+00:04:45  Un archivador para las 24 opiniones
+
+Ya tenemos una ficha. ¿Dónde la ponemos? Imaginad un archivador con una etiqueta en el lomo. En Qdrant llamamos colección al conjunto de puntos que vamos a consultar juntos. Aquí tenéis los veinticuatro, ordenados por su número para que sea fácil encontrarlos. Os propongo que localicéis los cuatro de Laredo. Son el uno, el cuatro, el cinco y el diecisiete. Si ahora escribimos una pregunta para buscar, ¿aparecerá una ficha veinticinco? Guardad vuestra respuesta. Al final lo comprobaremos en el cuaderno.
+
+00:05:23  Dos decisiones al crear la colección
+
+Hay dos decisiones que tomamos antes de llenar el archivador. La primera es el tamaño. Mirad dónde aparece el trescientos ochenta y cuatro. Si mañana llega una opinión nueva, ¿tenemos sitio para ella? Claro. Ese número indica cuántas componentes esperamos dentro de cada vector. La segunda decisión es cómo comparar. En el laboratorio usamos el coseno. ¿Recordáis las flechas de la pizarra? Cuanto menos teníamos que girar desde la pregunta hasta una flecha, mayor era su puntuación.
+
+00:05:58  ¿Podemos cambiar de modelo sin más?
+
+Por cierto, una compañera ha encontrado otro modelo que también devuelve trescientos ochenta y cuatro números. ¿Podríamos utilizarlo solo para las preguntas y aprovechar los vectores de ayer? Recordad la reserva de tres noches para dos personas. Si un compañero anota primero las noches y otro empieza por las personas, los dos escriben dos números. Pero cada uno interpreta las posiciones de forma distinta. Con los modelos puede ocurrir algo parecido. Para probar el nuevo, prepararemos otra colección y lo usaremos tanto para las opiniones como para las preguntas.
+
+00:06:35  08:05  ·  Abridme la opinión 1
+
+Ya podemos devolver la primera llamada. «¿Me abrís la opinión uno?». En el cuaderno veréis una operación llamada retrieve. Significa que vamos a recuperar una ficha por su identificador. Indicamos en qué colección queremos mirar y qué número buscamos. Y aquí está la familia de Laredo. Para encontrarla, ¿hemos tenido que convertir la petición de la responsable en un vector? Podemos ahorrarnos ese paso. Sabíamos exactamente qué ficha abrir, igual que cuando nos dan el localizador de una reserva.
+
+00:07:10  08:15  ·  ¿A quién le costó dormir en Laredo?
+
+Vamos con la segunda llamada. Esta vez nos dicen qué pasó y dónde. Separad las dos cosas. Escribimos la pregunta que ya probamos ayer, «¿Quién no pudo dormir por la noche?». Con el mismo modelo calculamos su vector. Aparte, preparamos una condición. El campo hotel tiene que valer Laredo. En el cuaderno, la operación que reúne estas piezas se llama query points. Vamos a pedirle hasta tres resultados. Y, para entender bien qué hace la condición, probaremos primero sin ella.
+
+00:07:45  A  ·  Buscamos en todo el grupo
+
+Aquí tenéis el primer listado. Seguid con el dedo la segunda fila. ¿Qué representa el dos que aparece a la izquierda? Es el puesto. Y ahora mirad el siguiente número. Es la opinión tres, la de Comillas. Nos cuenta que la música del bar de enfrente no le dejó dormir hasta las tres. La barra indica cuánto se parece su vector al de la pregunta. Es una queja que nos interesa como grupo. Ahora bien, ¿la enviaríais a la dirección de Laredo?
+
+00:08:17  B  ·  La misma pregunta, solo en Laredo
+
+Antes de ver el segundo listado, probad a tachar Comillas en el primero. ¿Cuántas fichas os quedan? Dos, la uno y la cuatro. Pues fijaos en lo que sucede cuando enviamos el filtro junto con la consulta. Aparece una tercera ficha, la cinco. ¿De dónde ha salido? Ahora hemos pedido las tres más parecidas entre las cuatro opiniones de Laredo. Y mirad lo que dice la recién llegada. «Vinimos a descansar y dormimos de maravilla». Es de Laredo, sí. Pero ¿la contaríais como queja?
+
+00:08:54  C  ·  Cambiamos de tema en Laredo
+
+Justo cuando vais a colgar, os dicen, «Por cierto, ¿quién se quejó del precio del aparcamiento?». Mantenemos Laredo y cambiamos únicamente la pregunta. Haced una pausa. ¿Qué esperaríais encontrar en la primera posición? Pues resulta que la ocupa la opinión cuatro, la de los ronquidos del vecino. Y nuestra familia, la de la barra granate, ahora está segunda. Parece extraño, ¿verdad? Hemos pedido hasta tres resultados sin exigir una puntuación mínima. Incluso si todos se parecen muy poco, alguno quedará el primero.
+
+00:09:30  ¿Tres resultados y ninguna queja útil?
+
+En lugar de quedarnos con la primera barra, vamos a leer. Una familia oye ronquidos, otra no ha pegado ojo y la tercera ha dormido estupendamente. Nos queda una cuarta opinión de Laredo que no aparece en la lista. Es la diecisiete. «El baño estaba impecable, hasta los grifos brillaban». Ahora sí podemos contestar. En las cuatro opiniones de Laredo que hemos revisado no encontramos quejas sobre el precio del aparcamiento. ¿Veis por qué es importante decir cuántas hemos leído?
+
+00:10:03  Dos hoteles envían la opinión 1
+
+Hasta ahora cada recepción nos ha enviado opiniones con un número único para todo el grupo. Pero imaginad que en Potes también empiezan a numerar por el uno. ¿Qué pasará cuando guardemos las dos opiniones en la misma colección? Vamos a ensayarlo en una colección temporal, en memoria, para dejar intactas las veinticuatro fichas del servidor. La llamaremos turno y dibujaremos vectores de solo dos números. Nuestra primera operación se llama upsert. Enviamos el uno de Laredo. Como ese número está libre, se añade un punto.
+
+00:10:39  ¿Cuántas fichas hay ahora?
+
+Llega Santander con el número dos. Ya tenemos dos puntos. A continuación, la recepción de Laredo duda de si nos llegó su ficha y la vuelve a enviar con el mismo número y los mismos datos. ¿Tenemos tres? Seguimos con dos. Y ahora viene el momento delicado. Potes nos envía su opinión con el número uno. Antes de seguir, apuntad dos cosas. Cuántos puntos creéis que habrá y qué hotel aparecerá al abrir el primero.
+
+00:11:10  El contador sigue en dos
+
+Vamos a abrirlo. Donde antes ponía Laredo, ahora pone Potes. También ha cambiado el vector. El programa ha recibido un punto con un identificador que ya existía y ha sustituido su contenido. Si solo hubiéramos mirado el total de fichas, ¿nos habríamos dado cuenta? Seguimos teniendo dos. Incluso los números siguen siendo el uno y el dos. Para evitarlo, asignaremos un número único a cada opinión del grupo. Y si cada recepción quiere conservar su numeración, podemos anotarla junto al nombre del hotel en los datos asociados.
+
+00:11:47  ¿Qué ayuda a encontrar los vectores?
+
+Con unas pocas fichas podemos compararlas todas. Ahora imaginad que recibimos millones de opiniones. ¿Hay alguna forma de ahorrar comparaciones? Pensad en el índice de un libro. Lleva trabajo prepararlo y ocupa espacio, pero luego nos orienta para encontrar lo que buscamos. En la pantalla hemos dibujado doce puntos. La estrella representa la pregunta. Si revisáis los doce, ¿qué punto queda más cerca? Mirad justo encima de la estrella, un poco a la izquierda. Ese es el vecino más cercano de nuestro dibujo.
+
+00:12:25  Buscar entre todos o explorar una parte
+
+Ahora, a la derecha, hemos conectado algunos puntos. Imaginad que seguimos estas conexiones y visitamos solo cinco de los doce. ¿A cuál llegaríamos esta vez? Al que queda abajo, a la derecha de la estrella. Hemos hecho menos comparaciones y se nos ha escapado el más cercano. Ese es el riesgo de una búsqueda aproximada. El dibujo ilustra la idea. Con las veinticuatro opiniones del aula, el servidor podría revisarlas todas. E incluso entonces, recordad los ronquidos. Ser la más cercana tampoco garantiza que una ficha sea útil.
+
+00:13:04  Del ensayo en memoria al servidor de Docker
+
+Vamos a comprobarlo en el cuaderno. Si venís de la práctica anterior, podéis continuar en el mismo entorno. Fijaos en los dos clientes que aparecen en los apuntes. El primero hace el ensayo en memoria. Al cerrarlo, se descartan las dos fichas de prueba. El segundo se conecta desde el cuaderno al servicio de Qdrant en Docker. Ahora estamos leyendo la colección de opiniones del grupo. Comprobad por separado el número de puntos, el tamaño del vector y la forma de comparar.
+
+00:13:37  ¿Cómo comprobamos que la ficha es la correcta?
+
+Recuperad la ficha uno con sus datos y con el vector. Buscad el original en MongoDB y comparad estos cinco campos. El número, el hotel, la fecha, el canal y el texto. Coinciden. Contamos las componentes y obtenemos trescientas ochenta y cuatro. ¿Podemos asegurar ya que ese vector corresponde a la frase de la familia? Pensad qué ocurriría si alguien hubiera pegado el vector de otra opinión. Para salir de dudas, podemos calcularlo de nuevo a partir del original, con el mismo modelo, y comparar los valores admitiendo pequeñas diferencias de redondeo.
+
+00:14:15  Reto  ·  Quitad el filtro de Laredo
+
+Antes de cerrar, os propongo un último cambio. En la función de búsqueda mantened la pregunta sobre el precio del aparcamiento, pero quitad el filtro de Laredo. ¿Seguirán apareciendo los ronquidos? En nuestra prueba recibimos las opiniones diez, ocho y once. Leed la última. «El precio del aparcamiento era muy razonable». Habla exactamente del tema que buscábamos. ¿Expresa una queja? Y ahora sí, volved a contar los puntos. Siguen siendo veinticuatro. La pregunta nos ha servido para buscar y no hemos añadido ninguna opinión.
+
+00:14:54  El parte para el siguiente turno
+
+Volvamos al mostrador. Si la responsable os pide la opinión uno, ya sabéis cómo abrirla. Y si quiere averiguar quién durmió mal en Laredo, podéis combinar una pregunta con un filtro. Dejad al siguiente turno la ficha y su original, los resultados del ensayo con Potes y las tres búsquedas. Explicad también qué trabajo ahorráis al conservar los vectores y qué necesitáis para guardarlos. Por cierto, mañana la responsable solo tendrá tiempo de leer tres comentarios. ¿Cómo sabremos cuántas quejas se le han quedado fuera? Lo veremos en el próximo apartado.

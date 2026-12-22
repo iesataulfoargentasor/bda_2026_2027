@@ -1,0 +1,948 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:04.480
+Son las ocho de la mañana y acabáis de
+llegar a la recepción del hotel de Laredo.
+
+00:00:04.930 --> 00:00:07.642
+Os han dejado una nota junto al teléfono.
+
+00:00:08.080 --> 00:00:10.005
+Dice, «Opinión uno.
+
+00:00:10.430 --> 00:00:13.068
+No pudimos pegar ojo en toda la noche».
+
+00:00:13.505 --> 00:00:15.655
+¿Os acordáis de esa familia?
+
+00:00:16.067 --> 00:00:18.350
+Ayer, con solo cambiar la pregunta,
+
+00:00:18.405 --> 00:00:21.318
+su comentario pasó
+del quinto al primer puesto.
+
+00:00:21.730 --> 00:00:25.930
+Bueno, pues hoy la responsable
+de Calidad os va a llamar dos veces.
+
+00:00:26.355 --> 00:00:29.555
+Escuchad con atención
+lo que pide en cada llamada.
+
+00:00:29.992 --> 00:00:33.393
+A las ocho y cinco os dice,
+«Abridme la opinión uno.
+
+00:00:33.818 --> 00:00:37.068
+Quiero comprobar exactamente
+qué escribió la familia».
+
+00:00:37.480 --> 00:00:40.105
+Y diez minutos después vuelve a llamar.
+
+00:00:40.530 --> 00:00:42.018
+«Una cosa más.
+
+00:00:42.468 --> 00:00:44.668
+¿A qué huéspedes les costó dormir?
+
+00:00:45.092 --> 00:00:47.380
+Solo me interesan los de Laredo».
+
+00:00:47.792 --> 00:00:52.342
+Si estuvierais en recepción, ¿qué dato
+utilizaríais en la primera llamada?
+
+00:00:52.780 --> 00:00:54.218
+¿Y en la segunda?
+
+00:00:54.630 --> 00:00:57.468
+En la primera ya tenemos
+el número de la ficha.
+
+00:00:57.942 --> 00:01:01.605
+En la segunda tendremos
+que descubrir qué fichas nos sirven.
+
+00:01:02.018 --> 00:01:04.780
+Y ahí es donde empieza el trabajo de hoy.
+
+00:01:05.193 --> 00:01:07.542
+Vamos a abrir el cuaderno de ayer.
+
+00:01:07.980 --> 00:01:11.318
+¿Recordáis aquella tabla de números
+que llamamos matriz?
+
+00:01:11.742 --> 00:01:14.342
+Cada fila representaba una reseña.
+
+00:01:14.768 --> 00:01:17.538
+Pues bien, imaginad
+que hemos reiniciado el programa
+
+00:01:17.592 --> 00:01:20.342
+y que esa tabla solo estaba en la memoria.
+
+00:01:20.768 --> 00:01:25.205
+Al intentar leerla, nos encontramos
+con que la variable ya no existe.
+
+00:01:25.630 --> 00:01:28.155
+¿Hemos perdido también las opiniones?
+
+00:01:28.568 --> 00:01:31.818
+Por suerte,
+las veinticuatro siguen en MongoDB.
+
+00:01:32.242 --> 00:01:35.530
+Podríamos volver a calcular
+los vectores, claro.
+
+00:01:35.955 --> 00:01:40.018
+Pero ¿tiene sentido repetir ese
+trabajo cada vez que cambia el turno?
+
+00:01:40.542 --> 00:01:43.642
+Pensad en lo que hace
+recepción con una reserva.
+
+00:01:44.054 --> 00:01:46.337
+La anota una vez y, a partir de ahí,
+
+00:01:46.392 --> 00:01:49.830
+cualquier compañero del siguiente
+turno puede consultarla.
+
+00:01:50.254 --> 00:01:53.217
+Con las opiniones queremos
+hacer algo parecido.
+
+00:01:53.642 --> 00:01:58.630
+Primero pasamos el texto por un modelo que
+lo representa mediante una lista de números.
+
+00:01:59.092 --> 00:02:01.842
+Esa lista es el embedding que vimos ayer.
+
+00:02:02.254 --> 00:02:06.442
+Y ahora vamos a guardarla en Qdrant,
+una base de datos vectorial.
+
+00:02:06.867 --> 00:02:08.480
+¿Qué tiene de especial?
+
+00:02:08.905 --> 00:02:11.087
+Que, además de guardar esas listas,
+
+00:02:11.142 --> 00:02:14.980
+nos permite encontrar las más
+parecidas a otra que le enviemos.
+
+00:02:15.392 --> 00:02:17.417
+Vamos a ponerle números.
+
+00:02:17.942 --> 00:02:20.812
+Si empezamos de cero
+y queremos hacer una búsqueda,
+
+00:02:20.867 --> 00:02:25.567
+tenemos que convertir las veinticuatro
+opiniones y, además, la pregunta.
+
+00:02:25.980 --> 00:02:28.467
+En total, veinticinco textos.
+
+00:02:28.880 --> 00:02:33.092
+Imaginad ahora que los vectores
+de las opiniones ya están guardados.
+
+00:02:33.517 --> 00:02:36.024
+Mientras sigamos usando los mismos textos,
+
+00:02:36.080 --> 00:02:38.450
+el mismo modelo y la misma preparación,
+
+00:02:38.504 --> 00:02:41.580
+¿cuántos textos tenemos
+que convertir esta mañana?
+
+00:02:41.992 --> 00:02:44.330
+Solo uno, la pregunta nueva.
+
+00:02:44.742 --> 00:02:48.467
+A cambio, necesitamos espacio
+para guardar los vectores.
+
+00:02:48.880 --> 00:02:51.367
+Y cuidado con las barras del gráfico.
+
+00:02:51.780 --> 00:02:55.880
+Todavía queda buscar las coincidencias
+y devolverlas a recepción.
+
+00:02:56.305 --> 00:02:58.680
+Volvamos a la ficha de la familia.
+
+00:02:59.104 --> 00:03:01.354
+Leed despacio el comentario.
+
+00:03:01.767 --> 00:03:04.892
+¿En qué parte de la frase
+aparece la palabra Laredo?
+
+00:03:05.317 --> 00:03:07.887
+En ninguna. Entonces,
+
+00:03:07.942 --> 00:03:10.430
+¿cómo sabemos en qué hotel se alojaron?
+
+00:03:10.854 --> 00:03:13.454
+Fijaos en el documento de MongoDB.
+
+00:03:13.880 --> 00:03:16.424
+Junto al texto tenemos el hotel, la fecha,
+
+00:03:16.480 --> 00:03:19.342
+el canal por el que llegó
+la opinión y su número.
+
+00:03:19.754 --> 00:03:23.442
+En el laboratorio enviamos
+al modelo únicamente el texto.
+
+00:03:23.854 --> 00:03:27.342
+El modelo devuelve trescientos
+ochenta y cuatro números.
+
+00:03:27.767 --> 00:03:31.417
+Ahora nuestro programa ya
+puede reunir todas las piezas.
+
+00:03:31.950 --> 00:03:35.388
+Imaginad que desplegamos
+una ficha sobre el mostrador.
+
+00:03:35.825 --> 00:03:37.450
+Tiene tres partes.
+
+00:03:37.888 --> 00:03:40.125
+La primera es el identificador.
+
+00:03:40.550 --> 00:03:42.750
+En nuestro ejemplo, el uno.
+
+00:03:43.175 --> 00:03:47.538
+Nos permite volver a esta opinión
+aunque mañana aparezca en otro puesto.
+
+00:03:47.950 --> 00:03:53.232
+La segunda es el vector. Aquí van juntos
+los trescientos ochenta y cuatro números
+
+00:03:53.288 --> 00:03:55.212
+que nos servirán para comparar.
+
+00:03:55.650 --> 00:03:57.838
+Y la tercera se llama payload.
+
+00:03:58.263 --> 00:04:02.062
+Es el conjunto de datos
+que decidimos guardar junto al vector.
+
+00:04:02.475 --> 00:04:04.825
+Por ejemplo, el nombre del hotel.
+
+00:04:05.250 --> 00:04:09.300
+Si Calidad pide solo Laredo,
+¿en qué parte de la ficha miraríais?
+
+00:04:09.712 --> 00:04:13.375
+Exacto, miraríamos el hotel
+en los datos asociados.
+
+00:04:13.788 --> 00:04:18.512
+Ahí hemos guardado también una copia
+del comentario para poder leerlo enseguida.
+
+00:04:18.975 --> 00:04:21.300
+¿Y si queremos comprobar el original?
+
+00:04:21.713 --> 00:04:24.032
+Tomamos el número del punto, el uno,
+
+00:04:24.088 --> 00:04:28.675
+y en MongoDB buscamos la opinión cuyo
+campo de identificación vale uno.
+
+00:04:29.112 --> 00:04:33.062
+Fijaos en el nombre del campo
+en la pantalla, sin guion bajo.
+
+00:04:33.475 --> 00:04:35.638
+Y ahora pensadlo al revés.
+
+00:04:36.062 --> 00:04:38.545
+Si recepción corrige el texto original,
+
+00:04:38.600 --> 00:04:40.650
+¿cambia la copia por sí sola?
+
+00:04:41.062 --> 00:04:45.412
+Nuestro programa tendrá que calcular
+el nuevo vector y actualizar la ficha.
+
+00:04:45.888 --> 00:04:47.688
+Ya tenemos una ficha.
+
+00:04:48.200 --> 00:04:49.750
+¿Dónde la ponemos?
+
+00:04:50.200 --> 00:04:53.475
+Imaginad un archivador
+con una etiqueta en el lomo.
+
+00:04:53.900 --> 00:04:58.888
+En Qdrant llamamos colección al conjunto
+de puntos que vamos a consultar juntos.
+
+00:04:59.300 --> 00:05:01.120
+Aquí tenéis los veinticuatro,
+
+00:05:01.175 --> 00:05:04.688
+ordenados por su número
+para que sea fácil encontrarlos.
+
+00:05:05.100 --> 00:05:08.038
+Os propongo que localicéis
+los cuatro de Laredo.
+
+00:05:08.450 --> 00:05:12.075
+Son el uno, el cuatro,
+el cinco y el diecisiete.
+
+00:05:12.500 --> 00:05:15.058
+Si ahora escribimos
+una pregunta para buscar,
+
+00:05:15.112 --> 00:05:17.375
+¿aparecerá una ficha veinticinco?
+
+00:05:17.788 --> 00:05:19.825
+Guardad vuestra respuesta.
+
+00:05:20.238 --> 00:05:22.925
+Al final lo comprobaremos en el cuaderno.
+
+00:05:23.454 --> 00:05:27.066
+Hay dos decisiones que tomamos
+antes de llenar el archivador.
+
+00:05:27.492 --> 00:05:29.479
+La primera es el tamaño.
+
+00:05:29.916 --> 00:05:33.166
+Mirad dónde aparece
+el trescientos ochenta y cuatro.
+
+00:05:33.579 --> 00:05:35.649
+Si mañana llega una opinión nueva,
+
+00:05:35.704 --> 00:05:38.904
+¿tenemos sitio para ella? Claro.
+
+00:05:39.329 --> 00:05:43.529
+Ese número indica cuántas componentes
+esperamos dentro de cada vector.
+
+00:05:43.942 --> 00:05:46.504
+La segunda decisión es cómo comparar.
+
+00:05:46.929 --> 00:05:49.554
+En el laboratorio usamos el coseno.
+
+00:05:49.979 --> 00:05:54.699
+¿Recordáis las flechas de la pizarra?
+Cuanto menos teníamos que girar desde
+
+00:05:54.754 --> 00:05:58.229
+la pregunta hasta una flecha,
+mayor era su puntuación.
+
+00:05:58.642 --> 00:06:01.574
+Por cierto, una compañera
+ha encontrado otro modelo
+
+00:06:01.629 --> 00:06:05.092
+que también devuelve trescientos
+ochenta y cuatro números.
+
+00:06:05.529 --> 00:06:10.092
+¿Podríamos utilizarlo solo para las
+preguntas y aprovechar los vectores de ayer?
+
+00:06:10.504 --> 00:06:14.054
+Recordad la reserva de tres
+noches para dos personas.
+
+00:06:14.479 --> 00:06:18.562
+Si un compañero anota primero las noches
+y otro empieza por las personas,
+
+00:06:18.617 --> 00:06:20.779
+los dos escriben dos números.
+
+00:06:21.204 --> 00:06:24.854
+Pero cada uno interpreta
+las posiciones de forma distinta.
+
+00:06:25.279 --> 00:06:28.116
+Con los modelos puede ocurrir algo parecido.
+
+00:06:28.542 --> 00:06:32.336
+Para probar el nuevo, prepararemos
+otra colección y lo usaremos tanto
+
+00:06:32.392 --> 00:06:35.042
+para las opiniones como para las preguntas.
+
+00:06:35.598 --> 00:06:38.223
+Ya podemos devolver la primera llamada.
+
+00:06:38.673 --> 00:06:40.548
+«¿Me abrís la opinión uno?».
+
+00:06:40.973 --> 00:06:44.210
+En el cuaderno veréis
+una operación llamada retrieve.
+
+00:06:44.623 --> 00:06:48.486
+Significa que vamos a recuperar
+una ficha por su identificador.
+
+00:06:48.923 --> 00:06:52.723
+Indicamos en qué colección queremos
+mirar y qué número buscamos.
+
+00:06:53.136 --> 00:06:55.436
+Y aquí está la familia de Laredo.
+
+00:06:55.860 --> 00:06:57.618
+Para encontrarla, ¿hemos tenido
+
+00:06:57.673 --> 00:07:00.998
+que convertir la petición
+de la responsable en un vector?
+
+00:07:01.410 --> 00:07:03.648
+Podemos ahorrarnos ese paso.
+
+00:07:04.073 --> 00:07:06.343
+Sabíamos exactamente qué ficha abrir,
+
+00:07:06.398 --> 00:07:09.623
+igual que cuando nos dan
+el localizador de una reserva.
+
+00:07:10.036 --> 00:07:12.186
+Vamos con la segunda llamada.
+
+00:07:12.610 --> 00:07:15.098
+Esta vez nos dicen qué pasó y dónde.
+
+00:07:15.560 --> 00:07:17.523
+Separad las dos cosas.
+
+00:07:17.936 --> 00:07:22.773
+Escribimos la pregunta que ya probamos ayer,
+«¿Quién no pudo dormir por la noche?».
+
+00:07:23.198 --> 00:07:25.860
+Con el mismo modelo calculamos su vector.
+
+00:07:26.286 --> 00:07:28.923
+Aparte, preparamos una condición.
+
+00:07:29.348 --> 00:07:31.910
+El campo hotel tiene que valer Laredo.
+
+00:07:32.336 --> 00:07:36.986
+En el cuaderno, la operación que reúne
+estas piezas se llama query points.
+
+00:07:37.410 --> 00:07:40.123
+Vamos a pedirle hasta tres resultados.
+
+00:07:40.560 --> 00:07:44.986
+Y, para entender bien qué hace la condición,
+probaremos primero sin ella.
+
+00:07:45.436 --> 00:07:47.598
+Aquí tenéis el primer listado.
+
+00:07:48.010 --> 00:07:50.510
+Seguid con el dedo la segunda fila.
+
+00:07:50.936 --> 00:07:53.860
+¿Qué representa el dos
+que aparece a la izquierda?
+
+00:07:54.286 --> 00:07:55.686
+Es el puesto.
+
+00:07:56.110 --> 00:07:58.448
+Y ahora mirad el siguiente número.
+
+00:07:58.860 --> 00:08:01.486
+Es la opinión tres, la de Comillas.
+
+00:08:01.910 --> 00:08:06.236
+Nos cuenta que la música del bar de enfrente
+no le dejó dormir hasta las tres.
+
+00:08:06.660 --> 00:08:10.323
+La barra indica cuánto se parece
+su vector al de la pregunta.
+
+00:08:10.748 --> 00:08:13.486
+Es una queja que nos interesa como grupo.
+
+00:08:13.910 --> 00:08:17.173
+Ahora bien, ¿la enviaríais
+a la dirección de Laredo?
+
+00:08:17.694 --> 00:08:21.982
+Antes de ver el segundo listado,
+probad a tachar Comillas en el primero.
+
+00:08:22.394 --> 00:08:24.306
+¿Cuántas fichas os quedan?
+
+00:08:24.732 --> 00:08:27.056
+Dos, la uno y la cuatro.
+
+00:08:27.482 --> 00:08:32.032
+Pues fijaos en lo que sucede cuando
+enviamos el filtro junto con la consulta.
+
+00:08:32.456 --> 00:08:35.282
+Aparece una tercera ficha, la cinco.
+
+00:08:35.706 --> 00:08:37.356
+¿De dónde ha salido?
+
+00:08:37.806 --> 00:08:42.394
+Ahora hemos pedido las tres más parecidas
+entre las cuatro opiniones de Laredo.
+
+00:08:42.844 --> 00:08:45.344
+Y mirad lo que dice la recién llegada.
+
+00:08:45.769 --> 00:08:48.794
+«Vinimos a descansar
+y dormimos de maravilla».
+
+00:08:49.219 --> 00:08:50.944
+Es de Laredo, sí.
+
+00:08:51.382 --> 00:08:53.594
+Pero ¿la contaríais como queja?
+
+00:08:54.006 --> 00:08:56.176
+Justo cuando vais a colgar, os dicen,
+
+00:08:56.232 --> 00:08:59.656
+«Por cierto, ¿quién se quejó
+del precio del aparcamiento?».
+
+00:09:00.069 --> 00:09:03.606
+Mantenemos Laredo y cambiamos
+únicamente la pregunta.
+
+00:09:04.044 --> 00:09:05.644
+Haced una pausa.
+
+00:09:06.056 --> 00:09:09.032
+¿Qué esperaríais encontrar
+en la primera posición?
+
+00:09:09.456 --> 00:09:13.806
+Pues resulta que la ocupa la opinión cuatro,
+la de los ronquidos del vecino.
+
+00:09:14.232 --> 00:09:18.269
+Y nuestra familia, la de la barra
+granate, ahora está segunda.
+
+00:09:18.669 --> 00:09:20.719
+Parece extraño, ¿verdad?
+
+00:09:21.144 --> 00:09:25.319
+Hemos pedido hasta tres resultados
+sin exigir una puntuación mínima.
+
+00:09:25.744 --> 00:09:29.819
+Incluso si todos se parecen muy poco,
+alguno quedará el primero.
+
+00:09:30.244 --> 00:09:33.844
+En lugar de quedarnos
+con la primera barra, vamos a leer.
+
+00:09:34.269 --> 00:09:37.152
+Una familia oye ronquidos,
+otra no ha pegado ojo
+
+00:09:37.206 --> 00:09:39.769
+y la tercera ha dormido estupendamente.
+
+00:09:40.181 --> 00:09:44.056
+Nos queda una cuarta opinión de Laredo
+que no aparece en la lista.
+
+00:09:44.482 --> 00:09:46.106
+Es la diecisiete.
+
+00:09:46.556 --> 00:09:50.094
+«El baño estaba impecable,
+hasta los grifos brillaban».
+
+00:09:50.506 --> 00:09:54.789
+Ahora sí podemos contestar.
+En las cuatro opiniones de Laredo
+
+00:09:54.844 --> 00:09:59.106
+que hemos revisado no encontramos
+quejas sobre el precio del aparcamiento.
+
+00:09:59.531 --> 00:10:02.882
+¿Veis por qué es importante
+decir cuántas hemos leído?
+
+00:10:03.438 --> 00:10:06.058
+Hasta ahora cada recepción
+nos ha enviado opiniones
+
+00:10:06.113 --> 00:10:08.563
+con un número único para todo el grupo.
+
+00:10:08.975 --> 00:10:12.763
+Pero imaginad que en Potes también
+empiezan a numerar por el uno.
+
+00:10:13.213 --> 00:10:17.250
+¿Qué pasará cuando guardemos las dos
+opiniones en la misma colección?
+
+00:10:17.676 --> 00:10:20.308
+Vamos a ensayarlo en una colección temporal,
+
+00:10:20.363 --> 00:10:24.788
+en memoria, para dejar intactas
+las veinticuatro fichas del servidor.
+
+00:10:25.213 --> 00:10:29.276
+La llamaremos turno y dibujaremos
+vectores de solo dos números.
+
+00:10:29.776 --> 00:10:32.613
+Nuestra primera operación se llama upsert.
+
+00:10:33.050 --> 00:10:35.063
+Enviamos el uno de Laredo.
+
+00:10:35.488 --> 00:10:38.713
+Como ese número está libre,
+se añade un punto.
+
+00:10:39.113 --> 00:10:41.538
+Llega Santander con el número dos.
+
+00:10:41.963 --> 00:10:43.900
+Ya tenemos dos puntos.
+
+00:10:44.338 --> 00:10:48.320
+A continuación, la recepción de Laredo
+duda de si nos llegó su ficha
+
+00:10:48.376 --> 00:10:51.976
+y la vuelve a enviar con el mismo
+número y los mismos datos.
+
+00:10:52.388 --> 00:10:55.850
+¿Tenemos tres? Seguimos con dos.
+
+00:10:56.263 --> 00:10:58.613
+Y ahora viene el momento delicado.
+
+00:10:59.026 --> 00:11:02.050
+Potes nos envía su opinión
+con el número uno.
+
+00:11:02.513 --> 00:11:05.238
+Antes de seguir, apuntad dos cosas.
+
+00:11:05.663 --> 00:11:09.838
+Cuántos puntos creéis que habrá y qué
+hotel aparecerá al abrir el primero.
+
+00:11:10.250 --> 00:11:11.850
+Vamos a abrirlo.
+
+00:11:12.288 --> 00:11:15.526
+Donde antes ponía Laredo, ahora pone Potes.
+
+00:11:15.975 --> 00:11:18.013
+También ha cambiado el vector.
+
+00:11:18.438 --> 00:11:22.120
+El programa ha recibido un punto
+con un identificador que ya existía
+
+00:11:22.176 --> 00:11:24.250
+y ha sustituido su contenido.
+
+00:11:24.688 --> 00:11:29.200
+Si solo hubiéramos mirado el total
+de fichas, ¿nos habríamos dado cuenta?
+
+00:11:29.613 --> 00:11:31.563
+Seguimos teniendo dos.
+
+00:11:31.988 --> 00:11:35.276
+Incluso los números siguen
+siendo el uno y el dos.
+
+00:11:35.688 --> 00:11:39.963
+Para evitarlo, asignaremos un número
+único a cada opinión del grupo.
+
+00:11:40.376 --> 00:11:43.170
+Y si cada recepción quiere
+conservar su numeración,
+
+00:11:43.225 --> 00:11:47.276
+podemos anotarla junto al nombre
+del hotel en los datos asociados.
+
+00:11:47.790 --> 00:11:51.052
+Con unas pocas fichas
+podemos compararlas todas.
+
+00:11:51.478 --> 00:11:54.928
+Ahora imaginad que recibimos
+millones de opiniones.
+
+00:11:55.365 --> 00:11:58.090
+¿Hay alguna forma de ahorrar comparaciones?
+
+00:11:58.502 --> 00:12:00.765
+Pensad en el índice de un libro.
+
+00:12:01.177 --> 00:12:03.685
+Lleva trabajo prepararlo y ocupa espacio,
+
+00:12:03.740 --> 00:12:06.940
+pero luego nos orienta
+para encontrar lo que buscamos.
+
+00:12:07.402 --> 00:12:10.265
+En la pantalla hemos dibujado doce puntos.
+
+00:12:10.677 --> 00:12:13.152
+La estrella representa la pregunta.
+
+00:12:13.578 --> 00:12:16.840
+Si revisáis los doce,
+¿qué punto queda más cerca?
+
+00:12:17.265 --> 00:12:21.002
+Mirad justo encima de la estrella,
+un poco a la izquierda.
+
+00:12:21.427 --> 00:12:24.540
+Ese es el vecino más
+cercano de nuestro dibujo.
+
+00:12:24.940 --> 00:12:28.652
+Ahora, a la derecha,
+hemos conectado algunos puntos.
+
+00:12:29.078 --> 00:12:33.752
+Imaginad que seguimos estas conexiones
+y visitamos solo cinco de los doce.
+
+00:12:34.190 --> 00:12:36.252
+¿A cuál llegaríamos esta vez?
+
+00:12:36.690 --> 00:12:39.690
+Al que queda abajo,
+a la derecha de la estrella.
+
+00:12:40.115 --> 00:12:44.202
+Hemos hecho menos comparaciones
+y se nos ha escapado el más cercano.
+
+00:12:44.665 --> 00:12:47.715
+Ese es el riesgo de una búsqueda aproximada.
+
+00:12:48.140 --> 00:12:50.340
+El dibujo ilustra la idea.
+
+00:12:50.765 --> 00:12:55.652
+Con las veinticuatro opiniones del aula,
+el servidor podría revisarlas todas.
+
+00:12:56.078 --> 00:12:59.315
+E incluso entonces, recordad los ronquidos.
+
+00:12:59.728 --> 00:13:03.678
+Ser la más cercana tampoco garantiza
+que una ficha sea útil.
+
+00:13:04.115 --> 00:13:06.552
+Vamos a comprobarlo en el cuaderno.
+
+00:13:07.040 --> 00:13:11.452
+Si venís de la práctica anterior,
+podéis continuar en el mismo entorno.
+
+00:13:11.865 --> 00:13:15.465
+Fijaos en los dos clientes
+que aparecen en los apuntes.
+
+00:13:15.877 --> 00:13:18.428
+El primero hace el ensayo en memoria.
+
+00:13:18.852 --> 00:13:22.340
+Al cerrarlo, se descartan
+las dos fichas de prueba.
+
+00:13:22.740 --> 00:13:27.040
+El segundo se conecta desde el cuaderno
+al servicio de Qdrant en Docker.
+
+00:13:27.465 --> 00:13:31.115
+Ahora estamos leyendo la colección
+de opiniones del grupo.
+
+00:13:31.552 --> 00:13:36.665
+Comprobad por separado el número de puntos,
+el tamaño del vector y la forma de comparar.
+
+00:13:37.206 --> 00:13:40.618
+Recuperad la ficha uno
+con sus datos y con el vector.
+
+00:13:41.056 --> 00:13:45.068
+Buscad el original en MongoDB
+y comparad estos cinco campos.
+
+00:13:45.481 --> 00:13:49.344
+El número, el hotel,
+la fecha, el canal y el texto.
+
+00:13:49.756 --> 00:13:52.888
+Coinciden. Contamos las componentes
+
+00:13:52.944 --> 00:13:55.518
+y obtenemos trescientas ochenta y cuatro.
+
+00:13:55.931 --> 00:14:00.206
+¿Podemos asegurar ya que ese vector
+corresponde a la frase de la familia?
+
+00:14:00.631 --> 00:14:04.918
+Pensad qué ocurriría si alguien hubiera
+pegado el vector de otra opinión.
+
+00:14:05.331 --> 00:14:09.338
+Para salir de dudas, podemos calcularlo
+de nuevo a partir del original,
+
+00:14:09.393 --> 00:14:14.856
+con el mismo modelo, y comparar los valores
+admitiendo pequeñas diferencias de redondeo.
+
+00:14:15.281 --> 00:14:18.344
+Antes de cerrar,
+os propongo un último cambio.
+
+00:14:18.756 --> 00:14:22.888
+En la función de búsqueda mantened la
+pregunta sobre el precio del aparcamiento,
+
+00:14:22.944 --> 00:14:24.968
+pero quitad el filtro de Laredo.
+
+00:14:25.381 --> 00:14:27.794
+¿Seguirán apareciendo los ronquidos?
+
+00:14:28.206 --> 00:14:32.056
+En nuestra prueba recibimos
+las opiniones diez, ocho y once.
+
+00:14:32.468 --> 00:14:34.056
+Leed la última.
+
+00:14:34.468 --> 00:14:37.494
+«El precio del aparcamiento
+era muy razonable».
+
+00:14:37.918 --> 00:14:40.844
+Habla exactamente del tema que buscábamos.
+
+00:14:41.268 --> 00:14:43.031
+¿Expresa una queja?
+
+00:14:43.456 --> 00:14:46.356
+Y ahora sí, volved a contar los puntos.
+
+00:14:46.768 --> 00:14:48.894
+Siguen siendo veinticuatro.
+
+00:14:49.318 --> 00:14:53.631
+La pregunta nos ha servido para buscar
+y no hemos añadido ninguna opinión.
+
+00:14:54.044 --> 00:14:55.906
+Volvamos al mostrador.
+
+00:14:56.318 --> 00:14:58.688
+Si la responsable os pide la opinión uno,
+
+00:14:58.743 --> 00:15:03.364
+ya sabéis cómo abrirla. Y si quiere
+averiguar quién durmió mal en Laredo,
+
+00:15:03.418 --> 00:15:06.106
+podéis combinar una pregunta con un filtro.
+
+00:15:06.518 --> 00:15:09.338
+Dejad al siguiente turno
+la ficha y su original,
+
+00:15:09.393 --> 00:15:12.944
+los resultados del ensayo con Potes
+y las tres búsquedas.
+
+00:15:13.368 --> 00:15:16.701
+Explicad también qué trabajo
+ahorráis al conservar los vectores
+
+00:15:16.756 --> 00:15:18.968
+y qué necesitáis para guardarlos.
+
+00:15:19.381 --> 00:15:24.331
+Por cierto, mañana la responsable solo
+tendrá tiempo de leer tres comentarios.
+
+00:15:24.768 --> 00:15:27.956
+¿Cómo sabremos cuántas quejas
+se le han quedado fuera?
+
+00:15:28.381 --> 00:15:30.781
+Lo veremos en el próximo apartado.
+
