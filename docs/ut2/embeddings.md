@@ -78,6 +78,27 @@ Tenemos el hotel, la fecha y el texto de cada opinión. **¿En qué campo mirar�
 !!! tip "Qué sabréis hacer al terminar"
     Podréis explicar cómo se convierte una reseña en números, probar dos preguntas sobre los mismos textos y justificar qué resultados enseñaríais a Calidad. Podéis explorar los gráficos aquí mismo. Al final encontraréis el [laboratorio en Jupyter](#primera-busqueda-sin-indice).
 
+## Vídeo introductorio
+
+Son las 7:50 en Laredo. Una familia escribe «No pudimos pegar ojo en toda la noche». ¿Cómo encontraríais su mensaje si desde Calidad os preguntan por los problemas para **descansar**? Empezaremos con una reserva de hotel para entender qué es un vector y acabaremos probando dos preguntas con las mismas seis reseñas. **Duración de 13 minutos y 29 segundos.**
+
+<video controls playsinline preload="metadata" poster="../../assets/ut2/embeddings-similitud-portada.jpg" aria-label="Embeddings y similitud semántica. De una reseña de Laredo al parte de Calidad" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut2/embeddings-similitud.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+Los subtítulos están visibles en la imagen. La transcripción incluye las marcas de tiempo de las 24 escenas.
+
+[Descargar el vídeo](../assets/ut2/embeddings-similitud.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut2/embeddings-similitud.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut2/embeddings-similitud.es.srt){target="_blank" rel="noopener"}
+
+??? tip "Cuatro pausas para trabajar en clase"
+    | Minuto | Antes de seguir, comentad en parejas |
+    |---|---|
+    | **03:43** | ¿Qué dos números pondríais a la familia que durmió de maravilla? ¿Y a la que se quejó del comedor? |
+    | **07:40** | Dibujad las flechas A y B. Si miráis hacia la derecha, ¿hacia cuál tendríais que girar menos? |
+    | **09:15** | Leed las seis fichas y elegid las que llevaríais a la reunión de Calidad. ¿Qué os hace dudar en la cuarta? |
+    | **10:25** | Al cambiar la pregunta, ¿dónde creéis que aparecerá la opinión 1? Anotad vuestra predicción y seguid la barra granate. |
+
 ## La palabra que falta
 
 Una búsqueda **literal** comprueba si aparece una cadena de caracteres. Si buscamos `descansar`, encontramos la opinión 5. Podríamos añadir «dormir», «insomnio» o «pegar ojo». Funcionaría para más casos, aunque nos tocaría anticipar cómo se expresará cada huésped.
