@@ -1,0 +1,124 @@
+UT3 · 3.7 · Integridad y recuperación del índice vectorial
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://iesataulfoargentasor.github.io/bda_2026_2027/ut3/integridad-vectorial/
+
+00:00:00  Integridad y recuperación del índice vectorial
+
+Son las ocho y diez de la mañana y suena el teléfono. Es la recepcionista de Laredo. «Oye, ¿habéis pasado ya el aviso a la persona que revisa las tarifas del aparcamiento?». Abrís el buscador de Calidad, vais a la opinión uno y leéis en voz alta. «No pudimos pegar ojo en toda la noche». Al otro lado se hace un silencio. «Pero, a ver, ¿tú qué ficha estás mirando?». La uno. «¡Pues yo también!».
+
+00:00:29  Dos pantallas para la misma opinión
+
+¿Os acordáis de la corrección que dejamos pendiente al terminar la unidad dos? En recepción ya se lee, «Dormimos de maravilla, pero el aparcamiento nos salió carísimo». Ahora se entiende la llamada. En una pantalla parece que la familia ha pasado la noche en vela. En la otra, que ha dormido estupendamente. Mirad los contadores. Veinticuatro opiniones a la izquierda. Veinticuatro a la derecha. Si solo hubiéramos comprobado el total, ¿nos habríamos enterado del problema?
+
+00:01:03  ¿Dónde está el original?
+
+Vamos a dejar el teléfono un momento y a seguir el recorrido de esa opinión. En nuestro grupo hotelero, recepción guarda la ficha en MongoDB. Como ha revisado y confirmado la corrección, esa será nuestra fuente de referencia. Es la que consultaremos si surge una duda. Y ahora pensad en la compañera de Calidad. Ella conoce el problema, pero casi nunca sabe el número de la ficha. ¿Cómo encuentra a quienes se quejan de lo que cuesta dejar el coche?
+
+00:01:33  De la frase al punto de búsqueda
+
+Una familia escribe «parking». Otra habla del garaje. Una tercera se queja de pagar treinta euros al día por dejar el coche. Para relacionar esas expresiones usamos un modelo que convierte cada texto en una lista de números. ¿Recordáis cómo llamábamos a esa lista? Era el vector, o embedding. En el laboratorio tiene trescientos ochenta y cuatro componentes. Qdrant guarda el vector junto al número de la opinión y a datos como el hotel y el propio texto. Ese conjunto forma un punto.
+
+00:02:08  ¿Qué queremos recuperar?
+
+Imaginad que tenemos todos esos puntos delante. Cuando alguien hace una pregunta, el modelo también la convierte en un vector. El índice vectorial nos ayuda a encontrar los vectores parecidos al de la pregunta. Pues bien, hoy vamos a ocuparnos de las fichas que hacen posible esa búsqueda. ¿Está cada una donde toca? ¿Sigue teniendo el texto vigente? Y, sobre todo, ¿se calcularon sus números a partir de ese texto? Eso es lo que vamos a comprobar cuando hablemos de integridad.
+
+00:02:41  El instante en que se separaron las dos versiones
+
+Volvamos un minuto atrás. Al principio, tanto recepción como Calidad leen que la familia no pudo pegar ojo. Ahora recepción guarda la corrección. Ya está en MongoDB. Para que llegue a Calidad, un programa tiene que leer el texto nuevo, calcular su vector y escribir el punto en Qdrant. Pues justo antes de esa escritura se interrumpe el proceso. Parad aquí un momento. Si volvéis a abrir las dos pantallas, ¿qué frase tiene cada una? Fijaos en que ninguna aplicación necesita estar caída para que esto ocurra.
+
+00:03:18  ¿Y si en pantalla ya se lee la frase nueva?
+
+A lo mejor estáis pensando que bastaría con mostrar siempre el texto de recepción. Hagamos la prueba. Si la aplicación enseña lo que guarda Qdrant, vemos la frase antigua. Si recoge el número uno y pide la frase a MongoDB, leemos la corrección. Parece que lo hemos arreglado, ¿verdad? Ahora bien, ¿con qué números ha elegido el buscador esa ficha? Con los de la noche en vela. Acabamos de cambiar lo que se lee, pero la búsqueda sigue utilizando el vector anterior.
+
+00:03:50  Dos inventarios de 24 fichas
+
+Vamos a investigar. Os he dejado arriba los números de las opiniones de recepción y debajo los puntos que aparecen en el buscador. Además del corte de Laredo, en esta copia de prácticas hay otras dos anomalías. Pausad el vídeo y buscad, por parejas, un número que solo aparezca arriba y otro que solo aparezca abajo. ¿Los tenéis? El dos está en la fuente y falta en el buscador. Y abajo, al final, se nos ha colado un noventa y nueve. Ahí tenéis la explicación del empate a veinticuatro.
+
+00:04:24  La pista de Santander
+
+Leamos ahora la ficha dos de Santander. «Las voces del pasillo nos despertaron tres veces de madrugada». ¿Sabéis dónde aparece esa misma frase en el buscador? En el punto noventa y nueve. Probad a pedirle a recepción el documento noventa y nueve. No lo tiene. A ese punto que se ha quedado sin documento de origen lo llamamos huérfano. El comentario se conserva, sí, pero el enlace está roto. Y aún queda una diferencia que se nos escapa mirando solo los números. ¿Cuál?
+
+00:04:59  Una huella para cada versión
+
+Claro, la de Laredo. El uno está en las dos filas. Para descubrir que la frase ha cambiado sin tener que leer miles de comentarios, guardamos con el punto una especie de etiqueta, su huella. Python toma el texto, lo convierte en bytes y aplica una función llamada sha doscientos cincuenta y seis. Mirad el comienzo de la huella que guardamos ayer. Ahora repetimos el cálculo con el texto que acaba de validar recepción. Son distintas. Ya sabemos qué ficha tenemos que abrir.
+
+00:05:32  ¿La huella y el vector nos dicen lo mismo?
+
+Probad algo muy sencillo. Copiad la frase de la izquierda y quitad solamente el punto final. ¿Cambiaríais por eso el aviso que vais a dar al hotel? Seguramente no. Pues mirad lo que ocurre al calcular las dos huellas. Han cambiado muchísimo. En cambio, al buscar por significado nos interesa poder encontrar ambas frases. Por eso usamos el vector. Y hay otra diferencia importante. Si alguien copia la huella nueva al lado del vector antiguo, ¿qué nos falta por comprobar? Los números del propio vector.
+
+00:06:09  Cómo reproducir el fallo en el aula
+
+Si tenéis el laboratorio delante, guardad primero las evidencias de la práctica anterior. En la carpeta del proyecto iniciad el perfil que veis en pantalla y ejecutad la prueba. Aquí hay un detalle que suele despistar. Cuando aparece el mensaje de comprobación correcta, el programa ya ha provocado el fallo y lo ha reparado. Así que, para investigarlo, abrid un cuaderno nuevo en JupyterLab y seguid las celdas de los apuntes. La llamada a simular vuelve a preparar el caso. Seguid ese recorrido sin intercalar el otro cuaderno.
+
+00:06:44  Guardad la prueba antes de reparar
+
+Guardad lo que acabáis de leer en las variables origen e índice. Si a los números del origen les quitamos los que también están en el índice, queda el dos. Si hacemos la resta al revés, queda el noventa y nueve. Y al comparar los datos de las fichas que sí están en ambos sitios, aparece el uno como desactualizado. Antes de tocar nada, guardad también los resultados de las búsquedas y el texto que devolvieron. Dentro de un momento veréis por qué merece la pena hacerlo.
+
+00:07:14  ¿Tenemos pruebas suficientes para retirar el 99?
+
+Imaginad que solo os llega la primera página del inventario y que el documento noventa y nueve está en la segunda. ¿Borraríais el punto? Sería un error. Por eso, antes de retirarlo, comprobamos que estamos en la copia de incidencias, que tenemos el lote completo, con veinticuatro identificadores únicos, y que nadie lo está modificando. Después verificamos que el noventa y nueve es exactamente la ficha de prueba que se creó a partir de la dos. Si algo falla, nos detenemos aquí.
+
+00:07:45  Reparar solo lo que ha cambiado
+
+Ahora sí, vamos a sincronizar. Empezamos por la dos. Recuperamos el texto de Santander, calculamos su vector y guardamos el punto con el número correcto. Seguimos con la uno. Calculamos el vector de la frase nueva y sustituimos el punto completo. ¿Os acordáis de la operación que servía tanto para insertar como para sustituir? Era el upsert. Por último, en esta copia y con las comprobaciones anteriores, retiramos el noventa y nueve. Los otros veintidós puntos se quedan como estaban.
+
+00:08:21  ¿Qué ocurre si repetimos la reparación?
+
+Se corta la conexión justo cuando vais a recibir la confirmación. ¿Volverá a aparecer Santander por duplicado si repetís la operación? Antes de contestar, mirad cómo se eligen los puntos que hay que escribir. El programa vuelve a comparar las dos colecciones. Si la primera reparación terminó bien y nadie ha cambiado nada, ¿cuántos vectores toca calcular? Cero. La lista queda vacía. Esta propiedad tiene un nombre un poco largo, idempotencia. Repetir el trabajo nos ha dejado exactamente en el mismo estado.
+
+00:08:57  Y si mañana perdemos la colección entera…
+
+Cambiemos de escenario. Mañana llegáis al hotel y la colección de búsqueda se ha perdido. Por suerte, conserváis las opiniones de recepción y sabéis cómo se prepararon. Podéis volver a leer las veinticuatro, calcular sus vectores y guardarlos en otra colección. Eso es reconstruir. En el aula tenemos una ventaja. Vamos a conservar también la colección que acabamos de reparar. Así podemos hacer la misma pregunta a las dos y comprobar si nos dan el mismo resultado.
+
+00:09:30  ¿Cuánto trabajo nos hemos ahorrado?
+
+Saquemos la cuenta. Para reparar, dos vectores. Para repetir sin cambios, ninguno. Para reconstruir, veinticuatro. Entonces, ¿podemos decir que reconstruir tarda doce veces más? Detened el vídeo y pensad en todo lo que hace el programa antes de calcular el primer vector. Tiene que leer, comparar y comunicarse con las dos bases de datos. Incluso cuando la cuenta da cero, el reloj sigue corriendo. Anotad en el parte los segundos que medís en vuestro equipo, incluyendo la revisión posterior en los tres ensayos.
+
+00:10:07  Tres listas vacías y una prueba pendiente
+
+Veamos qué nos dice la auditoría. Ya no falta ningún punto. Tampoco sobra ninguno y los datos asociados coinciden. Se ha comprobado el texto, la huella, el hotel y hasta la revisión del modelo, entre otros campos. ¿Os acordáis de la pregunta que dejamos en el aire? Si el texto y su huella están bien, ¿podríamos seguir teniendo los números de la frase anterior? Sí. Hasta ahora el programa ni siquiera se los ha pedido a Qdrant. Vamos a pedírselos.
+
+00:10:40  Abrid el vector de la opinión 1
+
+Fijaos en los tres primeros números de la fila de arriba. Son los del comentario sobre la noche en vela. Debajo, el modelo acaba de leer la opinión corregida. Los números son otros. Ahora pedimos el vector que ha quedado guardado en el punto uno y lo colocamos en la última fila. ¿A cuál se parece? A la segunda. En el cuaderno hacemos esta prueba con la ficha uno. En la ampliación de los apuntes vamos a repetirla para todas las fichas de las dos colecciones.
+
+00:11:13  Una referencia para comprobar ambos destinos
+
+Para que la comparación tenga sentido, usamos el mismo modelo y la misma revisión. Dos modelos pueden producir listas igual de largas y colocar las frases de manera muy distinta. Generamos una vez los veinticuatro vectores de referencia. Los comparamos, componente a componente, con los de ambas colecciones. Admitimos pequeñas diferencias de redondeo. Si aparece algún número de ficha en la lista de revisión, investigamos el motivo. Por cierto, este cálculo adicional queda fuera de los tiempos que acabamos de anotar.
+
+00:11:48  La prueba que ve el hotel
+
+Los datos cuadran y los vectores también. Vamos a llamar a Calidad. «¿Podéis buscar otra vez quién se quejó del precio del aparcamiento?». Empecemos solo por Laredo. Recuperad la lista que guardasteis durante el fallo. Antes de mirar las puntuaciones, buscad el número uno. Si ya estaba entre los tres primeros, ¿significa que la búsqueda funcionaba bien? Tomad una decisión y, sobre todo, decidme qué prueba os ha llevado a ella.
+
+00:12:18  La ficha 1 ya aparecía durante el fallo
+
+Aquí tenéis el resultado que veía Calidad. En primer lugar, una reseña sobre los ronquidos del vecino. Y ahí está la uno, en segundo lugar. Al abrirla nos cuenta que no pudieron pegar ojo. Ahora repetimos la consulta después de reparar. Mirad dónde ha ido a parar la uno. Ha subido al primer puesto y, al abrirla, leemos que el aparcamiento les salió carísimo. Si solo hubiéramos marcado en una tabla si aparece o no aparece el número uno, ¿qué diferencia habríamos visto? Ninguna.
+
+00:12:52  ¿Por qué sigue apareciendo al preguntar por el sueño?
+
+Probemos ahora con el descanso. Antes de reparar, la ficha uno salía la primera. Después de reparar, la lista empieza por la cuatro, seguida de la cinco. Y, en tercera posición, ¡otra vez la uno! ¿Se habrá estropeado algo? Leed el comienzo de la frase. «Dormimos de maravilla». Sigue hablando del sueño y por eso puede aparecer en la búsqueda. La que sí nos interesa es la cuatro. La familia oía cada ronquido del vecino y se levantó agotada.
+
+00:13:26  Cambia la opinión. ¿Cambia la referencia?
+
+Volvamos a los seis hoteles. Antes de hacer cuentas, recuperad las listas de quejas que elaboramos en la unidad dos. Buscad el uno entre los problemas de descanso. ¿Dónde lo pondríais ahora? Primero lo quitamos de esa lista, que se queda con tres quejas. Después lo añadimos a la del precio del aparcamiento. Ahora hay cinco. Y aquí viene la clave. Para medir qué efecto ha tenido la reparación, vamos a usar esas mismas cinco quejas en las dos mediciones.
+
+00:13:59  ¿Cuánto mejora la búsqueda del grupo?
+
+Durante el fallo leíamos la diez, la ocho y la once. La once decía que el precio era razonable. Por tanto, dos aciertos de tres lecturas y dos quejas encontradas de cinco. Un cuarenta por ciento de cobertura. Tras reparar, la uno ocupa el lugar de la once. Las tres lecturas son útiles. La precisión alcanza el cien por cien y la cobertura sube al sesenta. ¿Qué dos quejas tendríamos que buscar todavía? La siete y la nueve. Anotadlas para la reunión.
+
+00:14:34  ¿Qué ocurre con las correcciones que siguen entrando?
+
+Cuando estáis a punto de terminar, entra otra llamada. «Acabamos de corregir una opinión de Potes. ¿Ya os sale?». Imaginad que empezasteis a reconstruir a las ocho y cuarto con una copia de ese momento. La corrección llegó dos minutos más tarde. ¿Estará en esa copia? Para incluirla tendréis que incorporar las novedades y comprobar de nuevo los dos sistemas con el mismo corte. Al tiempo que transcurre desde que recepción guarda un cambio hasta que lo vemos en la búsqueda lo llamamos ventana de desactualización.
+
+00:15:07  Reconstruir, restaurar y volver al servicio
+
+Hoy hemos reconstruido los puntos a partir de las opiniones. También podríamos restaurar una copia guardada, una instantánea. Si es de ayer, habrá que incorporar los cambios de hoy. Y queda una decisión distinta. ¿Qué colección está consultando realmente la aplicación de Calidad? Comprobadlo desde su pantalla antes de dar el servicio por recuperado. Conservad una versión validada por si hay que volver atrás. Si la única disponible contiene el error, avisad al equipo y consultad directamente la fuente.
+
+00:15:42  El parte del turno de mañana
+
+Ya podemos devolver la llamada. «Sí, hemos abierto la ficha uno desde Calidad. La familia durmió bien y el aviso va al equipo de tarifas del aparcamiento». Esa es la primera línea de vuestro parte. Ahora añadid las pruebas. Mostrad qué pasó en Santander, las dos versiones de Laredo y qué devolvió el buscador después de la reparación. Incluid los tiempos de los tres ensayos. Y, antes de cerrar el laboratorio, descargad el cuaderno con todas sus salidas.
+
+00:16:14  Del hotel al reglamento del instituto
+
+Os dejo una última pregunta. Imaginad que, en lugar de una opinión de hotel, tenemos un artículo del reglamento del instituto. Ayer se amplió el plazo para presentar una solicitud. Hoy un compañero pregunta hasta cuándo puede entregarla y el buscador encuentra el artículo correcto. ¿Os bastaría con comprobar el número del artículo? Ya sabéis qué haríais. Abrir la fuente, comprobar la versión y leer la fecha que le está llegando a vuestro compañero. Justo lo que acabamos de hacer en Laredo.
