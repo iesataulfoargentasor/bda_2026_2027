@@ -82,6 +82,13 @@ Abrís las dos aplicaciones. Ambas funcionan. Las dos muestran **24 registros**.
 !!! tip "El encargo del turno de mañana"
     Antes de entregar el parte vais a localizar las diferencias, decidir qué conservar y comprobar que el buscador utiliza la corrección. Después tendréis que demostrar que podéis volver a construirlo si se pierde. Podéis resolver el caso con los esquemas antes de [abrir el laboratorio](#laboratorio-guiado).
 
+!!! tip "Taller en Google Colab · 08:10 en Laredo"
+    Continuad la [reunión de Calidad de la UT2](../ut2/retrieval.md). Investigaréis por qué dos inventarios con 24 fichas ocultan tres diferencias. Después compararéis el coste de reparar y reconstruir, y pondréis a prueba una ficha con el texto correcto y el vector antiguo.
+
+    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut3/UT3_Integridad_vectorial.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT3_Integridad_vectorial.ipynb){ .md-button download="UT3_Integridad_vectorial.ipynb" }
+
+    Guardad una copia en Drive y ejecutad las celdas en orden. El cuaderno incluye las 24 opiniones originales. Basta una sesión de CPU con Internet. Usaréis Qdrant en memoria y una tabla como fuente, sin necesidad de Docker ni de la entrega anterior. Al terminar, descargad el CSV del parte.
+
 ## Vídeo introductorio
 
 Tened a mano dos hojas. En una vais a anotar lo que ve recepción y en la otra, lo que devuelve el buscador de Calidad. **¿Por qué sigue apareciendo la opinión 1 cuando preguntamos quién no pudo dormir, incluso después de reparar el índice?** Guardad las dos versiones para contrastar vuestra explicación al final. El vídeo dura **16 minutos y 49 segundos**.
