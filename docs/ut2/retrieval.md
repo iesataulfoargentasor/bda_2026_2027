@@ -79,6 +79,27 @@ Son dos preguntas distintas. Para responder a la primera basta con revisar lo qu
 !!! tip "El encargo de vuestro turno"
     Vais a elegir reseñas, comparar dos maneras de buscarlas y preparar una recomendación para Calidad. Podéis hacer todo el recorrido con las fichas de esta página antes de [comprobarlo en el laboratorio](#comprobadlo-en-el-laboratorio).
 
+## Vídeo introductorio
+
+Tened a mano papel y lápiz. Dibujaremos **tres plazas para las reseñas que leerá Calidad** y compararemos las fichas que llegan a la mesa con las quejas que había en el archivo. Después probaremos qué cambia al leer una opinión más, reformular la pregunta o limitar la reunión a Laredo. **Duración de 16 minutos y 8 segundos.**
+
+<video controls playsinline preload="metadata" poster="../../assets/ut2/retrieval-evaluacion-portada.jpg" aria-label="Recuperación semántica y evaluación. Tres reseñas para la reunión de Calidad del grupo hotelero" style="width: 100%; max-width: 960px; height: auto; border-radius: 12px;">
+  <source src="../../assets/ut2/retrieval-evaluacion.mp4" type="video/mp4">
+  Tu navegador no permite reproducir este vídeo. Puedes descargarlo en el enlace siguiente.
+</video>
+
+Los subtítulos están visibles en la imagen. La transcripción incluye las marcas de tiempo de las 28 escenas.
+
+[Descargar el vídeo](../assets/ut2/retrieval-evaluacion.mp4){target="_blank" rel="noopener"} · [Leer la transcripción](../assets/ut2/retrieval-evaluacion.txt){target="_blank" rel="noopener"} · [Descargar los subtítulos](../assets/ut2/retrieval-evaluacion.es.srt){target="_blank" rel="noopener"}
+
+??? tip "Cuatro pausas para trabajar en clase"
+    | Minuto | Antes de seguir, comentad en parejas |
+    |---|---|
+    | **05:39** | Escribid los ID del buscador en una fila y los de referencia en otra. Rodead las coincidencias. ¿Qué ficha sobra y cuáles faltan? |
+    | **07:30** | Si las tres fichas son útiles, ¿hemos recuperado todas las quejas? Calculad la precisión y la cobertura por separado. |
+    | **08:05** | La cuarta opinión habla del ruido durante el almuerzo. ¿Qué barra cambiará si añadimos esa lectura? |
+    | **11:02** | La reunión pasa a ser solo de Laredo. ¿Qué ocurre con la tercera plaza si descartamos Comillas después de buscar? ¿Y si filtramos en la consulta? |
+
 ## ¿Qué significa recuperar una opinión?
 
 Imaginad que tenemos las **24 opiniones** impresas en tarjetas. Cada una lleva un número, el hotel y lo que escribió el huésped. Si os piden la tarjeta 1, la localizáis por su identificador, el **ID**. Pero hoy os piden encontrar quejas sobre el descanso. Nadie os ha dado sus números.
