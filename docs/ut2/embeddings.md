@@ -8,18 +8,208 @@ tags:
 
 # 2.10. Embeddings y similitud semántica
 
-!!! tip "Laboratorio del grupo hotelero · UT2"
-    [Abrir la práctica de vectores](https://iesataulfoargentasor.github.io/bda-laboratorios/vectorial/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+<style>
+/* Recursos del caso de Laredo. Mantienen su propio contraste en los dos temas. */
+.md-typeset .bda210{--vino:#910f21;--tinta:#202d3f;--verde:#09665e;--gris:#516075;--linea:#d5dde5;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:.55rem;margin:1.15em 0;overflow:hidden;font-size:.95em;line-height:1.43;box-shadow:0 2px 6px #20304009;font-variant-numeric:tabular-nums}
+.bda210 .cab{padding:.75em 1em;color:white;background:#202d3f;font-weight:650;letter-spacing:.01em}
+.bda210 .cab span{display:inline-block;margin-right:.65em;color:#ffddac;font-size:.84em;font-weight:700;letter-spacing:.08em}
+.bda210 .pie{padding:.8em 1.1em;background:#f2f5f8;font-size:.91em;color:#314158}
+.bda210 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:.9em;padding:1em}
+.bda210 .opinion{display:flex;flex-direction:column;background:#fff9f5;padding:1em;border-left:4px solid var(--vino);border-radius:0 .45em .45em 0}
+.bda210 .opinion:nth-child(2){background:#eff8f6;border-color:var(--verde)}
+.bda210 .opinion b,.bda210 .paso b,.bda210 .item b{font-size:.87em;color:var(--vino);letter-spacing:.025em}
+.bda210 .opinion:nth-child(2) b,.bda210 .item:nth-child(2) b{color:var(--verde)}
+.bda210 .cita{font-size:1.13em;line-height:1.45;margin:.45em 0 .25em;font-weight:500}
+.bda210 .pares{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:1.15em .4em;gap:.45em}
+.bda210 .pos{flex:0 1 36%;min-width:5.7em;font-weight:600;text-align:center;padding:.5em .2em;background:#fceff1;border-radius:.42em;color:var(--vino)}
+.bda210 .pos:nth-of-type(2){background:#e5f5f2;color:var(--verde)}
+.bda210 .gran{font-size:1.7em;font-weight:700;display:block;line-height:1.25}
+.bda210 .pares>span{font-size:2em;color:var(--gris)}
+.bda210 .paso{padding:.85em 1.15em;text-align:center;position:relative}
+.bda210 .paso+.paso{border-top:1px solid var(--linea);padding-top:1.22em}
+.bda210 .paso+.paso:before{content:"↓";position:absolute;top:-.77em;left:calc(50% - .77em);width:1.54em;line-height:1.54em;border-radius:50%;background:#213247;color:white;font-weight:700}
+.bda210 .paso b,.bda210 .item b{display:block;margin-bottom:.35em}
+.bda210 .tokens,.bda210 .vector{display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;margin:.45em auto .15em}
+.bda210 .tokens span,.bda210 .vector span{background:#e4f3f1;color:#07534c;padding:.15em .44em;font-weight:600;border-radius:.25em}
+.bda210 .tokens span:nth-child(2),.bda210 .tokens span:nth-child(3),.bda210 .tokens span:nth-child(5),.bda210 .tokens span:nth-child(6){background:#fce5cc;color:#773500}
+.bda210 .vector span{background:#eef1f7;color:#233a59;font-family:ui-monospace,Consolas,monospace;font-size:.94em}
+.bda210 .nota{display:block;font-size:.88em;color:var(--gris);margin-top:.45em}
+.bda210 .item{border-radius:.4em;background:#f9f1f1;padding:.8em .95em}
+.bda210 .item:nth-child(2){background:#e9f6f4}
+.bda210 .item div{padding:.56em 0;border-bottom:1px solid #29334626}
+.bda210 .item div:last-child{border:0;padding-bottom:0}
+.bda210 .item div+div:before{content:"↓  ";font-weight:bold;color:#4a586b}
+.bda210 .lista{padding:.2em 1em .45em}
+.bda210 .fila{padding:.58em 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3em .65em;align-items:center}
+.bda210 .fila+.fila{border-top:1px solid #edf0f4}
+.bda210 .fila:nth-child(4){border-top:2px dashed #9ba8b5}
+.bda210 .orden{font-size:.85em;color:var(--gris)}
+.bda210 .pista{height:.62em;background:#edf1f6;border-radius:.17em;grid-column:2/4}
+.bda210 .pista i{width:var(--avance);height:100%;display:block;background:var(--verde);border-radius:inherit}
+.bda210 .fila.destaca{color:var(--vino);font-weight:650}
+.bda210 .destaca .pista i{background:var(--vino)}
+.bda210 .valor{font-size:.92em;font-weight:650}
+.bda210 .dibujo{display:block;width:100%;max-width:37em;margin:0 auto}
+.bda210 .dibujo text{font-family:inherit}
+@media(max-width:480px){.md-typeset .bda210{font-size:.94em}.bda210 .lista{padding:0 .65em .3em}.bda210 .fila{gap:.23em .4em}.bda210 .pares{gap:.25em}.bda210 .pares>span{font-size:1.5em}.bda210 .dos{padding:.7em}}
+@media print{.md-typeset .bda210{break-inside:avoid;box-shadow:none}.bda210 .cab,.bda210 .cab span{color:#222}.bda210 .pista i{print-color-adjust:exact}}
+</style>
 
-    Usad el perfil `ut2-vectorial`. Ejecutad las celdas de esta página en Jupyter, dentro del servicio `vectores`, después de preparar las opiniones según la guía.
+En [2.9](pymongo.md), recepción nos pidió el número de noches reservadas en Laredo. Bastaba con buscar el hotel y sumar el campo `noches`. Hoy, antes de la reunión de las ocho, nos llega una petición distinta.
 
-En [2.9](pymongo.md) recepción preguntaba cuántas noches se habían reservado en Laredo. Podíais filtrar por hotel y sumar el campo `noches`. Hoy llama la responsable de calidad. Quiere leer **opiniones de clientes que tuvieron problemas para descansar** antes de decidir si conviene mejorar el aislamiento de las habitaciones.
+> «Quiero leer las opiniones de quienes tuvieron problemas para descansar. ¿Podéis localizar las quejas y decirme qué ocurrió?»
 
-Abrid una reseña. Hay un hotel, una fecha y un texto. ¿En qué columna aparece la respuesta a «¿Pudo descansar esta persona?»?
+Tenemos el hotel, la fecha y el texto de cada opinión. **¿En qué campo miraríais para saber si alguien durmió mal?** Empezad leyendo estas dos reseñas. Todavía no hace falta abrir Python.
+
+<div class="bda210" role="group" aria-label="Dos opiniones del hotel de Laredo">
+<div class="cab"><span>01</span> ¿Qué mensaje enviaríais a Calidad?</div>
+<div class="dos">
+<div class="opinion"><b>Opinión 1 · Laredo</b><div class="cita">«No pudimos pegar ojo en toda la noche.»</div></div>
+<div class="opinion"><b>Opinión 5 · Laredo</b><div class="cita">«Vinimos a descansar y dormimos de maravilla.»</div></div>
+</div>
+<div class="pie">Primero localizad la palabra «descansar». Después elegid a la familia que no pudo dormir.</div>
+</div>
+
+??? success "Comprobad vuestra elección"
+    La palabra aparece en la **5**, pero enviaríamos la **1**. Entendemos que «no pegar ojo» significa que les costó dormir. La familia de la opinión 5 habla del descanso y, precisamente, está satisfecha.
+
+    Hay un límite a lo que podemos contar en la reunión. La opinión 1 nos dice qué ocurrió, pero ¿dice que la causa fuese el ruido? Aún tendríamos que averiguarlo.
+
+!!! tip "Qué sabréis hacer al terminar"
+    Podréis explicar cómo se convierte una reseña en números, probar dos preguntas sobre los mismos textos y justificar qué resultados enseñaríais a Calidad. Podéis explorar los gráficos aquí mismo. Al final encontraréis el [laboratorio en Jupyter](#primera-busqueda-sin-indice).
 
 ## La palabra que falta
 
-Partiremos de seis opiniones del **nuevo conjunto de 24 reseñas ficticias**. La colección de 2.9 se conserva para poder repetir su práctica. Aquí cada identificador representa una opinión. El número 1 de esta tabla y la reserva 1 de Laredo pertenecen a conjuntos distintos.
+Una búsqueda **literal** comprueba si aparece una cadena de caracteres. Si buscamos `descansar`, encontramos la opinión 5. Podríamos añadir «dormir», «insomnio» o «pegar ojo». Funcionaría para más casos, aunque nos tocaría anticipar cómo se expresará cada huésped.
+
+La **semántica** es la parte del lenguaje que tiene que ver con el significado. Una **búsqueda semántica** intenta encontrar textos relacionados con lo que preguntamos, incluso cuando emplean palabras diferentes. Por ejemplo, nos gustaría relacionar «Me despertaron tres veces» con «Tuve problemas para descansar».
+
+Fijaos en que en el hotel tenemos que resolver tres tareas distintas.
+
+| Lo que pide Calidad | Qué podemos comprobar |
+|---|---|
+| «Solo quiero las de Laredo». | Comparamos el campo `hotel` con el valor `Laredo`. |
+| «Localizad las que dicen “descansar”». | Buscamos esa cadena en el texto. |
+| «Buscad personas que no consiguieron dormir». | Buscamos textos de significado parecido y leemos los candidatos para comprobar si describen el problema. |
+
+Podemos combinar estas formas de buscar. Si la responsable solo quiere quejas de Laredo, conservamos el filtro exacto del hotel y aplicamos la búsqueda por significado a las opiniones de ese establecimiento.
+
+## De la frase al vector
+
+Ya sabéis interpretar «no pegar ojo». Ahora tenemos que conseguir que un programa pueda **comparar lo que dice una frase con lo que preguntamos**. Empecemos por dos números que conocemos.
+
+### 1. ¿Qué es un vector?
+
+Imaginad que apuntamos una reserva de **tres noches para dos personas**. Acordamos escribir primero las noches y después el número de personas. En el ordenador podemos representar esa información con la lista `[3, 2]`.
+
+<div class="bda210" role="group" aria-label="El vector de una reserva tiene en primer lugar las noches y en segundo lugar las personas">
+<div class="cab"><span>02</span> Cada número ocupa un lugar</div>
+<div class="pares"><span>[</span><div class="pos"><span class="gran">3</span>noches</div><span>,</span><div class="pos"><span class="gran">2</span>personas</div><span>]</span></div>
+<div class="pie">Primera posición → duración de la estancia. Segunda posición → cuántas personas vienen.</div>
+</div>
+
+En esta unidad llamaremos **vector** a una lista ordenada de números. Cada número es una **componente**. Como en esta lista hay dos posiciones, decimos que el vector tiene **dos dimensiones**.
+
+Probad a invertir el orden. `[2, 3]` describe dos noches para tres personas. Los números son los mismos, pero la reserva ha cambiado. Por eso, al comparar dos listas, importa que se haya usado el mismo criterio para construirlas.
+
+### 2. ¿Cómo pondríais números a una frase?
+
+Con la reserva era fácil. Los datos ya eran números. ¿Qué haríais con «No pudimos pegar ojo»? Para empezar, imaginad que Calidad prepara una ficha con dos casillas y nos pide escribir un `1` cuando la respuesta sea sí y un `0` cuando sea no.
+
+| Opinión abreviada | ¿Habla de dormir? | ¿Expresa una queja? | Vector manual |
+|---|:---:|:---:|:---:|
+| 1 · No pudimos pegar ojo. | 1 | 1 | `[1, 1]` |
+| 5 · Dormimos de maravilla. | 1 | 0 | `[1, 0]` |
+| 6 · El ruido del comedor era molesto durante el almuerzo. | 0 | 1 | `[0, 1]` |
+
+Nuestra ficha separa el **tema** de la **valoración**. La 1 y la 5 comparten tema. La 1 y la 6 comparten el hecho de ser quejas. Para la reunión necesitamos las dos condiciones a la vez.
+
+Ahora imaginad que mañana nos preguntan por el precio del aparcamiento. Con esas dos casillas, ¿podríamos distinguir una queja sobre el comedor de una queja sobre el garaje? Habría que volver a los textos y diseñar otras preguntas. Con miles de opiniones, leerlas y rellenar fichas a mano cada vez resultaría muy costoso.
+
+### 3. ¿Qué aporta un *embedding*?
+
+Un **modelo de lenguaje** es un programa que ha aprendido patrones a partir de muchos ejemplos de texto. En esta práctica utilizamos un tipo concreto, un **modelo de embeddings**. Le damos una frase y calcula un vector que representa aspectos de su significado. A ese vector calculado por el modelo lo llamamos **embedding de la frase**.
+
+**¿De dónde salen esos números?** Imaginad que durante el aprendizaje le presentamos dos maneras de decir lo mismo, «El aparcamiento cuesta demasiado» y «Dejar el coche allí sale carísimo». Queremos que produzca vectores parecidos para las dos. Si los resultados se parecen poco, el proceso de entrenamiento ajusta los cálculos del modelo. Al repetir ese proceso con muchos ejemplos, el modelo puede reconocer relaciones también en frases que nunca ha visto.
+
+Esta es una forma sencilla de entender el aprendizaje. En el laboratorio usamos un modelo que ya está entrenado. Nuestra tarea consiste en darle las opiniones y comprobar si reconoce las relaciones que nos interesan.
+
+<div class="bda210" role="group" aria-label="Recorrido de la opinión 1 desde el texto original hasta un vector de 384 componentes">
+<div class="cab"><span>03</span> Seguid el viaje de una sola opinión</div>
+<div class="paso"><b>Entrada · el texto de la opinión 1</b>«No pudimos pegar ojo en toda la noche.»</div>
+<div class="paso"><b>El modelo divide el texto en piezas</b><div class="tokens"><span>No</span><span>pudi</span><span>mos</span><span>pegar</span><span>o</span><span>jo</span><span>en</span><span>toda</span><span>la</span><span>noche</span><span>.</span></div><span class="nota">Una pieza, llamada <em>token</em>, puede ser solo parte de una palabra.</span></div>
+<div class="paso"><b>El modelo tiene en cuenta el contexto</b>Calcula números para cada pieza teniendo en cuenta las demás.<br>Después combina esos valores para representar la frase completa.</div>
+<div class="paso"><b>Salida del laboratorio · un vector de 384 números</b><div class="vector"><span>−0,0198</span><span>0,0094</span><span>0,0538</span><span>…</span><span>−0,0505</span></div><span class="nota">Se muestran las tres primeras componentes y la última, redondeadas.</span></div>
+<div class="pie">El texto es el que leerá Calidad. El vector es lo que usará el programa para comparar esta reseña con otras frases.</div>
+</div>
+
+Fijaos en la palabra «ojo». En «me duele el ojo» hablamos de una parte del cuerpo. En «no pudimos pegar ojo» hablamos de dormir. **Las palabras que rodean a «ojo» ayudan a interpretar la expresión.** En el esquema hemos ocultado las marcas internas que señalan espacios, inicio y final del texto para que podáis leer las piezas.
+
+### 4. ¿Por qué 384 números? ¿Qué significa cada uno?
+
+El tamaño lo fija el modelo que hemos elegido. Tanto «Dormí fatal» como la reseña completa de Laredo producen **un vector de 384 componentes por texto**. Si codificamos seis opiniones obtenemos seis vectores. La pregunta también tendrá el suyo.
+
+En la ficha manual habíamos decidido qué significaba cada casilla. En el *embedding* la información se reparte entre muchas posiciones. Leer el primer valor, `−0,0198`, no nos permite concluir que el cliente esté descontento. Tampoco hay una casilla reservada a «dormir». Lo útil es **comparar el conjunto de números** de un texto con el de otro.
+
+### 5. ¿Para qué nos sirve guardar esos vectores?
+
+Imaginad que los seis hoteles nos envían todas las opiniones del mes. Podemos aprovechar los mismos vectores de varias maneras.
+
+| Si comparamos… | Podemos… | Ejemplo en el hotel |
+|---|---|---|
+| Una pregunta con las opiniones | Buscar por significado. | Localizar quejas de huéspedes que no pudieron dormir. |
+| Una opinión con las demás | Encontrar casos parecidos. | Partir de la queja de Laredo y buscar experiencias similares en otros hoteles. |
+| Las opiniones entre sí | Formar grupos de textos relacionados. | Explorar qué temas se repiten y leer ejemplos de cada grupo para ponerle un nombre. |
+
+En esta práctica vamos a probar el primer uso. Los otros dos nos servirían para investigar lo que ocurre después de la reunión.
+
+??? question "¿Podemos recuperar la frase original leyendo sus 384 números?"
+    El vector resume información para comparar textos. No conserva una transcripción que podamos descomprimir y leer palabra por palabra. Por eso guardamos también el texto original y su identificador. Cuando Calidad nos pida pruebas, podremos mostrar la reseña exacta.
+
+??? info "¿Qué modelo utiliza el laboratorio y qué ocurre si la reseña es muy larga?"
+    Usamos [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) en CPU. Este modelo promedia las representaciones de las piezas del texto, excluyendo el relleno. La función `codificar` del laboratorio ajusta después la longitud del vector a uno. Veremos el motivo al comparar las flechas.
+
+    El límite de entrada configurado es de 128 *tokens*. Si la queja aparece al final de una reseña muy larga, podría quedar fuera del texto procesado. Para documentos largos estudiaríamos cómo dividirlos en fragmentos y relacionar cada uno con el original.
+
+## Cómo comparar dos direcciones
+
+Nos falta la mitad de la búsqueda. Ya tenemos un vector por opinión, pero la responsable ha escrito su pregunta con palabras. **Pasamos la pregunta por el mismo modelo**. Así obtenemos otra lista de 384 números y podemos compararla con cada reseña.
+
+Para ver cómo se hace, dejemos por un momento los 384 números y dibujemos solo dos. Imaginad que cada vector es una flecha que sale del mismo punto. La pregunta apunta a la derecha. Para dibujar `A = (3, 4)`, avanzad tres cuadros hacia la derecha y subid cuatro. Ahora mirad la dirección de B y C.
+
+<div class="bda210">
+<div class="cab"><span>04</span> ¿Qué flechas se desvían menos de la pregunta?</div>
+<svg class="dibujo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 316" role="img" aria-labelledby="bda210tit bda210desc"><title id="bda210tit">Comparación de la dirección de tres vectores con la horizontal</title><desc id="bda210desc">Desde un mismo origen, la pregunta apunta a la derecha. A llega a tres, cuatro. B llega a cuatro, tres y C a ocho, seis. B y C comparten dirección y forman un ángulo menor con la pregunta que A.</desc><defs><pattern id="bda210red" width="36" height="36" patternUnits="userSpaceOnUse" x="42" y="12"><path d="M36 0H0V36" fill="none" stroke="#d4dee8" stroke-width="1.4"/></pattern></defs><rect x="42" y="12" width="360" height="252" fill="url(#bda210red)"/><path d="M42 12V264H403" fill="none" stroke="#91a2b3" stroke-width="1.4"/><path d="M42 264H403" stroke="#33465d" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M42 264H78" stroke="#203247" stroke-width="5"/><path d="M78 264l-10 -6v12Z" fill="#203247"/><path d="M42 264L150 120" stroke="#970f27" stroke-width="3.6"/><path d="M150 120l-13 6 11 8Z" fill="#970f27"/><path d="M42 264L330 48" stroke="#066960" stroke-width="3.6"/><path d="M330 48l-15 2 9 11Z" fill="#066960"/><circle cx="186" cy="156" r="7" stroke="#fff" stroke-width="2.4" fill="#066960"/><path d="M115 264 A73 73 0 0 0 100.4 220.2" stroke="#066960" stroke-width="2.6" fill="none"/><path d="M90 264 A48 48 0 0 0 70.8 225.6" stroke="#970f27" stroke-width="2.6" fill="none"/><circle cx="42" cy="264" r="4.3" fill="#203247"/><g font-size="16" fill="#465a70" text-anchor="middle"><text x="26" y="270">0</text><text x="78" y="287">1</text><text x="150" y="287">3</text><text x="186" y="287">4</text><text x="330" y="287">8</text><text x="24" y="162">3</text><text x="24" y="126">4</text><text x="24" y="54">6</text></g><g font-size="18" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"><text x="104" y="106" fill="#970f27">A (3, 4)</text><text x="199" y="172" fill="#066960">B (4, 3)</text><text x="337" y="52" fill="#066960">C (8, 6)</text><text x="251" y="251" fill="#203247">Pregunta (1, 0)</text></g></svg>
+<div class="pie">Ejemplo inventado con dos dimensiones. El primer número indica los pasos hacia la derecha y el segundo, los pasos hacia arriba. La línea discontinua prolonga la dirección de la pregunta.</div>
+</div>
+
+Aunque C llega más lejos, **B y C apuntan en la misma dirección**. Para llegar a C recorremos el doble de camino que para llegar a B. Si os situáis en el origen mirando hacia la derecha, tendréis que girar lo mismo para mirar a B que a C. Para mirar a A tendréis que girar un poco más.
+
+La **similitud coseno** convierte ese giro en una puntuación. Cuanto menor es el ángulo entre las dos flechas, mayor es la puntuación. Si apuntan en la misma dirección vale 1, si forman un ángulo recto vale 0 y, si apuntan en sentidos opuestos, vale −1. En nuestro ejemplo, B y C empatan con **0,8** y A obtiene **0,6**.
+
+??? example "Haced la cuenta a mano, paso a paso"
+    Tomemos la pregunta `(1, 0)` y la flecha B `(4, 3)`.
+
+    1. Multiplicad los números que ocupan la misma posición y sumad los productos. Obtenemos `1 × 4 + 0 × 3 = 4`. Es el **producto escalar**.
+    2. Calculad la longitud de cada flecha con el teorema de Pitágoras. La pregunta mide `√(1² + 0²) = 1`. B mide `√(4² + 3²) = 5`.
+    3. Dividid el producto escalar entre el producto de las longitudes. El coseno es `4 ÷ (1 × 5) = 0,8`.
+
+    | Flecha | Producto escalar con la pregunta | Longitud | Coseno |
+    |---|---:|---:|---:|
+    | A = (3, 4) | 3 | 5 | 0,6 |
+    | B = (4, 3) | 4 | 5 | 0,8 |
+    | C = (8, 6) | 8 | 10 | 0,8 |
+
+    **Normalizar** consiste en dividir cada componente de una flecha de longitud distinta de cero por su longitud. Tanto B como C se convierten en `(0.8, 0.6)`. Siguen apuntando en la misma dirección y ahora miden uno. Por eso en el laboratorio, con los vectores ya normalizados, basta con calcular el producto escalar.
+
+La misma cuenta funciona con 384 componentes aunque ya no podamos dibujarlas todas. El ordenador repite la comparación para cada opinión y nos las muestra de mayor a menor puntuación.
+
+!!! warning "Una puntuación de 0,8 no significa un 80 % de acierto"
+    La cifra mide cuánto se parecen las direcciones. Dos frases pueden tratar sobre el sueño y contar experiencias contrarias. Para saber si hay una queja tendremos que leer la opinión.
+
+## Probad dos preguntas sin programar
+
+Utilizaremos seis de las **24 opiniones ficticias** de la práctica. El identificador o **ID** es el número que permite reconocer una opinión aunque su posición en la lista cambie. Las reservas de [2.9](pymongo.md) se conservan aparte.
 
 | ID | Hotel | Texto |
 |---|---|---|
@@ -30,14 +220,89 @@ Partiremos de seis opiniones del **nuevo conjunto de 24 reseñas ficticias**. La
 | 5 | Laredo | Vinimos a descansar y dormimos de maravilla. |
 | 6 | Noja | El ruido del comedor era molesto durante el almuerzo. |
 
-**Antes de programar**, apuntad qué opiniones enviaríais a calidad y qué frase os permite defender cada elección. Haced una segunda lista con los textos en los que aparece la cadena `descansar`. ¿Coinciden?
+**Antes de mirar el gráfico**, elegid las opiniones que describen dificultades para dormir. ¿Incluiríais la del comedor? ¿Y la que empieza felicitando al hotel por su aislamiento?
 
 ??? success "Comparad las dos listas"
-    Para investigar dificultades de descanso elegiríamos 1, 2, 3 y 4. La única coincidencia literal en estas seis filas es la 5, que describe una experiencia positiva. La 6 menciona ruido, pero localiza la molestia durante el almuerzo. Si investigásemos el comedor, cambiaría su relevancia.
+    Para Calidad seleccionaríamos **1, 2, 3 y 4**. Leed hasta el final de la 4 para detectar la ironía. La 5 describe una buena experiencia y la 6 se refiere al almuerzo. Si buscamos literalmente `descansar`, solo aparece la 5.
 
-    Incluso entre las quejas pertinentes, solo algunas respaldan la hipótesis del aislamiento. En la 1 no se identifica la causa. Recuperar la opinión es el comienzo de la investigación.
+Ahora cambiad de pestaña. **Las seis opiniones y sus vectores se mantienen**. Solo cambia la frase que enviamos al modelo como pregunta. Buscad la barra granate de la opinión 1 y observad si queda entre las tres primeras.
 
-Podemos reproducir el control literal con [PyMongo](pymongo.md). Solicitad solo los campos necesarios y ordenad por identificador para reconocer las mismas seis filas.
+=== "A · Problemas para descansar"
+
+    <div class="bda210" role="group" aria-label="Opiniones ordenadas por similitud con la pregunta 1">
+    <div class="cab"><span>A</span>¿Qué huéspedes tuvieron problemas para descansar?</div>
+    <div class="lista">
+    <div class="fila"><span class="orden">1.ª</span><span><b>ID 5</b> · Dormimos de maravilla</span><span class="valor">0,4089</span><span class="pista" aria-hidden="true"><i style="--avance:40.89%"></i></span></div>
+    <div class="fila"><span class="orden">2.ª</span><span><b>ID 3</b> · Música del bar</span><span class="valor">0,3880</span><span class="pista" aria-hidden="true"><i style="--avance:38.80%"></i></span></div>
+    <div class="fila"><span class="orden">3.ª</span><span><b>ID 4</b> · Ronquidos del vecino</span><span class="valor">0,3842</span><span class="pista" aria-hidden="true"><i style="--avance:38.42%"></i></span></div>
+    <div class="fila"><span class="orden">4.ª</span><span><b>ID 6</b> · Ruido en el comedor</span><span class="valor">0,3450</span><span class="pista" aria-hidden="true"><i style="--avance:34.50%"></i></span></div>
+    <div class="fila destaca"><span class="orden">5.ª</span><span><b>ID 1</b> · No pudimos pegar ojo</span><span class="valor">0,3081</span><span class="pista" aria-hidden="true"><i style="--avance:30.81%"></i></span></div>
+    <div class="fila"><span class="orden">6.ª</span><span><b>ID 2</b> · Voces en el pasillo</span><span class="valor">0,2454</span><span class="pista" aria-hidden="true"><i style="--avance:24.54%"></i></span></div>
+    </div>
+    <div class="pie">Similitud coseno · Las barras van de 0 a 1 porque todos estos valores son positivos. La línea discontinua separa los tres primeros resultados.</div>
+    </div>
+
+    **La opinión 1 queda quinta.** El primer resultado habla de descansar, pero es una familia satisfecha. Si leemos solo los tres primeros, nos sirven el segundo y el tercero.
+
+=== "B · Dormir por la noche"
+
+    <div class="bda210" role="group" aria-label="Opiniones ordenadas por similitud con la pregunta 2">
+    <div class="cab"><span>B</span>¿Quién no pudo dormir por la noche?</div>
+    <div class="lista">
+    <div class="fila destaca"><span class="orden">1.ª</span><span><b>ID 1</b> · No pudimos pegar ojo</span><span class="valor">0,6963</span><span class="pista" aria-hidden="true"><i style="--avance:69.63%"></i></span></div>
+    <div class="fila"><span class="orden">2.ª</span><span><b>ID 3</b> · Música del bar</span><span class="valor">0,5587</span><span class="pista" aria-hidden="true"><i style="--avance:55.87%"></i></span></div>
+    <div class="fila"><span class="orden">3.ª</span><span><b>ID 4</b> · Ronquidos del vecino</span><span class="valor">0,4697</span><span class="pista" aria-hidden="true"><i style="--avance:46.97%"></i></span></div>
+    <div class="fila"><span class="orden">4.ª</span><span><b>ID 5</b> · Dormimos de maravilla</span><span class="valor">0,4137</span><span class="pista" aria-hidden="true"><i style="--avance:41.37%"></i></span></div>
+    <div class="fila"><span class="orden">5.ª</span><span><b>ID 2</b> · Voces en el pasillo</span><span class="valor">0,3947</span><span class="pista" aria-hidden="true"><i style="--avance:39.47%"></i></span></div>
+    <div class="fila"><span class="orden">6.ª</span><span><b>ID 6</b> · Ruido en el comedor</span><span class="valor">0,3116</span><span class="pista" aria-hidden="true"><i style="--avance:31.16%"></i></span></div>
+    </div>
+    <div class="pie">Similitud coseno · Las barras van de 0 a 1 porque todos estos valores son positivos. La línea discontinua separa los tres primeros resultados.</div>
+    </div>
+
+    **La opinión 1 sube al primer puesto.** La nueva pregunta ni siquiera incluye «pegar ojo». Las opiniones 1, 3 y 4 describen problemas de descanso. La 2 también sería útil y queda fuera de las tres primeras.
+
+Estos valores se han calculado con el modelo del laboratorio sobre las seis frases de la tabla. Las pestañas muestran dos consultas ya calculadas. Podéis reproducirlas y escribir otras preguntas en Jupyter. Los últimos decimales pueden variar según el entorno.
+
+**¿Qué le contaríais a Calidad?** Con la primera pregunta hay dos quejas útiles entre los tres primeros resultados. Con la segunda hay tres. En ambos casos se escapa alguna queja. En [2.12](retrieval.md) aprenderemos a medir esas dos cosas por separado.
+
+## ¿Qué es una base de datos semántica?
+
+Acabamos de hacer una búsqueda por significado. Con seis opiniones podemos comparar los vectores uno a uno en nuestro programa. Imaginad ahora que los seis hoteles envían nuevas reseñas todos los días y que varios departamentos quieren consultar el histórico. Nos interesa **guardar el trabajo ya hecho** para reutilizarlo.
+
+Una **base de datos** organiza información para que podamos guardarla y consultarla después. Si alguien os pide «una base de datos semántica para las opiniones», preguntadle qué quiere encontrar. En nuestro caso, quiere escribir una pregunta y recuperar textos relacionados por su significado.
+
+Para ofrecer esa **búsqueda semántica** usaremos una **base de datos vectorial**, Qdrant. Se llama así porque guarda vectores y permite localizar los que más se parecen al vector de una consulta. La palabra *semántica* describe aquí la manera de buscar. La palabra *vectorial* explica qué tipo de datos comparamos. La relación con el significado procede del modelo que ha calculado esos vectores.
+
+<div class="bda210" role="group" aria-label="Preparación de las opiniones y consulta posterior del buscador">
+<div class="cab"><span>05</span> ¿Qué se hace una vez y qué se repite?</div>
+<div class="dos">
+<div class="item"><b>Al incorporar una reseña</b><div><strong>MongoDB</strong> conserva el original. ID 1, Laredo, «No pudimos pegar ojo…».</div><div>El <strong>modelo</strong> convierte el texto en 384 números.</div><div><strong>Qdrant</strong> guarda el vector, el ID 1 y datos como el hotel y el texto.</div></div>
+<div class="item"><b>Al recibir una pregunta</b><div><strong>Calidad</strong> pregunta «¿Quién no pudo dormir por la noche?».</div><div>El <strong>mismo modelo</strong> convierte la pregunta en otros 384 números.</div><div><strong>Qdrant</strong> compara y devuelve los ID, las puntuaciones y los datos solicitados.</div></div>
+</div>
+<div class="pie"><strong>Volvemos al texto.</strong> Con el ID 1 podemos abrir la opinión de Laredo en MongoDB y comprobar exactamente qué escribió el huésped.</div>
+</div>
+
+Pensad en tres preguntas que nos podría hacer una compañera de recepción.
+
+- **¿Quién calcula los números?** En nuestro laboratorio, el modelo que ejecutamos desde Python. Le pasamos el texto de la reseña. El hotel y la fecha se conservan aparte para poder filtrar.
+- **¿Quién busca entre los vectores guardados?** Qdrant. En [2.11](qdrant.md) veremos cómo guarda cada opinión y cómo localizarla por su ID.
+- **¿Quién decide si hay una queja?** El equipo de Calidad, después de leer los resultados. El buscador propone textos candidatos y podemos comprobar su procedencia.
+
+??? question "Mañana preguntan por el precio del aparcamiento. ¿Qué hay que volver a calcular?"
+    Si los textos, la forma de prepararlos y el modelo siguen siendo los mismos, reutilizamos los vectores de las opiniones y calculamos solo el de la nueva pregunta. Si recepción corrige una frase, hay que actualizar el vector de esa opinión. Si cambiamos a otro modelo, puede cambiar el significado de las posiciones aunque también devuelva 384 números. Habría que volver a representar las opiniones con el nuevo modelo antes de compararlas con las preguntas.
+
+## Primera búsqueda sin índice
+
+!!! tip "Laboratorio del grupo hotelero · UT2"
+    [Abrir la videoguía y preparar el perfil](https://iesataulfoargentasor.github.io/bda-laboratorios/vectorial/) · [Primeros pasos](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
+
+    Iniciad y probad `ut2-vectorial` siguiendo la guía. Cuando la prueba haya cargado las 24 opiniones, abrid JupyterLab en el servicio `vectores`. Cread un cuaderno de Python 3 para estas celdas y ejecutadlas en orden con **Mayús + Intro**. El cuaderno de la guía incluye además la comprobación en Qdrant.
+
+En este ejercicio calcularemos las puntuaciones directamente en Python. Así podréis ver qué operación repetirá el buscador sobre los vectores almacenados. Usaremos MongoDB para leer las opiniones y haremos las comparaciones de estas seis filas sin consultar el índice de Qdrant.
+
+### Paso 1. ¿Qué encuentra la palabra exacta?
+
+Recuperamos los seis documentos de la tabla, ordenados por ID. Comprobad que la última línea devuelve `[5]`.
 
 ```python
 from pymongo import MongoClient
@@ -53,78 +318,89 @@ assert [o["id"] for o in seis] == [1, 2, 3, 4, 5, 6]
 print([o["id"] for o in seis if "descansar" in o["texto"].casefold()])
 ```
 
-La última línea busca una **subcadena** en Python. Es una referencia deliberadamente sencilla. Un buscador léxico con sinónimos o análisis lingüístico podría dar otra salida. En cambio, para acotar un hotel concreto, interesa mantener la condición exacta `hotel = Laredo`.
+`casefold()` permite ignorar diferencias de mayúsculas y minúsculas. Aquí comprobamos si aparece una cadena dentro de otra. Un buscador que incorporase sinónimos podría obtener otros resultados.
 
-## De la frase al vector
+### Paso 2. Mirad el vector de la opinión 1
 
-Un **embedding** representa una entrada mediante una lista ordenada de números. Nuestro modelo ha aprendido a situar en direcciones próximas muchas frases que expresan ideas parecidas. La intención es poder comparar «no pegar ojo» con «dificultades para dormir» aunque compartan pocas palabras. Tendremos que comprobar cómo funciona con las opiniones del hotel.
-
-| Decisión del laboratorio | Consecuencia |
-|---|---|
-| Una reseña breve por vector | Al recuperar un resultado podemos leer la opinión completa y justificarla. |
-| Campo `texto` sin añadir hotel ni fecha | La similitud se calcula sobre el mensaje. Podremos filtrar por hotel aparte. |
-| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` en CPU | Cada texto genera 384 componentes. El equipo puede trabajar sin GPU. |
-| Mismo modelo, revisión y preparación para preguntas y opiniones | Los vectores se pueden comparar en el mismo espacio. Cambiar de modelo exige revisar también los vectores guardados. |
-
-¿Es la coordenada 17 «ruido» y la 18 «limpieza»? No tenemos esa correspondencia. El significado se reparte entre muchas posiciones y debemos valorar el comportamiento del conjunto con ejemplos conocidos.
-
-!!! warning "¿Qué ocurre con una opinión larga?"
-    La ficha del modelo indica una longitud máxima de 128 *tokens*. Un token puede ser una palabra o parte de ella. Si el texto se trunca antes de llegar a la queja, el vector puede perder justo lo que buscábamos. En un documento largo convendría estudiar una división en fragmentos y guardar el identificador de origen de cada fragmento.
-
-## Cómo comparar dos direcciones
-
-Usaremos la **similitud coseno**. Multiplicad las coordenadas correspondientes, sumad los productos y dividid por el producto de las longitudes de ambos vectores. Para dos vectores no nulos, el resultado está entre −1 y 1. Un valor próximo a 1 indica direcciones muy parecidas. Un valor 0 indica perpendicularidad.
-
-Para hacer las cuentas a mano, imaginad una pregunta representada por `(1, 0)`. Los siguientes números son inventados y solo sirven para explicar el cálculo.
-
-| Vector de ejemplo | Producto escalar con la pregunta | Longitud del vector | Similitud coseno |
-|---|---:|---:|---:|
-| A = (3, 4) | 3 | 5 | 0,6 |
-| B = (4, 3) | 4 | 5 | 0,8 |
-| C = (8, 6) | 8 | 10 | 0,8 |
-
-B y C apuntan en la misma dirección. Si los ordenásemos por producto escalar sin normalizar, C adelantaría a B solo por su longitud. Al **normalizar** cada vector dividimos todas sus coordenadas por su longitud. Así obtenemos vectores de longitud uno y su producto escalar coincide con el coseno.
-
-## Primera búsqueda sin índice
-
-Volved a las seis reseñas. La función `codificar` del laboratorio aplica el modelo y devuelve vectores normalizados. La primera ejecución puede tardar mientras se carga el modelo. Conservad las celdas en el mismo cuaderno.
+La función `codificar` aplica el modelo y devuelve un vector normalizado por cada texto que recibe. La primera llamada puede tardar unos segundos mientras carga el modelo.
 
 ```python
 import numpy as np
 from motor_vectorial import codificar
 
-pregunta = "¿Qué huéspedes tuvieron problemas para descansar?"
-matriz = np.asarray(codificar([o["texto"] for o in seis]))
-consulta = np.asarray(codificar([pregunta])[0])
+textos = [opinion["texto"] for opinion in seis]
+matriz = np.asarray(codificar(textos))
 
-assert matriz.shape == (6, 384) and consulta.shape == (384,)
-assert np.allclose(np.linalg.norm(matriz, axis=1), 1, atol=1e-5)
-assert np.isclose(np.linalg.norm(consulta), 1, atol=1e-5)
-
-puntuaciones = matriz @ consulta
-for i in np.argsort(-puntuaciones):
-    print(seis[i]["id"], round(float(puntuaciones[i]), 4), seis[i]["texto"])
+print(matriz.shape)             # Seis filas y 384 números por fila
+print(seis[0]["texto"])         # Primera opinión de la lista
+print(matriz[0, :3].round(4))   # Sus tres primeros números
+print(matriz[0, -1].round(4))   # Su último número
 ```
 
-`matriz @ consulta` produce seis puntuaciones, una por fila. El signo menos permite ordenar de mayor a menor con `argsort`. Conservad los tres primeros identificadores y leed los textos. **Una puntuación de 0,8 no equivale a un 80 % de probabilidad de que exista una queja.** El modelo puede aproximar «dormimos de maravilla» a una pregunta sobre el descanso y pasar por alto la diferencia de intención.
+Una **matriz** es una tabla de números. Aquí cada fila representa una opinión y cada columna corresponde a una posición de su vector. La primera salida debería ser `(6, 384)`. Comparad los valores de la primera fila con el esquema de [la frase al vector](#de-la-frase-al-vector). Python usa el punto como separador decimal.
+
+### Paso 3. Cambiad la pregunta y conservad las seis filas
+
+```python
+def buscar(pregunta):
+    # Codificamos una sola pregunta y tomamos su vector.
+    consulta = np.asarray(codificar([pregunta])[0])
+
+    # Cada fila se compara con el mismo vector de consulta.
+    puntuaciones = matriz @ consulta
+
+    # Mostramos los seis resultados de mayor a menor puntuación.
+    for i in np.argsort(-puntuaciones):
+        print(seis[i]["id"], round(float(puntuaciones[i]), 4), seis[i]["texto"])
+
+buscar("¿Qué huéspedes tuvieron problemas para descansar?")
+```
+
+La operación `matriz @ consulta` da seis puntuaciones. Como los vectores tienen longitud uno, cada producto escalar coincide con la similitud coseno. `argsort` devuelve las posiciones ordenadas y el signo menos permite empezar por la puntuación mayor.
+
+Antes de ejecutar la siguiente celda, predecid dónde aparecerá la opinión 1.
+
+```python
+buscar("¿Quién no pudo dormir por la noche?")
+```
+
+Ahora proponed otra forma de preguntar por el descanso. Anotad qué frase habéis usado y qué tres opiniones os ha devuelto. Para comprobar si vuestro código responde también a un **cambio de tema**, probad «¿A quién le molestó el ruido mientras comía?». ¿Qué ID esperaríais ver primero?
+
+??? success "Comprobad la consulta sobre el comedor"
+    En nuestra prueba apareció primero el **ID 6**. Antes lo habíamos descartado al investigar el descanso. La opinión es la misma, lo que cambia es la necesidad de información.
+
+??? info "Comprobación técnica de las dimensiones y la normalización"
+    Podéis añadir esta celda para verificar el tamaño y la longitud de los vectores. `allclose` admite pequeñas diferencias de redondeo.
+
+    ```python
+    consulta = np.asarray(codificar(["¿Quién no pudo dormir por la noche?"])[0])
+    assert matriz.shape == (6, 384) and consulta.shape == (384,)
+    assert np.allclose(np.linalg.norm(matriz, axis=1), 1, atol=1e-5)
+    assert np.isclose(np.linalg.norm(consulta), 1, atol=1e-5)
+    ```
 
 ### ¿Qué conviene guardar?
 
-Si cada mañana repetís la pregunta con otras palabras, ¿necesitáis volver a codificar todas las opiniones? Podéis conservar sus vectores mientras se mantengan el texto, el modelo y la preparación. Cada pregunta nueva requiere su propia representación.
-
-Calculad un presupuesto mínimo para 100.000 opiniones. Suponed un vector por opinión y cuatro bytes por componente en formato `float32`. Separad el espacio de los vectores del espacio del texto, los índices y las copias.
+Al guardar los vectores evitamos calcular de nuevo el de cada reseña en cada consulta. A cambio ocupan espacio. Imaginad 100.000 opiniones y un vector por opinión. Si cada una de las 384 componentes ocupa cuatro bytes en formato `float32`, ¿cuánto espacio necesitaremos solo para esos números?
 
 ??? success "Comprobad las unidades"
-    Un vector requiere 384 × 4 = 1.536 bytes. Para 100.000 opiniones son 153.600.000 bytes, unos 146,48 MiB. Es una estimación del contenido numérico sin comprimir. Para conocer la ocupación del servicio hay que medir también las demás estructuras.
+    Un vector requiere 384 × 4 = 1.536 bytes. Para 100.000 opiniones son 153.600.000 bytes. Al dividir dos veces entre 1.024 obtenemos unos 146,48 MiB. Es una estimación del contenido numérico sin comprimir. Para conocer la ocupación real hay que añadir los textos, los identificadores, los índices y las copias.
 
 ## Qué guardar en el parte
 
-Para el [RA2](ra2.md), conservad la selección razonada, los resultados literales y los tres primeros resultados semánticos. Explicad qué nueva pregunta habéis podido hacer al texto almacenado **(d)** y qué coste evitáis al conservar los vectores **(a)**. Seis filas permiten revisar el cálculo a mano. Para justificar el rendimiento a escala habrá que repetir la medición con otros volúmenes.
+Para la reunión de Calidad, preparad una explicación breve que pueda seguir alguien que nunca haya utilizado Qdrant.
 
-En [2.11 · Almacenamiento vectorial con Qdrant](qdrant.md) guardaremos una representación por opinión y comprobaremos si podemos recuperar la fuente.
+1. Elegid una frase que el método literal haya dejado fuera y explicad con vuestras palabras qué es su *embedding*.
+2. Anotad los tres primeros ID que devuelve cada una de las dos preguntas sobre el descanso. Citad una opinión que os sirva y otra que os obligue a revisar el resultado.
+3. Explicad qué reutilizáis al cambiar la pregunta y qué habría que actualizar si cambia el texto de una opinión.
+
+Con estas evidencias trabajaréis el [RA2](ra2.md). Relacionad el espacio y el cálculo que ahorráis o añadís con el **criterio a** y la reutilización de opiniones para otras preguntas con el **criterio d**. Con seis filas podemos entender el procedimiento. Para estudiar el rendimiento habrá que medirlo con más datos.
+
+**Siguiente paso** · [2.11. Almacenamiento vectorial con Qdrant](qdrant.md). Guardaremos un vector por opinión y comprobaremos si podemos volver desde ese vector hasta el texto original.
 
 ## Fuentes de consulta
 
 - [Ficha del modelo, arquitectura y ejemplos de uso](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
 - [Sentence Transformers · Similitud semántica entre textos](https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html)
 - [Scikit-learn · Definición del coseno](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
+- [Qdrant · Vectores y datos asociados a un punto](https://qdrant.tech/documentation/manage-data/points/)
