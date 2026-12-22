@@ -1,0 +1,992 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:03.055
+«Vinimos a descansar
+y dormimos de maravilla».
+
+00:00:03.480 --> 00:00:07.825
+La responsable de Calidad termina de leer
+la primera reseña, os mira y dice,
+
+00:00:07.880 --> 00:00:12.568
+«Me alegro por la familia, pero yo quería
+saber quién tuvo problemas para dormir».
+
+00:00:13.018 --> 00:00:15.280
+¿Os suena esta opinión de Laredo?
+
+00:00:15.705 --> 00:00:17.430
+Es la ficha cinco.
+
+00:00:17.880 --> 00:00:20.230
+Y hoy tenemos un pequeño apuro.
+
+00:00:20.642 --> 00:00:24.388
+Faltan diez minutos para la reunión
+del grupo hotelero y la responsable
+
+00:00:24.442 --> 00:00:26.962
+solo tiene tiempo de leer tres comentarios.
+
+00:00:27.018 --> 00:00:28.705
+¿Cuáles le llevaríais?
+
+00:00:29.130 --> 00:00:32.255
+Imaginad que ya habéis
+elegido tres tarjetas.
+
+00:00:32.680 --> 00:00:35.455
+La responsable os hace dos preguntas.
+
+00:00:35.868 --> 00:00:39.668
+Primero, «De las tres que me habéis
+traído, ¿cuántas me sirven?».
+
+00:00:40.080 --> 00:00:43.400
+Y, justo cuando vais a contestar,
+añade, «Por cierto,
+
+00:00:43.455 --> 00:00:45.768
+¿cuántas quejas se nos han escapado?».
+
+00:00:46.180 --> 00:00:47.942
+Pensadlo un momento.
+
+00:00:48.355 --> 00:00:52.342
+¿Podríais responder a las dos
+mirando solo esas tres tarjetas?
+
+00:00:52.768 --> 00:00:56.155
+Para la primera os basta
+con darles la vuelta y leerlas.
+
+00:00:56.580 --> 00:01:01.330
+Para la segunda, en cambio, necesitáis
+saber qué había en el resto del archivo.
+
+00:01:01.742 --> 00:01:05.630
+Ayer vimos cómo abrir una opinión
+cuando conocemos su número.
+
+00:01:06.042 --> 00:01:10.492
+Hoy sabemos lo que buscamos,
+pero desconocemos los números de las fichas.
+
+00:01:10.918 --> 00:01:13.330
+Así que escribimos una pregunta.
+
+00:01:13.742 --> 00:01:16.305
+A esa pregunta la llamamos consulta.
+
+00:01:16.718 --> 00:01:20.488
+El buscador localiza en la colección
+los textos que podrían ayudarnos
+
+00:01:20.542 --> 00:01:23.225
+y nos los devuelve
+para que podamos examinarlos.
+
+00:01:23.280 --> 00:01:26.105
+Cada ficha que recibimos es un resultado.
+
+00:01:26.542 --> 00:01:30.280
+A todo este proceso lo llamamos
+recuperación de información.
+
+00:01:30.680 --> 00:01:34.980
+En los apuntes encontraréis también
+su nombre en inglés, retrieval.
+
+00:01:35.526 --> 00:01:37.676
+Vamos a probar dos caminos.
+
+00:01:38.114 --> 00:01:40.171
+En el primero elegimos una palabra,
+
+00:01:40.226 --> 00:01:43.238
+descansar, y buscamos esas letras seguidas.
+
+00:01:43.676 --> 00:01:46.714
+En el segundo escribimos
+la pregunta completa.
+
+00:01:47.126 --> 00:01:49.714
+¿Recordáis lo que guardamos en Qdrant?
+
+00:01:50.126 --> 00:01:54.026
+Los vectores de las opiniones,
+con su número y sus datos.
+
+00:01:54.464 --> 00:01:56.096
+Ahora usamos el mismo modelo
+
+00:01:56.151 --> 00:02:00.626
+para convertir la pregunta en una lista
+de trescientos ochenta y cuatro números.
+
+00:02:01.064 --> 00:02:06.126
+Qdrant la compara con los vectores guardados
+y nos devuelve las fichas más parecidas.
+
+00:02:06.539 --> 00:02:08.838
+Esta es la búsqueda semántica.
+
+00:02:09.251 --> 00:02:13.251
+Antes de ver los resultados,
+vamos a hacer de equipo de Calidad.
+
+00:02:13.664 --> 00:02:18.114
+Acordamos incluir a quienes no pudieron
+dormir o se despertaron sin querer.
+
+00:02:18.526 --> 00:02:20.451
+Os leo dos mensajes.
+
+00:02:20.864 --> 00:02:24.688
+«Las voces del pasillo nos despertaron
+tres veces de madrugada».
+
+00:02:25.138 --> 00:02:26.576
+Y este otro.
+
+00:02:27.001 --> 00:02:30.401
+«El ruido del comedor era
+molesto durante el almuerzo».
+
+00:02:30.814 --> 00:02:33.538
+Los dos describen molestias por ruido.
+
+00:02:33.964 --> 00:02:36.138
+¿Llevaríais los dos a la reunión?
+
+00:02:36.564 --> 00:02:40.264
+El primero sí, porque interrumpieron
+el sueño de la familia.
+
+00:02:40.688 --> 00:02:44.138
+En el segundo, ¿qué sabemos
+de cómo pasaron la noche?
+
+00:02:44.564 --> 00:02:46.701
+Vamos con otras dos de Laredo.
+
+00:02:47.126 --> 00:02:49.151
+«¡Qué maravilla de aislamiento!».
+
+00:02:49.564 --> 00:02:52.326
+Si os paraseis ahí, ¿qué marcaríais?
+
+00:02:52.739 --> 00:02:54.364
+Pues seguid leyendo.
+
+00:02:54.788 --> 00:02:58.451
+«Oímos cada ronquido del vecino
+y amanecimos agotados».
+
+00:02:58.864 --> 00:03:01.014
+Ahora se entiende la ironía.
+
+00:03:01.426 --> 00:03:03.451
+Guardamos la ficha cuatro.
+
+00:03:03.901 --> 00:03:07.238
+¿Y la cinco, la de la familia
+que durmió de maravilla?
+
+00:03:07.651 --> 00:03:09.376
+Hoy la dejamos fuera.
+
+00:03:09.788 --> 00:03:13.121
+Si mañana nos pidieran ejemplos
+de clientes satisfechos,
+
+00:03:13.176 --> 00:03:16.188
+esa misma opinión
+nos vendría estupendamente.
+
+00:03:16.601 --> 00:03:19.951
+Por eso decimos que la relevancia
+depende de la pregunta.
+
+00:03:20.526 --> 00:03:24.588
+Al terminar de leer las veinticuatro
+fichas tenemos cuatro quejas.
+
+00:03:25.014 --> 00:03:28.101
+La uno, de la familia que no pudo pegar ojo.
+
+00:03:28.514 --> 00:03:31.038
+La dos, de las voces del pasillo.
+
+00:03:31.451 --> 00:03:33.726
+La tres, de la música del bar.
+
+00:03:34.151 --> 00:03:36.426
+Y la cuatro, de los ronquidos.
+
+00:03:36.851 --> 00:03:41.138
+A esta lista que hemos preparado
+por nuestra cuenta la llamamos referencia.
+
+00:03:41.564 --> 00:03:45.938
+La guardamos aparte, como la plantilla
+de corrección de un ejercicio.
+
+00:03:46.351 --> 00:03:50.096
+¿Y para qué leerlo todo
+si tenemos un buscador? Porque hoy
+
+00:03:50.151 --> 00:03:55.026
+estamos comprobando qué se le escapa antes
+de confiarle un archivo mucho más grande.
+
+00:03:55.526 --> 00:03:57.238
+Volvamos a la mesa.
+
+00:03:57.664 --> 00:03:59.776
+Voy a dibujar tres huecos.
+
+00:04:00.201 --> 00:04:02.963
+En los apuntes veréis una letra, la ka.
+
+00:04:03.401 --> 00:04:06.726
+Indica el número máximo
+de resultados que pedimos.
+
+00:04:07.151 --> 00:04:11.114
+Como tenemos tiempo para tres lecturas,
+le damos el valor tres.
+
+00:04:11.514 --> 00:04:15.251
+A las primeras posiciones de la lista
+se las suele llamar el top.
+
+00:04:15.714 --> 00:04:17.563
+Fijaos en una cosa.
+
+00:04:17.988 --> 00:04:20.858
+Si la primera tarjeta lleva
+escrito el número cinco,
+
+00:04:20.914 --> 00:04:23.526
+¿qué número usaríais
+para buscar el original?
+
+00:04:23.939 --> 00:04:25.251
+El cinco.
+
+00:04:25.651 --> 00:04:28.626
+El uno solo nos dice
+dónde ha quedado esta vez.
+
+00:04:29.051 --> 00:04:31.414
+Empecemos por la búsqueda literal.
+
+00:04:31.851 --> 00:04:36.288
+¿Aparece la palabra descansar en
+«No pudimos pegar ojo en toda la noche»?
+
+00:04:36.726 --> 00:04:38.088
+No aparece.
+
+00:04:38.526 --> 00:04:41.914
+¿Y en «Vinimos a descansar
+y dormimos de maravilla»?
+
+00:04:42.326 --> 00:04:46.071
+Ahí sí. Al recorrer
+las veinticuatro reseñas,
+
+00:04:46.126 --> 00:04:49.188
+esta es la única
+que contiene la palabra elegida.
+
+00:04:49.614 --> 00:04:53.051
+Así que tenemos la ficha cinco
+y dos huecos vacíos.
+
+00:04:53.476 --> 00:04:57.701
+¿Cuántas quejas hemos llevado
+a la reunión? Ninguna.
+
+00:04:58.176 --> 00:05:01.788
+Con otra palabra podríamos
+obtener un resultado distinto.
+
+00:05:02.310 --> 00:05:05.610
+Vamos a preguntarlo tal
+y como lo ha escrito Calidad.
+
+00:05:06.035 --> 00:05:08.885
+«¿Qué huéspedes tuvieron
+problemas para descansar?».
+
+00:05:09.298 --> 00:05:11.422
+Y aquí tenemos el resultado.
+
+00:05:11.835 --> 00:05:14.210
+Otra vez la cinco en primer lugar.
+
+00:05:14.635 --> 00:05:16.835
+Fijaos en la barra más larga.
+
+00:05:17.260 --> 00:05:21.097
+Mide el parecido entre los vectores
+de la pregunta y la reseña.
+
+00:05:21.572 --> 00:05:25.785
+¿Podemos leer ese número como la
+probabilidad de que exista una queja?
+
+00:05:26.198 --> 00:05:29.105
+No. Basta con volver a leer
+
+00:05:29.160 --> 00:05:31.410
+«de maravilla» para entenderlo.
+
+00:05:31.835 --> 00:05:34.510
+Por suerte, aún quedan dos lecturas.
+
+00:05:34.960 --> 00:05:39.410
+Aparecen la música del bar de Comillas
+y los ronquidos del vecino de Laredo.
+
+00:05:39.872 --> 00:05:43.272
+Si tenéis papel a mano,
+dibujad estas dos filas.
+
+00:05:43.672 --> 00:05:46.260
+Arriba, cinco, tres y cuatro.
+
+00:05:46.685 --> 00:05:49.572
+Abajo, uno, dos, tres y cuatro.
+
+00:05:49.998 --> 00:05:54.072
+Pausad el vídeo y rodead los números
+que veáis en las dos filas.
+
+00:05:54.485 --> 00:05:58.448
+¿Los tenéis? Coinciden la tres y la cuatro.
+
+00:05:58.872 --> 00:06:01.022
+Son nuestros dos aciertos.
+
+00:06:01.435 --> 00:06:04.060
+La cinco ha entrado sin que nos sirva.
+
+00:06:04.460 --> 00:06:06.685
+La llamamos falso positivo.
+
+00:06:07.098 --> 00:06:08.910
+Y ahora mirad abajo.
+
+00:06:09.322 --> 00:06:13.360
+La uno y la dos eran quejas
+que buscábamos y se han quedado fuera.
+
+00:06:13.772 --> 00:06:17.560
+Son las omisiones, también
+llamadas falsos negativos.
+
+00:06:17.985 --> 00:06:20.798
+Vamos a tapar un momento la fila de abajo.
+
+00:06:21.222 --> 00:06:24.272
+La responsable nos había dado tres plazas.
+
+00:06:24.722 --> 00:06:28.085
+¿Cuántas hemos aprovechado? Dos.
+
+00:06:28.510 --> 00:06:30.980
+Pues colocamos esos dos aciertos arriba,
+
+00:06:31.035 --> 00:06:33.510
+y debajo escribimos las tres plazas.
+
+00:06:33.922 --> 00:06:37.505
+Dividimos dos entre tres y,
+para expresarlo en porcentaje,
+
+00:06:37.560 --> 00:06:39.335
+multiplicamos por cien.
+
+00:06:39.760 --> 00:06:44.597
+Redondeando a un decimal, obtenemos
+un sesenta y seis coma siete por ciento.
+
+00:06:45.010 --> 00:06:47.222
+Esta es la precisión en tres.
+
+00:06:47.648 --> 00:06:49.985
+Os puede ayudar recordarlo así.
+
+00:06:50.398 --> 00:06:54.298
+De lo que he reservado para leer,
+¿qué parte me ha resultado útil?
+
+00:06:54.822 --> 00:06:58.122
+Ahora destapad la referencia
+y tapad la bandeja.
+
+00:06:58.534 --> 00:07:00.372
+La pregunta ha cambiado.
+
+00:07:00.784 --> 00:07:04.422
+De todas las quejas que había,
+¿cuántas hemos recuperado?
+
+00:07:04.834 --> 00:07:06.842
+Seguimos teniendo dos aciertos,
+
+00:07:06.897 --> 00:07:09.310
+pero fijaos en lo que ponemos debajo.
+
+00:07:09.722 --> 00:07:11.572
+Había cuatro quejas.
+
+00:07:11.997 --> 00:07:14.134
+Dos entre cuatro es la mitad.
+
+00:07:14.560 --> 00:07:17.284
+Hemos recuperado el cincuenta por ciento.
+
+00:07:17.697 --> 00:07:21.109
+A esta medida la llamamos
+cobertura o exhaustividad.
+
+00:07:21.534 --> 00:07:25.660
+El tres que veis junto a la arroba
+indica hasta qué puesto hemos leído.
+
+00:07:26.110 --> 00:07:30.197
+Para dividir, seguimos contando
+todas las quejas de la referencia.
+
+00:07:30.634 --> 00:07:32.760
+Os propongo un pequeño reto.
+
+00:07:33.172 --> 00:07:37.004
+Si las tres reseñas que entregamos
+describen problemas de descanso,
+
+00:07:37.060 --> 00:07:40.560
+¿podemos decir que ya
+hemos encontrado todas las quejas?
+
+00:07:40.972 --> 00:07:43.997
+Intentad hacer las dos
+cuentas antes de seguir.
+
+00:07:44.434 --> 00:07:47.334
+Las tres plazas están bien aprovechadas.
+
+00:07:47.747 --> 00:07:50.784
+Tres entre tres, cien por cien de precisión.
+
+00:07:51.210 --> 00:07:53.284
+Ahora mirad la referencia.
+
+00:07:53.710 --> 00:07:56.260
+De las cuatro quejas solo caben tres.
+
+00:07:56.684 --> 00:08:00.410
+Tres entre cuatro, setenta
+y cinco por ciento de cobertura.
+
+00:08:00.822 --> 00:08:04.684
+Por muy bien que ordenemos las fichas,
+nos seguirá faltando una.
+
+00:08:05.214 --> 00:08:08.514
+Probemos a darle algo más
+de tiempo a la responsable.
+
+00:08:08.952 --> 00:08:12.239
+Vamos a recorrer la misma
+lista desde el principio.
+
+00:08:12.664 --> 00:08:15.109
+Con la primera lectura, la felicitación,
+
+00:08:15.164 --> 00:08:17.964
+todavía no hemos encontrado ninguna queja.
+
+00:08:18.364 --> 00:08:20.539
+Con tres, ya llevamos dos.
+
+00:08:20.952 --> 00:08:23.026
+Y ahora abrimos la cuarta.
+
+00:08:23.439 --> 00:08:27.489
+Es la ficha seis, la del ruido
+del comedor durante el almuerzo.
+
+00:08:27.902 --> 00:08:31.439
+Haced una pausa. ¿Qué barra cambiará?
+
+00:08:31.864 --> 00:08:36.089
+Hemos ocupado cuatro plazas
+para conseguir los mismos dos aciertos.
+
+00:08:36.551 --> 00:08:38.714
+La precisión baja a la mitad.
+
+00:08:39.126 --> 00:08:41.639
+La cobertura se queda donde estaba.
+
+00:08:42.064 --> 00:08:44.859
+Avanzamos hasta la octava
+posición y, por fin,
+
+00:08:44.914 --> 00:08:48.002
+aparece la familia de Laredo
+que no pudo pegar ojo.
+
+00:08:48.414 --> 00:08:50.664
+Ahora tenemos tres aciertos.
+
+00:08:51.089 --> 00:08:54.052
+Os dejo unos segundos
+para hacer las cuentas.
+
+00:08:54.476 --> 00:08:57.402
+De ocho plazas, tres han sido útiles.
+
+00:08:57.852 --> 00:09:01.439
+La precisión es del treinta
+y siete coma cinco por ciento.
+
+00:09:01.852 --> 00:09:05.214
+Y de las cuatro quejas,
+ya hemos encontrado tres.
+
+00:09:05.639 --> 00:09:08.802
+La cobertura sube al setenta
+y cinco por ciento.
+
+00:09:09.214 --> 00:09:12.189
+Nos sigue faltando
+la de las voces del pasillo.
+
+00:09:12.639 --> 00:09:14.739
+Está en el puesto catorce.
+
+00:09:15.164 --> 00:09:17.634
+A lo mejor estáis pensando, «Un momento,
+
+00:09:17.689 --> 00:09:21.339
+¿esa familia no estaba en el quinto
+puesto en el primer vídeo?».
+
+00:09:21.776 --> 00:09:23.176
+Buena memoria.
+
+00:09:23.602 --> 00:09:26.639
+Entonces solo comparábamos seis opiniones.
+
+00:09:27.051 --> 00:09:29.076
+Cuatro quedaban por delante.
+
+00:09:29.502 --> 00:09:31.672
+Al ampliar el archivo a veinticuatro,
+
+00:09:31.726 --> 00:09:34.489
+aparecen otras tres
+que también la adelantan.
+
+00:09:34.914 --> 00:09:37.539
+Fijaos en la puntuación de la familia.
+
+00:09:37.951 --> 00:09:40.226
+Es la misma en las dos pruebas.
+
+00:09:40.639 --> 00:09:43.052
+Lo que cambia es con quién compite.
+
+00:09:43.502 --> 00:09:47.876
+Ahora tiene siete opiniones por delante y,
+por eso, aparece octava.
+
+00:09:48.438 --> 00:09:51.550
+Volvamos a los diez minutos
+que tenemos de verdad.
+
+00:09:51.988 --> 00:09:53.963
+Solo caben tres fichas.
+
+00:09:54.388 --> 00:09:58.200
+¿Podríamos aprovecharlas mejor
+cambiando la forma de preguntar?
+
+00:09:58.626 --> 00:10:01.738
+Probemos con la frase
+de la segunda llamada de ayer.
+
+00:10:02.213 --> 00:10:04.413
+«¿Quién no pudo dormir por la noche?».
+
+00:10:04.838 --> 00:10:09.076
+Antes de ver el resultado,
+pensad a qué familia esperáis encontrar.
+
+00:10:09.488 --> 00:10:13.138
+Ahí está, en primer lugar,
+la que no pudo pegar ojo.
+
+00:10:13.550 --> 00:10:15.588
+Siguen la tres y la cuatro.
+
+00:10:16.013 --> 00:10:21.013
+Hemos encontrado las mismas tres quejas
+que antes nos costó ocho lecturas localizar.
+
+00:10:21.438 --> 00:10:24.463
+¿Cuál tendremos que mencionar
+aparte en el informe?
+
+00:10:24.876 --> 00:10:28.896
+Suena el teléfono.
+Esta vez llama la directora de Laredo
+
+00:10:28.950 --> 00:10:32.100
+y quiere revisar solo
+las incidencias de su hotel.
+
+00:10:32.513 --> 00:10:35.188
+Ojo, porque ahora cambia el encargo.
+
+00:10:35.600 --> 00:10:40.338
+Para hacer la prueba, recuperamos
+la primera pregunta, la que decía descansar.
+
+00:10:40.763 --> 00:10:42.550
+¿Qué fichas son de Laredo?
+
+00:10:42.975 --> 00:10:46.438
+La uno, la cuatro, la cinco y la diecisiete.
+
+00:10:46.863 --> 00:10:51.476
+La cinco es una felicitación y la diecisiete
+nos habla de un baño impecable.
+
+00:10:51.900 --> 00:10:54.396
+Así que, para calcular la cobertura local,
+
+00:10:54.450 --> 00:10:56.613
+¿entre cuánto tendremos que dividir?
+
+00:10:57.038 --> 00:10:58.350
+Entre dos.
+
+00:10:58.763 --> 00:11:01.750
+Solo hay dos quejas
+de descanso en ese hotel.
+
+00:11:02.163 --> 00:11:04.388
+Vamos a probar de dos maneras.
+
+00:11:04.850 --> 00:11:09.526
+Primero pedimos las tres opiniones del grupo
+y después retiramos la de Comillas.
+
+00:11:09.950 --> 00:11:13.226
+Nos quedan la cinco,
+la cuatro y un hueco libre.
+
+00:11:13.650 --> 00:11:16.676
+Solo hemos localizado una de las dos quejas.
+
+00:11:17.088 --> 00:11:20.738
+Ahora enviamos la condición
+de Laredo dentro de la consulta.
+
+00:11:21.176 --> 00:11:22.926
+Fijaos en el hueco.
+
+00:11:23.338 --> 00:11:28.120
+Entra la ficha uno. ¿Cómo puede ser
+que la cobertura llegue al cien por cien
+
+00:11:28.176 --> 00:11:31.526
+y la precisión se quede
+en el sesenta y seis coma siete?
+
+00:11:31.950 --> 00:11:35.563
+Tenemos las dos quejas y,
+además, una felicitación.
+
+00:11:36.078 --> 00:11:39.110
+Y si la directora pregunta
+por el precio del aparcamiento,
+
+00:11:39.166 --> 00:11:41.190
+¿os acordáis de lo que ocurría?
+
+00:11:41.603 --> 00:11:45.440
+Ninguna de las cuatro opiniones
+de Laredo se quejaba del precio.
+
+00:11:45.866 --> 00:11:49.616
+Hemos revisado tres resultados
+y tenemos cero aciertos.
+
+00:11:50.028 --> 00:11:53.290
+Cero entre tres,
+cero por ciento de precisión.
+
+00:11:53.703 --> 00:11:55.128
+¿Y la cobertura?
+
+00:11:55.553 --> 00:11:58.290
+Tendríamos que dividir cero entre cero.
+
+00:11:58.715 --> 00:12:01.878
+En esta práctica anotaremos
+que no es aplicable.
+
+00:12:02.303 --> 00:12:06.853
+Y al redactar el parte, especificad
+que hemos revisado cuatro opiniones.
+
+00:12:07.278 --> 00:12:10.766
+Esas cuatro no nos cuentan todo
+lo que ha ocurrido en el hotel.
+
+00:12:11.178 --> 00:12:13.266
+Ahora os toca a vosotros.
+
+00:12:13.766 --> 00:12:18.716
+Volvemos a los seis hoteles y mantenemos la
+pregunta sobre el precio del aparcamiento.
+
+00:12:19.153 --> 00:12:23.528
+Hemos marcado como quejas las opiniones
+siete, ocho, nueve y diez.
+
+00:12:23.953 --> 00:12:27.140
+Mirad los dos listados
+y contad los aciertos.
+
+00:12:27.553 --> 00:12:32.103
+¿Qué consigue la búsqueda por significado
+que no consigue la palabra aparcamiento?
+
+00:12:32.516 --> 00:12:34.828
+Encuentra también la ficha ocho.
+
+00:12:35.253 --> 00:12:38.540
+En Noja escribieron
+que el parking les salió carísimo.
+
+00:12:38.965 --> 00:12:41.528
+Y en las dos listas se cuela la once.
+
+00:12:41.953 --> 00:12:45.540
+Habla del precio, sí,
+pero les pareció muy razonable.
+
+00:12:45.978 --> 00:12:48.953
+En el baño tenemos una situación curiosa.
+
+00:12:49.378 --> 00:12:53.303
+Al buscar la palabra limpieza,
+solo aparece la ficha quince.
+
+00:12:53.715 --> 00:12:56.378
+La leemos y resulta que sí nos sirve.
+
+00:12:56.803 --> 00:12:59.428
+Una opinión recibida y un acierto.
+
+00:12:59.840 --> 00:13:04.753
+¿Por qué aparece entonces un treinta y tres
+coma tres por ciento de precisión en tres?
+
+00:13:05.203 --> 00:13:09.103
+Porque habíamos reservado tres
+plazas y dos se quedaron vacías.
+
+00:13:09.516 --> 00:13:12.240
+La búsqueda semántica acierta las tres.
+
+00:13:12.666 --> 00:13:16.803
+Aun así, nos falta la trece,
+la de los pelos en el plato de ducha.
+
+00:13:17.190 --> 00:13:19.690
+Está justo en la cuarta posición.
+
+00:13:20.214 --> 00:13:23.926
+Poned juntos los tres encargos
+y os saldrán seis filas.
+
+00:13:24.339 --> 00:13:27.289
+Buscad las dos que corresponden al descanso.
+
+00:13:27.701 --> 00:13:30.596
+Para esta tabla hemos utilizado
+la primera pregunta,
+
+00:13:30.652 --> 00:13:33.064
+la que incluye la palabra descansar.
+
+00:13:33.514 --> 00:13:37.264
+Mirad ahora la fila de la búsqueda
+semántica del aparcamiento.
+
+00:13:37.676 --> 00:13:40.039
+¿En qué se parece a la del descanso?
+
+00:13:40.476 --> 00:13:44.526
+Las dos aprovechan dos plazas
+y recuperan la mitad de las quejas.
+
+00:13:44.939 --> 00:13:48.609
+Las cifras coinciden,
+pero los motivos se entienden mucho mejor
+
+00:13:48.664 --> 00:13:51.852
+si acompañamos cada fila
+con una frase del huésped.
+
+00:13:52.264 --> 00:13:53.934
+Cuando paséis al laboratorio,
+
+00:13:53.989 --> 00:13:57.689
+guardad el trabajo anterior
+y seguid la guía de este apartado.
+
+00:13:58.102 --> 00:14:00.552
+Abrid el cuaderno de recuperación.
+
+00:14:00.976 --> 00:14:03.372
+Si queréis reproducir todos los gráficos,
+
+00:14:03.426 --> 00:14:07.426
+en los apuntes tenéis las celdas
+para hacerlo en un cuaderno nuevo.
+
+00:14:07.826 --> 00:14:10.959
+Lo primero es comprobar
+que trabajamos con los mismos textos
+
+00:14:11.014 --> 00:14:13.302
+y que el índice está sincronizado.
+
+00:14:13.714 --> 00:14:16.064
+Recordad el ensayo de Potes.
+
+00:14:16.476 --> 00:14:20.289
+Podemos contar veinticuatro fichas
+y que alguna haya cambiado.
+
+00:14:20.701 --> 00:14:22.359
+Si falla una comprobación,
+
+00:14:22.414 --> 00:14:25.089
+parad y revisad la muestra con el profesor.
+
+00:14:25.502 --> 00:14:28.564
+¿Recordáis los números
+que rodeamos en el papel?
+
+00:14:28.976 --> 00:14:32.602
+En el cuaderno podemos hacer
+lo mismo con dos conjuntos.
+
+00:14:33.014 --> 00:14:35.852
+El primero contiene los números recuperados.
+
+00:14:36.264 --> 00:14:38.702
+El segundo, los de referencia.
+
+00:14:39.114 --> 00:14:43.514
+El símbolo que veis en la primera
+operación conserva los que están en ambos.
+
+00:14:43.926 --> 00:14:46.139
+Aparecen el tres y el cuatro.
+
+00:14:46.564 --> 00:14:49.664
+Y ahora fijaos en el orden
+de las dos restas.
+
+00:14:50.089 --> 00:14:53.189
+Si empezamos por lo recibido,
+vemos qué sobra.
+
+00:14:53.602 --> 00:14:57.276
+Si empezamos por la referencia,
+descubrimos qué falta.
+
+00:14:57.701 --> 00:15:01.352
+Probad a decir los resultados
+antes de ejecutar la celda.
+
+00:15:01.902 --> 00:15:04.064
+Ha llegado la hora de la reunión.
+
+00:15:04.477 --> 00:15:06.727
+¿Qué le diríais a la responsable?
+
+00:15:07.152 --> 00:15:08.877
+Yo empezaría así.
+
+00:15:09.302 --> 00:15:11.972
+«En estas veinticuatro
+opiniones, preguntando
+
+00:15:12.027 --> 00:15:16.290
+quién no pudo dormir por la noche,
+las tres primeras fichas nos sirven.
+
+00:15:16.714 --> 00:15:21.190
+Aun así, se nos queda fuera la queja
+de Santander por las voces del pasillo».
+
+00:15:21.640 --> 00:15:24.234
+Si vamos a investigar todas las incidencias,
+
+00:15:24.290 --> 00:15:26.277
+añadiremos la opinión dos.
+
+00:15:26.702 --> 00:15:31.602
+Y antes de recomendar esa pregunta a todos
+los hoteles, probadla con otro lote.
+
+00:15:32.040 --> 00:15:36.702
+Al fin y al cabo, hemos elegido
+las palabras viendo estos mismos ejemplos.
+
+00:15:37.114 --> 00:15:40.664
+Y justo al salir de la reunión
+os llega un aviso de Laredo.
+
+00:15:41.102 --> 00:15:44.340
+Han corregido la opinión
+uno en la copia de trabajo.
+
+00:15:44.752 --> 00:15:46.960
+Ahora dice, «Dormimos de maravilla,
+
+00:15:47.014 --> 00:15:49.590
+pero el aparcamiento nos salió carísimo».
+
+00:15:50.002 --> 00:15:53.840
+¿Seguiríais contando esa ficha
+entre las quejas de descanso?
+
+00:15:54.290 --> 00:15:57.547
+Y si al buscarla os sigue
+apareciendo el comentario anterior,
+
+00:15:57.602 --> 00:15:59.352
+¿dónde miraríais primero?
+
+00:15:59.777 --> 00:16:01.552
+Guardad vuestro parte.
+
+00:16:01.989 --> 00:16:06.627
+Nos va a venir muy bien cuando investiguemos
+qué ha pasado con el índice vectorial.
+

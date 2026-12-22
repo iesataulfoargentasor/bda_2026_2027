@@ -1,0 +1,116 @@
+UT2 · 2.12 · Recuperación semántica y evaluación
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://iesataulfoargentasor.github.io/bda_2026_2027/ut2/retrieval/
+
+00:00:00  Recuperación semántica y evaluación
+
+«Vinimos a descansar y dormimos de maravilla». La responsable de Calidad termina de leer la primera reseña, os mira y dice, «Me alegro por la familia, pero yo quería saber quién tuvo problemas para dormir». ¿Os suena esta opinión de Laredo? Es la ficha cinco. Y hoy tenemos un pequeño apuro. Faltan diez minutos para la reunión del grupo hotelero y la responsable solo tiene tiempo de leer tres comentarios. ¿Cuáles le llevaríais?
+
+00:00:29  Tres fichas sobre la mesa
+
+Imaginad que ya habéis elegido tres tarjetas. La responsable os hace dos preguntas. Primero, «De las tres que me habéis traído, ¿cuántas me sirven?». Y, justo cuando vais a contestar, añade, «Por cierto, ¿cuántas quejas se nos han escapado?». Pensadlo un momento. ¿Podríais responder a las dos mirando solo esas tres tarjetas? Para la primera os basta con darles la vuelta y leerlas. Para la segunda, en cambio, necesitáis saber qué había en el resto del archivo.
+
+00:01:01  ¿Qué significa recuperar información?
+
+Ayer vimos cómo abrir una opinión cuando conocemos su número. Hoy sabemos lo que buscamos, pero desconocemos los números de las fichas. Así que escribimos una pregunta. A esa pregunta la llamamos consulta. El buscador localiza en la colección los textos que podrían ayudarnos y nos los devuelve para que podamos examinarlos. Cada ficha que recibimos es un resultado. A todo este proceso lo llamamos recuperación de información. En los apuntes encontraréis también su nombre en inglés, retrieval.
+
+00:01:35  Dos maneras de buscar en el mismo archivo
+
+Vamos a probar dos caminos. En el primero elegimos una palabra, descansar, y buscamos esas letras seguidas. En el segundo escribimos la pregunta completa. ¿Recordáis lo que guardamos en Qdrant? Los vectores de las opiniones, con su número y sus datos. Ahora usamos el mismo modelo para convertir la pregunta en una lista de trescientos ochenta y cuatro números. Qdrant la compara con los vectores guardados y nos devuelve las fichas más parecidas. Esta es la búsqueda semántica.
+
+00:02:09  ¿Qué cuenta como queja?
+
+Antes de ver los resultados, vamos a hacer de equipo de Calidad. Acordamos incluir a quienes no pudieron dormir o se despertaron sin querer. Os leo dos mensajes. «Las voces del pasillo nos despertaron tres veces de madrugada». Y este otro. «El ruido del comedor era molesto durante el almuerzo». Los dos describen molestias por ruido. ¿Llevaríais los dos a la reunión? El primero sí, porque interrumpieron el sueño de la familia. En el segundo, ¿qué sabemos de cómo pasaron la noche?
+
+00:02:44  Leed hasta el final
+
+Vamos con otras dos de Laredo. «¡Qué maravilla de aislamiento!». Si os paraseis ahí, ¿qué marcaríais? Pues seguid leyendo. «Oímos cada ronquido del vecino y amanecimos agotados». Ahora se entiende la ironía. Guardamos la ficha cuatro. ¿Y la cinco, la de la familia que durmió de maravilla? Hoy la dejamos fuera. Si mañana nos pidieran ejemplos de clientes satisfechos, esa misma opinión nos vendría estupendamente. Por eso decimos que la relevancia depende de la pregunta.
+
+00:03:20  La lista de referencia de Calidad
+
+Al terminar de leer las veinticuatro fichas tenemos cuatro quejas. La uno, de la familia que no pudo pegar ojo. La dos, de las voces del pasillo. La tres, de la música del bar. Y la cuatro, de los ronquidos. A esta lista que hemos preparado por nuestra cuenta la llamamos referencia. La guardamos aparte, como la plantilla de corrección de un ejercicio. ¿Y para qué leerlo todo si tenemos un buscador? Porque hoy estamos comprobando qué se le escapa antes de confiarle un archivo mucho más grande.
+
+00:03:55  ¿Qué significa K = 3?
+
+Volvamos a la mesa. Voy a dibujar tres huecos. En los apuntes veréis una letra, la ka. Indica el número máximo de resultados que pedimos. Como tenemos tiempo para tres lecturas, le damos el valor tres. A las primeras posiciones de la lista se las suele llamar el top. Fijaos en una cosa. Si la primera tarjeta lleva escrito el número cinco, ¿qué número usaríais para buscar el original? El cinco. El uno solo nos dice dónde ha quedado esta vez.
+
+00:04:29  Primera prueba  ·  Buscamos «descansar»
+
+Empecemos por la búsqueda literal. ¿Aparece la palabra descansar en «No pudimos pegar ojo en toda la noche»? No aparece. ¿Y en «Vinimos a descansar y dormimos de maravilla»? Ahí sí. Al recorrer las veinticuatro reseñas, esta es la única que contiene la palabra elegida. Así que tenemos la ficha cinco y dos huecos vacíos. ¿Cuántas quejas hemos llevado a la reunión? Ninguna. Con otra palabra podríamos obtener un resultado distinto.
+
+00:05:02  Segunda prueba  ·  La pregunta completa
+
+Vamos a preguntarlo tal y como lo ha escrito Calidad. «¿Qué huéspedes tuvieron problemas para descansar?». Y aquí tenemos el resultado. Otra vez la cinco en primer lugar. Fijaos en la barra más larga. Mide el parecido entre los vectores de la pregunta y la reseña. ¿Podemos leer ese número como la probabilidad de que exista una queja? No. Basta con volver a leer «de maravilla» para entenderlo. Por suerte, aún quedan dos lecturas. Aparecen la música del bar de Comillas y los ronquidos del vecino de Laredo.
+
+00:05:39  Vamos a corregir las tres fichas
+
+Si tenéis papel a mano, dibujad estas dos filas. Arriba, cinco, tres y cuatro. Abajo, uno, dos, tres y cuatro. Pausad el vídeo y rodead los números que veáis en las dos filas. ¿Los tenéis? Coinciden la tres y la cuatro. Son nuestros dos aciertos. La cinco ha entrado sin que nos sirva. La llamamos falso positivo. Y ahora mirad abajo. La uno y la dos eran quejas que buscábamos y se han quedado fuera. Son las omisiones, también llamadas falsos negativos.
+
+00:06:18  Precisión  ·  ¿Cuántas plazas aprovechamos?
+
+Vamos a tapar un momento la fila de abajo. La responsable nos había dado tres plazas. ¿Cuántas hemos aprovechado? Dos. Pues colocamos esos dos aciertos arriba, y debajo escribimos las tres plazas. Dividimos dos entre tres y, para expresarlo en porcentaje, multiplicamos por cien. Redondeando a un decimal, obtenemos un sesenta y seis coma siete por ciento. Esta es la precisión en tres. Os puede ayudar recordarlo así. De lo que he reservado para leer, ¿qué parte me ha resultado útil?
+
+00:06:54  Cobertura  ·  ¿Cuántas quejas encontramos?
+
+Ahora destapad la referencia y tapad la bandeja. La pregunta ha cambiado. De todas las quejas que había, ¿cuántas hemos recuperado? Seguimos teniendo dos aciertos, pero fijaos en lo que ponemos debajo. Había cuatro quejas. Dos entre cuatro es la mitad. Hemos recuperado el cincuenta por ciento. A esta medida la llamamos cobertura o exhaustividad. El tres que veis junto a la arroba indica hasta qué puesto hemos leído. Para dividir, seguimos contando todas las quejas de la referencia.
+
+00:07:30  ¿Y si acertamos las tres?
+
+Os propongo un pequeño reto. Si las tres reseñas que entregamos describen problemas de descanso, ¿podemos decir que ya hemos encontrado todas las quejas? Intentad hacer las dos cuentas antes de seguir. Las tres plazas están bien aprovechadas. Tres entre tres, cien por cien de precisión. Ahora mirad la referencia. De las cuatro quejas solo caben tres. Tres entre cuatro, setenta y cinco por ciento de cobertura. Por muy bien que ordenemos las fichas, nos seguirá faltando una.
+
+00:08:05  ¿Y si hay tiempo para una lectura más?
+
+Probemos a darle algo más de tiempo a la responsable. Vamos a recorrer la misma lista desde el principio. Con la primera lectura, la felicitación, todavía no hemos encontrado ninguna queja. Con tres, ya llevamos dos. Y ahora abrimos la cuarta. Es la ficha seis, la del ruido del comedor durante el almuerzo. Haced una pausa. ¿Qué barra cambiará? Hemos ocupado cuatro plazas para conseguir los mismos dos aciertos. La precisión baja a la mitad. La cobertura se queda donde estaba.
+
+00:08:42  Ocho lecturas  ·  ¿Qué hemos ganado?
+
+Avanzamos hasta la octava posición y, por fin, aparece la familia de Laredo que no pudo pegar ojo. Ahora tenemos tres aciertos. Os dejo unos segundos para hacer las cuentas. De ocho plazas, tres han sido útiles. La precisión es del treinta y siete coma cinco por ciento. Y de las cuatro quejas, ya hemos encontrado tres. La cobertura sube al setenta y cinco por ciento. Nos sigue faltando la de las voces del pasillo. Está en el puesto catorce.
+
+00:09:15  La opinión 1  ·  ¿Quinta u octava?
+
+A lo mejor estáis pensando, «Un momento, ¿esa familia no estaba en el quinto puesto en el primer vídeo?». Buena memoria. Entonces solo comparábamos seis opiniones. Cuatro quedaban por delante. Al ampliar el archivo a veinticuatro, aparecen otras tres que también la adelantan. Fijaos en la puntuación de la familia. Es la misma en las dos pruebas. Lo que cambia es con quién compite. Ahora tiene siete opiniones por delante y, por eso, aparece octava.
+
+00:09:48  Volvemos a tres plazas y cambiamos la pregunta
+
+Volvamos a los diez minutos que tenemos de verdad. Solo caben tres fichas. ¿Podríamos aprovecharlas mejor cambiando la forma de preguntar? Probemos con la frase de la segunda llamada de ayer. «¿Quién no pudo dormir por la noche?». Antes de ver el resultado, pensad a qué familia esperáis encontrar. Ahí está, en primer lugar, la que no pudo pegar ojo. Siguen la tres y la cuatro. Hemos encontrado las mismas tres quejas que antes nos costó ocho lecturas localizar. ¿Cuál tendremos que mencionar aparte en el informe?
+
+00:10:25  La reunión pasa a ser solo de Laredo
+
+Suena el teléfono. Esta vez llama la directora de Laredo y quiere revisar solo las incidencias de su hotel. Ojo, porque ahora cambia el encargo. Para hacer la prueba, recuperamos la primera pregunta, la que decía descansar. ¿Qué fichas son de Laredo? La uno, la cuatro, la cinco y la diecisiete. La cinco es una felicitación y la diecisiete nos habla de un baño impecable. Así que, para calcular la cobertura local, ¿entre cuánto tendremos que dividir? Entre dos. Solo hay dos quejas de descanso en ese hotel.
+
+00:11:02  ¿En qué momento elegimos el hotel?
+
+Vamos a probar de dos maneras. Primero pedimos las tres opiniones del grupo y después retiramos la de Comillas. Nos quedan la cinco, la cuatro y un hueco libre. Solo hemos localizado una de las dos quejas. Ahora enviamos la condición de Laredo dentro de la consulta. Fijaos en el hueco. Entra la ficha uno. ¿Cómo puede ser que la cobertura llegue al cien por cien y la precisión se quede en el sesenta y seis coma siete? Tenemos las dos quejas y, además, una felicitación.
+
+00:11:36  ¿Y si la lista de referencia está vacía?
+
+Y si la directora pregunta por el precio del aparcamiento, ¿os acordáis de lo que ocurría? Ninguna de las cuatro opiniones de Laredo se quejaba del precio. Hemos revisado tres resultados y tenemos cero aciertos. Cero entre tres, cero por ciento de precisión. ¿Y la cobertura? Tendríamos que dividir cero entre cero. En esta práctica anotaremos que no es aplicable. Y al redactar el parte, especificad que hemos revisado cuatro opiniones. Esas cuatro no nos cuentan todo lo que ha ocurrido en el hotel.
+
+00:12:11  Vuestro turno  ·  Precio del aparcamiento
+
+Ahora os toca a vosotros. Volvemos a los seis hoteles y mantenemos la pregunta sobre el precio del aparcamiento. Hemos marcado como quejas las opiniones siete, ocho, nueve y diez. Mirad los dos listados y contad los aciertos. ¿Qué consigue la búsqueda por significado que no consigue la palabra aparcamiento? Encuentra también la ficha ocho. En Noja escribieron que el parking les salió carísimo. Y en las dos listas se cuela la once. Habla del precio, sí, pero les pareció muy razonable.
+
+00:12:46  Segundo encargo  ·  Limpieza del baño
+
+En el baño tenemos una situación curiosa. Al buscar la palabra limpieza, solo aparece la ficha quince. La leemos y resulta que sí nos sirve. Una opinión recibida y un acierto. ¿Por qué aparece entonces un treinta y tres coma tres por ciento de precisión en tres? Porque habíamos reservado tres plazas y dos se quedaron vacías. La búsqueda semántica acierta las tres. Aun así, nos falta la trece, la de los pelos en el plato de ducha. Está justo en la cuarta posición.
+
+00:13:20  Seis filas para preparar el parte
+
+Poned juntos los tres encargos y os saldrán seis filas. Buscad las dos que corresponden al descanso. Para esta tabla hemos utilizado la primera pregunta, la que incluye la palabra descansar. Mirad ahora la fila de la búsqueda semántica del aparcamiento. ¿En qué se parece a la del descanso? Las dos aprovechan dos plazas y recuperan la mitad de las quejas. Las cifras coinciden, pero los motivos se entienden mucho mejor si acompañamos cada fila con una frase del huésped.
+
+00:13:52  Del papel al cuaderno de Jupyter
+
+Cuando paséis al laboratorio, guardad el trabajo anterior y seguid la guía de este apartado. Abrid el cuaderno de recuperación. Si queréis reproducir todos los gráficos, en los apuntes tenéis las celdas para hacerlo en un cuaderno nuevo. Lo primero es comprobar que trabajamos con los mismos textos y que el índice está sincronizado. Recordad el ensayo de Potes. Podemos contar veinticuatro fichas y que alguna haya cambiado. Si falla una comprobación, parad y revisad la muestra con el profesor.
+
+00:14:25  Las dos filas de fichas en Python
+
+¿Recordáis los números que rodeamos en el papel? En el cuaderno podemos hacer lo mismo con dos conjuntos. El primero contiene los números recuperados. El segundo, los de referencia. El símbolo que veis en la primera operación conserva los que están en ambos. Aparecen el tres y el cuatro. Y ahora fijaos en el orden de las dos restas. Si empezamos por lo recibido, vemos qué sobra. Si empezamos por la referencia, descubrimos qué falta. Probad a decir los resultados antes de ejecutar la celda.
+
+00:15:01  ¿Qué le recomendamos a Calidad?
+
+Ha llegado la hora de la reunión. ¿Qué le diríais a la responsable? Yo empezaría así. «En estas veinticuatro opiniones, preguntando quién no pudo dormir por la noche, las tres primeras fichas nos sirven. Aun así, se nos queda fuera la queja de Santander por las voces del pasillo». Si vamos a investigar todas las incidencias, añadiremos la opinión dos. Y antes de recomendar esa pregunta a todos los hoteles, probadla con otro lote. Al fin y al cabo, hemos elegido las palabras viendo estos mismos ejemplos.
+
+00:15:37  Una última noticia desde Laredo
+
+Y justo al salir de la reunión os llega un aviso de Laredo. Han corregido la opinión uno en la copia de trabajo. Ahora dice, «Dormimos de maravilla, pero el aparcamiento nos salió carísimo». ¿Seguiríais contando esa ficha entre las quejas de descanso? Y si al buscarla os sigue apareciendo el comentario anterior, ¿dónde miraríais primero? Guardad vuestro parte. Nos va a venir muy bien cuando investiguemos qué ha pasado con el índice vectorial.
