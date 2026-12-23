@@ -80,111 +80,9 @@ A las ocho y diez, recepción de Laredo llama al equipo de Calidad. Han revisado
 Abrís las dos aplicaciones. Ambas funcionan. Las dos muestran **24 registros**. Incluso coincide el número de la ficha de Laredo. ¿Cómo puede haber dos versiones de la misma estancia? ¿A quién mandaríais el aviso?
 
 !!! tip "El encargo del turno de mañana"
-    Antes de entregar el parte vais a localizar las diferencias, decidir qué conservar y comprobar que el buscador utiliza la corrección. Después tendréis que demostrar que podéis volver a construirlo si se pierde. Podéis resolver el caso con los esquemas antes de [abrir el laboratorio](#laboratorio-guiado).
+    Antes de entregar el parte vais a localizar las diferencias, decidir qué conservar y comprobar que el buscador utiliza la corrección. Después tendréis que demostrar que podéis volver a construirlo si se pierde.
 
-!!! tip "Taller en Google Colab · 08:10 en Laredo"
-    Continuad la [reunión de Calidad de la UT2](../ut2/retrieval.md). Investigaréis por qué dos inventarios con 24 fichas ocultan tres diferencias. Después compararéis el coste de reparar y reconstruir, y pondréis a prueba una ficha con el texto correcto y el vector antiguo.
-
-    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut3/UT3_Integridad_vectorial.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT3_Integridad_vectorial.ipynb){ .md-button download="UT3_Integridad_vectorial.ipynb" }
-
-    Guardad una copia en Drive y ejecutad las celdas en orden. El cuaderno incluye las 24 opiniones originales. Basta una sesión de CPU con Internet. Usaréis Qdrant en memoria y una tabla como fuente, sin necesidad de Docker ni de la entrega anterior. Al terminar, descargad el CSV del parte.
-
-## Vídeo del cuaderno de Google Colab
-
-**Integridad y recuperación del índice vectorial · 21:53**. Retomad la llamada de Laredo. En **06:12** abriréis la incidencia (celda 16), en **10:16** prepararéis la reparación y en **18:45** empieza el reto de Potes.
-
-<video controls playsinline preload="none" poster="../UT3_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT3. Integridad y recuperación del índice vectorial, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
-  <source src="../UT3_Colab.mp4" type="video/mp4">
-  <a href="../UT3_Colab.mp4">Abrir el vídeo del cuaderno</a>
-</video>
-
-<section class="indice-colab" aria-label="Índice de las 51 celdas del vídeo">
-<style>
-.md-typeset .indice-colab{max-width:960px;margin:.45rem 0 1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:.5rem;padding:.7rem;font-size:.74rem}
-.indice-colab header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
-.indice-colab header strong{font-size:.87rem}
-.indice-colab input{max-width:100%;width:11rem;padding:.4rem .55rem;border-radius:.28rem;border:1px solid var(--md-default-fg-color--lighter);background:var(--md-default-bg-color);color:var(--md-default-fg-color);font:inherit}
-.indice-colab [hidden]{display:none!important}
-.indice-colab output:not(:empty){display:block;font-weight:600;margin:.35rem 0}
-.md-typeset .indice-colab details{margin:.4rem 0 0;padding:0;border:1px solid var(--md-default-fg-color--lightest);box-shadow:none;overflow:hidden;font-size:inherit}
-.md-typeset .indice-colab summary{margin:0!important;padding:.54rem 1.65rem .54rem .5rem;background:var(--md-default-fg-color--lightest);cursor:pointer}
-.md-typeset .indice-colab summary:before{display:none}
-.md-typeset .indice-colab a{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:.48rem;padding:.46rem .4rem;line-height:1.35;border-top:1px solid var(--md-default-fg-color--lightest);color:var(--md-default-fg-color)}
-.indice-colab a b,.indice-colab time{font-variant-numeric:tabular-nums;font-weight:650}
-.indice-colab a b{text-align:center;background:#126e70;color:white;border-radius:.22rem;padding:.12rem 0}
-.md-typeset .indice-colab a:is(:hover,:focus-visible,[aria-current]){background:rgba(25,150,145,.14);box-shadow:inset 3px 0 #199691}
-.indice-colab :focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:-2px}
-</style>
-<header><strong>Índice del vídeo · 51 celdas</strong><label hidden><input type="search" aria-label="Buscar por número o título de celda" placeholder="Número o título de celda"></label></header>
-<p>Seleccionad una celda para reproducir su explicación en el vídeo de arriba.</p>
-<output aria-live="polite"></output>
-<details open><summary>El turno de Laredo · Celdas 1–14</summary>
-<a href="../UT3_Colab.mp4#t=0.000" data-ms="0" target="_blank" rel="noopener"><b>01</b> <span>¿Podemos confiar en el buscador?</span> <time datetime="PT0S">00:00</time></a>
-<a href="../UT3_Colab.mp4#t=26.869" data-ms="26869" target="_blank" rel="noopener"><b>02</b> <span>Vuestra primera sospecha</span> <time datetime="PT27S">00:27</time></a>
-<a href="../UT3_Colab.mp4#t=48.688" data-ms="48688" target="_blank" rel="noopener"><b>03</b> <span>Preparad el turno en parejas</span> <time datetime="PT49S">00:49</time></a>
-<a href="../UT3_Colab.mp4#t=73.076" data-ms="73076" target="_blank" rel="noopener"><b>04</b> <span>Instalad las bibliotecas</span> <time datetime="PT73S">01:13</time></a>
-<a href="../UT3_Colab.mp4#t=94.633" data-ms="94633" target="_blank" rel="noopener"><b>05</b> <span>Las herramientas del turno</span> <time datetime="PT95S">01:35</time></a>
-<a href="../UT3_Colab.mp4#t=118.320" data-ms="118320" target="_blank" rel="noopener"><b>06</b> <span>Volved a leer las fichas</span> <time datetime="PT118S">01:58</time></a>
-<a href="../UT3_Colab.mp4#t=141.079" data-ms="141079" target="_blank" rel="noopener"><b>07</b> <span>El archivo de las ocho</span> <time datetime="PT141S">02:21</time></a>
-<a href="../UT3_Colab.mp4#t=164.568" data-ms="164568" target="_blank" rel="noopener"><b>08</b> <span>¿Por qué repetir el modelo?</span> <time datetime="PT165S">02:45</time></a>
-<a href="../UT3_Colab.mp4#t=185.300" data-ms="185300" target="_blank" rel="noopener"><b>09</b> <span>Cargad el modelo multilingüe</span> <time datetime="PT185S">03:05</time></a>
-<a href="../UT3_Colab.mp4#t=210.209" data-ms="210209" target="_blank" rel="noopener"><b>10</b> <span>Dos representaciones de una frase</span> <time datetime="PT210S">03:30</time></a>
-<a href="../UT3_Colab.mp4#t=235.694" data-ms="235694" target="_blank" rel="noopener"><b>11</b> <span>Preparamos los puntos</span> <time datetime="PT236S">03:56</time></a>
-<a href="../UT3_Colab.mp4#t=265.769" data-ms="265769" target="_blank" rel="noopener"><b>12</b> <span>La consulta de referencia</span> <time datetime="PT266S">04:26</time></a>
-<a href="../UT3_Colab.mp4#t=284.251" data-ms="284251" target="_blank" rel="noopener"><b>13</b> <span>Organizamos las colecciones</span> <time datetime="PT284S">04:44</time></a>
-<a href="../UT3_Colab.mp4#t=313.946" data-ms="313946" target="_blank" rel="noopener"><b>14</b> <span>Repetimos la búsqueda de la UT2</span> <time datetime="PT314S">05:14</time></a>
-</details>
-<details><summary>Diagnóstico de la incidencia · Celdas 15–25</summary>
-<a href="../UT3_Colab.mp4#t=343.640" data-ms="343640" target="_blank" rel="noopener"><b>15</b> <span>La llamada de recepción</span> <time datetime="PT344S">05:44</time></a>
-<a href="../UT3_Colab.mp4#t=372.330" data-ms="372330" target="_blank" rel="noopener"><b>16</b> <span>Abrid la incidencia una sola vez</span> <time datetime="PT372S">06:12</time></a>
-<a href="../UT3_Colab.mp4#t=399.489" data-ms="399489" target="_blank" rel="noopener"><b>17</b> <span>Leed el inventario por filas</span> <time datetime="PT399S">06:39</time></a>
-<a href="../UT3_Colab.mp4#t=418.489" data-ms="418489" target="_blank" rel="noopener"><b>18</b> <span>Los dos inventarios</span> <time datetime="PT418S">06:58</time></a>
-<a href="../UT3_Colab.mp4#t=444.253" data-ms="444253" target="_blank" rel="noopener"><b>19</b> <span>Escribid vuestro diagnóstico</span> <time datetime="PT444S">07:24</time></a>
-<a href="../UT3_Colab.mp4#t=464.542" data-ms="464542" target="_blank" rel="noopener"><b>20</b> <span>De los huecos a los conjuntos</span> <time datetime="PT465S">07:45</time></a>
-<a href="../UT3_Colab.mp4#t=487.486" data-ms="487486" target="_blank" rel="noopener"><b>21</b> <span>Revelad las diferencias</span> <time datetime="PT487S">08:07</time></a>
-<a href="../UT3_Colab.mp4#t=514.889" data-ms="514889" target="_blank" rel="noopener"><b>22</b> <span>Un punto sin documento</span> <time datetime="PT515S">08:35</time></a>
-<a href="../UT3_Colab.mp4#t=537.086" data-ms="537086" target="_blank" rel="noopener"><b>23</b> <span>Una diferencia de un solo carácter</span> <time datetime="PT537S">08:57</time></a>
-<a href="../UT3_Colab.mp4#t=563.005" data-ms="563005" target="_blank" rel="noopener"><b>24</b> <span>¿Qué versión es válida?</span> <time datetime="PT563S">09:23</time></a>
-<a href="../UT3_Colab.mp4#t=588.294" data-ms="588294" target="_blank" rel="noopener"><b>25</b> <span>Fotografía del fallo</span> <time datetime="PT588S">09:48</time></a>
-</details>
-<details><summary>Reparación y reconstrucción · Celdas 26–33</summary>
-<a href="../UT3_Colab.mp4#t=616.140" data-ms="616140" target="_blank" rel="noopener"><b>26</b> <span>Antes de retirar el punto 99</span> <time datetime="PT616S">10:16</time></a>
-<a href="../UT3_Colab.mp4#t=639.615" data-ms="639615" target="_blank" rel="noopener"><b>27</b> <span>Comprobad el punto de partida</span> <time datetime="PT640S">10:40</time></a>
-<a href="../UT3_Colab.mp4#t=665.586" data-ms="665586" target="_blank" rel="noopener"><b>28</b> <span>¿Qué pasará la segunda vez?</span> <time datetime="PT666S">11:06</time></a>
-<a href="../UT3_Colab.mp4#t=694.232" data-ms="694232" target="_blank" rel="noopener"><b>29</b> <span>Reparad y repetid</span> <time datetime="PT694S">11:34</time></a>
-<a href="../UT3_Colab.mp4#t=724.632" data-ms="724632" target="_blank" rel="noopener"><b>30</b> <span>Otra vía para recuperar la búsqueda</span> <time datetime="PT725S">12:05</time></a>
-<a href="../UT3_Colab.mp4#t=748.407" data-ms="748407" target="_blank" rel="noopener"><b>31</b> <span>Reconstruid en otro destino</span> <time datetime="PT748S">12:28</time></a>
-<a href="../UT3_Colab.mp4#t=776.575" data-ms="776575" target="_blank" rel="noopener"><b>32</b> <span>¿Doce veces más tiempo?</span> <time datetime="PT777S">12:57</time></a>
-<a href="../UT3_Colab.mp4#t=800.569" data-ms="800569" target="_blank" rel="noopener"><b>33</b> <span>Comparad los dos gráficos</span> <time datetime="PT801S">13:21</time></a>
-</details>
-<details><summary>Comprobación de los vectores · Celdas 34–39</summary>
-<a href="../UT3_Colab.mp4#t=826.620" data-ms="826620" target="_blank" rel="noopener"><b>34</b> <span>Lo que aún no hemos comprobado</span> <time datetime="PT827S">13:47</time></a>
-<a href="../UT3_Colab.mp4#t=850.097" data-ms="850097" target="_blank" rel="noopener"><b>35</b> <span>Una referencia numérica por ID</span> <time datetime="PT850S">14:10</time></a>
-<a href="../UT3_Colab.mp4#t=881.022" data-ms="881022" target="_blank" rel="noopener"><b>36</b> <span>Preparad una prueba que deba fallar</span> <time datetime="PT881S">14:41</time></a>
-<a href="../UT3_Colab.mp4#t=903.110" data-ms="903110" target="_blank" rel="noopener"><b>37</b> <span>La trampa del vector antiguo</span> <time datetime="PT903S">15:03</time></a>
-<a href="../UT3_Colab.mp4#t=930.735" data-ms="930735" target="_blank" rel="noopener"><b>38</b> <span>¿Qué hay que reenviar?</span> <time datetime="PT931S">15:31</time></a>
-<a href="../UT3_Colab.mp4#t=949.960" data-ms="949960" target="_blank" rel="noopener"><b>39</b> <span>Recuperad la copia de prueba</span> <time datetime="PT950S">15:50</time></a>
-</details>
-<details><summary>Evaluación de la búsqueda · Celdas 40–45</summary>
-<a href="../UT3_Colab.mp4#t=975.367" data-ms="975367" target="_blank" rel="noopener"><b>40</b> <span>Lo que importa en recepción</span> <time datetime="PT975S">16:15</time></a>
-<a href="../UT3_Colab.mp4#t=996.493" data-ms="996493" target="_blank" rel="noopener"><b>41</b> <span>Comparad el antes y el después</span> <time datetime="PT996S">16:36</time></a>
-<a href="../UT3_Colab.mp4#t=1026.243" data-ms="1026243" target="_blank" rel="noopener"><b>42</b> <span>Actualizad la respuesta esperada</span> <time datetime="PT1026S">17:06</time></a>
-<a href="../UT3_Colab.mp4#t=1047.840" data-ms="1047840" target="_blank" rel="noopener"><b>43</b> <span>Volved a calcular las medidas</span> <time datetime="PT1048S">17:28</time></a>
-<a href="../UT3_Colab.mp4#t=1075.399" data-ms="1075399" target="_blank" rel="noopener"><b>44</b> <span>¿Por qué antes hablábamos del 50 %?</span> <time datetime="PT1075S">17:55</time></a>
-<a href="../UT3_Colab.mp4#t=1100.824" data-ms="1100824" target="_blank" rel="noopener"><b>45</b> <span>Leed las barras de Calidad</span> <time datetime="PT1101S">18:21</time></a>
-</details>
-<details><summary>Reto de Potes y entrega · Celdas 46–51</summary>
-<a href="../UT3_Colab.mp4#t=1124.851" data-ms="1124851" target="_blank" rel="noopener"><b>46</b> <span>Nuevo aviso desde Potes</span> <time datetime="PT1125S">18:45</time></a>
-<a href="../UT3_Colab.mp4#t=1150.484" data-ms="1150484" target="_blank" rel="noopener"><b>47</b> <span>Probad los tres estados del formulario</span> <time datetime="PT1150S">19:10</time></a>
-<a href="../UT3_Colab.mp4#t=1185.496" data-ms="1185496" target="_blank" rel="noopener"><b>48</b> <span>¿Cuánto duró el desfase?</span> <time datetime="PT1185S">19:45</time></a>
-<a href="../UT3_Colab.mp4#t=1216.463" data-ms="1216463" target="_blank" rel="noopener"><b>49</b> <span>Comprobación de cierre</span> <time datetime="PT1216S">20:16</time></a>
-<a href="../UT3_Colab.mp4#t=1243.904" data-ms="1243904" target="_blank" rel="noopener"><b>50</b> <span>Exportad las evidencias</span> <time datetime="PT1244S">20:44</time></a>
-<a href="../UT3_Colab.mp4#t=1272.379" data-ms="1272379" target="_blank" rel="noopener"><b>51</b> <span>Devolved la llamada a Laredo</span> <time datetime="PT1272S">21:12</time></a>
-</details>
-</section>
-<script src="../../javascripts/indice-colab.js"></script>
-
-[Transcripción con los tiempos de las 51 celdas](UT3_Colab.txt) · [Descargar el vídeo](UT3_Colab.mp4){ download="UT3_Colab.mp4" }
+    [Ir directamente a la práctica de Google Colab · Celdas 1–51](#practica-colab)
 
 ## Vídeo introductorio
 
@@ -511,7 +409,130 @@ Quitad ahora el filtro de hotel y utilizad las preguntas originales de `CASOS`. 
 
     Conviene separar dos conclusiones en el parte. **Integridad** indica si podemos relacionar cada resultado con la versión vigente. **Relevancia** indica si esa versión ayuda a responder a la pregunta. Una prueba no sustituye a la otra.
 
+## Ahora os toca practicar en Google Colab { #practica-colab }
+
+!!! example "Comprobad si el buscador ya refleja la corrección de Laredo · Celdas 1–51"
+    Continuad la [reunión de Calidad de la UT2](../ut2/retrieval.md). Investigaréis por qué dos inventarios con 24 fichas ocultan tres diferencias. Después compararéis el coste de reparar y reconstruir, y pondréis a prueba una ficha con el texto correcto y el vector antiguo.
+
+**1. Abrid el cuaderno y guardad una copia**
+
+[Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut3/UT3_Integridad_vectorial.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT3_Integridad_vectorial.ipynb){ .md-button download="UT3_Integridad_vectorial.ipynb" }
+
+Guardad una copia en Drive y ejecutad las celdas en orden. El cuaderno incluye las 24 opiniones originales. Basta una sesión de CPU con Internet. Usaréis Qdrant en memoria y una tabla como fuente, sin necesidad de Docker ni de la entrega anterior. Al terminar, descargad el CSV del parte.
+
+**2. Seguid la explicación y ejecutad las celdas 1–51 en orden.** Podéis repetir cualquier explicación desde el índice. Antes de ejecutar cada bloque, intentad anticipar el resultado.
+
+### Vídeo del cuaderno de Google Colab
+
+**Integridad y recuperación del índice vectorial · 21:53**. Retomad la llamada de Laredo. En **06:12** abriréis la incidencia (celda 16), en **10:16** prepararéis la reparación y en **18:45** empieza el reto de Potes.
+
+<video controls playsinline preload="none" poster="../UT3_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT3. Integridad y recuperación del índice vectorial, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT3_Colab.mp4" type="video/mp4">
+  <a href="../UT3_Colab.mp4">Abrir el vídeo del cuaderno</a>
+</video>
+
+<section class="indice-colab" aria-label="Índice de las 51 celdas del vídeo">
+<style>
+.md-typeset .indice-colab{max-width:960px;margin:.45rem 0 1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:.5rem;padding:.7rem;font-size:.74rem}
+.indice-colab header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.indice-colab header strong{font-size:.87rem}
+.indice-colab input{max-width:100%;width:11rem;padding:.4rem .55rem;border-radius:.28rem;border:1px solid var(--md-default-fg-color--lighter);background:var(--md-default-bg-color);color:var(--md-default-fg-color);font:inherit}
+.indice-colab [hidden]{display:none!important}
+.indice-colab output:not(:empty){display:block;font-weight:600;margin:.35rem 0}
+.md-typeset .indice-colab details{margin:.4rem 0 0;padding:0;border:1px solid var(--md-default-fg-color--lightest);box-shadow:none;overflow:hidden;font-size:inherit}
+.md-typeset .indice-colab summary{margin:0!important;padding:.54rem 1.65rem .54rem .5rem;background:var(--md-default-fg-color--lightest);cursor:pointer}
+.md-typeset .indice-colab summary:before{display:none}
+.md-typeset .indice-colab a{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:.48rem;padding:.46rem .4rem;line-height:1.35;border-top:1px solid var(--md-default-fg-color--lightest);color:var(--md-default-fg-color)}
+.indice-colab a b,.indice-colab time{font-variant-numeric:tabular-nums;font-weight:650}
+.indice-colab a b{text-align:center;background:#126e70;color:white;border-radius:.22rem;padding:.12rem 0}
+.md-typeset .indice-colab a:is(:hover,:focus-visible,[aria-current]){background:rgba(25,150,145,.14);box-shadow:inset 3px 0 #199691}
+.indice-colab :focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:-2px}
+</style>
+<header><strong>Índice del vídeo · 51 celdas</strong><label hidden><input type="search" aria-label="Buscar por número o título de celda" placeholder="Número o título de celda"></label></header>
+<p>Seleccionad una celda para reproducir su explicación en el vídeo de arriba.</p>
+<output aria-live="polite"></output>
+<details open><summary>El turno de Laredo · Celdas 1–14</summary>
+<a href="../UT3_Colab.mp4#t=0.000" data-ms="0" target="_blank" rel="noopener"><b>01</b> <span>¿Podemos confiar en el buscador?</span> <time datetime="PT0S">00:00</time></a>
+<a href="../UT3_Colab.mp4#t=26.869" data-ms="26869" target="_blank" rel="noopener"><b>02</b> <span>Vuestra primera sospecha</span> <time datetime="PT27S">00:27</time></a>
+<a href="../UT3_Colab.mp4#t=48.688" data-ms="48688" target="_blank" rel="noopener"><b>03</b> <span>Preparad el turno en parejas</span> <time datetime="PT49S">00:49</time></a>
+<a href="../UT3_Colab.mp4#t=73.076" data-ms="73076" target="_blank" rel="noopener"><b>04</b> <span>Instalad las bibliotecas</span> <time datetime="PT73S">01:13</time></a>
+<a href="../UT3_Colab.mp4#t=94.633" data-ms="94633" target="_blank" rel="noopener"><b>05</b> <span>Las herramientas del turno</span> <time datetime="PT95S">01:35</time></a>
+<a href="../UT3_Colab.mp4#t=118.320" data-ms="118320" target="_blank" rel="noopener"><b>06</b> <span>Volved a leer las fichas</span> <time datetime="PT118S">01:58</time></a>
+<a href="../UT3_Colab.mp4#t=141.079" data-ms="141079" target="_blank" rel="noopener"><b>07</b> <span>El archivo de las ocho</span> <time datetime="PT141S">02:21</time></a>
+<a href="../UT3_Colab.mp4#t=164.568" data-ms="164568" target="_blank" rel="noopener"><b>08</b> <span>¿Por qué repetir el modelo?</span> <time datetime="PT165S">02:45</time></a>
+<a href="../UT3_Colab.mp4#t=185.300" data-ms="185300" target="_blank" rel="noopener"><b>09</b> <span>Cargad el modelo multilingüe</span> <time datetime="PT185S">03:05</time></a>
+<a href="../UT3_Colab.mp4#t=210.209" data-ms="210209" target="_blank" rel="noopener"><b>10</b> <span>Dos representaciones de una frase</span> <time datetime="PT210S">03:30</time></a>
+<a href="../UT3_Colab.mp4#t=235.694" data-ms="235694" target="_blank" rel="noopener"><b>11</b> <span>Preparamos los puntos</span> <time datetime="PT236S">03:56</time></a>
+<a href="../UT3_Colab.mp4#t=265.769" data-ms="265769" target="_blank" rel="noopener"><b>12</b> <span>La consulta de referencia</span> <time datetime="PT266S">04:26</time></a>
+<a href="../UT3_Colab.mp4#t=284.251" data-ms="284251" target="_blank" rel="noopener"><b>13</b> <span>Organizamos las colecciones</span> <time datetime="PT284S">04:44</time></a>
+<a href="../UT3_Colab.mp4#t=313.946" data-ms="313946" target="_blank" rel="noopener"><b>14</b> <span>Repetimos la búsqueda de la UT2</span> <time datetime="PT314S">05:14</time></a>
+</details>
+<details><summary>Diagnóstico de la incidencia · Celdas 15–25</summary>
+<a href="../UT3_Colab.mp4#t=343.640" data-ms="343640" target="_blank" rel="noopener"><b>15</b> <span>La llamada de recepción</span> <time datetime="PT344S">05:44</time></a>
+<a href="../UT3_Colab.mp4#t=372.330" data-ms="372330" target="_blank" rel="noopener"><b>16</b> <span>Abrid la incidencia una sola vez</span> <time datetime="PT372S">06:12</time></a>
+<a href="../UT3_Colab.mp4#t=399.489" data-ms="399489" target="_blank" rel="noopener"><b>17</b> <span>Leed el inventario por filas</span> <time datetime="PT399S">06:39</time></a>
+<a href="../UT3_Colab.mp4#t=418.489" data-ms="418489" target="_blank" rel="noopener"><b>18</b> <span>Los dos inventarios</span> <time datetime="PT418S">06:58</time></a>
+<a href="../UT3_Colab.mp4#t=444.253" data-ms="444253" target="_blank" rel="noopener"><b>19</b> <span>Escribid vuestro diagnóstico</span> <time datetime="PT444S">07:24</time></a>
+<a href="../UT3_Colab.mp4#t=464.542" data-ms="464542" target="_blank" rel="noopener"><b>20</b> <span>De los huecos a los conjuntos</span> <time datetime="PT465S">07:45</time></a>
+<a href="../UT3_Colab.mp4#t=487.486" data-ms="487486" target="_blank" rel="noopener"><b>21</b> <span>Revelad las diferencias</span> <time datetime="PT487S">08:07</time></a>
+<a href="../UT3_Colab.mp4#t=514.889" data-ms="514889" target="_blank" rel="noopener"><b>22</b> <span>Un punto sin documento</span> <time datetime="PT515S">08:35</time></a>
+<a href="../UT3_Colab.mp4#t=537.086" data-ms="537086" target="_blank" rel="noopener"><b>23</b> <span>Una diferencia de un solo carácter</span> <time datetime="PT537S">08:57</time></a>
+<a href="../UT3_Colab.mp4#t=563.005" data-ms="563005" target="_blank" rel="noopener"><b>24</b> <span>¿Qué versión es válida?</span> <time datetime="PT563S">09:23</time></a>
+<a href="../UT3_Colab.mp4#t=588.294" data-ms="588294" target="_blank" rel="noopener"><b>25</b> <span>Fotografía del fallo</span> <time datetime="PT588S">09:48</time></a>
+</details>
+<details><summary>Reparación y reconstrucción · Celdas 26–33</summary>
+<a href="../UT3_Colab.mp4#t=616.140" data-ms="616140" target="_blank" rel="noopener"><b>26</b> <span>Antes de retirar el punto 99</span> <time datetime="PT616S">10:16</time></a>
+<a href="../UT3_Colab.mp4#t=639.615" data-ms="639615" target="_blank" rel="noopener"><b>27</b> <span>Comprobad el punto de partida</span> <time datetime="PT640S">10:40</time></a>
+<a href="../UT3_Colab.mp4#t=665.586" data-ms="665586" target="_blank" rel="noopener"><b>28</b> <span>¿Qué pasará la segunda vez?</span> <time datetime="PT666S">11:06</time></a>
+<a href="../UT3_Colab.mp4#t=694.232" data-ms="694232" target="_blank" rel="noopener"><b>29</b> <span>Reparad y repetid</span> <time datetime="PT694S">11:34</time></a>
+<a href="../UT3_Colab.mp4#t=724.632" data-ms="724632" target="_blank" rel="noopener"><b>30</b> <span>Otra vía para recuperar la búsqueda</span> <time datetime="PT725S">12:05</time></a>
+<a href="../UT3_Colab.mp4#t=748.407" data-ms="748407" target="_blank" rel="noopener"><b>31</b> <span>Reconstruid en otro destino</span> <time datetime="PT748S">12:28</time></a>
+<a href="../UT3_Colab.mp4#t=776.575" data-ms="776575" target="_blank" rel="noopener"><b>32</b> <span>¿Doce veces más tiempo?</span> <time datetime="PT777S">12:57</time></a>
+<a href="../UT3_Colab.mp4#t=800.569" data-ms="800569" target="_blank" rel="noopener"><b>33</b> <span>Comparad los dos gráficos</span> <time datetime="PT801S">13:21</time></a>
+</details>
+<details><summary>Comprobación de los vectores · Celdas 34–39</summary>
+<a href="../UT3_Colab.mp4#t=826.620" data-ms="826620" target="_blank" rel="noopener"><b>34</b> <span>Lo que aún no hemos comprobado</span> <time datetime="PT827S">13:47</time></a>
+<a href="../UT3_Colab.mp4#t=850.097" data-ms="850097" target="_blank" rel="noopener"><b>35</b> <span>Una referencia numérica por ID</span> <time datetime="PT850S">14:10</time></a>
+<a href="../UT3_Colab.mp4#t=881.022" data-ms="881022" target="_blank" rel="noopener"><b>36</b> <span>Preparad una prueba que deba fallar</span> <time datetime="PT881S">14:41</time></a>
+<a href="../UT3_Colab.mp4#t=903.110" data-ms="903110" target="_blank" rel="noopener"><b>37</b> <span>La trampa del vector antiguo</span> <time datetime="PT903S">15:03</time></a>
+<a href="../UT3_Colab.mp4#t=930.735" data-ms="930735" target="_blank" rel="noopener"><b>38</b> <span>¿Qué hay que reenviar?</span> <time datetime="PT931S">15:31</time></a>
+<a href="../UT3_Colab.mp4#t=949.960" data-ms="949960" target="_blank" rel="noopener"><b>39</b> <span>Recuperad la copia de prueba</span> <time datetime="PT950S">15:50</time></a>
+</details>
+<details><summary>Evaluación de la búsqueda · Celdas 40–45</summary>
+<a href="../UT3_Colab.mp4#t=975.367" data-ms="975367" target="_blank" rel="noopener"><b>40</b> <span>Lo que importa en recepción</span> <time datetime="PT975S">16:15</time></a>
+<a href="../UT3_Colab.mp4#t=996.493" data-ms="996493" target="_blank" rel="noopener"><b>41</b> <span>Comparad el antes y el después</span> <time datetime="PT996S">16:36</time></a>
+<a href="../UT3_Colab.mp4#t=1026.243" data-ms="1026243" target="_blank" rel="noopener"><b>42</b> <span>Actualizad la respuesta esperada</span> <time datetime="PT1026S">17:06</time></a>
+<a href="../UT3_Colab.mp4#t=1047.840" data-ms="1047840" target="_blank" rel="noopener"><b>43</b> <span>Volved a calcular las medidas</span> <time datetime="PT1048S">17:28</time></a>
+<a href="../UT3_Colab.mp4#t=1075.399" data-ms="1075399" target="_blank" rel="noopener"><b>44</b> <span>¿Por qué antes hablábamos del 50 %?</span> <time datetime="PT1075S">17:55</time></a>
+<a href="../UT3_Colab.mp4#t=1100.824" data-ms="1100824" target="_blank" rel="noopener"><b>45</b> <span>Leed las barras de Calidad</span> <time datetime="PT1101S">18:21</time></a>
+</details>
+<details><summary>Reto de Potes y entrega · Celdas 46–51</summary>
+<a href="../UT3_Colab.mp4#t=1124.851" data-ms="1124851" target="_blank" rel="noopener"><b>46</b> <span>Nuevo aviso desde Potes</span> <time datetime="PT1125S">18:45</time></a>
+<a href="../UT3_Colab.mp4#t=1150.484" data-ms="1150484" target="_blank" rel="noopener"><b>47</b> <span>Probad los tres estados del formulario</span> <time datetime="PT1150S">19:10</time></a>
+<a href="../UT3_Colab.mp4#t=1185.496" data-ms="1185496" target="_blank" rel="noopener"><b>48</b> <span>¿Cuánto duró el desfase?</span> <time datetime="PT1185S">19:45</time></a>
+<a href="../UT3_Colab.mp4#t=1216.463" data-ms="1216463" target="_blank" rel="noopener"><b>49</b> <span>Comprobación de cierre</span> <time datetime="PT1216S">20:16</time></a>
+<a href="../UT3_Colab.mp4#t=1243.904" data-ms="1243904" target="_blank" rel="noopener"><b>50</b> <span>Exportad las evidencias</span> <time datetime="PT1244S">20:44</time></a>
+<a href="../UT3_Colab.mp4#t=1272.379" data-ms="1272379" target="_blank" rel="noopener"><b>51</b> <span>Devolved la llamada a Laredo</span> <time datetime="PT1272S">21:12</time></a>
+</details>
+</section>
+<script src="../../javascripts/indice-colab.js"></script>
+
+[Transcripción con los tiempos de las 51 celdas](UT3_Colab.txt) · [Descargar el vídeo](UT3_Colab.mp4){ download="UT3_Colab.mp4" }
+
+**3. Experimentad por vuestra cuenta**
+
+Antes de ejecutar la celda 37, predecid qué pasará si la ficha muestra el texto corregido y conserva el vector antiguo. Comparad la prueba con el resultado de la celda 39. Guardad una evidencia del fallo y otra de la recuperación.
+
+### Autoevaluación
+
+Los dos inventarios tienen 24 fichas y la recepción ya ve el texto correcto. ¿Podéis cerrar la incidencia?
+
+??? success "Comprobad vuestra respuesta"
+    Todavía hay que comparar los ID y los textos con la fuente vigente. Para la ficha corregida, generad el vector de referencia con el mismo modelo y comparadlo con el almacenado, teniendo en cuenta la tolerancia numérica. Repetid la búsqueda y comprobad si la respuesta refleja el aviso sobre el aparcamiento.
+
 ## Laboratorio guiado
+
+A partir de aquí trabajaréis en el laboratorio con Docker. Este entorno es independiente de la sesión de Colab.
 
 !!! tip "Ampliación optativa de la UT3 · Grupo hotelero"
     [Abrir la práctica, el vídeo y el cuaderno](https://iesataulfoargentasor.github.io/bda-laboratorios/integridad-vectorial/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
