@@ -87,11 +87,11 @@ Tenemos el hotel, la fecha y el texto de cada opinión. **¿En qué campo mirar�
 
 ## Vídeo del cuaderno de Google Colab
 
-**Buscador hotelero · 21:57**. La reproducción comienza en **02:09** (celda 6), donde compararéis la búsqueda literal con los embeddings. Si es vuestra primera sesión, retroceded a **00:00** para preparar Colab.
+**Buscador hotelero · 21:57**. El vídeo empieza en **02:09** (celda 6) y se pausa en **07:55**, antes de pasar a Qdrant. Compararéis la búsqueda literal con los embeddings. Si es vuestra primera sesión, retroceded a **00:00** para preparar Colab.
 
 <video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
-  <source src="../UT2_Colab.mp4#t=128.515" type="video/mp4">
-  <a href="../UT2_Colab.mp4#t=128.515">Abrir el vídeo del cuaderno</a>
+  <source src="../UT2_Colab.mp4#t=128.515,474.640" type="video/mp4">
+  <a href="../UT2_Colab.mp4#t=128.515,474.640">Abrir el vídeo del cuaderno</a>
 </video>
 
 [Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
