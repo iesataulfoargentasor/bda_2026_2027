@@ -77,107 +77,9 @@ Levanta la vista. «Me alegro por la familia, pero yo quería saber **quién tuv
 Son dos preguntas distintas. Para responder a la primera basta con revisar lo que hay sobre la mesa. Para la segunda necesitamos saber qué se ha quedado en el archivo.
 
 !!! tip "El encargo de vuestro turno"
-    Vais a elegir reseñas, comparar dos maneras de buscarlas y preparar una recomendación para Calidad. Podéis hacer todo el recorrido con las fichas de esta página antes de [comprobarlo en el laboratorio](#comprobadlo-en-el-laboratorio).
+    Vais a elegir reseñas, comparar dos maneras de buscarlas y preparar una recomendación para Calidad.
 
-!!! tip "Taller en Google Colab · ¿Qué tres reseñas llevaríais a la reunión de Calidad?"
-    En **2.12** compararéis la búsqueda literal y la semántica. Cambiad la pregunta, el hotel y el número de plazas de lectura. Guardad los resultados en un CSV y justificad vuestra recomendación a Calidad.
-
-    [Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT2_Buscador_hotelero.ipynb){ .md-button download="UT2_Buscador_hotelero.ipynb" }
-
-    Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
-
-## Vídeo del cuaderno de Google Colab
-
-**Buscador hotelero · 21:57**. La reproducción comienza en **14:17** (celda 35). Mediréis la precisión y la cobertura del buscador. El formulario de consultas empieza en **19:04**.
-
-<video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
-  <source src="../UT2_Colab.mp4#t=856.583" type="video/mp4">
-  <a href="../UT2_Colab.mp4#t=856.583">Abrir el vídeo del cuaderno</a>
-</video>
-
-<section class="indice-colab" aria-label="Índice de las 51 celdas del vídeo">
-<style>
-.md-typeset .indice-colab{max-width:960px;margin:.45rem 0 1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:.5rem;padding:.7rem;font-size:.74rem}
-.indice-colab header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
-.indice-colab header strong{font-size:.87rem}
-.indice-colab input{max-width:100%;width:11rem;padding:.4rem .55rem;border-radius:.28rem;border:1px solid var(--md-default-fg-color--lighter);background:var(--md-default-bg-color);color:var(--md-default-fg-color);font:inherit}
-.indice-colab [hidden]{display:none!important}
-.indice-colab output:not(:empty){display:block;font-weight:600;margin:.35rem 0}
-.md-typeset .indice-colab details{margin:.4rem 0 0;padding:0;border:1px solid var(--md-default-fg-color--lightest);box-shadow:none;overflow:hidden;font-size:inherit}
-.md-typeset .indice-colab summary{margin:0!important;padding:.54rem 1.65rem .54rem .5rem;background:var(--md-default-fg-color--lightest);cursor:pointer}
-.md-typeset .indice-colab summary:before{display:none}
-.md-typeset .indice-colab a{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:.48rem;padding:.46rem .4rem;line-height:1.35;border-top:1px solid var(--md-default-fg-color--lightest);color:var(--md-default-fg-color)}
-.indice-colab a b,.indice-colab time{font-variant-numeric:tabular-nums;font-weight:650}
-.indice-colab a b{text-align:center;background:#126e70;color:white;border-radius:.22rem;padding:.12rem 0}
-.md-typeset .indice-colab a:is(:hover,:focus-visible,[aria-current]){background:rgba(25,150,145,.14);box-shadow:inset 3px 0 #199691}
-.indice-colab :focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:-2px}
-</style>
-<header><strong>Índice del vídeo · 51 celdas</strong><label hidden><input type="search" aria-label="Buscar por número o título de celda" placeholder="Número o título de celda"></label></header>
-<p>Seleccionad una celda para reproducir su explicación en el vídeo de arriba.</p>
-<output aria-live="polite"></output>
-<details><summary>2.10 · Preparación y embeddings · Celdas 1–19</summary>
-<a href="../UT2_Colab.mp4#t=0.000,474.640" data-ms="0" target="_blank" rel="noopener"><b>01</b> <span>Diez minutos para elegir tres reseñas</span> <time datetime="PT0S">00:00</time></a>
-<a href="../UT2_Colab.mp4#t=26.069,474.640" data-ms="26069" target="_blank" rel="noopener"><b>02</b> <span>Vuestra primera hipótesis</span> <time datetime="PT26S">00:26</time></a>
-<a href="../UT2_Colab.mp4#t=47.219,474.640" data-ms="47219" target="_blank" rel="noopener"><b>03</b> <span>Una copia para cada pareja</span> <time datetime="PT47S">00:47</time></a>
-<a href="../UT2_Colab.mp4#t=72.592,474.640" data-ms="72592" target="_blank" rel="noopener"><b>04</b> <span>Instalar las herramientas</span> <time datetime="PT73S">01:13</time></a>
-<a href="../UT2_Colab.mp4#t=100.428,474.640" data-ms="100428" target="_blank" rel="noopener"><b>05</b> <span>¿Está todo preparado?</span> <time datetime="PT100S">01:40</time></a>
-<a href="../UT2_Colab.mp4#t=128.515,474.640" data-ms="128515" target="_blank" rel="noopener"><b>06</b> <span>Primero, solo seis opiniones</span> <time datetime="PT129S">02:09</time></a>
-<a href="../UT2_Colab.mp4#t=146.256,474.640" data-ms="146256" target="_blank" rel="noopener"><b>07</b> <span>Del listado a la tabla</span> <time datetime="PT146S">02:26</time></a>
-<a href="../UT2_Colab.mp4#t=171.302,474.640" data-ms="171302" target="_blank" rel="noopener"><b>08</b> <span>¿Ruido equivale a mal descanso?</span> <time datetime="PT171S">02:51</time></a>
-<a href="../UT2_Colab.mp4#t=196.996,474.640" data-ms="196996" target="_blank" rel="noopener"><b>09</b> <span>Lo que encuentra una palabra</span> <time datetime="PT197S">03:17</time></a>
-<a href="../UT2_Colab.mp4#t=226.426,474.640" data-ms="226426" target="_blank" rel="noopener"><b>10</b> <span>Cuando las palabras cambian</span> <time datetime="PT226S">03:46</time></a>
-<a href="../UT2_Colab.mp4#t=248.393,474.640" data-ms="248393" target="_blank" rel="noopener"><b>11</b> <span>El ángulo entre dos flechas</span> <time datetime="PT248S">04:08</time></a>
-<a href="../UT2_Colab.mp4#t=277.318,474.640" data-ms="277318" target="_blank" rel="noopener"><b>12</b> <span>Cómo leer el coseno</span> <time datetime="PT277S">04:37</time></a>
-<a href="../UT2_Colab.mp4#t=299.746,474.640" data-ms="299746" target="_blank" rel="noopener"><b>13</b> <span>Del ejemplo al modelo real</span> <time datetime="PT300S">05:00</time></a>
-<a href="../UT2_Colab.mp4#t=330.238,474.640" data-ms="330238" target="_blank" rel="noopener"><b>14</b> <span>Una fila, una reseña</span> <time datetime="PT330S">05:30</time></a>
-<a href="../UT2_Colab.mp4#t=357.532,474.640" data-ms="357532" target="_blank" rel="noopener"><b>15</b> <span>Nuestra primera clasificación</span> <time datetime="PT358S">05:58</time></a>
-<a href="../UT2_Colab.mp4#t=389.806,474.640" data-ms="389806" target="_blank" rel="noopener"><b>16</b> <span>Cambiad una sola cosa</span> <time datetime="PT390S">06:30</time></a>
-<a href="../UT2_Colab.mp4#t=407.817,474.640" data-ms="407817" target="_blank" rel="noopener"><b>17</b> <span>Dos preguntas frente a frente</span> <time datetime="PT408S">06:48</time></a>
-<a href="../UT2_Colab.mp4#t=433.948,474.640" data-ms="433948" target="_blank" rel="noopener"><b>18</b> <span>Una decisión con evidencia</span> <time datetime="PT434S">07:14</time></a>
-<a href="../UT2_Colab.mp4#t=449.082,474.640" data-ms="449082" target="_blank" rel="noopener"><b>19</b> <span>Ahora preguntáis vosotros</span> <time datetime="PT449S">07:29</time></a>
-</details>
-<details><summary>2.11 · Almacenamiento en Qdrant · Celdas 20–34</summary>
-<a href="../UT2_Colab.mp4#t=474.691,856.535" data-ms="474691" target="_blank" rel="noopener"><b>20</b> <span>Del ensayo a la colección</span> <time datetime="PT475S">07:55</time></a>
-<a href="../UT2_Colab.mp4#t=500.878,856.535" data-ms="500878" target="_blank" rel="noopener"><b>21</b> <span>Volvemos a las 24 reseñas</span> <time datetime="PT501S">08:21</time></a>
-<a href="../UT2_Colab.mp4#t=527.942,856.535" data-ms="527942" target="_blank" rel="noopener"><b>22</b> <span>¿Cuánto ocupa un vector?</span> <time datetime="PT528S">08:48</time></a>
-<a href="../UT2_Colab.mp4#t=554.548,856.535" data-ms="554548" target="_blank" rel="noopener"><b>23</b> <span>Creamos una colección vacía</span> <time datetime="PT555S">09:15</time></a>
-<a href="../UT2_Colab.mp4#t=583.748,856.535" data-ms="583748" target="_blank" rel="noopener"><b>24</b> <span>Una fila y su vector, juntos</span> <time datetime="PT584S">09:44</time></a>
-<a href="../UT2_Colab.mp4#t=613.283,856.535" data-ms="613283" target="_blank" rel="noopener"><b>25</b> <span>Pedir una ficha por su número</span> <time datetime="PT613S">10:13</time></a>
-<a href="../UT2_Colab.mp4#t=630.418,856.535" data-ms="630418" target="_blank" rel="noopener"><b>26</b> <span>Leemos el punto completo</span> <time datetime="PT630S">10:30</time></a>
-<a href="../UT2_Colab.mp4#t=655.111,856.535" data-ms="655111" target="_blank" rel="noopener"><b>27</b> <span>Antes de volver a escribir</span> <time datetime="PT655S">10:55</time></a>
-<a href="../UT2_Colab.mp4#t=672.980,856.535" data-ms="672980" target="_blank" rel="noopener"><b>28</b> <span>La segunda escritura</span> <time datetime="PT673S">11:13</time></a>
-<a href="../UT2_Colab.mp4#t=705.412,856.535" data-ms="705412" target="_blank" rel="noopener"><b>29</b> <span>Un número único en toda la cadena</span> <time datetime="PT705S">11:45</time></a>
-<a href="../UT2_Colab.mp4#t=728.949,856.535" data-ms="728949" target="_blank" rel="noopener"><b>30</b> <span>Buscar sin conocer el ID</span> <time datetime="PT729S">12:09</time></a>
-<a href="../UT2_Colab.mp4#t=761.034,856.535" data-ms="761034" target="_blank" rel="noopener"><b>31</b> <span>Dos caminos para la misma pregunta</span> <time datetime="PT761S">12:41</time></a>
-<a href="../UT2_Colab.mp4#t=782.005,856.535" data-ms="782005" target="_blank" rel="noopener"><b>32</b> <span>Contrastamos con NumPy</span> <time datetime="PT782S">13:02</time></a>
-<a href="../UT2_Colab.mp4#t=811.412,856.535" data-ms="811412" target="_blank" rel="noopener"><b>33</b> <span>Cambio de planes en recepción</span> <time datetime="PT811S">13:31</time></a>
-<a href="../UT2_Colab.mp4#t=830.269,856.535" data-ms="830269" target="_blank" rel="noopener"><b>34</b> <span>¿Filtrar antes o después?</span> <time datetime="PT830S">13:50</time></a>
-</details>
-<details open><summary>2.12 · Recuperación y evaluación · Celdas 35–45</summary>
-<a href="../UT2_Colab.mp4#t=856.583" data-ms="856583" target="_blank" rel="noopener"><b>35</b> <span>¿Qué considera útil el hotel?</span> <time datetime="PT857S">14:17</time></a>
-<a href="../UT2_Colab.mp4#t=881.908" data-ms="881908" target="_blank" rel="noopener"><b>36</b> <span>Leemos el archivo completo</span> <time datetime="PT882S">14:42</time></a>
-<a href="../UT2_Colab.mp4#t=907.217" data-ms="907217" target="_blank" rel="noopener"><b>37</b> <span>Acordad el criterio</span> <time datetime="PT907S">15:07</time></a>
-<a href="../UT2_Colab.mp4#t=926.102" data-ms="926102" target="_blank" rel="noopener"><b>38</b> <span>Construimos la referencia</span> <time datetime="PT926S">15:26</time></a>
-<a href="../UT2_Colab.mp4#t=952.220" data-ms="952220" target="_blank" rel="noopener"><b>39</b> <span>Dos preguntas sobre los mismos aciertos</span> <time datetime="PT952S">15:52</time></a>
-<a href="../UT2_Colab.mp4#t=979.055" data-ms="979055" target="_blank" rel="noopener"><b>40</b> <span>Leemos la función de evaluación</span> <time datetime="PT979S">16:19</time></a>
-<a href="../UT2_Colab.mp4#t=1008.934" data-ms="1008934" target="_blank" rel="noopener"><b>41</b> <span>Interpretad los porcentajes</span> <time datetime="PT1009S">16:49</time></a>
-<a href="../UT2_Colab.mp4#t=1031.521" data-ms="1031521" target="_blank" rel="noopener"><b>42</b> <span>Seis búsquedas en una tabla</span> <time datetime="PT1032S">17:12</time></a>
-<a href="../UT2_Colab.mp4#t=1065.569" data-ms="1065569" target="_blank" rel="noopener"><b>43</b> <span>El precio era razonable</span> <time datetime="PT1066S">17:46</time></a>
-<a href="../UT2_Colab.mp4#t=1088.910" data-ms="1088910" target="_blank" rel="noopener"><b>44</b> <span>¿Cuántas plazas necesitamos?</span> <time datetime="PT1089S">18:09</time></a>
-<a href="../UT2_Colab.mp4#t=1120.579" data-ms="1120579" target="_blank" rel="noopener"><b>45</b> <span>Elegid la consulta para la reunión</span> <time datetime="PT1121S">18:41</time></a>
-</details>
-<details><summary>Laboratorio de consultas y entrega · Celdas 46–51</summary>
-<a href="../UT2_Colab.mp4#t=1143.565" data-ms="1143565" target="_blank" rel="noopener"><b>46</b> <span>El laboratorio de consultas</span> <time datetime="PT1144S">19:04</time></a>
-<a href="../UT2_Colab.mp4#t=1179.177" data-ms="1179177" target="_blank" rel="noopener"><b>47</b> <span>No perdáis el ensayo anterior</span> <time datetime="PT1179S">19:39</time></a>
-<a href="../UT2_Colab.mp4#t=1198.658" data-ms="1198658" target="_blank" rel="noopener"><b>48</b> <span>Guardamos el parte de Calidad</span> <time datetime="PT1199S">19:59</time></a>
-<a href="../UT2_Colab.mp4#t=1228.074" data-ms="1228074" target="_blank" rel="noopener"><b>49</b> <span>Dos comprobaciones distintas</span> <time datetime="PT1228S">20:28</time></a>
-<a href="../UT2_Colab.mp4#t=1249.326" data-ms="1249326" target="_blank" rel="noopener"><b>50</b> <span>Las pruebas automáticas</span> <time datetime="PT1249S">20:49</time></a>
-<a href="../UT2_Colab.mp4#t=1279.320" data-ms="1279320" target="_blank" rel="noopener"><b>51</b> <span>Devolved la llamada a Laredo</span> <time datetime="PT1279S">21:19</time></a>
-</details>
-</section>
-<script src="../../javascripts/indice-colab.js"></script>
-
-[Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
+    [Ir directamente a la práctica de Google Colab · Celdas 35–51](#practica-colab)
 
 ## Vídeo introductorio
 
@@ -584,7 +486,126 @@ Comparad cada lista con las tres plazas de las fichas. Para cada método, calcul
 
     El buscador literal sigue siendo útil si la responsable quiere encontrar exactamente quién escribió «limpieza». En ese nuevo encargo tendríamos que revisar la regla de relevancia.
 
+## Ahora os toca practicar en Google Colab { #practica-colab }
+
+!!! example "Elegid qué tres reseñas llevar a Calidad · Celdas 35–51"
+    En **2.12** compararéis la búsqueda literal y la semántica. Cambiad la pregunta, el hotel y el número de plazas de lectura. Guardad los resultados en un CSV y justificad vuestra recomendación a Calidad.
+
+**1. Retomad vuestra copia de la UT2**
+
+[Abrir en Colab](https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb){ .md-button .md-button--primary target="_blank" rel="noopener" } [Descargar el cuaderno](UT2_Buscador_hotelero.ipynb){ .md-button download="UT2_Buscador_hotelero.ipynb" }
+
+Si ya tenéis una copia en Drive, abridla desde allí. El botón abre el original. Usad CPU con Internet y Qdrant en memoria, sin Docker.
+
+**2. Seguid la explicación y ejecutad las celdas 35–51 en orden.** Podéis repetir cualquier explicación desde el índice. Si acabáis de iniciar una sesión, ejecutad también las celdas anteriores para recuperar los datos en memoria.
+
+### Vídeo del cuaderno de Google Colab
+
+**Buscador hotelero · 21:57**. La reproducción comienza en **14:17** (celda 35). Mediréis la precisión y la cobertura del buscador. El formulario de consultas empieza en **19:04**.
+
+<video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT2_Colab.mp4#t=856.583" type="video/mp4">
+  <a href="../UT2_Colab.mp4#t=856.583">Abrir el vídeo del cuaderno</a>
+</video>
+
+<section class="indice-colab" aria-label="Índice de las 51 celdas del vídeo">
+<style>
+.md-typeset .indice-colab{max-width:960px;margin:.45rem 0 1rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:.5rem;padding:.7rem;font-size:.74rem}
+.indice-colab header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.indice-colab header strong{font-size:.87rem}
+.indice-colab input{max-width:100%;width:11rem;padding:.4rem .55rem;border-radius:.28rem;border:1px solid var(--md-default-fg-color--lighter);background:var(--md-default-bg-color);color:var(--md-default-fg-color);font:inherit}
+.indice-colab [hidden]{display:none!important}
+.indice-colab output:not(:empty){display:block;font-weight:600;margin:.35rem 0}
+.md-typeset .indice-colab details{margin:.4rem 0 0;padding:0;border:1px solid var(--md-default-fg-color--lightest);box-shadow:none;overflow:hidden;font-size:inherit}
+.md-typeset .indice-colab summary{margin:0!important;padding:.54rem 1.65rem .54rem .5rem;background:var(--md-default-fg-color--lightest);cursor:pointer}
+.md-typeset .indice-colab summary:before{display:none}
+.md-typeset .indice-colab a{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:.48rem;padding:.46rem .4rem;line-height:1.35;border-top:1px solid var(--md-default-fg-color--lightest);color:var(--md-default-fg-color)}
+.indice-colab a b,.indice-colab time{font-variant-numeric:tabular-nums;font-weight:650}
+.indice-colab a b{text-align:center;background:#126e70;color:white;border-radius:.22rem;padding:.12rem 0}
+.md-typeset .indice-colab a:is(:hover,:focus-visible,[aria-current]){background:rgba(25,150,145,.14);box-shadow:inset 3px 0 #199691}
+.indice-colab :focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:-2px}
+</style>
+<header><strong>Índice del vídeo · 51 celdas</strong><label hidden><input type="search" aria-label="Buscar por número o título de celda" placeholder="Número o título de celda"></label></header>
+<p>Seleccionad una celda para reproducir su explicación en el vídeo de arriba.</p>
+<output aria-live="polite"></output>
+<details><summary>2.10 · Preparación y embeddings · Celdas 1–19</summary>
+<a href="../UT2_Colab.mp4#t=0.000,474.640" data-ms="0" target="_blank" rel="noopener"><b>01</b> <span>Diez minutos para elegir tres reseñas</span> <time datetime="PT0S">00:00</time></a>
+<a href="../UT2_Colab.mp4#t=26.069,474.640" data-ms="26069" target="_blank" rel="noopener"><b>02</b> <span>Vuestra primera hipótesis</span> <time datetime="PT26S">00:26</time></a>
+<a href="../UT2_Colab.mp4#t=47.219,474.640" data-ms="47219" target="_blank" rel="noopener"><b>03</b> <span>Una copia para cada pareja</span> <time datetime="PT47S">00:47</time></a>
+<a href="../UT2_Colab.mp4#t=72.592,474.640" data-ms="72592" target="_blank" rel="noopener"><b>04</b> <span>Instalar las herramientas</span> <time datetime="PT73S">01:13</time></a>
+<a href="../UT2_Colab.mp4#t=100.428,474.640" data-ms="100428" target="_blank" rel="noopener"><b>05</b> <span>¿Está todo preparado?</span> <time datetime="PT100S">01:40</time></a>
+<a href="../UT2_Colab.mp4#t=128.515,474.640" data-ms="128515" target="_blank" rel="noopener"><b>06</b> <span>Primero, solo seis opiniones</span> <time datetime="PT129S">02:09</time></a>
+<a href="../UT2_Colab.mp4#t=146.256,474.640" data-ms="146256" target="_blank" rel="noopener"><b>07</b> <span>Del listado a la tabla</span> <time datetime="PT146S">02:26</time></a>
+<a href="../UT2_Colab.mp4#t=171.302,474.640" data-ms="171302" target="_blank" rel="noopener"><b>08</b> <span>¿Ruido equivale a mal descanso?</span> <time datetime="PT171S">02:51</time></a>
+<a href="../UT2_Colab.mp4#t=196.996,474.640" data-ms="196996" target="_blank" rel="noopener"><b>09</b> <span>Lo que encuentra una palabra</span> <time datetime="PT197S">03:17</time></a>
+<a href="../UT2_Colab.mp4#t=226.426,474.640" data-ms="226426" target="_blank" rel="noopener"><b>10</b> <span>Cuando las palabras cambian</span> <time datetime="PT226S">03:46</time></a>
+<a href="../UT2_Colab.mp4#t=248.393,474.640" data-ms="248393" target="_blank" rel="noopener"><b>11</b> <span>El ángulo entre dos flechas</span> <time datetime="PT248S">04:08</time></a>
+<a href="../UT2_Colab.mp4#t=277.318,474.640" data-ms="277318" target="_blank" rel="noopener"><b>12</b> <span>Cómo leer el coseno</span> <time datetime="PT277S">04:37</time></a>
+<a href="../UT2_Colab.mp4#t=299.746,474.640" data-ms="299746" target="_blank" rel="noopener"><b>13</b> <span>Del ejemplo al modelo real</span> <time datetime="PT300S">05:00</time></a>
+<a href="../UT2_Colab.mp4#t=330.238,474.640" data-ms="330238" target="_blank" rel="noopener"><b>14</b> <span>Una fila, una reseña</span> <time datetime="PT330S">05:30</time></a>
+<a href="../UT2_Colab.mp4#t=357.532,474.640" data-ms="357532" target="_blank" rel="noopener"><b>15</b> <span>Nuestra primera clasificación</span> <time datetime="PT358S">05:58</time></a>
+<a href="../UT2_Colab.mp4#t=389.806,474.640" data-ms="389806" target="_blank" rel="noopener"><b>16</b> <span>Cambiad una sola cosa</span> <time datetime="PT390S">06:30</time></a>
+<a href="../UT2_Colab.mp4#t=407.817,474.640" data-ms="407817" target="_blank" rel="noopener"><b>17</b> <span>Dos preguntas frente a frente</span> <time datetime="PT408S">06:48</time></a>
+<a href="../UT2_Colab.mp4#t=433.948,474.640" data-ms="433948" target="_blank" rel="noopener"><b>18</b> <span>Una decisión con evidencia</span> <time datetime="PT434S">07:14</time></a>
+<a href="../UT2_Colab.mp4#t=449.082,474.640" data-ms="449082" target="_blank" rel="noopener"><b>19</b> <span>Ahora preguntáis vosotros</span> <time datetime="PT449S">07:29</time></a>
+</details>
+<details><summary>2.11 · Almacenamiento en Qdrant · Celdas 20–34</summary>
+<a href="../UT2_Colab.mp4#t=474.691,856.535" data-ms="474691" target="_blank" rel="noopener"><b>20</b> <span>Del ensayo a la colección</span> <time datetime="PT475S">07:55</time></a>
+<a href="../UT2_Colab.mp4#t=500.878,856.535" data-ms="500878" target="_blank" rel="noopener"><b>21</b> <span>Volvemos a las 24 reseñas</span> <time datetime="PT501S">08:21</time></a>
+<a href="../UT2_Colab.mp4#t=527.942,856.535" data-ms="527942" target="_blank" rel="noopener"><b>22</b> <span>¿Cuánto ocupa un vector?</span> <time datetime="PT528S">08:48</time></a>
+<a href="../UT2_Colab.mp4#t=554.548,856.535" data-ms="554548" target="_blank" rel="noopener"><b>23</b> <span>Creamos una colección vacía</span> <time datetime="PT555S">09:15</time></a>
+<a href="../UT2_Colab.mp4#t=583.748,856.535" data-ms="583748" target="_blank" rel="noopener"><b>24</b> <span>Una fila y su vector, juntos</span> <time datetime="PT584S">09:44</time></a>
+<a href="../UT2_Colab.mp4#t=613.283,856.535" data-ms="613283" target="_blank" rel="noopener"><b>25</b> <span>Pedir una ficha por su número</span> <time datetime="PT613S">10:13</time></a>
+<a href="../UT2_Colab.mp4#t=630.418,856.535" data-ms="630418" target="_blank" rel="noopener"><b>26</b> <span>Leemos el punto completo</span> <time datetime="PT630S">10:30</time></a>
+<a href="../UT2_Colab.mp4#t=655.111,856.535" data-ms="655111" target="_blank" rel="noopener"><b>27</b> <span>Antes de volver a escribir</span> <time datetime="PT655S">10:55</time></a>
+<a href="../UT2_Colab.mp4#t=672.980,856.535" data-ms="672980" target="_blank" rel="noopener"><b>28</b> <span>La segunda escritura</span> <time datetime="PT673S">11:13</time></a>
+<a href="../UT2_Colab.mp4#t=705.412,856.535" data-ms="705412" target="_blank" rel="noopener"><b>29</b> <span>Un número único en toda la cadena</span> <time datetime="PT705S">11:45</time></a>
+<a href="../UT2_Colab.mp4#t=728.949,856.535" data-ms="728949" target="_blank" rel="noopener"><b>30</b> <span>Buscar sin conocer el ID</span> <time datetime="PT729S">12:09</time></a>
+<a href="../UT2_Colab.mp4#t=761.034,856.535" data-ms="761034" target="_blank" rel="noopener"><b>31</b> <span>Dos caminos para la misma pregunta</span> <time datetime="PT761S">12:41</time></a>
+<a href="../UT2_Colab.mp4#t=782.005,856.535" data-ms="782005" target="_blank" rel="noopener"><b>32</b> <span>Contrastamos con NumPy</span> <time datetime="PT782S">13:02</time></a>
+<a href="../UT2_Colab.mp4#t=811.412,856.535" data-ms="811412" target="_blank" rel="noopener"><b>33</b> <span>Cambio de planes en recepción</span> <time datetime="PT811S">13:31</time></a>
+<a href="../UT2_Colab.mp4#t=830.269,856.535" data-ms="830269" target="_blank" rel="noopener"><b>34</b> <span>¿Filtrar antes o después?</span> <time datetime="PT830S">13:50</time></a>
+</details>
+<details open><summary>2.12 · Recuperación y evaluación · Celdas 35–45</summary>
+<a href="../UT2_Colab.mp4#t=856.583" data-ms="856583" target="_blank" rel="noopener"><b>35</b> <span>¿Qué considera útil el hotel?</span> <time datetime="PT857S">14:17</time></a>
+<a href="../UT2_Colab.mp4#t=881.908" data-ms="881908" target="_blank" rel="noopener"><b>36</b> <span>Leemos el archivo completo</span> <time datetime="PT882S">14:42</time></a>
+<a href="../UT2_Colab.mp4#t=907.217" data-ms="907217" target="_blank" rel="noopener"><b>37</b> <span>Acordad el criterio</span> <time datetime="PT907S">15:07</time></a>
+<a href="../UT2_Colab.mp4#t=926.102" data-ms="926102" target="_blank" rel="noopener"><b>38</b> <span>Construimos la referencia</span> <time datetime="PT926S">15:26</time></a>
+<a href="../UT2_Colab.mp4#t=952.220" data-ms="952220" target="_blank" rel="noopener"><b>39</b> <span>Dos preguntas sobre los mismos aciertos</span> <time datetime="PT952S">15:52</time></a>
+<a href="../UT2_Colab.mp4#t=979.055" data-ms="979055" target="_blank" rel="noopener"><b>40</b> <span>Leemos la función de evaluación</span> <time datetime="PT979S">16:19</time></a>
+<a href="../UT2_Colab.mp4#t=1008.934" data-ms="1008934" target="_blank" rel="noopener"><b>41</b> <span>Interpretad los porcentajes</span> <time datetime="PT1009S">16:49</time></a>
+<a href="../UT2_Colab.mp4#t=1031.521" data-ms="1031521" target="_blank" rel="noopener"><b>42</b> <span>Seis búsquedas en una tabla</span> <time datetime="PT1032S">17:12</time></a>
+<a href="../UT2_Colab.mp4#t=1065.569" data-ms="1065569" target="_blank" rel="noopener"><b>43</b> <span>El precio era razonable</span> <time datetime="PT1066S">17:46</time></a>
+<a href="../UT2_Colab.mp4#t=1088.910" data-ms="1088910" target="_blank" rel="noopener"><b>44</b> <span>¿Cuántas plazas necesitamos?</span> <time datetime="PT1089S">18:09</time></a>
+<a href="../UT2_Colab.mp4#t=1120.579" data-ms="1120579" target="_blank" rel="noopener"><b>45</b> <span>Elegid la consulta para la reunión</span> <time datetime="PT1121S">18:41</time></a>
+</details>
+<details><summary>Laboratorio de consultas y entrega · Celdas 46–51</summary>
+<a href="../UT2_Colab.mp4#t=1143.565" data-ms="1143565" target="_blank" rel="noopener"><b>46</b> <span>El laboratorio de consultas</span> <time datetime="PT1144S">19:04</time></a>
+<a href="../UT2_Colab.mp4#t=1179.177" data-ms="1179177" target="_blank" rel="noopener"><b>47</b> <span>No perdáis el ensayo anterior</span> <time datetime="PT1179S">19:39</time></a>
+<a href="../UT2_Colab.mp4#t=1198.658" data-ms="1198658" target="_blank" rel="noopener"><b>48</b> <span>Guardamos el parte de Calidad</span> <time datetime="PT1199S">19:59</time></a>
+<a href="../UT2_Colab.mp4#t=1228.074" data-ms="1228074" target="_blank" rel="noopener"><b>49</b> <span>Dos comprobaciones distintas</span> <time datetime="PT1228S">20:28</time></a>
+<a href="../UT2_Colab.mp4#t=1249.326" data-ms="1249326" target="_blank" rel="noopener"><b>50</b> <span>Las pruebas automáticas</span> <time datetime="PT1249S">20:49</time></a>
+<a href="../UT2_Colab.mp4#t=1279.320" data-ms="1279320" target="_blank" rel="noopener"><b>51</b> <span>Devolved la llamada a Laredo</span> <time datetime="PT1279S">21:19</time></a>
+</details>
+</section>
+<script src="../../javascripts/indice-colab.js"></script>
+
+[Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
+
+**3. Experimentad por vuestra cuenta**
+
+En el formulario de la celda 46, probad primero con tres plazas y después con cinco. Mantened la pregunta y el hotel. Guardad ambos resultados y anotad si las dos nuevas lecturas aportan alguna queja que faltaba.
+
+### Autoevaluación
+
+Imaginad que hay cuatro quejas relevantes. Las tres primeras fichas son quejas y las dos siguientes no lo son. ¿Qué cambia al pasar de tres a cinco lecturas?
+
+??? success "Comprobad vuestra respuesta"
+    La precisión baja del 100 % (3 de 3) al 60 % (3 de 5). La exhaustividad sigue en el 75 % (3 de 4). Leéis dos fichas más y aún falta la misma queja. Probad a reformular la pregunta y comparad el resultado con tres plazas.
+
 ## Comprobadlo en el laboratorio
+
+A partir de aquí trabajaréis en el laboratorio con Docker. Este entorno es independiente de la sesión de Colab.
 
 !!! tip "Laboratorio del grupo hotelero · UT2"
     [Abrir la práctica y el vídeo de 2.12](https://iesataulfoargentasor.github.io/bda-laboratorios/retrieval/) · [Preparar el equipo](https://iesataulfoargentasor.github.io/bda-laboratorios/empezar/)
