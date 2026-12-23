@@ -95,11 +95,11 @@ En el turno anterior, los vectores estaban en una tabla de números de Python ll
 
 ## Vídeo del cuaderno de Google Colab
 
-**Buscador hotelero · 21:57**. Si ya tenéis los vectores, avanzad a **07:55** (celda 20) para crear la colección de Qdrant y probar el filtro de Laredo.
+**Buscador hotelero · 21:57**. La reproducción comienza en **07:55** (celda 20). Con los vectores de la práctica anterior, crearéis la colección de Qdrant y probaréis el filtro de Laredo.
 
 <video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
-  <source src="../UT2_Colab.mp4" type="video/mp4">
-  <a href="../UT2_Colab.mp4">Abrir el vídeo del cuaderno</a>
+  <source src="../UT2_Colab.mp4#t=474.691" type="video/mp4">
+  <a href="../UT2_Colab.mp4#t=474.691">Abrir el vídeo del cuaderno</a>
 </video>
 
 [Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }

@@ -88,11 +88,11 @@ Son dos preguntas distintas. Para responder a la primera basta con revisar lo qu
 
 ## Vídeo del cuaderno de Google Colab
 
-**Buscador hotelero · 21:57**. Con la colección preparada, avanzad a **14:17** (celda 35) para medir la precisión y la cobertura. El formulario de consultas empieza en **19:04**.
+**Buscador hotelero · 21:57**. La reproducción comienza en **14:17** (celda 35). Mediréis la precisión y la cobertura del buscador. El formulario de consultas empieza en **19:04**.
 
 <video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
-  <source src="../UT2_Colab.mp4" type="video/mp4">
-  <a href="../UT2_Colab.mp4">Abrir el vídeo del cuaderno</a>
+  <source src="../UT2_Colab.mp4#t=856.583" type="video/mp4">
+  <a href="../UT2_Colab.mp4#t=856.583">Abrir el vídeo del cuaderno</a>
 </video>
 
 [Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
