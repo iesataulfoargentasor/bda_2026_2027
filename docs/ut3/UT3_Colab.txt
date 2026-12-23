@@ -1,0 +1,208 @@
+﻿UT3 · Colab · Integridad del índice vectorial
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut3/UT3_Integridad_vectorial.ipynb
+
+00:00:00  Celda 01  ·  ¿Podemos confiar en el buscador?
+
+¿Os acordáis de la llamada que recibimos al terminar la unidad dos? Pues bien, son las ocho y diez y tenemos a recepción al teléfono. Nos preguntan qué hemos hecho con la queja del aparcamiento. Abrimos la ficha uno y leemos que los huéspedes no pudieron pegar ojo. ¿Cómo puede ser? Abrid vuestra copia del cuaderno y acompañadme. Contaremos las celdas desde esta portada, que es la primera.
+
+00:00:27  Celda 02  ·  Vuestra primera sospecha
+
+Antes de ejecutar nada, haced doble clic aquí. Terminad la frase, creemos que, y después explicad cómo lo comprobaríais. Os doy una pista. Si saco una tarjeta de un montón y meto otra distinta, ¿cambia la cantidad? Guardad vuestra respuesta. Dentro de unos minutos volveremos a ella.
+
+00:00:49  Celda 03  ·  Preparad el turno en parejas
+
+Pulsad Copiar en Drive y trabajad en vuestra copia. Aquí tenéis todo el material del turno anterior, así que podéis empezar aunque no conservéis aquella sesión. Con el procesador normal y conexión a Internet es suficiente. Una persona anticipa la salida y la otra pulsa el triángulo. Si perdéis la sesión, volved al principio, porque la colección vive en memoria.
+
+00:01:13  Celda 04  ·  Instalad las bibliotecas
+
+Esta es la primera celda de código. La línea que empieza por una almohadilla explica lo que vamos a instalar. La siguiente hace la instalación. Los números detrás de cada nombre sirven para que todos trabajemos con las mismas versiones. Si Colab os pide reiniciar la sesión, hacedlo una vez y ejecutad de nuevo desde arriba.
+
+00:01:35  Celda 05  ·  Las herramientas del turno
+
+Veréis varias herramientas conocidas, entre ellas pandas para las tablas y NumPy para operar con los vectores. Fijaos sobre todo en las últimas líneas. Una función nos va a permitir obtener la huella de cada texto. Otra nos servirá de cronómetro. Y con la copia profunda podremos provocar una avería en una colección sin estropear la que queremos conservar.
+
+00:01:58  Celda 06  ·  Volved a leer las fichas
+
+Nos situamos diez minutos antes de la llamada. En la tabla que viene a continuación buscad los números uno, dos, cinco y once. Leedlos hasta el final. ¿En cuáles se quejan de verdad? En la uno y en la dos durmieron mal. En cambio, la cinco habla de una noche estupenda y la once considera razonable el precio.
+
+00:02:21  Celda 07  ·  El archivo de las ocho
+
+Ejecutad la lista de veinticuatro opiniones y bajad hasta las últimas líneas. Allí convertimos la tabla en un diccionario. Imaginad un archivador en el que cada número abre la ficha correspondiente. Si pedimos el uno, recuperamos las palabras del huésped de Laredo. A este archivador lo llamaremos original y lo conservaremos tal como estaba a las ocho.
+
+00:02:45  Celda 08  ·  ¿Por qué repetir el modelo?
+
+Ya sabéis que un embedding es una lista de números que usamos para comparar frases. Ahora vamos a utilizarlo también como control. Si mañana repito el cálculo, ¿qué tendría que mantener igual para que la comparación tenga sentido? Además del texto, necesito conocer qué versión del modelo utilicé y cómo preparé el vector.
+
+00:03:05  Celda 09  ·  Cargad el modelo multilingüe
+
+Mirad las dos primeras líneas. Una da el nombre del modelo y la otra identifica una revisión concreta. Dejad tiempo para la descarga. Después lo cargamos en el procesador y definimos la función codificar. Recibe una lista de frases y devuelve un vector normalizado por cada una. Comprobad al pie de la celda que la dimensión es trescientos ochenta y cuatro.
+
+00:03:30  Celda 10  ·  Dos representaciones de una frase
+
+Junto al número de la ficha y al vector guardamos los datos asociados, lo que llamábamos payload. Ahí están el hotel, el texto y la versión del modelo. Hoy añadimos una huella. Pensad en dos preguntas distintas. Para saber si dos opiniones hablan de algo parecido, compararemos los vectores. Para detectar cambios en los bytes del texto, compararemos sus huellas.
+
+00:03:56  Celda 11  ·  Preparamos los puntos
+
+Vamos por partes. La primera función convierte el texto en bytes y calcula su huella. La segunda reúne los datos de la opinión y añade el identificador, la huella, el modelo y su revisión. La última recibe los números que queremos preparar, codifica sus textos y empareja cada número con su vector. Ejecutad y buscad la ficha uno. Solo mostramos tres componentes para que podáis leerlas. Todavía falta escribir los puntos.
+
+00:04:26  Celda 12  ·  La consulta de referencia
+
+Antes de introducir la avería vamos a repetir una búsqueda del turno anterior. Reservad en vuestro papel una línea para el precio del aparcamiento. Junto a cada número dejad sitio para unas palabras del comentario. Al final entenderéis por qué merece la pena guardar también la frase.
+
+00:04:44  Celda 13  ·  Organizamos las colecciones
+
+Primero abrimos Qdrant en memoria y damos nombre a tres colecciones. La función crear fija la dimensión y el coseno. Ahora deteneos en leer. Pide los datos asociados de diez en diez. Mientras quede una página, usa la posición que recibió para continuar. Así lee diez, otras diez y cuatro. Los vectores se pedirán aparte. Al final creamos la colección de partida y escribimos los veinticuatro puntos.
+
+00:05:14  Celda 14  ·  Repetimos la búsqueda de la UT2
+
+La primera función recuerda preguntas recientes. La segunda recibe la colección, la pregunta, el límite de resultados y, si queremos, un hotel. Construye el filtro cuando hace falta y envía la consulta. Con las respuestas prepara una tabla. Abajo hemos elegido el precio para toda la cadena. Mirad qué devuelve. Diez, ocho y once. Leed la última frase antes de decidir cuántos aciertos tenemos.
+
+00:05:44  Celda 15  ·  La llamada de recepción
+
+Solo acertamos dos de las tres lecturas. Y como conocíamos cuatro quejas de precio, recuperamos la mitad. Ahora sí, suena el teléfono. Recepción ha guardado la corrección, pero el envío al buscador se ha interrumpido. Además hay un problema de numeración. Antes de seguir, recordad que la próxima celda vuelve a abrir el caso. Si la repetís después de reparar, tendréis que continuar de nuevo desde ahí.
+
+00:06:12  Celda 16  ·  Abrid la incidencia una sola vez
+
+Si solo veis el título del formulario, desplegad el código. Copiamos la fuente y corregimos la primera reseña. En la copia del buscador alteramos la numeración del segundo punto. Fijaos en un detalle de Python. La posición uno de una lista es la segunda, porque empezamos en cero. Ejecutad una vez y leed las dos versiones. ¿Veis por qué recepción hablaba de aparcamiento?
+
+00:06:39  Celda 17  ·  Leed el inventario por filas
+
+En la siguiente imagen vais a ver dos filas. Cada fila está ordenada por separado. Si falta un número, los siguientes se desplazan. Por eso, cuando dos casillas no coincidan, buscad el número en toda la otra fila. ¿Aparece en otra posición o realmente falta?
+
+00:06:58  Celda 18  ·  Los dos inventarios
+
+Ejecutad esta celda. La función ordena los números de cada origen y los dibuja uno detrás de otro. Hemos dejado las pistas de color apagadas. Parad el vídeo aquí. Empezad por la izquierda, pero no os olvidéis de mirar el extremo derecho. ¿Habéis encontrado los dos números sin pareja? ¿Podríais detectar solo con este dibujo que ha cambiado la frase de Laredo?
+
+00:07:24  Celda 19  ·  Escribid vuestro diagnóstico
+
+Haced doble clic en esta parada y separad las sospechas. Una cosa es que falte un número. Otra, que tengamos uno de más. Y hay un tercer caso. El número aparece a ambos lados, pero cuando abrimos la ficha leemos cosas distintas. ¿Qué ejemplo acabamos de encontrar?
+
+00:07:45  Celda 20  ·  De los huecos a los conjuntos
+
+En una cadena con miles de opiniones no iríamos casilla por casilla. Vamos a pedirle a Python que reste los conjuntos de números. Si empezamos por la fuente, averiguamos qué falta en el índice. Si invertimos el orden, descubrimos qué sobra. Para los que tienen pareja, prepararemos los datos esperados y los compararemos campo a campo.
+
+00:08:07  Celda 21  ·  Revelad las diferencias
+
+Ejecutad la auditoría. La primera línea de la función busca los números comunes y las siguientes construyen las tres listas. Mirad ahora los colores. Falta el dos, sobra el noventa y nueve y el uno está desactualizado. Leed las dos frases que imprime al final. Las dos hablan de las voces del pasillo en Santander. ¿Cómo explicaríais ahora que el total siguiera siendo veinticuatro?
+
+00:08:35  Celda 22  ·  Un punto sin documento
+
+Al noventa y nueve lo llamamos huérfano porque si pedimos a recepción el documento con ese número, no existe. Y, sin embargo, el texto nos resulta familiar. Vamos a investigar otra pista. En la frase nueva de Laredo, ¿qué pasaría si quitásemos únicamente el punto final? ¿Cambiaría la queja? ¿Y su huella?
+
+00:08:57  Celda 23  ·  Una diferencia de un solo carácter
+
+El bucle recorre tres versiones. La antigua, la autorizada y una variante de la autorizada sin el punto final. Calculamos la huella completa, aunque en pantalla solo mostramos los doce primeros caracteres. Comparad las dos últimas líneas. El huésped sigue quejándose de lo mismo y, aun así, las huellas son distintas. Abajo veréis qué campos cambiaron en la ficha uno.
+
+00:09:23  Celda 24  ·  ¿Qué versión es válida?
+
+Aquí conviene recordar lo que hicimos en el sistema de ficheros distribuido. Podríamos conservar perfectamente todos los bytes de la frase anterior y seguir enseñando información antigua. Para elegir la versión válida consultamos la fuente autorizada. Ahora vamos a guardar lo que estaba viendo Calidad, porque una vez reparado el índice ya no podremos obtener esa misma evidencia repitiendo la consulta.
+
+00:09:48  Celda 25  ·  Fotografía del fallo
+
+La función capturar reúne tres tablas. Primero el precio en toda la cadena. Después el precio y el descanso en Laredo. Las guardamos juntas en la variable fallo. Buscad el uno en la tabla de precios de Laredo. ¡Ya está en segundo lugar! Pero al abrirlo solo habla de una noche en vela. Apuntad esa contradicción. La presencia del número podría engañarnos.
+
+00:10:16  Celda 26  ·  Antes de retirar el punto 99
+
+Ahora intercambiad los papeles. Antes de retirar nada, imaginad que hubiésemos leído solo la primera página. Podríamos confundir un documento que aún no hemos visto con uno que no existe. Por eso verificaremos el lote completo, la colección de destino y la procedencia del noventa y nueve. En esta práctica trabajamos solos sobre una copia aislada.
+
+00:10:40  Celda 27  ·  Comprobad el punto de partida
+
+Creamos una referencia independiente copiando el original y aplicando solo la corrección autorizada. Después vienen cuatro controles. Estamos en la colección adecuada, la fuente está completa, el diagnóstico sigue siendo el esperado y el punto simulado procede de la ficha dos. Si alguna condición falla, leed el mensaje. Es importante averiguar qué ha cambiado antes de continuar.
+
+00:11:06  Celda 28  ·  ¿Qué pasará la segunda vez?
+
+Preparad una predicción. Al escribir con el mismo identificador podemos sustituir una ficha y, si falta, añadirla. Así recuperaremos el dos y actualizaremos el uno. Después retiraremos el punto artificial. ¿Y si la tarea se lanza otra vez? Queremos que el resultado se mantenga. A esa propiedad la llamamos idempotencia. Además, nuestro programa intentará evitar trabajo repetido.
+
+00:11:34  Celda 29  ·  Reparad y repetid
+
+Seguid primero la función sincronizar. Lee la copia, localiza los cambios y, si no hay ninguno, devuelve una lista vacía. Cuando sí los hay, comprueba el estado, prepara los dos puntos, los escribe y retira el noventa y nueve. La función medir arranca el cronómetro y revisa el resultado. Pulsad una sola vez. Abajo ya se hacen las dos pruebas. La primera escribe dos y uno. La segunda no escribe nada.
+
+00:12:05  Celda 30  ·  Otra vía para recuperar la búsqueda
+
+Las tres listas de diferencias están vacías. Hemos conservado veintidós vectores sin recalcularlos. Ahora imaginad una avería mayor. ¿Y si hubiéramos perdido la colección entera? Conservamos la fuente validada y conocemos el modelo. Vamos a construir otro índice en un destino diferente para poder comparar las dos soluciones.
+
+00:12:28  Celda 31  ·  Reconstruid en otro destino
+
+Comprobamos que el destino sea distinto y creamos la colección nueva. Ordenamos los identificadores, generamos todos los vectores y escribimos los puntos. Si ya existía una reconstrucción de prueba, el cuaderno retira esa copia temporal antes de arrancar el cronómetro. Al final se comparan los datos asociados de ambas colecciones. Buscad en la tabla las tres cantidades. Dos, cero y veinticuatro.
+
+00:12:57  Celda 32  ·  ¿Doce veces más tiempo?
+
+Dividid veinticuatro entre dos. El resultado es doce. Ahora dividid el tiempo de reconstrucción entre el de reparación. ¿También os da doce? Pensad en la segunda prueba. Aunque no escribiera puntos, el programa tuvo que abrir la colección, leerla y comprobar si había algo pendiente. Esas tareas también llevan tiempo.
+
+00:13:21  Celda 33  ·  Comparad los dos gráficos
+
+Ejecutad el dibujo y mirad primero la izquierda. Ahí contamos vectores. Localizad la columna de repetir y seguid hasta el gráfico de la derecha. Ahora vemos segundos. Aunque a la izquierda aparece un cero, a la derecha hay una pequeña duración. En vuestra sesión las cifras pueden variar. Quedaos con el coste de cada operación y registrad vuestros propios tiempos.
+
+00:13:47  Celda 34  ·  Lo que aún no hemos comprobado
+
+Si quisiéramos estudiar el rendimiento, repetiríamos desde el mismo estado y compararíamos medianas. Pero ahora tenemos otra incógnita. Hasta aquí hemos leído el texto, la huella y otros campos. ¿Y si la pantalla dijera que durmieron de maravilla, mientras los números todavía representan una noche en vela? Para descubrirlo hay que pedir los vectores.
+
+00:14:10  Celda 35  ·  Una referencia numérica por ID
+
+Ordenamos los números de las fichas y volvemos a codificar los textos validados. Con esos resultados montamos un diccionario de referencia. Después pedimos a cada colección sus vectores. Comprobamos los identificadores, la longitud de cada lista y sus valores. Admitimos diferencias diminutas de redondeo. Si todo coincide, veréis dos listas vacías. Apuntad que este cálculo adicional se ha hecho aparte de los tres ensayos de mantenimiento.
+
+00:14:41  Celda 36  ·  Preparad una prueba que deba fallar
+
+¿Cómo sabemos que la comprobación es capaz de descubrir el fallo? Vamos a fabricar uno que conocemos. Usaremos una tercera colección, a la que llamamos ce. Conservaremos el texto nuevo y su huella, pero colocaremos el vector antiguo en la primera ficha. Antes de ejecutar, decidid qué dirá cada uno de los dos controles.
+
+00:15:03  Celda 37  ·  La trampa del vector antiguo
+
+La función de lectura trae los puntos de la colección reparada. Al copiarlos cambiamos únicamente el vector del uno. Fijaos en la salida. Los datos asociados pasan la auditoría, pero en la lista de vectores que revisar aparece el uno. Mirad los tres primeros números de la tabla. La fila trampa coincide con la del turno anterior. La comprobación ha utilizado los trescientos ochenta y cuatro.
+
+00:15:31  Celda 38  ·  ¿Qué hay que reenviar?
+
+Si volvemos a copiar la misma frase sobre la misma frase, ¿qué vamos a solucionar? El dato que falla está en otra parte del punto. Ya tenemos una referencia calculada con el texto correcto. Vamos a aprovecharla para volver a escribir la ficha completa, únicamente en el banco de pruebas.
+
+00:15:50  Celda 39  ·  Recuperad la copia de prueba
+
+La primera condición limita el ejercicio a la colección de prueba. Para cada identificador señalado, construimos el punto con su vector de referencia y los datos validados. Lo escribimos y volvemos a comprobar los dos aspectos. La lista numérica debe quedar vacía y los datos deben coincidir con la reparación. Si veis el mensaje final, ya podemos volver a las consultas de Calidad.
+
+00:16:15  Celda 40  ·  Lo que importa en recepción
+
+Imaginad que devolvemos la llamada diciendo que las matrices coinciden. En recepción probablemente nos preguntarían, de acuerdo, pero ¿a quién avisamos? Para contestar, repetiremos las búsquedas. Primero compararemos los dos destinos. Luego abriremos la ficha de Laredo y leeremos lo que ve ahora el equipo.
+
+00:16:36  Celda 41  ·  Comparad el antes y el después
+
+El primer bucle lanza cuatro preguntas contra las dos colecciones y compara tanto el orden como las puntuaciones. Después recuperamos nuestras tres tablas y las contrastamos con las guardadas durante el fallo. Mirad el precio en Laredo. La ficha uno sube del segundo puesto al primero y ahora sí menciona el aparcamiento. En descanso todavía aparece, pero ha bajado al tercer lugar. Abridla. ¿Sigue siendo una queja de sueño?
+
+00:17:06  Celda 42  ·  Actualizad la respuesta esperada
+
+El huésped ahora dice que durmió de maravilla. Por tanto, quitamos esa opinión de las quejas de descanso y la incorporamos a las de precio. La referencia del baño sigue igual. Antes de hacer cuentas, decidme, si antes teníamos cuatro quejas de precio y ahora tenemos cinco, ¿qué número debe ir debajo al calcular la cobertura?
+
+00:17:28  Celda 43  ·  Volved a calcular las medidas
+
+Recuperamos la función evaluar de la unidad dos. Buscamos los aciertos comunes, lo que sobra y lo que falta. Copiamos la referencia y trasladamos el uno al precio. Ahora fijaos en la tabla del grupo completo. Durante el fallo acertábamos dos de tres y recuperábamos dos de cinco. Después acertamos las tres plazas y recuperamos tres de cinco. ¿Qué dos quejas siguen sin llegar a la reunión?
+
+00:17:55  Celda 44  ·  ¿Por qué antes hablábamos del 50 %?
+
+Quizá habéis apuntado al principio un cincuenta por ciento y ahora veis un cuarenta. Los dos aciertos son los mismos. Lo que cambia es el total de quejas conocidas. Para medir la mejora usamos cinco en las dos filas. Pasamos del cuarenta al sesenta por ciento. Quedan fuera la siete y la nueve. ¿Podríamos recuperar cinco opiniones con solo tres plazas?
+
+00:18:21  Celda 45  ·  Leed las barras de Calidad
+
+En el gráfico, comparad primero las dos barras de precisión y después las de cobertura. Mirad dónde termina cada una tras la reparación. La precisión llega al cien por cien. La cobertura se queda en el sesenta. Si el hotel quiere revisar todas las reclamaciones, tendremos que ampliar la búsqueda. Justo ahora nos avisan de otro cambio en Potes.
+
+00:18:45  Celda 46  ·  Nuevo aviso desde Potes
+
+Mientras estábamos reconstruyendo con los datos de las ocho y cuarto, llegó una corrección a las ocho y diecisiete. El cliente de Potes aclara que le cobraron lo acordado. Buscad el número nueve. ¿Debería seguir en la lista de quejas por precio? Vamos a comprobar tres situaciones. En cada intento partiremos de la misma copia y dejaremos intactas las colecciones de Laredo.
+
+00:19:10  Celda 47  ·  Probad los tres estados del formulario
+
+Empezad por la opción que viene marcada, solo texto y huella. Ejecutad. La frase parece correcta, pero el vector sigue siendo el antiguo. Ahora elegid sin enviar y volved a ejecutar. Fallan las dos comprobaciones. Por último seleccionad punto completo. Aquí sí coinciden los datos y el vector. El programa guarda los ensayos en un diccionario. Mirad debajo del formulario. Debéis tener tres filas. ¿En cuál autorizaríais el uso de la ficha?
+
+00:19:45  Celda 48  ·  ¿Cuánto duró el desfase?
+
+De las ocho y diecisiete a las ocho y veintitrés pasan seis minutos. Durante ese tiempo la búsqueda podía estar desactualizada. Si restauramos una copia de ayer, habrá que incorporar también los cambios posteriores. Aquí hemos reconstruido puntos desde la fuente. Restaurar una copia guardada y dirigir las consultas al nuevo destino son operaciones distintas. Antes de reabrir, comprobad el lote entero y averiguad qué colección consulta realmente la aplicación.
+
+00:20:16  Celda 49  ·  Comprobación de cierre
+
+Vamos a leer las comprobaciones de arriba abajo. Primero el diagnóstico y los recuentos de mantenimiento. Luego que el original siga intacto y que los dos destinos coincidan. A continuación revisamos los vectores y, por último, las fracciones que acabamos de calcular. Si una línea falla, identificad la condición y volved al paso correspondiente. No borréis la comprobación para poder terminar.
+
+00:20:44  Celda 50  ·  Exportad las evidencias
+
+La función anotar va añadiendo una fila por prueba. Recorremos los tiempos, los resultados de las búsquedas y el historial de Potes. Al final se escribe una tabla en un archivo separado por puntos y comas. Comprobad el contador. Si falta un caso, volved a la celda cuarenta y siete, probadlo y ejecutad de nuevo esta exportación. Abrid la carpeta lateral, actualizad y descargad el archivo antes de desconectar.
+
+00:21:12  Celda 51  ·  Devolved la llamada a Laredo
+
+Ya podemos llamar a Laredo. Avisaríamos a quien revisa las tarifas del aparcamiento, porque el huésped dice que durmió de maravilla y que aparcar le salió carísimo. Escribid vuestra recomendación con las pruebas, los tiempos y las dos quejas pendientes. Explicad también qué haríais si fallara el nuevo destino. Solo volveríamos a una copia verificada. Si ninguna fuera fiable, detendríamos la consulta afectada hasta validarla. Y para terminar, pensad en vuestro centro. Si cambia un plazo del reglamento, ¿cómo demostraríais que la respuesta que recibe un compañero utiliza la versión vigente?

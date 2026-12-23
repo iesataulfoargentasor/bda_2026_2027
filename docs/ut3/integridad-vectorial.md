@@ -89,6 +89,17 @@ Abrís las dos aplicaciones. Ambas funcionan. Las dos muestran **24 registros**.
 
     Guardad una copia en Drive y ejecutad las celdas en orden. El cuaderno incluye las 24 opiniones originales. Basta una sesión de CPU con Internet. Usaréis Qdrant en memoria y una tabla como fuente, sin necesidad de Docker ni de la entrega anterior. Al terminar, descargad el CSV del parte.
 
+## Vídeo del cuaderno de Google Colab
+
+**Integridad y recuperación del índice vectorial · 21:53**. Retomad la llamada de Laredo. En **06:12** abriréis la incidencia (celda 16), en **10:16** prepararéis la reparación y en **18:45** empieza el reto de Potes.
+
+<video controls playsinline preload="none" poster="../UT3_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT3. Integridad y recuperación del índice vectorial, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT3_Colab.mp4" type="video/mp4">
+  <a href="../UT3_Colab.mp4">Abrir el vídeo del cuaderno</a>
+</video>
+
+[Transcripción con los tiempos de las 51 celdas](UT3_Colab.txt) · [Descargar el vídeo](UT3_Colab.mp4){ download="UT3_Colab.mp4" }
+
 ## Vídeo introductorio
 
 Tened a mano dos hojas. En una vais a anotar lo que ve recepción y en la otra, lo que devuelve el buscador de Calidad. **¿Por qué sigue apareciendo la opinión 1 cuando preguntamos quién no pudo dormir, incluso después de reparar el índice?** Guardad las dos versiones para contrastar vuestra explicación al final. El vídeo dura **16 minutos y 49 segundos**.
