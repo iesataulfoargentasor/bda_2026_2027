@@ -93,6 +93,17 @@ En el turno anterior, los vectores estaban en una tabla de números de Python ll
 
     Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
 
+## Vídeo del cuaderno de Google Colab
+
+**Buscador hotelero · 21:57**. Si ya tenéis los vectores, avanzad a **07:55** (celda 20) para crear la colección de Qdrant y probar el filtro de Laredo.
+
+<video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT2_Colab.mp4" type="video/mp4">
+  <a href="../UT2_Colab.mp4">Abrir el vídeo del cuaderno</a>
+</video>
+
+[Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
+
 ## Vídeo introductorio
 
 Tened a mano la nota del turno de ayer. Vamos a seguir la **opinión 1** desde MongoDB hasta Qdrant y a comprobar qué cambia cuando buscamos solo en Laredo. Después, el envío de una reseña desde Potes pondrá a prueba la forma de numerar las fichas. **Duración de 15 minutos y 32 segundos.**

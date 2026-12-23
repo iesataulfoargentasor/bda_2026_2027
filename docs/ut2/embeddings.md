@@ -85,6 +85,17 @@ Tenemos el hotel, la fecha y el texto de cada opinión. **¿En qué campo mirar�
 
     Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
 
+## Vídeo del cuaderno de Google Colab
+
+**Buscador hotelero · 21:57**. Empezad en **00:00** para preparar Colab. En **02:09** compararéis la búsqueda literal con los embeddings (celda 6).
+
+<video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT2_Colab.mp4" type="video/mp4">
+  <a href="../UT2_Colab.mp4">Abrir el vídeo del cuaderno</a>
+</video>
+
+[Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
+
 ## Vídeo introductorio
 
 Son las 7:50 en Laredo. Una familia escribe «No pudimos pegar ojo en toda la noche». ¿Cómo encontraríais su mensaje si desde Calidad os preguntan por los problemas para **descansar**? Empezaremos con una reserva de hotel para entender qué es un vector y acabaremos probando dos preguntas con las mismas seis reseñas. **Duración de 13 minutos y 29 segundos.**

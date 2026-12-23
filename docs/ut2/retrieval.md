@@ -86,6 +86,17 @@ Son dos preguntas distintas. Para responder a la primera basta con revisar lo qu
 
     Es el mismo cuaderno para **2.10, 2.11 y 2.12**. Guardad una copia en Drive y continuad en ella. Si estrenáis sesión, ejecutad desde el principio. Usad CPU con Internet. Los datos están incluidos y Qdrant funciona en memoria, sin Docker.
 
+## Vídeo del cuaderno de Google Colab
+
+**Buscador hotelero · 21:57**. Con la colección preparada, avanzad a **14:17** (celda 35) para medir la precisión y la cobertura. El formulario de consultas empieza en **19:04**.
+
+<video controls playsinline preload="none" poster="../UT2_Colab.jpg" aria-label="Cuaderno de Google Colab de la UT2. Buscador hotelero, celda a celda" style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 16/9; border-radius: 12px;">
+  <source src="../UT2_Colab.mp4" type="video/mp4">
+  <a href="../UT2_Colab.mp4">Abrir el vídeo del cuaderno</a>
+</video>
+
+[Transcripción con los tiempos de las 51 celdas](UT2_Colab.txt) · [Descargar el vídeo](UT2_Colab.mp4){ download="UT2_Colab.mp4" }
+
 ## Vídeo introductorio
 
 Tened a mano papel y lápiz. Dibujaremos **tres plazas para las reseñas que leerá Calidad** y compararemos las fichas que llegan a la mesa con las quejas que había en el archivo. Después probaremos qué cambia al leer una opinión más, reformular la pregunta o limitar la reunión a Laredo. **Duración de 16 minutos y 8 segundos.**

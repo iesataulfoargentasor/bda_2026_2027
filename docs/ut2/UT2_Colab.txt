@@ -1,0 +1,208 @@
+﻿UT2 · Colab · Buscador hotelero
+BDA · IES Ataúlfo Argenta
+Caso práctico del grupo hotelero de Cantabria · Opiniones ficticias
+https://colab.research.google.com/github/iesataulfoargentasor/bda_2026_2027/blob/main/docs/ut2/UT2_Buscador_hotelero.ipynb
+
+00:00:00  Celda 01  ·  Diez minutos para elegir tres reseñas
+
+Son las ocho menos diez en Laredo y os acaban de encargar una tarea. De todas las opiniones de la cadena, tenéis que llevar a la reunión tres que expliquen por qué algunos huéspedes durmieron mal. Abrid el cuaderno conmigo. Vamos a contar todas las celdas desde la portada, que es esta primera. Mirad esas dos frases. Si buscáis la palabra descansar, ¿cuál de las dos vais a encontrar?
+
+00:00:26  Celda 02  ·  Vuestra primera hipótesis
+
+Antes de tocar el código, haced doble clic aquí y completad las dos frases. Yo llevaría la primera, porque no pegar ojo significa pasar la noche en vela. Y, sin embargo, si busco descansar, me saldrá la quinta. Guardad la predicción. Al final veremos si al ordenador le ha pasado algo parecido.
+
+00:00:47  Celda 03  ·  Una copia para cada pareja
+
+Si todavía estáis en la versión de lectura, pulsad Copiar en Drive y continuad en vuestra copia. Con la opción de procesador normal es suficiente. En las celdas de código veréis un triángulo a la izquierda. Podéis pulsarlo o usar mayúsculas e intro. Hoy nos interesa ir despacio. Cuando os haga una pregunta, parad el vídeo y probad antes de escuchar la respuesta.
+
+00:01:13  Celda 04  ·  Instalar las herramientas
+
+Vamos con la instalación. La primera línea, que empieza con una almohadilla, es una nota para nosotros. La siguiente le pide a Colab que instale las bibliotecas. Las versiones están fijadas para que trabajemos con las mismas herramientas. Como hemos pedido una instalación silenciosa, puede que apenas veáis mensajes. Esperad a que termine y, si os pide reiniciar la sesión, hacedlo y volved al principio.
+
+00:01:40  Celda 05  ·  ¿Está todo preparado?
+
+Ahora sí, vamos a abrir la caja de herramientas. Con pandas leeremos tablas. Con NumPy haremos cuentas con vectores y con Matplotlib dibujaremos los resultados. Más abajo importamos el modelo de frases y el cliente de Qdrant. Fijaos en los nombres cortos que aparecen detrás de cada alias. Volveréis a encontrarlos en el código. Si leéis el mensaje de la última línea, podemos continuar.
+
+00:02:09  Celda 06  ·  Primero, solo seis opiniones
+
+En esta celda de lectura os propongo que, de momento, apartemos dieciocho comentarios. ¿Por qué? Porque con seis podemos comprobar cada respuesta a mano. Buscad tres datos en cada ficha. Su número, el hotel y lo que escribió el huésped.
+
+00:02:26  Celda 07  ·  Del listado a la tabla
+
+Al principio de esta celda tan larga veréis una lista. Cada paréntesis encierra una reseña. Bajad hasta el final. Ahí convertimos la lista en una tabla y usamos el identificador como índice. Así podremos pedir la ficha uno aunque cambiemos el orden de las filas. Al ejecutar se muestran seis. Las demás siguen guardadas para después.
+
+00:02:51  Celda 08  ·  ¿Ruido equivale a mal descanso?
+
+Aquí os toca hacer de equipo de Calidad. Parad un momento y apuntad los números que incluiríais. ¿Qué habéis hecho con la cuarta? Empieza elogiando el aislamiento, pero luego cuenta que oían cada ronquido. Es ironía. En cambio, la sexta habla de ruido durante el almuerzo. Es una molestia, desde luego, pero ¿tenemos motivos para decir que durmieron mal?
+
+00:03:17  Celda 09  ·  Lo que encuentra una palabra
+
+Vamos a comprobar vuestra predicción. Definimos una función que recibe la tabla y la palabra. La operación que veis en pantalla marca cada fila según contenga esas letras. Ignora la diferencia entre mayúsculas y minúsculas y toma el texto tal cual. Después recogemos los identificadores marcados y mostramos las filas. ¿Veis? Solo sale la cinco. Y precisamente allí durmieron de maravilla.
+
+00:03:46  Celda 10  ·  Cuando las palabras cambian
+
+Así que tenemos dos dificultades. Se nos escapa una queja expresada de otra forma y entra un elogio que usa la palabra exacta. Para intentar resolverlo, vamos a representar cada frase mediante una lista de números. Esa representación se llama embedding. Antes de trabajar con cientos de números, probemos con dos.
+
+00:04:08  Celda 11  ·  El ángulo entre dos flechas
+
+Mirad el dibujo que aparece al ejecutar. La pregunta apunta hacia la derecha. La noche en vela apunta casi en la misma dirección. En cambio, la flecha del comedor se levanta mucho más. Para medir ese parecido, el código multiplica las componentes correspondientes, las suma y divide por el producto de las longitudes. Probad a intercambiar los dos números del comedor. Antes de pulsar, ¿hacia dónde creéis que girará?
+
+00:04:37  Celda 12  ·  Cómo leer el coseno
+
+Si las dos flechas apuntan en el mismo sentido, el coseno vale uno. Si forman un ángulo recto, vale cero. Y si apuntan en sentidos opuestos, vale menos uno. Ahora bien, no interpretéis un cero coma ocho como un ochenta por ciento de probabilidad de acierto. Aún tendremos que leer lo que haya escrito cada persona.
+
+00:05:00  Celda 13  ·  Del ejemplo al modelo real
+
+En esta celda puede que tengáis que esperar un poco. Primero se descarga una versión concreta del modelo multilingüe. Después lo cargamos y definimos la función codificar. Fijaos en el parámetro de normalización. Hace que cada vector mida una unidad, sin cambiar su dirección. Por último le pasamos los seis textos juntos. Mirad la forma de la matriz. Tenemos seis filas, con trescientos ochenta y cuatro números en cada una.
+
+00:05:30  Celda 14  ·  Una fila, una reseña
+
+Aquí es muy fácil confundirse. Python empieza a contar posiciones desde cero. Así que la primera fila de la matriz corresponde, en este caso, a la ficha uno. Los ocho decimales que aparecen debajo son solo una muestra. Para calcular el parecido vamos a utilizar la fila completa. Y recordad que en el modelo real no podemos ponerle a cada eje una etiqueta tan sencilla como sueño o comedor.
+
+00:05:58  Celda 15  ·  Nuestra primera clasificación
+
+Ya tenemos las opiniones. ¿Y la pregunta? Hay que pasarla por el mismo modelo. Por eso la envolvemos en una lista y extraemos el primer vector. Ahora fijaos en la arroba. Multiplica cada fila de la matriz por el vector de la pregunta. Como todos miden uno, obtenemos directamente los cosenos. Ordenamos de mayor a menor y aparece una sorpresa. Vuelve a ganar la cinco. Buscad la uno. Ha quedado quinta.
+
+00:06:30  Celda 16  ·  Cambiad una sola cosa
+
+Vamos a cambiar la manera de preguntar. En vez de hablar de problemas para descansar, preguntaremos quién no pudo dormir por la noche. Antes de avanzar, apuntad dónde creéis que quedará la ficha uno. Hemos conservado exactamente los mismos vectores de las opiniones.
+
+00:06:48  Celda 17  ·  Dos preguntas frente a frente
+
+Ejecutad y mirad los dos gráficos. Buscad la etiqueta de la ficha uno a la izquierda. Ahora localizadla a la derecha. Ha pasado de la quinta posición a la primera. Abajo podéis comprobar también los tres números de cada lista. La tres y la cuatro se mantienen, pero donde antes entraba la cinco ahora entra la uno. ¿Qué gana con ese cambio la persona que recibe el informe?
+
+00:07:14  Celda 18  ·  Una decisión con evidencia
+
+Escribid una explicación breve. Si solo decís que la puntuación ha cambiado, la responsable seguirá sin saber por qué preferís la segunda lista. Contadle qué decía la reseña que salió y por qué era importante recuperar la que entró.
+
+00:07:29  Celda 19  ·  Ahora preguntáis vosotros
+
+Vamos a darle la vuelta al ejemplo. Ejecutad primero la pregunta que viene escrita. ¿A quién le molestó el ruido mientras comía? La ficha seis, que antes descartábamos, ahora encabeza la lista. Probad vuestra propia frase entre las comillas y ejecutad otra vez. La instrucción final limita la vista a tres filas y redondea las puntuaciones para que sean fáciles de leer.
+
+00:07:55  Celda 20  ·  Del ensayo a la colección
+
+Hasta aquí, la tabla cabía en un vistazo. Pero en recepción quieren repetir las búsquedas sobre toda la cadena y poder elegir hotel. Vamos a guardar los datos en Qdrant. Pensad en cada punto como una ficha con tres partes. El identificador permite localizarla, el vector permite compararla y los datos asociados, que llamamos payload, nos dejan leer el texto y saber de dónde procede.
+
+00:08:21  Celda 21  ·  Volvemos a las 24 reseñas
+
+Primero añadimos dos columnas ficticias, la fecha y el canal. Luego fijaos en el corte que empieza en la posición seis. Como empezamos a contar en cero, ahí está la séptima opinión. Codificamos desde esa hasta el final y colocamos esas filas debajo de las seis anteriores. Así evitamos repetir trabajo. La segunda cifra de la forma de la matriz sigue siendo trescientos ochenta y cuatro.
+
+00:08:48  Celda 22  ·  ¿Cuánto ocupa un vector?
+
+Hagamos la cuenta juntos. Si cada número ocupa cuatro bytes, multiplicamos por trescientos ochenta y cuatro. Salen mil quinientos treinta y seis bytes por opinión. Multiplicad ahora por veinticuatro y comparad con la salida anterior. Eso es lo que ocupan los números. Y ojo, la dimensión indica cuántos números lleva cada ficha. Podemos almacenar muchas más fichas.
+
+00:09:15  Celda 23  ·  Creamos una colección vacía
+
+Vamos a crear el cliente. La palabra que aparece entre comillas indica que todo quedará en memoria. A continuación damos nombre a la colección y le indicamos dos cosas. Cuántas componentes tendrá cada vector y qué medida de parecido utilizaremos. Elegimos el coseno para poder contrastar el resultado con nuestras cuentas. Ya tenemos la colección preparada. ¿Cuántas opiniones contiene de momento? Ninguna.
+
+00:09:44  Celda 24  ·  Una fila y su vector, juntos
+
+Ahora recorremos a la vez la tabla y los vectores. La opción estricta nos avisaría si las dos listas tuviesen distinta longitud. A cada punto le damos su número, el vector convertido en lista y las columnas de la fila convertidas en diccionario. Al terminar el bucle enviamos todos los puntos y esperamos a que termine la escritura. Comprobamos el recuento. Coincide. ¿Demuestra eso que cada texto lleva el vector correcto?
+
+00:10:13  Celda 25  ·  Pedir una ficha por su número
+
+Vamos a comprobar una de ellas. Como sabemos exactamente qué ficha queremos, podemos pedirla por su número. Es como ir a recepción con el localizador de una reserva. Pensad qué deberíamos recibir para poder comprobar tanto la frase como sus números.
+
+00:10:30  Celda 26  ·  Leemos el punto completo
+
+Fijaos en los dos permisos de lectura que activamos en la llamada. Pedimos los datos asociados y también los vectores. De la lista de respuestas tomamos el primer elemento. Volvemos a leer que no pudieron pegar ojo. Las dos comprobaciones del final exigen que el texto coincida y que los números estén lo bastante cerca, porque puede haber pequeñas diferencias de redondeo.
+
+00:10:55  Celda 27  ·  Antes de volver a escribir
+
+Imaginad que una compañera quiere marcar la ficha como revisada. Va a enviar el mismo número, el mismo texto y el mismo vector, pero añadirá una marca temporal. ¿Al volver a contar tendremos veinticuatro puntos o veinticinco? Dejad aquí vuestra apuesta.
+
+00:11:13  Celda 28  ·  La segunda escritura
+
+Vamos a comprobarlo. Copiamos los campos y añadimos la marca. La operación de escritura inserta si el número es nuevo y sustituye el punto si ya existe. Por eso seguimos teniendo veinticuatro. Pero sabemos que la escritura sí se ha producido porque al leer la marca obtenemos verdadero. Fijaos ahora en el bloque final. Pase lo que pase durante la prueba, intenta volver a escribir la ficha original. La última comprobación confirma que la hemos recuperado.
+
+00:11:45  Celda 29  ·  Un número único en toda la cadena
+
+Ahora pensad qué pasaría si Santander empezase también a numerar sus opiniones desde uno y las enviara a esta colección. Podríamos perder la de Laredo sin ver crecer el contador. Por eso el identificador debe ser único en la colección. Y guardad otra idea para la unidad tres. Si cambia el comentario, el vector antiguo seguirá representando lo que se decía antes.
+
+00:12:09  Celda 30  ·  Buscar sin conocer el ID
+
+Volvamos a la reunión. La primera función guarda en memoria los vectores de preguntas recientes para reutilizarlos. La segunda empieza sin filtro. Si le damos un hotel, crea una condición que exige ese nombre en los datos asociados. Luego envía el vector de la pregunta y pide como máximo tres resultados por defecto. Con cada respuesta prepara una fila con su número, hotel, frase y puntuación. Ejecutad sin hotel. ¿Os suenan estos tres números?
+
+00:12:41  Celda 31  ·  Dos caminos para la misma pregunta
+
+Puede que os estéis preguntando qué ha hecho Qdrant por dentro. Con tan pocas opiniones podemos comprobar el resultado nosotros mismos. Vamos a comparar la pregunta con todas las filas, ordenar y quedarnos con tres. ¿Bastaría con comprobar que la primera coincide? ¿Y si las siguientes estuviesen intercambiadas?
+
+00:13:02  Celda 32  ·  Contrastamos con NumPy
+
+Ejecutad esta celda. La primera línea añade una columna con los cosenos. Después ordenamos y comparamos los identificadores en el mismo orden. Por último contrastamos las puntuaciones admitiendo una pequeña tolerancia. Las dos listas dicen cinco, tres y cuatro. Eso confirma que hemos reproducido el cálculo en este ejemplo. La cinco sigue siendo un elogio, así que todavía nos queda evaluar la utilidad.
+
+00:13:31  Celda 33  ·  Cambio de planes en recepción
+
+Acaban de avisarnos de que esta reunión es solo para Laredo. En la lista actual, la ficha tres es de Comillas. Si la tachamos, ¿quién ocupa la plaza libre? Parad aquí y pensad si es lo mismo elegir a los tres primeros de toda la cadena que elegir a los tres primeros de un hotel.
+
+00:13:50  Celda 34  ·  ¿Filtrar antes o después?
+
+La primera línea parte de los tres resultados que ya teníamos y conserva únicamente los de Laredo. Quedan la cinco y la cuatro. La segunda vuelve a buscar, esta vez con la condición del hotel dentro de la consulta. Así aparece también la uno. Al final restamos los conjuntos de identificadores para señalar justo la novedad. Si os piden tres reseñas de Laredo, ¿qué opción defenderíais?
+
+00:14:17  Celda 35  ·  ¿Qué considera útil el hotel?
+
+Anotad la diferencia entre los dos filtros y volvamos a toda la cadena. Calidad nos pide revisar tres problemas. Dormir mal, pagar demasiado por aparcar y encontrar el baño sucio. Antes de mirar las respuestas del buscador, vamos a decidir nosotros qué opiniones cuentan en cada caso. Si copiáramos su propia lista para ponerle nota, ¿cómo descubriríamos lo que se le ha escapado?
+
+00:14:42  Celda 36  ·  Leemos el archivo completo
+
+Esta línea muestra las veinticuatro fichas con el hotel y el comentario. Parad el vídeo y repartíos la lectura. Una persona propone un número y la otra tiene que señalar las palabras que lo justifican. Por ejemplo, fijaos en la nueve. Guardar la moto en el garaje también puede ser una queja de precio. Y que el agua tarde en calentarse, ¿demuestra que el baño esté sucio?
+
+00:15:07  Celda 37  ·  Acordad el criterio
+
+Antes de desplegar la solución, comparad vuestras anotaciones. Si no coincidís, volved a leer la reseña juntos. Quizá uno marcó todas las opiniones sobre el aparcamiento y el otro solo las que protestan por el precio. Acordar qué significa relevante forma parte del trabajo.
+
+00:15:26  Celda 38  ·  Construimos la referencia
+
+Ahora mirad cómo se guarda ese acuerdo. En el diccionario de casos, cada tema reúne la pregunta completa, la palabra para la búsqueda literal y el conjunto de fichas útiles. Para descanso tenemos de la uno a la cuatro. Para aparcamiento, de la siete a la diez. Y para el baño, de la trece a la dieciséis. El bucle del final imprime las tres referencias para que podáis revisarlas.
+
+00:15:52  Celda 39  ·  Dos preguntas sobre los mismos aciertos
+
+Haced esta cuenta en papel antes de ejecutar. Arriba escribid cinco, tres y cuatro. Debajo poned uno, dos, tres y cuatro. Rodead las coincidencias. Tenemos dos. Ahora os pregunto, ¿dos de cuántas? Si pensáis en las plazas de la reunión, son dos de tres. Si pensáis en todas las quejas que queríamos encontrar, son dos de cuatro.
+
+00:16:19  Celda 40  ·  Leemos la función de evaluación
+
+La función recorta la lista a las primeras posiciones y convierte los identificadores en un conjunto. El símbolo que une los dos conjuntos se queda con los elementos comunes. Al restar la referencia de la selección, obtenemos lo que sobra. Al hacerlo al revés, lo que falta. Después dividimos los aciertos entre las plazas para calcular precisión, y entre las quejas de referencia para calcular cobertura. Comprobad que sale lo mismo que en el papel.
+
+00:16:49  Celda 41  ·  Interpretad los porcentajes
+
+Dicho como se lo contaríamos al hotel, aprovechamos aproximadamente dos de cada tres plazas, pero solo encontramos la mitad de las quejas. Si a vosotros os salen otros números, revisad primero la pregunta y el filtro. Después repetid la cuenta con vuestros identificadores. Lo importante es que podáis explicar de dónde sale cada porcentaje.
+
+00:17:12  Celda 42  ·  Seis búsquedas en una tabla
+
+Vamos a automatizar la comparación. Para cada tema ejecutamos la búsqueda literal y la semántica. Luego evaluamos las dos con la misma referencia. Mirad la fila literal del baño. Solo entra la quince. Es un acierto, pero quedan dos plazas vacías, señaladas con guiones. Como el encargo era entregar tres, dividimos uno entre tres. Ahora comparad con la búsqueda semántica. Recupera la quince, la dieciséis y la catorce. ¿Cuál falta?
+
+00:17:46  Celda 43  ·  El precio era razonable
+
+En el baño faltaba la trece. Pasemos al aparcamiento. Deteneos en la once. Habla exactamente del precio y del aparcamiento, pero dice que era muy razonable. ¿La llevaríais como prueba de que cobramos demasiado? Ahí tenéis un ejemplo de por qué conviene leer la frase entera, incluso cuando los términos parecen perfectos.
+
+00:18:09  Celda 44  ·  ¿Cuántas plazas necesitamos?
+
+Ahora reunimos búsqueda y evaluación en una función. Si elegimos un hotel, también recortamos la referencia a ese hotel. Después repetimos el experimento con distintos tamaños de lista y dibujamos dos gráficos. Buscad el tres en el eje horizontal de ambos. Comparad primero la precisión y después la cobertura. Al ampliar la lista podemos encontrar otra queja, pero también podemos llenar la reunión de comentarios que no sirven. Observad qué pasa en el ocho.
+
+00:18:41  Celda 45  ·  Elegid la consulta para la reunión
+
+Si solo nos permiten leer tres, yo propondría preguntar quién no pudo dormir por la noche. Recuperamos tres quejas de cuatro. ¿Podríamos alcanzar el cien por cien de cobertura con esas tres plazas? Aunque el orden fuera perfecto, siempre quedaría una fuera. Vamos a usar el formulario para comprobar qué ocurre cuando nos dan una plaza más.
+
+00:19:04  Celda 46  ·  El laboratorio de consultas
+
+Dejad descanso, todos los hoteles y tres plazas. Con la pregunta personal en blanco se usa la alternativa. Ejecutad. Deberíais ver uno, tres y cuatro. Guardad la prueba con la celda cuarenta y ocho y volved aquí. Subid solo el límite a cuatro. Para otra prueba, elegid aparcamiento, Laredo y tres plazas. Dejad la pregunta vacía. La cobertura figura como no aplicable porque en la referencia de ese hotel no hay quejas de ese tipo. No podemos dividir entre cero.
+
+00:19:39  Celda 47  ·  No perdáis el ensayo anterior
+
+Esta nota es importante. Al mover un control y volver a ejecutar, la tabla que estáis viendo cambia. Si queréis comparar dos ensayos, no confiéis en recordar los números. Cada vez que tengáis una salida que os interese, bajad una celda más y registradla antes de cambiar los controles.
+
+00:19:59  Celda 48  ·  Guardamos el parte de Calidad
+
+La primera vez creamos una lista vacía. Las siguientes veces la conservamos. El código reúne la pregunta, el hotel, los resultados y las medidas en un registro. Si ya está en el historial, evita duplicarlo. Después convierte la lista en tabla y escribe el archivo. Comprobad cuántas filas tenéis. Abrid la carpeta lateral de Colab, actualizad si hace falta y descargad el parte antes de cerrar la sesión.
+
+00:20:28  Celda 49  ·  Dos comprobaciones distintas
+
+Ya casi estamos. Nos quedan dos tareas distintas. Una consiste en comprobar que las operaciones funcionan. La otra es decidir si las tres opiniones que hemos elegido ayudan de verdad a la responsable. El cuaderno puede comprobar la primera. Para la segunda necesita vuestro criterio.
+
+00:20:49  Celda 50  ·  Las pruebas automáticas
+
+Leed las comprobaciones de arriba abajo. Revisamos la forma y la longitud de los vectores, los veinticuatro puntos y las tres fichas de Laredo. Después probamos la evaluación con respuestas conocidas, incluso con una sola plaza ocupada. Y al final comprobamos el caso sin quejas de referencia. Si aparece un error, mirad la línea señalada y volved a la celda que creó esos datos. Si todo va bien, veréis el mensaje de confirmación.
+
+00:21:19  Celda 51  ·  Devolved la llamada a Laredo
+
+Para terminar, haced doble clic y escribid vuestra recomendación. Incluid la pregunta, los números elegidos, la precisión, la cobertura y una limitación. Adjuntad tres ensayos comparables, cambiando una sola cosa cada vez. Y justo cuando vamos a cerrar, nos llaman desde Laredo. Han corregido la ficha uno. Ahora dice, dormimos de maravilla, pero el aparcamiento nos salió carísimo. Si cambiamos la frase y dejamos el vector anterior, ¿qué encontrará mañana la responsable? Ahí empieza nuestra siguiente práctica.
