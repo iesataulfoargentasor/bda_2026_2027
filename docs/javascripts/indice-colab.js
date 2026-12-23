@@ -29,6 +29,17 @@
     if (!term) expanded = null;
     status.textContent = !term ? '' : count ? (count === 1 ? '1 celda' : count+' celdas') : 'Sin resultados. Prueba otro título o un número del 1 al 51.';
   });
+  // Los enlaces se ordenan como los capítulos, incluso cuando el filtro oculta celdas.
+  const ends = new Map();
+  links.forEach((link, i) => {
+    const next = links[i + 1];
+    if (!next) return; // La última celda termina al acabar el vídeo.
+    const end = Number(next.dataset.ms) / 1000;
+    ends.set(link, end);
+    link.hash = 't=' + Number(link.dataset.ms) / 1000 + ',' + end;
+  });
+  panel.querySelector('p').textContent = 'Seleccionad una celda para ver su explicación. El vídeo se pausará al terminarla.';
+  let stopAt = Infinity;
   let active;
   function highlight(a) {
     if (a === active) return;
@@ -38,15 +49,24 @@
   }
   video.addEventListener('timeupdate', () => {
     if (video.seeking || video.paused) return;
+    // Respaldo para reproductores que ignoran el final del fragmento temporal.
+    if (video.currentTime >= stopAt) {
+      stopAt = Infinity;
+      video.pause();
+      return;
+    }
     const time = video.currentTime * 1000;
     highlight(links.reduce((last,a) => Number(a.dataset.ms) <= time ? a : last, null));
+  });
+  video.addEventListener('pause', () => {
+    if (video.currentTime >= stopAt) stopAt = Infinity;
   });
   panel.addEventListener('click', event => {
     const a = event.target.closest('a[data-ms]');
     if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
     event.preventDefault();
     highlight(a);
-    // El fragmento aplica el inicio y la pausa del bloque elegido, incluso al cambiar de apartado.
+    stopAt = ends.get(a) ?? Infinity;
     video.src = a.href;
     video.play().catch(err => {
       if (err.name !== 'AbortError') status.textContent = 'Pulsa Reproducir para ver la celda seleccionada.';
